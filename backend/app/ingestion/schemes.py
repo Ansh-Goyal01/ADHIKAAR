@@ -1,4 +1,4 @@
-"""Registry of the central welfare schemes in the corpus.
+"""Registry of the central and Uttar Pradesh state welfare schemes in the corpus.
 
 The slug is the scheme's identifier on myscheme.gov.in and doubles as the
 stable scheme_id everywhere in Adhikaar (corpus, index, rules, eval labels).
@@ -326,6 +326,44 @@ SCHEME_SOURCES: list[SchemeSource] = [
         short_name="PM VIKAS",
         name="Pradhan Mantri Virasat ka Samvardhan",
         category="livelihood",
+    ),
+    # Uttar Pradesh state schemes (myScheme level "State"; every rule file
+    # requires state == "Uttar Pradesh").
+    SchemeSource(
+        slug="upoaps",
+        short_name="UP-OAPS",
+        name="Uttar Pradesh Old Age Pension Scheme",
+        category="pension",
+    ),
+    SchemeSource(
+        slug="wpup",
+        short_name="UP-WIDOW",
+        name="Widow Pension - Uttar Pradesh",
+        category="pension",
+    ),
+    SchemeSource(
+        slug="dpyup",
+        short_name="UP-DIVYANG",
+        name="Divyang Pension Yojana",
+        category="pension",
+    ),
+    SchemeSource(
+        slug="ksy",
+        short_name="MKSY",
+        name="Kanya Sumangala Yojana",
+        category="household",
+    ),
+    SchemeSource(
+        slug="mpss",
+        short_name="UP-PMS-OBC",
+        name="Post-matric Scholarship Scheme- Uttar Pradesh",
+        category="education",
+    ),
+    SchemeSource(
+        slug="pmcup",
+        short_name="UP-PRE-SCST",
+        name="SC/ST Pre Matric Scholarship - Uttar Pradesh",
+        category="education",
     ),
 ]
 

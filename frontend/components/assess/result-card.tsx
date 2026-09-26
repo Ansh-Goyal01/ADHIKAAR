@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown, ClipboardCheck, ExternalLink, FileText, Landmark } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
+import { SchemeLevelBadge } from "@/components/schemes/scheme-level-badge";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -86,7 +87,10 @@ export function ResultCard({
             <ReadAloud text={spokenText} />
           </span>
         </div>
-        {badges && <div className="flex flex-wrap gap-1.5">{badges}</div>}
+        <div className="flex flex-wrap gap-1.5 empty:hidden">
+          <SchemeLevelBadge schemeId={result.scheme_id} />
+          {badges}
+        </div>
         <p className="text-[15px] leading-relaxed text-foreground">{result.summary}</p>
       </CardHeader>
       <CardContent className="space-y-4">

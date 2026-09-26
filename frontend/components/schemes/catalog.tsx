@@ -11,18 +11,23 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { SchemeLevelBadge } from "@/components/schemes/scheme-level-badge";
 import { useT } from "@/lib/i18n";
-import { AUDIENCES_ALL, CATEGORIES, SCHEMES, audiencesOf } from "@/lib/schemes";
+import { AUDIENCES_ALL, CATEGORIES, SCHEMES, STATES, audiencesOf } from "@/lib/schemes";
 
 export function SchemeCatalog() {
   const t = useT();
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState("");
   const [audience, setAudience] = React.useState("");
+  // "" = all, "central", or a state name (state schemes for that state).
+  const [level, setLevel] = React.useState("");
 
   const filtered = SCHEMES.filter((scheme) => {
     if (category && scheme.category !== category) return false;
     if (audience && !audiencesOf(scheme.scheme_id).includes(audience)) return false;
+    if (level === "central" && scheme.level !== "central") return false;
+    if (level && level !== "central" && scheme.state !== level) return false;
     if (query) {
       const haystack =
         `${scheme.short_name} ${scheme.name} ${scheme.ministry} ${scheme.benefit_snippet}`.toLowerCase();
@@ -33,7 +38,7 @@ export function SchemeCatalog() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]">
         <div className="relative">
           <Search
             className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
@@ -49,10 +54,24 @@ export function SchemeCatalog() {
           />
         </div>
         <Select
+          aria-label={t("catalog.filterLevelLabel")}
+          value={level}
+          onChange={(e) => setLevel(e.target.value)}
+          className="lg:w-52"
+        >
+          <option value="">{t("catalog.allLevels")}</option>
+          <option value="central">{t("catalog.centralSchemes")}</option>
+          {STATES.map((state) => (
+            <option key={state} value={state}>
+              {t("catalog.stateScheme", { state })}
+            </option>
+          ))}
+        </Select>
+        <Select
           aria-label={t("catalog.filterCategoryLabel")}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="sm:w-44"
+          className="lg:w-44"
         >
           <option value="">{t("catalog.allCategories")}</option>
           {CATEGORIES.map((c) => (
@@ -65,7 +84,7 @@ export function SchemeCatalog() {
           aria-label={t("catalog.filterAudienceLabel")}
           value={audience}
           onChange={(e) => setAudience(e.target.value)}
-          className="sm:w-52"
+          className="lg:w-52"
         >
           <option value="">{t("catalog.everyone")}</option>
           {AUDIENCES_ALL.map((value) => (
@@ -92,6 +111,7 @@ export function SchemeCatalog() {
                 setQuery("");
                 setCategory("");
                 setAudience("");
+                setLevel("");
               }}
             >
               {t("catalog.emptyClear")}
@@ -118,6 +138,7 @@ export function SchemeCatalog() {
                         <Chip tone="info">{t("catalog.comingSoon")}</Chip>
                       )
                     )}
+                    <SchemeLevelBadge schemeId={scheme.scheme_id} />
                     <Chip tone="neutral">{t(`catalog.categories.${scheme.category}`)}</Chip>
                   </span>
                 </div>

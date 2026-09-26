@@ -58,6 +58,7 @@ const isFarmer = (a: Answers) => a.occupation === "farmer";
 const isVendor = (a: Answers) => a.occupation === "street_vendor";
 const isArtisan = (a: Answers) => a.occupation === "artisan";
 const isStudent = (a: Answers) => a.occupation === "student";
+const livesInUP = (a: Answers) => a.state === "Uttar Pradesh";
 
 export const STEPS: StepDef[] = [
   {
@@ -113,7 +114,7 @@ export const STEPS: StepDef[] = [
         key: "state",
         type: "select",
         label: "State or union territory",
-        help: "We currently cover central government schemes, which apply across India.",
+        help: "Central schemes apply across India. If you live in Uttar Pradesh, we also check its state schemes.",
         optional: true,
         options: INDIAN_STATES.map((s) => ({ value: s, label: s })),
         placeholder: "Choose your state",
@@ -337,6 +338,14 @@ export const STEPS: StepDef[] = [
         options: YES_NO_UNSURE,
       },
       {
+        key: "receives_other_govt_pension",
+        type: "yesno",
+        label: "Do you already receive a pension under another state or central government scheme — old-age, widow, disability or similar?",
+        options: YES_NO_UNSURE,
+        condition: livesInUP,
+        help: "Uttar Pradesh's widow and divyang pensions are not paid alongside another government pension.",
+      },
+      {
         key: "daughter_age",
         type: "number",
         label: "If you have a daughter under 10, how old is she?",
@@ -345,6 +354,17 @@ export const STEPS: StepDef[] = [
         min: 0,
         max: 25,
         placeholder: "Age in years",
+      },
+      {
+        key: "number_of_children",
+        type: "number",
+        label: "How many children are in your family?",
+        condition: livesInUP,
+        optional: true,
+        min: 0,
+        max: 20,
+        placeholder: "e.g. 2",
+        help: "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children. Skip this if it doesn't apply.",
       },
       {
         key: "is_pregnant",
@@ -488,6 +508,8 @@ export function answersToProfile(answers: Answers): UserProfile {
       ? (String(answers.disability_type) as UserProfile["disability_type"])
       : null,
     bereavement_event: toBool(answers.bereavement_event),
+    receives_other_govt_pension: toBool(answers.receives_other_govt_pension),
+    number_of_children: num("number_of_children"),
   };
 }
 

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileText,
   Landmark,
+  MapPin,
   ScrollText,
   ShieldCheck,
 } from "lucide-react";
@@ -78,6 +79,12 @@ export default async function SchemeDetailPage({
           All schemes
         </Link>
         <div className="flex flex-wrap items-center gap-2">
+          {scheme.level === "state" && scheme.state && (
+            <Chip tone="accent">
+              <MapPin aria-hidden="true" />
+              State scheme — {scheme.state}
+            </Chip>
+          )}
           <Chip tone="neutral">{CATEGORY_LABELS[scheme.category] ?? scheme.category}</Chip>
           {scheme.fetched_at && (
             <Chip tone="accent">

@@ -4,6 +4,7 @@ from typing import Literal, TypedDict, get_args
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.agent.states import canonical_state
 from app.retrieval.search import RetrievedChunk
 
 Verdict = Literal["eligible", "likely_eligible", "not_eligible", "need_more_info"]
@@ -68,7 +69,22 @@ class UserProfile(BaseModel):
     ) = None
     # The family's primary breadwinner has died (National Family Benefit Scheme).
     bereavement_event: bool | None = None
+    # Already drawing a pension under another state or central government
+    # scheme (old-age, widow, disability or similar) — UP pension exclusions.
+    receives_other_govt_pension: bool | None = None
+    # Number of children in the family (Kanya Sumangala Yojana's two-child rule).
+    number_of_children: int | None = None
     notes: str = ""
+
+    @field_validator("state", mode="before")
+    @classmethod
+    def _normalize_state(cls, value: object) -> object:
+        """State rules compare exact canonical names, so "UP" or "uttar
+        pradesh" become "Uttar Pradesh" and anything unrecognised becomes
+        None ("not stated") rather than a string no rule can ever match."""
+        if not isinstance(value, str):
+            return value
+        return canonical_state(value)
 
     @field_validator(
         "gender",

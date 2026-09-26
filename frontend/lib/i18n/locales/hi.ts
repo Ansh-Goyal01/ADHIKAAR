@@ -300,6 +300,8 @@ export const hi: UiDict = {
     postMatricStudent: "पोस्ट-मैट्रिक विद्यार्थी",
     student: "विद्यार्थी",
     daughter: "बेटी, {age} वर्ष",
+    children: "परिवार में {count} बच्चे",
+    otherGovtPension: "पहले से सरकारी पेंशन मिलती है",
     gender: { female: "महिला", male: "पुरुष", other: "अन्य लिंग" },
     marital: {
       single: "अविवाहित",
@@ -337,6 +339,10 @@ export const hi: UiDict = {
     searchPlaceholder: "नाम या लाभ से खोजें",
     filterCategoryLabel: "श्रेणी से छाँटें",
     filterAudienceLabel: "किसके लिए है, उससे छाँटें",
+    filterLevelLabel: "केंद्र या राज्य की योजना से छाँटें",
+    allLevels: "केंद्र और राज्य",
+    centralSchemes: "केंद्र सरकार की योजनाएँ",
+    stateScheme: "राज्य योजना — {state}",
     allCategories: "सभी श्रेणियाँ",
     everyone: "सभी के लिए",
     showing: "{total} में से {shown} योजनाएँ दिख रही हैं",
@@ -629,7 +635,7 @@ export const hiWizard: WizardOverlay = {
     },
     state: {
       label: "राज्य या केंद्र-शासित प्रदेश",
-      help: "अभी हम केंद्र सरकार की योजनाएँ कवर करते हैं, जो पूरे भारत में लागू होती हैं।",
+      help: "केंद्र सरकार की योजनाएँ पूरे भारत में लागू होती हैं। अगर आप उत्तर प्रदेश में रहते हैं, तो हम उसकी राज्य योजनाएँ भी जाँचते हैं।",
       placeholder: "अपना राज्य चुनें",
     },
     area: {
@@ -750,6 +756,16 @@ export const hiWizard: WizardOverlay = {
     },
     receives_govt_pension_over_10k: {
       label: "क्या परिवार में किसी को ₹10,000 या उससे अधिक मासिक सरकारी पेंशन मिलती है?",
+    },
+    receives_other_govt_pension: {
+      label:
+        "क्या आपको पहले से किसी और राज्य या केंद्र सरकार की योजना से पेंशन मिलती है — वृद्धावस्था, विधवा, दिव्यांग या ऐसी कोई और?",
+      help: "उत्तर प्रदेश की विधवा और दिव्यांग पेंशन किसी दूसरी सरकारी पेंशन के साथ नहीं मिलतीं।",
+    },
+    number_of_children: {
+      label: "आपके परिवार में कितने बच्चे हैं?",
+      help: "उत्तर प्रदेश की कन्या सुमंगला योजना अधिकतम दो बच्चों वाले परिवारों के लिए है। लागू न हो तो छोड़ दें।",
+      placeholder: "जैसे 2",
     },
     daughter_age: {
       label: "अगर आपकी 10 साल से छोटी बेटी है, तो उसकी उम्र क्या है?",

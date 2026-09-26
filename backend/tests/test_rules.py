@@ -7,6 +7,7 @@ from typing import get_args
 import pytest
 
 from app.agent.state import UserProfile
+from app.agent.states import INDIAN_STATES
 from app.rules.engine import Condition, Rule, evaluate_scheme
 from app.rules.loader import load_all_rules
 
@@ -35,7 +36,11 @@ ALT_LITERAL = {
 
 
 def _literal_members(field: str) -> tuple:
-    """Allowed values of a Literal-typed profile field, else ()."""
+    """Allowed values of a Literal-typed profile field, else (). `state` is a
+    closed set too — its validator turns unknown names into None — so it
+    uses the canonical state list."""
+    if field == "state":
+        return INDIAN_STATES
     for arg in get_args(UserProfile.model_fields[field].annotation):
         members = get_args(arg)
         if members:

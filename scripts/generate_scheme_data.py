@@ -72,6 +72,21 @@ def load_rules(scheme_id: str) -> list[dict]:
     ]
 
 
+def scheme_state(scheme_id: str) -> str | None:
+    """The one state a state scheme serves, read from its own residence rule
+    (a require rule `state eq <name>`) so the catalog badge and the engine
+    can never disagree. None for central schemes."""
+    path = RULES_DIR / f"{scheme_id}.yaml"
+    if not path.exists():
+        return None
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for rule in doc.get("rules", []):
+        when = rule.get("when", {})
+        if rule["kind"] == "require" and when.get("field") == "state" and when.get("op") == "eq":
+            return when["value"]
+    return None
+
+
 def load_benefit_values() -> dict[str, dict]:
     """R6 — verified benefit-value entries only. Pending entries never reach
     the frontend: same nothing-unverified-is-live invariant as rules."""
@@ -125,6 +140,9 @@ def main() -> None:
                 "short_name": doc["short_name"],
                 "name": doc["name"],
                 "category": doc["category"],
+                # myScheme labels state schemes "State" or "State/ UT".
+                "level": "state" if doc.get("level", "").startswith("State") else "central",
+                "state": scheme_state(doc["scheme_id"]),
                 "ministry": doc["ministry"],
                 "page_url": doc["page_url"],
                 "references": doc.get("references", []),

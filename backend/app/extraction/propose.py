@@ -35,7 +35,7 @@ FIELD_VOCABULARY = """\
 age: int — the person's age in years
 gender: "male" | "female" | "other"
 marital_status: "married" | "widowed" | "single" | "divorced"
-state: str — Indian state of residence
+state: str — Indian state of residence, canonical full name (e.g. "Uttar Pradesh")
 area: "rural" | "urban"
 occupation: str — free-text occupation
 is_farmer_with_land: bool — family owns cultivable land in its own name
@@ -65,6 +65,8 @@ is_pregnant: bool — the person is currently pregnant
 single_girl_child: bool — the applicant is the only girl child in the family (no brother)
 disability_type: one of autism|cerebral_palsy|intellectual_disability|multiple_disabilities|other
 bereavement_event: bool — the family's primary breadwinner has died
+receives_other_govt_pension: bool — already draws a pension under another state/central scheme
+number_of_children: int — number of children in the family
 """
 
 # `notes` is free text the engine never tests; excluded from the vocabulary.

@@ -55,6 +55,9 @@ function describe(t: T, profile: UserProfile): string[] {
   if (profile.is_student) chips.push(t("chips.student"));
   if (profile.daughter_age != null)
     chips.push(t("chips.daughter", { age: profile.daughter_age }));
+  if (profile.number_of_children != null)
+    chips.push(t("chips.children", { count: profile.number_of_children }));
+  if (profile.receives_other_govt_pension) chips.push(t("chips.otherGovtPension"));
   // Distinct facts can collapse to one phrase (occupation "street vendor" +
   // is_street_vendor) — dedupe after translation so keys stay unique too.
   return [...new Set(chips)];

@@ -25,7 +25,14 @@ from app.ingestion.models import CorpusDoc
 from app.llm.router import generate_structured_resilient
 from app.rules.application import parse_application_modes, parse_document_items
 from app.rules.doc_guides import guide_keys_for
-from app.rules.engine import RuleFinding, RuleVerdict, evaluate_scheme, find_near_miss
+from app.rules.engine import (
+    Condition,
+    RuleFinding,
+    RuleVerdict,
+    SchemeRules,
+    evaluate_scheme,
+    find_near_miss,
+)
 from app.rules.loader import load_all_rules
 
 logger = logging.getLogger(__name__)
@@ -51,6 +58,26 @@ TEMPLATE_SUMMARIES: dict[Verdict, str] = {
 
 
 ENTITLED: frozenset[Verdict] = frozenset({"eligible", "likely_eligible"})
+
+
+def _condition_fields(condition: Condition) -> set[str]:
+    fields = {condition.field} if condition.field else set()
+    for child in (condition.any or []) + (condition.all or []):
+        fields |= _condition_fields(child)
+    return fields
+
+
+def _is_out_of_state(scheme: SchemeRules, verdict: RuleVerdict) -> bool:
+    """True when a state-residence rule (a require rule that tests only `state`)
+    failed — the person's known state is not one the scheme serves. Such a
+    scheme is left out of results rather than listed as "not eligible"; the
+    engine's verdict itself is unchanged."""
+    state_rules = {
+        rule.id
+        for rule in scheme.rules
+        if rule.kind == "require" and _condition_fields(rule.when) == {"state"}
+    }
+    return any(f.rule_id in state_rules and f.status == "failed" for f in verdict.findings)
 
 
 def _confirmation_steps(verdict: RuleVerdict) -> list[ConfirmationStep]:
@@ -182,6 +209,9 @@ def rules_assess_and_compose(state: AgentState) -> AgentState:
         for v in verdicts
         if v.verdict != "need_more_info" or v.scheme_id in retrieved_schemes
     ]
+    # State schemes for a state the person doesn't live in are not "not eligible"
+    # news worth showing — and must never surface a "move state" near-miss.
+    verdicts = [v for v in verdicts if not _is_out_of_state(all_rules[v.scheme_id], v)]
 
     summaries = _llm_summaries(state, verdicts)
 

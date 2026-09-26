@@ -121,6 +121,8 @@ export interface UserProfile {
     | "other"
     | null;
   bereavement_event?: boolean | null;
+  receives_other_govt_pension?: boolean | null;
+  number_of_children?: number | null;
   notes?: string;
 }
 

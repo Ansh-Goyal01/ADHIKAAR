@@ -27,6 +27,7 @@ const HOUSEHOLD_KEYS = [
   "family_member_in_govt_service",
   "receives_govt_pension_over_10k",
   "daughter_age",
+  "number_of_children",
   "bereavement_event",
   "is_pmjay_priority_category",
 ] as const;

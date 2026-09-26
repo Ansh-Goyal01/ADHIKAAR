@@ -4,6 +4,8 @@
   "short_name": "PM-JAY",
   "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana",
   "category": "health",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Health & Family Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
   "references": [
@@ -77,6 +79,8 @@
   "short_name": "APY",
   "name": "Atal Pension Yojana",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/apy",
   "references": [
@@ -138,6 +142,8 @@
   "short_name": "BHMNSP",
   "name": "Begum Hazrat Mahal National Scholarship Program",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Minority Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/bhmnsp",
   "references": [
@@ -192,6 +198,8 @@
   "short_name": "SMILE",
   "name": "Support for Marginalized Individuals for Livelihood and Enterprise (SMILE): Composite Medical Health for Transgender Persons",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/cmhtp-crwtp-smile",
   "references": [
@@ -230,6 +238,8 @@
   "short_name": "PRE-OBC",
   "name": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/csspremsobcsi",
   "references": [
@@ -276,6 +286,8 @@
   "short_name": "PM-USP CSSS",
   "name": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University students",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/csss-cus",
   "references": [
@@ -331,6 +343,8 @@
   "short_name": "DACSSIS",
   "name": "Dr Ambedkar Central Sector Scheme of Interest Subsidy on Educational Loans for Overseas Studies for Other Backward Classes (OBCs) and Economically Backward Classes (EBCs)",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/dacssiselosobcebc",
   "references": [
@@ -381,10 +395,76 @@
   "out_of_scope_reason": ""
  },
  {
+  "scheme_id": "dpyup",
+  "short_name": "UP-DIVYANG",
+  "name": "Divyang Pension Yojana",
+  "category": "pension",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/dpyup",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/Pension_note.pdf"
+   },
+   {
+    "title": "Online Application",
+    "url": "https://sspy-up.gov.in/oap/public_new/UserRegistrationForm.aspx?Scheme=HandicapPension"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "The Department of Empowerment of Persons with Disabilities provides a grant at the rate of Rs. 1,000/- per month per beneficiary",
+  "sections": {
+   "details": "The pension scheme has been started by the state government to provide some financial assistance per month to the disabled person. This will help them a lot in running their livelihood, and the standard of living will be better. The pension amount given to them per month by the government is increased from time to time.",
+   "benefits": "The Department of Empowerment of Persons with Disabilities provides a grant at the rate of Rs. 1,000/- per month per beneficiary",
+   "eligibility": "1. The age of the applicant should be 18 years or more.\n   1. Applicant must be a permanent resident of Uttar Pradesh.\n   1. Should have a minimum of 40 percent disability.\n   1. The person getting pension/grant/assistance under the applicant's old age pension, widow pension, socialist pension or any other similar scheme and the person receiving free maintenance in government institutions/homes should not be eligible.\n   1. The annual income of the applicant or his family is within the definition of the poverty line (currently fixed at Rs. 46,080/- in rural areas and Rs. 56,460/- per family per year in urban areas) will be eligible for the grant.",
+   "application": "### Application mode: Online\n\n1. First of all the applicant has to visit the [official Portal.](https://sspy-up.gov.in)1. Fill out the online application form [from here. ](https://sspy-up.gov.in/oap/public_new/UserRegistrationForm.aspx?Scheme=HandicapPension)1. In the Application form, the applicant has to fill following details:- Personal Details, Bank Details, Income Details, and a description of a disability.\n1. Upload the required documents (Photograph, Age Certificate and Disability Certificate).",
+   "documents": "1. Passport size colour photograph.\n1. Date of Birth/Age certificate.\n1. Disability certificate:"
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-resident",
+    "kind": "require",
+    "clause": "Applicant must be a permanent resident of Uttar Pradesh.",
+    "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
+   },
+   {
+    "id": "age-at-least-18",
+    "kind": "require",
+    "clause": "The age of the applicant should be 18 years or more.",
+    "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
+   },
+   {
+    "id": "disability-at-least-40",
+    "kind": "require",
+    "clause": "Should have a minimum of 40 percent disability.",
+    "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
+   },
+   {
+    "id": "poverty-line-income",
+    "kind": "require",
+    "clause": "The annual income of the applicant or his family is within the definition of the poverty line (currently fixed at Rs. 46,080/- in rural areas and Rs. 56,460/- per family per year in urban areas) will be eligible for the grant.",
+    "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
+   },
+   {
+    "id": "exclude-other-government-pension",
+    "kind": "exclude",
+    "clause": "The person getting pension/grant/assistance under the applicant's old age pension, widow pension, socialist pension or any other similar scheme and the person receiving free maintenance in government institutions/homes should not be eligible.",
+    "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
   "scheme_id": "gispw",
   "short_name": "GISPW",
   "name": "Group Insurance Scheme for Powerloom Weavers",
   "category": "insurance",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Textiles",
   "page_url": "https://www.myscheme.gov.in/schemes/gispw",
   "references": [
@@ -443,6 +523,8 @@
   "short_name": "HEPSN",
   "name": "Persons With Disabilities Scheme In Colleges: Higher Education For Persons With Special Needs",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/hepsn",
   "references": [
@@ -470,6 +552,8 @@
   "short_name": "IGNDPS",
   "name": "Indira Gandhi National Disability Pension Scheme",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/igndps",
   "references": [
@@ -533,6 +617,8 @@
   "short_name": "IGNWPS",
   "name": "Indira Gandhi National Widow Pension Scheme",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/ignwps",
   "references": [
@@ -603,6 +689,8 @@
   "short_name": "INSPIRE-SHE",
   "name": "Innovation In Science Pursuit For Inspired Research (INSPIRE) - Scholarship For Higher Education (SHE)",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Science And Technology",
   "page_url": "https://www.myscheme.gov.in/schemes/inspire-she",
   "references": [
@@ -638,6 +726,8 @@
   "short_name": "KCC",
   "name": "Kisan Credit Card",
   "category": "farmers",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/kcc",
   "references": [
@@ -675,10 +765,74 @@
   "out_of_scope_reason": ""
  },
  {
+  "scheme_id": "ksy",
+  "short_name": "MKSY",
+  "name": "Kanya Sumangala Yojana",
+  "category": "household",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/ksy",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://mksy.up.gov.in/women_welfare/pdf/ae0a20105201932342.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://mksy.up.gov.in/women_welfare/index.php"
+   },
+   {
+    "title": "Registration",
+    "url": "https://mksy.up.gov.in/women_welfare/citizen/guest_login.php"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "Kanya Sumangala Yojana will be applicable in six categories. The categories of beneficiary classification and distribution of funds for them are determined as follows:- First PhaseAt the birth of a girl child.Rs.",
+  "sections": {
+   "details": "Women empowerment is the commitment of the state government. In view of the above, it has been decided by the state government to implement the \"Kanya Sumangala Yojana\".\nThe main objective of Kanya Sumangala Yojana is to end female feticide, establish an equal gender ratio, stop the malpractice of child marriage, and improve the health of girls. And to encourage education, help in making girls self-reliant, to develop positive thinking in the society towards the birth of a girl child.\"",
+   "benefits": "Kanya Sumangala Yojana will be applicable in six categories.\nThe categories of beneficiary classification and distribution of funds for them are determined as follows:-\nFirst PhaseAt the birth of a girl child.Rs. 2,000/- lump sumSecond PhaseAfter complete vaccination of the girl child up to one year. Rs. 1,000/- lump sumThird PhaseAfter the admission of girl child in first classRs. 2,000/- lump sumFourth PhaseAfter the admission of girl child in class VIRs. 2,000/- lump sumFifth PhaseAfter the admission of girl child in class IXRs. 3,000/- lump sumSixth PhaseSuch girls who have passed class 12th and have taken admission in graduation or diploma courses of 02 years or more duration.Rs. 5,000/- lump sum",
+   "eligibility": "1. The beneficiary's family should be a resident of Uttar Pradesh and have a permanent residence certificate, in which Ration Card / Aadhaar Card / Voter ID Card / Electricity / Telephone bill will be valid.\n   1. The maximum annual family income of the beneficiary should be ₹3,00,000/-.\n   1. Maximum of two girls in a family will be able to get the benefit of the scheme.\n   1. There should be a maximum of two children in the family.\n   1. If a woman has twins from the second delivery, the benefit will also be admissible to the girl child as the third child. If a woman has a girl child from the first delivery and only two twin girls from the second delivery, then only in such a situation the benefit will be admissible to all three girls.",
+   "application": "### Application mode: Online\n\n1. First of all, the Applicants have to go to the [official website](https://mksy.up.gov.in/women_welfare/index.php) of MKSY of the Women and Child Development Department. 1. On the home page, click on [Citizen Service Portal](https://mksy.up.gov.in/women_welfare/citizen/guest_login.php) option. 1. After clicking on the option, a new page will open.\n1. On this page, applicants will see the option of consent. There will be a tick mark on 'I agree' and click on 'Continue'. After clicking on it, the next page will open on which applicants will get the registration form.\n1. All the information asked in the registration form like name, Aadhaar number, mobile number and OTP will have to be verified by entering. After verification, registration will be done.\n1. User ID will be received on a mobile phone after successful registration.\n1. After login, applicants will see the registration form of the girl.\n1. Upload the required documents.\n1. Submit.",
+   "documents": "**At Phase -1**\n\n1. Latest Photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. Birthday Certificate.\n\n**At Phase -2**\n\n1. Latest photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. Immunization Card.\n\n**At Phase -3**\n\n1. Latest photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. Admission certificate for class 1st.\n1. Scanned copy of the Aadhaar card(optional).\n\n**At Phase -4**\n\n1. Latest photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. Admission certificate for class 6th.\n1. Scanned copy of the Aadhaar card(optional).\n\n**At Phase -5**\n\n1. Latest photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. Admission certificate for class 9th.\n1. Scanned copy of the Aadhaar card(optional).\n\n**At Phase -6**\n\n1. Latest photo of the girl child.\n1. Joint photo of the girl child with the applicant.\n1. Affidavit on prescribed format.\n1. 10th/12th certificate/mark sheet.\n1. ID of Institution.\n1. Admission fee receipt in Degree/Diploma course.\n1. Scanned copy of the Aadhaar card(optional)."
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-resident",
+    "kind": "require",
+    "clause": "The beneficiary's family should be a resident of Uttar Pradesh and have a permanent residence certificate, in which Ration Card / Aadhaar Card / Voter ID Card / Electricity / Telephone bill will be valid.",
+    "source_url": "https://www.myscheme.gov.in/schemes/ksy"
+   },
+   {
+    "id": "has-a-daughter",
+    "kind": "require",
+    "clause": "Kanya Sumangala Yojana will be applicable in six categories. … First Phase: At the birth of a girl child.",
+    "source_url": "https://www.myscheme.gov.in/schemes/ksy"
+   },
+   {
+    "id": "family-income-cap-300k",
+    "kind": "require",
+    "clause": "The maximum annual family income of the beneficiary should be ₹3,00,000/-.",
+    "source_url": "https://www.myscheme.gov.in/schemes/ksy"
+   },
+   {
+    "id": "at-most-two-children",
+    "kind": "require",
+    "clause": "There should be a maximum of two children in the family.",
+    "source_url": "https://www.myscheme.gov.in/schemes/ksy"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
   "scheme_id": "lws-h",
   "short_name": "LWS-H",
   "name": "Labour Welfare Scheme (Health)",
   "category": "health",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Labour and Employment",
   "page_url": "https://www.myscheme.gov.in/schemes/lws-h",
   "references": [
@@ -718,10 +872,66 @@
   "out_of_scope_reason": ""
  },
  {
+  "scheme_id": "mpss",
+  "short_name": "UP-PMS-OBC",
+  "name": "Post-matric Scholarship Scheme- Uttar Pradesh",
+  "category": "education",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/mpss",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.backwardwelfareup.gov.in/en/page/postmatric"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "Course group-wise determined rates for scholarship S No.GroupCourseHostel Rates (Rs/month)Day scholar Rates (Rs/month)1Group -1Degree and Master Degree Courses, M.",
+  "sections": {
+   "details": "Education is top-seeded to uplift the backward classes.  Because of a lack of education, a social category remains backward. In spite of the long duration passed since the independence of the country, no expected improvement seen in the educational status of Other Backward Classes. Many efforts have been made to improve the educational status.  At present, post matric scholarship scheme is being operated in online mode by the Department of Backward Classes Welfare with the objective of developing backward classes and uplifting their educational status.  Under this scheme, students of Other Backward Classes studying in all government schools, aided and recognized educational institutes are being provided with a scholarship each year.  Department of Backward Classes Welfare is continuously working to uplift the educational status of backward classes.",
+   "benefits": "- Course group-wise determined rates for scholarship\n\nS No.GroupCourseHostel Rates (Rs/month)Day scholar Rates (Rs/month)1Group -1Degree and Master Degree Courses, M. Fil.-Ph.D., Courses of all medical therapies, Technology, Engineering, Planning, Architecture, Design, Fashion Technology, Agriculture, Animal Husbandry, Allied Sciences, Business Finance, Management Administration, Computer Science etc, C.P.L. Courses, Post Graduate Diploma in Medical Management, C.A., I.C.W.A., C.S., I.C.F.A., LL.M. , D. Lit, D.S.C. etc.1,200/-550/-2Group -2Graduate/Post Graduate level Degree Diploma, certificate course like Pharmacy , Nursing, LL.B., B.F.S., Para-Medical like rehabilitation, Diagnosis etc, Mass-Communication, Hotel Management, Interior Decoration, Nutrition and Dietetics, Commercial Art, Tourism Hospitality, Financial Services (e.g. Banking Insurance, Taxation etc.), in which minimum qualification is Intermediate or equivalent and post graduate courses which are not included in Group-1 like M.A./M.Sc./M. Com./M. Ed./M. Pharma/B. Ed. Etc.   820/-530/-3Group-3All graduate level courses which are not included in Group-I and II, like B.A., B. Sc. and B. Com./B.T.C etc. 570/-300/-4Group -4All non-degree level courses, where-in the minimum entrance qualification is High School, like I.T.I. and three year’s diploma courses (Polytechnic) etc. 380/-230/-",
+   "eligibility": "1. Native and under study in Uttar Pradesh.\n   1. The annual income of parents/guardian of the student is upto Rs. 2 Lakh.\n   1. Students from Other Backwards Classes study in all government-aided and recognized state educational institutes (subject to budget availability).",
+   "application": "### Application mode: Online\n\n1. First of all, click on the Option available in Student Section (by OBC students) on the [website.](https://scholarship.up.gov.in)1. Complete Student Registration.\n1. To fill out the application form.\n1. Take a printout of the application form.\n1. To deposit prints out along with all enclosures in the educational institute.\n1. Verify and forward the application form to the educational institute.\n1. To verify and forward by the education officer.\n1. To examine and match the data at the state N.I.C. level.\n1. To approve/disapprove by the District Approval Committee.\n1. To lock the approved data through digital signature by District Backward Classes Welfare Officer.\n1. To generate the demand from N.I.C. on the basis of available data by the directorate.\n1. To deposit the amount directly in the bank account of the student.",
+   "documents": "1. UP Residential Proof: Students can upload any of the following documents- Ration card, Aadhaar card, Voter ID, driving license, or PAN card.\n1. Student caste certificate.\n1. Family income certificate.\n1. Student ID proof is issued by the educational institution.\n1. Mark sheets of qualifying examination\n1. Current year fee receipt/admission letter issued by the educational institution\n1. Student bank passbook"
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-native",
+    "kind": "require",
+    "clause": "Native and under study in Uttar Pradesh.",
+    "source_url": "https://www.myscheme.gov.in/schemes/mpss"
+   },
+   {
+    "id": "other-backward-class",
+    "kind": "require",
+    "clause": "Students from Other Backwards Classes study in all government-aided and recognized state educational institutes (subject to budget availability).",
+    "source_url": "https://www.myscheme.gov.in/schemes/mpss"
+   },
+   {
+    "id": "post-matric-student",
+    "kind": "require",
+    "clause": "At present, post matric scholarship scheme is being operated in online mode by the Department of Backward Classes Welfare with the objective of developing backward classes and uplifting their educational status.",
+    "source_url": "https://www.myscheme.gov.in/schemes/mpss"
+   },
+   {
+    "id": "parents-income-cap-200k",
+    "kind": "require",
+    "clause": "The annual income of parents/guardian of the student is upto Rs. 2 Lakh.",
+    "source_url": "https://www.myscheme.gov.in/schemes/mpss"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
   "scheme_id": "mssc",
   "short_name": "MSSC",
   "name": "Mahila Samman Savings Certificate",
   "category": "savings",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/mssc",
   "references": [
@@ -756,6 +966,8 @@
   "short_name": "NFBS",
   "name": "National Family Benefit Scheme",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/nfbs",
   "references": [
@@ -795,6 +1007,8 @@
   "short_name": "NMMSS",
   "name": "National Means-cum-Merit Scholarship Scheme",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/nmmss",
   "references": [
@@ -854,6 +1068,8 @@
   "short_name": "IGNOAPS",
   "name": "NSAP - Indira Gandhi National Old Age Pension Scheme",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
   "references": [
@@ -906,6 +1122,8 @@
   "short_name": "NSWF",
   "name": "National Scheme Of Welfare Of Fishermen",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Fisheries,Animal Husbandry and Dairying",
   "page_url": "https://www.myscheme.gov.in/schemes/nswf",
   "references": [
@@ -930,6 +1148,8 @@
   "short_name": "NTS-UG",
   "name": "National Talent Scholarship Undergraduate",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/nts-ug",
   "references": [
@@ -961,6 +1181,8 @@
   "short_name": "PG-IGSSGC",
   "name": "Post Graduate Indira Gandhi Scholarship For Single Girl Child",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/pg-igssgc",
   "references": [
@@ -992,6 +1214,8 @@
   "short_name": "PM-DAKSH",
   "name": "Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH)",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-daksh",
   "references": [
@@ -1044,6 +1268,8 @@
   "short_name": "PM-KISAN",
   "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
   "category": "farmers",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
   "references": [
@@ -1125,6 +1351,8 @@
   "short_name": "PM SVANidhi",
   "name": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Housing & Urban Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
   "references": [
@@ -1197,6 +1425,8 @@
   "short_name": "PM-SYM",
   "name": "Pradhan Mantri Shram Yogi Maan-dhan",
   "category": "pension",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Labour and Employment",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-sym",
   "references": [
@@ -1282,6 +1512,8 @@
   "short_name": "PM VIKAS",
   "name": "Pradhan Mantri Virasat ka Samvardhan",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Minority Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-vikas",
   "references": [
@@ -1332,6 +1564,8 @@
   "short_name": "PMAY-G",
   "name": "Pradhan Mantri Awaas Yojana - Gramin",
   "category": "housing",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/pmay-g",
   "references": [
@@ -1402,6 +1636,8 @@
   "short_name": "PMAY-U",
   "name": "Pradhan Mantri Awas Yojana - Urban",
   "category": "housing",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Housing & Urban Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pmay-u",
   "references": [
@@ -1458,10 +1694,96 @@
   "out_of_scope_reason": ""
  },
  {
+  "scheme_id": "pmcup",
+  "short_name": "UP-PRE-SCST",
+  "name": "SC/ST Pre Matric Scholarship - Uttar Pradesh",
+  "category": "education",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/pmcup",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarship.up.gov.in/PDFS/GO/PreScst(class%209-10)%20niyamawali%202016.pdf"
+   },
+   {
+    "title": "Amendment",
+    "url": "https://scholarship.up.gov.in/PDFS/GO/202324/Adobe%20Scan%2028-Sept-2023%20sc%20and%20other%20pre.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://scholarship.up.gov.in/index.aspx"
+   },
+   {
+    "title": "Registration",
+    "url": "https://scholarship.up.gov.in/RegistrationNew.aspx"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "Component-1 ₹3,500/- per annum (Day Students). ₹7,000/- per annum (residential students). Component-2 ₹3,500/- per annum (Day Students). ₹8,000/- per annum (residential students).",
+  "sections": {
+   "details": "The Uttar Pradesh Social Welfare Department offers a Pre Matric Scholarship specifically designed to support Scheduled Caste (SC) or Scheduled Tribe (ST) students who are financially disadvantaged and pursuing secondary education in Class 9 or 10. This scholarship program recognizes the importance of education in empowering students from marginalized communities and aims to bridge the financial gap that might otherwise hinder their academic progress. By providing financial assistance, the scholarship helps alleviate the financial burden on SC families and encourages students to complete their matriculation, opening doors to further educational opportunities and brighter futures.",
+   "benefits": "- Component-1\n\n   1. ₹3,500/- per annum (Day Students).\n   1. ₹7,000/- per annum (residential students).\n\n- Component-2\n\n   1. ₹3,500/- per annum (Day Students).\n   1. ₹8,000/- per annum (residential students).",
+   "eligibility": "1. Beneficiary must be a resident of Uttar Pradesh.\n1. Beneficiary must belong to the Scheduled Caste (SC) or Scheduled Tribe(ST) category.\n1. Beneficiaries who are dependents of people in occupations traditionally considered untouchable.\n1. Financial:\n\n  - Component 1: Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.\n  - Component 2: No income criteria.\n\n1. All the children of the applicant's parents will be eligible.\n1. Students cannot receive other scholarships alongside this one (with some exceptions).\n1. Beneficiary's age limit is 12 to 20 years old (as of July 1st).",
+   "application": "### Application mode: Online\n\n> **Registration**:\n\nStep-1: Applicant need to visit the [official website](https://scholarship.up.gov.in).\nStep-2: Click [Registration](https://scholarship.up.gov.in/RegistrationNew.aspx) under Student option.\nStep-3: Select the option among the following:\n\n  - For ST,SC,General Category) (Fresh)\n  - For OBC Category\n  - For Minority Category\n  - For children studying in class 9 and 10 of parents engaged in unclean profession.\n\nStep-4: Select the further option accordingly\n\n  - Pre-matric (Fresh).\n  - Post-matric Intermediate (Fresh).\n  - Post-matric Other Than Intermediate (Fresh).\n  - Post-matric Other State (Fresh).\n\nStep-5: Provide the required information for registration and click on submit.\nStep-6: Now, note down the registration number from the screen.\n\n> **Login**:\n\nStep-1: Applicant need to visit the [official website.](https://scholarship.up.gov.in)\nStep-2: Click Fresh Login under Student option.\nStep-3: Fill out the required details.\n\n  - Registration Number.\n  - Mobile Number.\n  - Password.\n\nStep-4: Complete the DigiLocker verification.\nStep-5: Fill out the application form.\n\n  - Registration Details\n  - Personnel Details.\n  - Bank Details.\n\nStep-6: Upload required documents.\nStep-7: Complete NPCI verification.\nStep-8: Download the application form.\nStep-9: Submit the application form to the institute with all required documents.",
+   "documents": "1. Mark sheet of your last qualifying examination.\n1. Caste certificate.\n1. Income certificate of your family.\n1. Bank passbook photocopy (where the scholarship amount will be deposited).\n1. Fee receipt number (if applicable).\n1. Enrollment number.\n1. Aadhar card number.\n1. Latest passport-sized photograph."
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-resident",
+    "kind": "require",
+    "clause": "Beneficiary must be a resident of Uttar Pradesh.",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "scheduled-caste-or-tribe",
+    "kind": "require",
+    "clause": "Beneficiary must belong to the Scheduled Caste (SC) or Scheduled Tribe(ST) category.",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "studying",
+    "kind": "require",
+    "clause": "Applicant must be studying in Class 9 or 10 in a recognized school.",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "not-yet-post-matric",
+    "kind": "require",
+    "clause": "Applicant must be studying in Class 9 or 10 in a recognized school.",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "age-at-least-12",
+    "kind": "require",
+    "clause": "Beneficiary's age limit is 12 to 20 years old (as of July 1st).",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "age-at-most-20",
+    "kind": "require",
+    "clause": "Beneficiary's age limit is 12 to 20 years old (as of July 1st).",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   },
+   {
+    "id": "parents-income-cap-250k",
+    "kind": "require",
+    "clause": "Component 1: Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
   "scheme_id": "pmegp",
   "short_name": "PMEGP",
   "name": "Prime Minister's Employment Generation Programme",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Micro, Small and Medium Enterprises",
   "page_url": "https://www.myscheme.gov.in/schemes/pmegp",
   "references": [
@@ -1541,6 +1863,8 @@
   "short_name": "PMFBY",
   "name": "Pradhan Mantri Fasal Bima Yojna (PMFBY)",
   "category": "farmers",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/pmfby",
   "references": [
@@ -1594,6 +1918,8 @@
   "short_name": "PMJDY",
   "name": "Pradhan Mantri Jan Dhan Yojana",
   "category": "savings",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmjdy",
   "references": [
@@ -1632,6 +1958,8 @@
   "short_name": "PMJJBY",
   "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
   "category": "insurance",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmjjby",
   "references": [
@@ -1681,6 +2009,8 @@
   "short_name": "PMMVY",
   "name": "Pradhan Mantri Matru Vandana Yojana",
   "category": "household",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Women and Child Development",
   "page_url": "https://www.myscheme.gov.in/schemes/pmmvy",
   "references": [
@@ -1748,6 +2078,8 @@
   "short_name": "PMMY",
   "name": "Pradhan Mantri Mudra Yojana",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmmy",
   "references": [
@@ -1779,6 +2111,8 @@
   "short_name": "PMS-SC",
   "name": "Post Matric Scholarship for SC Students (PM-PMS-SC)",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Social Justice and Empowerment",
   "page_url": "https://socialjustice.gov.in/schemes/25",
   "references": [
@@ -1828,6 +2162,8 @@
   "short_name": "PMSBY",
   "name": "Pradhan Mantri Suraksha Bima Yojana",
   "category": "insurance",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmsby",
   "references": [
@@ -1877,6 +2213,8 @@
   "short_name": "PMUY",
   "name": "Pradhan Mantri Ujjwala Yojana",
   "category": "household",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Petroleum and Natural Gas",
   "page_url": "https://www.myscheme.gov.in/schemes/pmuy",
   "references": [
@@ -1941,6 +2279,8 @@
   "short_name": "PM Vishwakarma",
   "name": "PM Vishwakarma",
   "category": "livelihood",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Micro, Small and Medium Enterprises",
   "page_url": "https://www.myscheme.gov.in/schemes/pmv",
   "references": [
@@ -2000,6 +2340,8 @@
   "short_name": "POST-DIS",
   "name": "Post Matric Scholarship Students With Disabilities",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/post-dis",
   "references": [
@@ -2052,6 +2394,8 @@
   "short_name": "POST-ST",
   "name": "Post Matric Scholarship Scheme For The Students Belonging To Scheduled Tribe For Studies In India",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Tribal Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/post-st",
   "references": [
@@ -2098,6 +2442,8 @@
   "short_name": "PRE-DIS",
   "name": "Pre Matric Scholarship For Students With Disabilities",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pre-dis",
   "references": [
@@ -2145,6 +2491,8 @@
   "short_name": "PRE-SC",
   "name": "Pre-Matric Scholarship for Scheduled Caste Students",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pre-sc",
   "references": [
@@ -2191,6 +2539,8 @@
   "short_name": "PRAGATI-DIP",
   "name": "Pragati Scholarship Scheme For Girl Students (Technical Diploma)",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/psgs-dip",
   "references": [
@@ -2250,6 +2600,8 @@
   "short_name": "SHC",
   "name": "RKVY Soil Health and Fertility - Soil Health Card",
   "category": "farmers",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/rkvyshfshc",
   "references": [
@@ -2284,6 +2636,8 @@
   "short_name": "SAG",
   "name": "Scheme For Adolescent Girls",
   "category": "household",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Women and Child Development",
   "page_url": "https://www.myscheme.gov.in/schemes/sag",
   "references": [
@@ -2333,6 +2687,8 @@
   "short_name": "SAKSHAM",
   "name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/sak-deg",
   "references": [
@@ -2377,6 +2733,8 @@
   "short_name": "SSY",
   "name": "Sukanya Samriddhi Yojana (Sukanya Samriddhi Account Scheme, 2019)",
   "category": "savings",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry of Finance (Department of Posts)",
   "page_url": "https://www.indiapost.gov.in/VAS/Pages/PMODashboard/SukanyaSamriddhiAccount.aspx",
   "references": [
@@ -2414,6 +2772,8 @@
   "short_name": "TCE-SC",
   "name": "Top Class Education For Scheduled Caste Students",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/tce-sc",
   "references": [
@@ -2454,6 +2814,8 @@
   "short_name": "TCE-SWD",
   "name": "Top Class Education For Students With Disabilities",
   "category": "education",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/tce-swd",
   "references": [
@@ -2494,10 +2856,61 @@
   "out_of_scope_reason": ""
  },
  {
+  "scheme_id": "upoaps",
+  "short_name": "UP-OAPS",
+  "name": "Uttar Pradesh Old Age Pension Scheme",
+  "category": "pension",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/upoaps",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/oap_yojna_vishya.pdf"
+   },
+   {
+    "title": "Application Form",
+    "url": "https://sspy-up.gov.in/docs/form_oap.pdf"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "",
+  "sections": {
+   "details": "**Features**\n\n1. The government will allow only the senior citizens from the economically weaker sections to avail the benefits under this scheme.\n1. Under this Uttar Pradesh old age pension scheme, the Government will transfer the pension amount to the beneficiaries through their bank account",
+   "eligibility": "**Eligibility**\n\n1. Age should be between 60 to 150.\n1. Applicant should be below poverty line or his/her annual income should be upto for Rural Areas Rs. 46,080/- and Urban Areas Rs. 56,460/-."
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-resident",
+    "kind": "require",
+    "clause": "The Government of Uttar Pradesh has introduced an old-age pension scheme for the benefit of the senior citizens in the state.",
+    "source_url": "https://www.myscheme.gov.in/schemes/upoaps"
+   },
+   {
+    "id": "age-at-least-60",
+    "kind": "require",
+    "clause": "Age should be between 60 to 150.",
+    "source_url": "https://www.myscheme.gov.in/schemes/upoaps"
+   },
+   {
+    "id": "below-poverty-line-or-income-limit",
+    "kind": "require",
+    "clause": "Applicant should be below poverty line or his/her annual income should be upto for Rural Areas Rs. 46,080/- and Urban Areas Rs. 56,460/-.",
+    "source_url": "https://www.myscheme.gov.in/schemes/upoaps"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
   "scheme_id": "vdcspds",
   "short_name": "VIKAAS",
   "name": "Vikaas-Day Care Scheme For Person with Disability Children",
   "category": "household",
+  "level": "central",
+  "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/vdcspds",
   "references": [
@@ -2532,6 +2945,81 @@
     "kind": "require",
     "clause": "Beneficiary should have one of the disabilities under the National Trust Act, 1999, which are Autism, Cerebral Palsy, Mental Retardation (Intellectual Disability) and Multiple Disabilities.",
     "source_url": "https://www.myscheme.gov.in/schemes/vdcspds"
+   }
+  ],
+  "benefit_value": null,
+  "out_of_scope": false,
+  "out_of_scope_reason": ""
+ },
+ {
+  "scheme_id": "wpup",
+  "short_name": "UP-WIDOW",
+  "name": "Widow Pension - Uttar Pradesh",
+  "category": "pension",
+  "level": "state",
+  "state": "Uttar Pradesh",
+  "ministry": "",
+  "page_url": "https://www.myscheme.gov.in/schemes/wpup",
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/widow_Guidlines_2021.pdf"
+   },
+   {
+    "title": "Department Website",
+    "url": "https://mahilakalyan.up.nic.in/OurProgram.aspx"
+   },
+   {
+    "title": "Apply Online",
+    "url": "https://sspy-up.gov.in/"
+   }
+  ],
+  "fetched_at": "2026-09-26",
+  "benefit_snippet": "Financial Assistance : ₹1,000/- per month",
+  "sections": {
+   "details": "The Uttar Pradesh government, recognizing the unique challenges faced by widows living within the state, has implemented the Widow Pension Scheme. This compassionate initiative, administered by the Women Welfare Department, offers a vital form of financial assistance to these vulnerable women.\n\nThe scheme provides a monthly pension, acknowledging the significant impact of losing a spouse on household income and stability. This crucial support empowers widows to navigate the hardships of their situations, rebuild their lives with dignity, and secure a measure of financial security. The Widow Pension Scheme stands as a testament to the government's commitment to the well-being of its widowed citizens, fostering hope and fostering a path towards a brighter future",
+   "benefits": "Financial Assistance : ₹1,000/- per month",
+   "eligibility": "1. The applicant should be a permanent resident of Uttar Pradesh state.\n1. The applicant's husband has died.\n1. The age of the applicant should not be less than 18 years.\n1. The annual income of the applicant and her family from all sources should not exceed  ₹ 2,00,000/-",
+   "exclusions": "> The applicant should not be receiving pension from any other scheme of the state or central government.",
+   "application": "### Application mode: Online\n\n1. Applicant must visit the [official website](https://sspy-up.gov.in/).1. Click on \"Apply Online\" .\n1. Provide the below required details:\n\n  - Personal Details.\n  - Bank detail.\n  - Income Details.\n\n1. Upload below document:\n\n  - Passport size color photograph.\n  - Birth/Age certificate.\n  - Husband Death certificate.\n\n1. Declaration.\n1. Click on submit.",
+   "documents": "1. Colored passport size photo\n1. Age related certificate (educational records/provided by medical officer).\n1. Income Certificate (provided by Tehsil).\n1. Death certificate of husband (local body/gram panchayat).\n1. Aadhaar Card/Aadhaar Registration Number (No need to submit separate certificate for age and residence).\n1. Photocopy of bank account with IFS code.\n1. Mobile number.\n1. Not receiving pension from any other scheme of the state or central government related affidavit"
+  },
+  "rules": [
+   {
+    "id": "uttar-pradesh-resident",
+    "kind": "require",
+    "clause": "The applicant should be a permanent resident of Uttar Pradesh state.",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   },
+   {
+    "id": "widowed",
+    "kind": "require",
+    "clause": "The applicant's husband has died.",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   },
+   {
+    "id": "woman",
+    "kind": "require",
+    "clause": "The applicant's husband has died.",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   },
+   {
+    "id": "age-at-least-18",
+    "kind": "require",
+    "clause": "The age of the applicant should not be less than 18 years.",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   },
+   {
+    "id": "family-income-cap-200k",
+    "kind": "require",
+    "clause": "The annual income of the applicant and her family from all sources should not exceed ₹ 2,00,000/-",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   },
+   {
+    "id": "exclude-other-government-pension",
+    "kind": "exclude",
+    "clause": "The applicant should not be receiving pension from any other scheme of the state or central government.",
+    "source_url": "https://www.myscheme.gov.in/schemes/wpup"
    }
   ],
   "benefit_value": null,

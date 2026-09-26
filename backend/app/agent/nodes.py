@@ -91,6 +91,11 @@ Rules:
     "cerebral_palsy", "intellectual_disability", "multiple_disabilities", or "other".
   - bereavement_event: the family's primary breadwinner (main earner) has died.
   - daughter_age: age of the person's (youngest relevant) daughter, if mentioned.
+  - state: the Indian state or union territory where the person lives, as its full
+    name (e.g. "Uttar Pradesh", not "UP" or a city name).
+  - receives_other_govt_pension: the person already receives a pension under another
+    state or central government scheme (old-age, widow, disability or similar).
+  - number_of_children: how many children are in the person's family, if stated.
 - is_enough_to_assess: true if the description gives at least a broad picture
   (some of: age, occupation, income, family situation). false only if it is too
   thin to say anything useful.

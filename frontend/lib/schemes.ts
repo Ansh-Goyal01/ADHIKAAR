@@ -23,6 +23,10 @@ export interface SchemeData {
   short_name: string;
   name: string;
   category: string;
+  /** "state" for a state government scheme; `state` names the one state it
+   * serves (read from the scheme's own residence rule). */
+  level: "central" | "state";
+  state: string | null;
   ministry: string;
   page_url: string;
   references: { title: string; url: string }[];
@@ -92,6 +96,12 @@ const AUDIENCES: Record<string, string[]> = {
   igndps: ["disability"],
   "ab-pmjay": ["families"],
   "pmay-g": ["families"],
+  upoaps: ["seniors"],
+  wpup: ["women"],
+  dpyup: ["disability"],
+  ksy: ["women", "families"],
+  mpss: ["students"],
+  pmcup: ["students"],
 };
 
 export function audiencesOf(schemeId: string): string[] {
@@ -103,3 +113,8 @@ export function getScheme(schemeId: string): SchemeData | undefined {
 }
 
 export const CATEGORIES = [...new Set(SCHEMES.map((s) => s.category))].sort();
+
+/** States with at least one state scheme in the catalog. */
+export const STATES = [
+  ...new Set(SCHEMES.flatMap((s) => (s.state ? [s.state] : []))),
+].sort();
