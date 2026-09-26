@@ -3,33 +3,19 @@
 import { Landmark } from "lucide-react";
 
 import { useT } from "@/lib/i18n";
+import { KNOWN_DOC_KEYS } from "@/lib/packet";
 import type { SchemeResult } from "@/lib/types";
 
 /** R4 — how-to guides for the document types the report's checklists mention.
  * Keys arrive language-invariant from the backend (document_guide_keys);
- * all content renders from the docGuides dictionary. Order follows KNOWN_KEYS
+ * all content renders from the docGuides dictionary. Order follows KNOWN_DOC_KEYS
  * so the section is stable across schemes and languages. */
-
-const KNOWN_KEYS = [
-  "aadhaar",
-  "bank_account",
-  "caste_certificate",
-  "income_certificate",
-  "bpl_card",
-  "ration_card",
-  "land_records",
-  "disability_certificate",
-  "photo",
-  "age_proof",
-  "residence_proof",
-  "death_certificate",
-] as const;
 
 export function DocGuides({ results }: { results: SchemeResult[] }) {
   const t = useT();
 
   const mentioned = new Set(results.flatMap((r) => r.document_guide_keys ?? []));
-  const keys = KNOWN_KEYS.filter((key) => mentioned.has(key));
+  const keys = KNOWN_DOC_KEYS.filter((key) => mentioned.has(key));
   if (keys.length === 0) return null;
 
   return (

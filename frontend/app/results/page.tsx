@@ -13,6 +13,9 @@ import {
   UserPlus,
 } from "lucide-react";
 
+import { ApplicationPacket } from "@/components/assess/application-packet";
+import { DocumentPriority } from "@/components/assess/document-priority";
+import { PacketSheet } from "@/components/assess/packet-sheet";
 import { ResultsSkeleton } from "@/components/assess/skeletons";
 import { DocGuides } from "@/components/assess/doc-guides";
 import { PrintSchemeList } from "@/components/assess/print-scheme-list";
@@ -38,6 +41,7 @@ import { ApiError, assess } from "@/lib/api";
 import { useLanguage, useT } from "@/lib/i18n";
 import { SCHEME_COUNT } from "@/lib/site";
 import type { AssessResponse, SchemeResult, UserProfile } from "@/lib/types";
+import type { DocumentsHave } from "@/lib/packet";
 import { useIsClient } from "@/lib/use-is-client";
 import {
   type Answers,
@@ -149,6 +153,32 @@ function ResultsContent() {
   const [phase, setPhase] = React.useState<Phase>({ kind: "loading" });
   const [followUp, setFollowUp] = React.useState("");
   const [followUpBusy, setFollowUpBusy] = React.useState(false);
+  // Application-packet document ticks: one shared state for the tracker,
+  // the priority list, and every packet (known document types are shared).
+  const [have, setHave] = React.useState<DocumentsHave>({});
+  const toggleHave = React.useCallback(
+    (key: string) => setHave((prev) => ({ ...prev, [key]: !prev[key] })),
+    [],
+  );
+  // "Print packet": <html data-print="packet"> swaps the printed page from the
+  // whole report to one scheme's packet sheet, then resets after printing.
+  const [printTarget, setPrintTarget] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    if (!printTarget) return;
+    const root = document.documentElement;
+    root.dataset.print = "packet";
+    const reset = () => {
+      delete root.dataset.print;
+      setPrintTarget(null);
+    };
+    window.addEventListener("afterprint", reset, { once: true });
+    const frame = window.requestAnimationFrame(() => window.print());
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("afterprint", reset);
+      delete root.dataset.print;
+    };
+  }, [printTarget]);
 
   const code = searchParams.get("p");
   const answers = React.useMemo(
@@ -343,130 +373,159 @@ function ResultsContent() {
         : t("results.noneLead", { count: SCHEME_COUNT });
 
   return (
-    <div className="flex flex-col gap-10 print:gap-4">
-      {/* Report header */}
-      <header className="flex flex-col gap-4 print:gap-2">
-        <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-          {t("results.reportLabel")} · {reportDate}
-        </p>
-        <div className="flex items-start justify-between gap-2">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {headline}
-          </h1>
-          <ReadAloud text={`${headline}. ${headlineLead}`} />
-        </div>
-        <p className="max-w-2xl leading-relaxed text-muted-foreground">{headlineLead}</p>
-
-        <ProfileChips profile={response.profile} />
-
-        <div className="print-hidden flex flex-wrap gap-2 pt-1">
-          <Button variant="secondary" onClick={() => window.print()}>
-            <Printer className="size-4" aria-hidden="true" />
-            {t("results.print")}
-          </Button>
-          <Button variant="secondary" onClick={handleCopyLink}>
-            <Link2 className="size-4" aria-hidden="true" />
-            {t("results.copyLink")}
-          </Button>
-          <Button variant="secondary" onClick={handleWhatsAppShare}>
-            <WhatsAppIcon className="size-4" />
-            {t("results.shareWhatsApp")}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              // R2 — this report's answers become household member 1; the
-              // wizard reopens with only the shared household facts kept.
-              if (!answers) return;
-              saveFamilyMembers([answers]);
-              router.push("/check?member=new");
-            }}
-          >
-            <UserPlus className="size-4" aria-hidden="true" />
-            {t("family.addMember")}
-          </Button>
-          <ButtonLink variant="ghost" href="/check">
-            <RefreshCw className="size-4" aria-hidden="true" />
-            {t("results.changeAnswers")}
-          </ButtonLink>
-        </div>
-        <p className="print-hidden text-sm leading-relaxed text-muted-foreground">
-          {t("family.addMemberHelp")}
-        </p>
-      </header>
-
-      {groups.entitled.length > 0 && (
-        <section aria-label={t("results.entitledSection")} className="flex flex-col gap-5">
-          <SectionHeading
-            icon={CheckCircle2}
-            tone="yes"
-            title={t("results.entitledSection")}
-            lead={t("results.entitledSectionLead")}
-            count={groups.entitled.length}
-          />
-          <PrintSchemeList results={groups.entitled} />
-          <div className="print-hidden flex flex-col gap-4">
-            {groups.entitled.map((result) => (
-              <ResultCard key={result.scheme_id} result={result} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {groups.entitled.length > 0 && <ValueHeadline results={groups.entitled} />}
-
-      {groups.entitled.length > 0 && <DocumentChecklist results={groups.entitled} />}
-
-      {groups.entitled.length > 0 && <DocGuides results={groups.entitled} />}
-
-      {groups.moreInfo.length > 0 && (
-        <section aria-label={t("results.moreInfoSection")} className="flex flex-col gap-5">
-          <SectionHeading
-            icon={HelpCircle}
-            tone="info"
-            title={t("results.moreInfoSection")}
-            lead={t("results.moreInfoSectionLead")}
-            count={groups.moreInfo.length}
-          />
-          <PrintSchemeList results={groups.moreInfo} />
-          <div className="print-hidden flex flex-col gap-4">
-            {groups.moreInfo.map((result) => (
-              <ResultCard key={result.scheme_id} result={result} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {groups.notEligible.length > 0 && (
-        <section aria-label={t("results.notEligibleSection")} className="flex flex-col gap-5">
-          <SectionHeading
-            icon={MinusCircle}
-            tone="no"
-            title={t("results.notEligibleSection")}
-            lead={t("results.notEligibleSectionLead")}
-            count={groups.notEligible.length}
-          />
-          {/* On paper a name list carries everything these cards say — the
-              full cards would multiply the printed report several times over. */}
-          <p className="hidden print-block text-sm leading-relaxed text-muted-foreground">
-            {groups.notEligible.map((r) => r.short_name).join(" · ")}
+    <>
+      <div className="report-root flex flex-col gap-10 print:gap-4">
+        {/* Report header */}
+        <header className="flex flex-col gap-4 print:gap-2">
+          <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+            {t("results.reportLabel")} · {reportDate}
           </p>
-          <div className="print-hidden flex flex-col gap-4">
-            {groups.notEligible.map((result) => (
-              <ResultCard key={result.scheme_id} result={result} />
-            ))}
+          <div className="flex items-start justify-between gap-2">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              {headline}
+            </h1>
+            <ReadAloud text={`${headline}. ${headlineLead}`} />
           </div>
-        </section>
-      )}
+          <p className="max-w-2xl leading-relaxed text-muted-foreground">{headlineLead}</p>
 
-      <WhatIf profile={response.profile} baseline={response.results} lang={lang} />
+          <ProfileChips profile={response.profile} />
 
-      <FeedbackForm results={response.results} lang={lang} />
+          <div className="print-hidden flex flex-wrap gap-2 pt-1">
+            <Button variant="secondary" onClick={() => window.print()}>
+              <Printer className="size-4" aria-hidden="true" />
+              {t("results.print")}
+            </Button>
+            <Button variant="secondary" onClick={handleCopyLink}>
+              <Link2 className="size-4" aria-hidden="true" />
+              {t("results.copyLink")}
+            </Button>
+            <Button variant="secondary" onClick={handleWhatsAppShare}>
+              <WhatsAppIcon className="size-4" />
+              {t("results.shareWhatsApp")}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                // R2 — this report's answers become household member 1; the
+                // wizard reopens with only the shared household facts kept.
+                if (!answers) return;
+                saveFamilyMembers([answers]);
+                router.push("/check?member=new");
+              }}
+            >
+              <UserPlus className="size-4" aria-hidden="true" />
+              {t("family.addMember")}
+            </Button>
+            <ButtonLink variant="ghost" href="/check">
+              <RefreshCw className="size-4" aria-hidden="true" />
+              {t("results.changeAnswers")}
+            </ButtonLink>
+          </div>
+          <p className="print-hidden text-sm leading-relaxed text-muted-foreground">
+            {t("family.addMemberHelp")}
+          </p>
+        </header>
 
-      <footer className="rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
-        {t("footer.disclaimer")}
-      </footer>
-    </div>
+        {groups.entitled.length > 0 && (
+          <section aria-label={t("results.entitledSection")} className="flex flex-col gap-5">
+            <SectionHeading
+              icon={CheckCircle2}
+              tone="yes"
+              title={t("results.entitledSection")}
+              lead={t("results.entitledSectionLead")}
+              count={groups.entitled.length}
+            />
+            <PrintSchemeList results={groups.entitled} />
+            <div className="print-hidden flex flex-col gap-4">
+              {groups.entitled.map((result) => (
+                <ResultCard
+                  key={result.scheme_id}
+                  result={result}
+                  packet={
+                    <ApplicationPacket
+                      result={result}
+                      profile={response.profile}
+                      have={have}
+                      onToggle={toggleHave}
+                      onPrint={() => setPrintTarget(result.scheme_id)}
+                    />
+                  }
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {groups.entitled.length > 0 && <ValueHeadline results={groups.entitled} />}
+
+        {groups.entitled.length > 0 && (
+          <DocumentPriority results={groups.entitled} have={have} onToggle={toggleHave} />
+        )}
+
+        {groups.entitled.length > 0 && (
+          <DocumentChecklist results={groups.entitled} have={have} onToggle={toggleHave} />
+        )}
+
+        {groups.entitled.length > 0 && <DocGuides results={groups.entitled} />}
+
+        {groups.moreInfo.length > 0 && (
+          <section aria-label={t("results.moreInfoSection")} className="flex flex-col gap-5">
+            <SectionHeading
+              icon={HelpCircle}
+              tone="info"
+              title={t("results.moreInfoSection")}
+              lead={t("results.moreInfoSectionLead")}
+              count={groups.moreInfo.length}
+            />
+            <PrintSchemeList results={groups.moreInfo} />
+            <div className="print-hidden flex flex-col gap-4">
+              {groups.moreInfo.map((result) => (
+                <ResultCard key={result.scheme_id} result={result} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {groups.notEligible.length > 0 && (
+          <section aria-label={t("results.notEligibleSection")} className="flex flex-col gap-5">
+            <SectionHeading
+              icon={MinusCircle}
+              tone="no"
+              title={t("results.notEligibleSection")}
+              lead={t("results.notEligibleSectionLead")}
+              count={groups.notEligible.length}
+            />
+            {/* On paper a name list carries everything these cards say — the
+                full cards would multiply the printed report several times over. */}
+            <p className="hidden print-block text-sm leading-relaxed text-muted-foreground">
+              {groups.notEligible.map((r) => r.short_name).join(" · ")}
+            </p>
+            <div className="print-hidden flex flex-col gap-4">
+              {groups.notEligible.map((result) => (
+                <ResultCard key={result.scheme_id} result={result} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <WhatIf profile={response.profile} baseline={response.results} lang={lang} />
+
+        <FeedbackForm results={response.results} lang={lang} />
+
+        <footer className="rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
+          {t("footer.disclaimer")}
+        </footer>
+      </div>
+      {groups.entitled.map((result) => (
+        <PacketSheet
+          key={result.scheme_id}
+          result={result}
+          profile={response.profile}
+          have={have}
+          active={printTarget === result.scheme_id}
+        />
+      ))}
+    </>
   );
 }
 

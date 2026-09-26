@@ -345,7 +345,7 @@ export const bn: UiDict = {
       "openSource": "Official page",
       "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
       "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
-      "ctaLink": "Browse all schemes",
+      "ctaLink": "Browse all schemes"
     },
     "home": {
       "heroTitle": "ঠিক কী সরকারি সহায়তা আপনি পাওয়ার যোগ্য তা খুঁজে বের করুন",
@@ -465,9 +465,8 @@ export const bn: UiDict = {
     },
     "officialText": "অফিসিয়াল লিখিত",
     "viewSource": "অফিসিয়াল উত্স দেখুন"
-  }
-,
-"catalog": {
+  },
+  "catalog": {
     "title": "Explore the schemes",
     "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
     "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
@@ -505,6 +504,54 @@ export const bn: UiDict = {
       "disability": "Persons with disabilities",
       "families": "Low-income families"
     }
+  },
+  "packet": {
+    "open": "Prepare application",
+    "hide": "Hide application packet",
+    "title": "Application packet",
+    "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
+    "worksheetTitle": "Your details — generic worksheet",
+    "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
+    "fields": {
+      "name": "Full name (as on Aadhaar)",
+      "age": "Age",
+      "gender": "Gender",
+      "social_category": "Social category",
+      "annual_family_income_inr": "Yearly family income",
+      "state": "State",
+      "area": "Village or city",
+      "has_bpl_card": "BPL card",
+      "has_bank_account": "Bank account"
+    },
+    "toFill": "to fill in",
+    "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
+    "yes": "Yes",
+    "no": "No",
+    "documentsTitle": "Documents the official page lists",
+    "documentsProgress": "{have} of {total} ready",
+    "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
+    "askAtOffice": "Ask the office or the scheme helpline where to get this.",
+    "stepsTitle": "How to apply — official steps",
+    "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
+    "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
+    "modes": {
+      "online": "Apply online",
+      "offline": "Apply in person",
+      "csc": "Apply at a Common Service Centre (CSC)",
+      "other": "How to apply"
+    },
+    "beforeYouGo": "Before you go, confirm:",
+    "print": "Print packet",
+    "share": "Share on WhatsApp",
+    "shareHeading": "Application packet from Adhikaar:",
+    "shareMissing": "Still to collect:",
+    "shareAllDocuments": "All listed documents are ready.",
+    "priorityTitle": "Get these documents first",
+    "priorityLead": "Ranked by how many of your schemes each document unlocks.",
+    "priorityItem": "{document} — needed for {count} of your {total} schemes",
+    "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
+    "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
+    "haveIt": "I have it"
   }
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ExternalLink, FileText, Landmark } from "lucide-react";
+import { ChevronDown, ClipboardCheck, ExternalLink, FileText, Landmark } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { useT } from "@/lib/i18n";
@@ -52,8 +52,19 @@ function Expandable({
   );
 }
 
-export function ResultCard({ result }: { result: SchemeResult }) {
+export function ResultCard({
+  result,
+  badges,
+  packet,
+}: {
+  result: SchemeResult;
+  /** Extra labels under the title (state-scheme badge, operator notes). */
+  badges?: React.ReactNode;
+  /** Application packet — shown behind "Prepare application" when given. */
+  packet?: React.ReactNode;
+}) {
   const t = useT();
+  const [packetOpen, setPacketOpen] = useState(false);
   // Read-aloud covers the decision content of this card: verdict label,
   // summary, and every reason — in the user's language.
   const spokenText = [
@@ -75,6 +86,7 @@ export function ResultCard({ result }: { result: SchemeResult }) {
             <ReadAloud text={spokenText} />
           </span>
         </div>
+        {badges && <div className="flex flex-wrap gap-1.5">{badges}</div>}
         <p className="text-[15px] leading-relaxed text-foreground">{result.summary}</p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -133,6 +145,21 @@ export function ResultCard({ result }: { result: SchemeResult }) {
           >
             <ReactMarkdown>{result.how_to_apply}</ReactMarkdown>
           </Expandable>
+        )}
+
+        {packet && (
+          <div className="print-hidden flex flex-col gap-3 border-t border-border pt-3">
+            <button
+              type="button"
+              onClick={() => setPacketOpen(!packetOpen)}
+              aria-expanded={packetOpen}
+              className="inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <ClipboardCheck className="size-4" aria-hidden="true" />
+              {packetOpen ? t("packet.hide") : t("packet.open")}
+            </button>
+            {packetOpen && packet}
+          </div>
         )}
 
         <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3">

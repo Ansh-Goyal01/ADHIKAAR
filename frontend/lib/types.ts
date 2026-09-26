@@ -32,6 +32,31 @@ export interface NearMiss {
   conditions: NearMissCondition[];
 }
 
+/** One line of the official application process — split, never rewritten. */
+export interface ApplicationStep {
+  kind: "step" | "heading" | "note";
+  text: string;
+}
+
+export interface ApplicationMode {
+  mode: "online" | "offline" | "csc" | "other";
+  steps: ApplicationStep[];
+  links: string[];
+}
+
+/** One line of the official documents list; only `item` lines are tickable. */
+export interface DocumentItem {
+  kind: "item" | "group" | "note";
+  text: string;
+  guide_key?: string | null;
+}
+
+/** A self-declared fact behind a likely_eligible verdict, keyed by rule id. */
+export interface ConfirmationStep {
+  rule_id: string;
+  text: string;
+}
+
 export interface SchemeResult {
   scheme_id: string;
   scheme_name: string;
@@ -50,6 +75,10 @@ export interface SchemeResult {
   references: { title: string; url: string }[];
   dropped_claims: number;
   near_miss?: NearMiss | null;
+  /** Application packet — set only on eligible / likely_eligible results. */
+  application_modes?: ApplicationMode[];
+  document_items?: DocumentItem[];
+  confirmations?: ConfirmationStep[];
 }
 
 export interface UserProfile {
