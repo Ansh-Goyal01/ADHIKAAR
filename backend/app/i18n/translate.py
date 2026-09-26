@@ -317,6 +317,13 @@ def translate_response(response: AssessResponse, target: str) -> AssessResponse:
                 # near-miss: only the ask prose is translated; the clause is a
                 # verbatim official quote and stays untouched like citations.
                 "near_miss_ask": add(result.near_miss.ask) if result.near_miss else None,
+                # Packet lines: step/document text is prose; mode kinds,
+                # guide keys, links, and rule ids are language-invariant.
+                "steps": [
+                    [add(step.text) for step in mode.steps] for mode in result.application_modes
+                ],
+                "doc_items": [add(item.text) for item in result.document_items],
+                "confirmations": [add(c.text) for c in result.confirmations],
             }
         )
 
@@ -354,6 +361,27 @@ def translate_response(response: AssessResponse, target: str) -> AssessResponse:
                         if result.near_miss
                         else None
                     ),
+                    "application_modes": [
+                        mode.model_copy(
+                            update={
+                                "steps": [
+                                    step.model_copy(update={"text": pick(idx, step.text)})
+                                    for step, idx in zip(mode.steps, step_slots, strict=True)
+                                ]
+                            }
+                        )
+                        for mode, step_slots in zip(
+                            result.application_modes, slot["steps"], strict=True
+                        )
+                    ],
+                    "document_items": [
+                        item.model_copy(update={"text": pick(idx, item.text)})
+                        for item, idx in zip(result.document_items, slot["doc_items"], strict=True)
+                    ],
+                    "confirmations": [
+                        c.model_copy(update={"text": pick(idx, c.text)})
+                        for c, idx in zip(result.confirmations, slot["confirmations"], strict=True)
+                    ],
                 }
             )
         )

@@ -51,6 +51,11 @@ _PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 
+def first_guide_key(text: str) -> str | None:
+    """The first known document type (declaration order) a single line names."""
+    return next((key for key, pattern in _PATTERNS.items() if pattern.search(text)), None)
+
+
 def guide_keys_for(documents_markdown: str) -> list[str]:
     """Guide keys for every known document type the markdown mentions."""
     if not documents_markdown:

@@ -165,6 +165,43 @@ class NearMiss(BaseModel):
     conditions: list[NearMissCondition]
 
 
+ApplicationModeKind = Literal["online", "offline", "csc", "other"]
+
+
+class ApplicationStep(BaseModel):
+    """One line of the official application process. `text` is always a
+    substring of the source markdown — steps are split, never rewritten."""
+
+    kind: Literal["step", "heading", "note"]
+    text: str
+
+
+class ApplicationMode(BaseModel):
+    """One `### Application mode: X` block of the official application text."""
+
+    mode: ApplicationModeKind  # language-invariant; the frontend localizes it
+    steps: list[ApplicationStep]
+    links: list[str] = []  # official URLs quoted in the block, in order
+
+
+class DocumentItem(BaseModel):
+    """One line of the official documents list. `item` lines are tickable;
+    `group` lines label the items below them; `note` lines are prose."""
+
+    kind: Literal["item", "group", "note"]
+    text: str
+    # Language-invariant document type (doc_guides) detected in THIS line.
+    guide_key: str | None = None
+
+
+class ConfirmationStep(BaseModel):
+    """A self-declared fact a conditional verdict rests on, with the rule it
+    comes from — lets an operator annotate it without touching the verdict."""
+
+    rule_id: str
+    text: str
+
+
 class SchemeResult(BaseModel):
     """Final per-scheme answer returned by the API."""
 
@@ -189,6 +226,13 @@ class SchemeResult(BaseModel):
     # R1: set only on not_eligible verdicts that are exactly one rule away
     # from eligible — the "close to qualifying" suggestion.
     near_miss: NearMiss | None = None
+    # Application packet (eligible / likely_eligible only): the official
+    # application and documents text, parsed deterministically from the
+    # English corpus before edge translation. Empty for other verdicts.
+    application_modes: list[ApplicationMode] = []
+    document_items: list[DocumentItem] = []
+    # Structured twin of confirm_before_applying (same texts, with rule ids).
+    confirmations: list[ConfirmationStep] = []
 
 
 class AgentState(TypedDict, total=False):

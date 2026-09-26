@@ -22,6 +22,7 @@ from app.ingestion.models import CorpusDoc
 from app.llm.router import generate_structured_resilient
 from app.retrieval.rerank import search_reranked
 from app.retrieval.search import RetrievedChunk, get_sections
+from app.rules.application import parse_application_modes, parse_document_items
 from app.rules.doc_guides import guide_keys_for
 from app.rules.engine import evaluate_scheme
 from app.rules.loader import load_all_rules
@@ -340,6 +341,18 @@ def verify_and_compose(state: AgentState) -> AgentState:
                 page_url=doc.page_url,
                 references=[r.model_dump() for r in doc.references],
                 dropped_claims=dropped,
+                **(
+                    {
+                        "application_modes": parse_application_modes(
+                            doc.sections.get("application", "")
+                        ),
+                        "document_items": parse_document_items(
+                            doc.sections.get("documents", "")
+                        ),
+                    }
+                    if verdict in ("eligible", "likely_eligible")
+                    else {}
+                ),
             )
         )
 

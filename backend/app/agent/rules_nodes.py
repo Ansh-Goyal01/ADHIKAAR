@@ -15,12 +15,15 @@ from pydantic import BaseModel
 from app.agent.nodes import corpus_by_id
 from app.agent.state import (
     AgentState,
+    ConfirmationStep,
     SchemeResult,
     Verdict,
     VerifiedCitation,
     VerifiedReason,
 )
+from app.ingestion.models import CorpusDoc
 from app.llm.router import generate_structured_resilient
+from app.rules.application import parse_application_modes, parse_document_items
 from app.rules.doc_guides import guide_keys_for
 from app.rules.engine import RuleFinding, RuleVerdict, evaluate_scheme, find_near_miss
 from app.rules.loader import load_all_rules
@@ -45,6 +48,21 @@ TEMPLATE_SUMMARIES: dict[Verdict, str] = {
         "Based on the official rules, this scheme doesn't apply to your situation."
     ),
 }
+
+
+ENTITLED: frozenset[Verdict] = frozenset({"eligible", "likely_eligible"})
+
+
+def _confirmation_steps(verdict: RuleVerdict) -> list[ConfirmationStep]:
+    """Same facts as RuleVerdict.confirmations, keyed by rule id so an
+    operator annotation can point at one without touching the verdict."""
+    if verdict.verdict != "likely_eligible":
+        return []
+    return [
+        ConfirmationStep(rule_id=f.rule_id, text=f.verify_hint)
+        for f in verdict.findings
+        if f.self_declared and f.status == "met" and f.verify_hint
+    ]
 
 
 def _reason_text(finding: RuleFinding) -> str:
@@ -78,6 +96,16 @@ def _finding_reasons(verdict: RuleVerdict) -> list[VerifiedReason]:
         )
         for f in relevant
     ]
+
+
+def _packet_sections(doc: CorpusDoc, verdict: Verdict) -> dict:
+    """Application packet inputs — only for verdicts a person can act on."""
+    if verdict not in ENTITLED:
+        return {}
+    return {
+        "application_modes": parse_application_modes(doc.sections.get("application", "")),
+        "document_items": parse_document_items(doc.sections.get("documents", "")),
+    }
 
 
 class SchemeExplanation(BaseModel):
@@ -186,6 +214,8 @@ def rules_assess_and_compose(state: AgentState) -> AgentState:
                 near_miss=find_near_miss(
                     all_rules[verdict.scheme_id], verdict, profile
                 ),
+                **_packet_sections(doc, verdict.verdict),
+                confirmations=_confirmation_steps(verdict),
             )
         )
     results.sort(key=lambda r: VERDICT_ORDER[r.verdict])
