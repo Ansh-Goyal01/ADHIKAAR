@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/how-it-works", key: "nav.howItWorks" },
   { href: "/schemes", key: "nav.exploreSchemes" },
+  { href: "/trust", key: "nav.trust" },
   { href: "/about", key: "nav.about" },
 ];
 

@@ -7,6 +7,7 @@ export const en = {
   nav: {
     howItWorks: "How it works",
     exploreSchemes: "Explore schemes",
+    trust: "Trust & sources",
     about: "About",
     checkEligibility: "Check eligibility",
     openMenu: "Open menu",
@@ -410,6 +411,38 @@ export const en = {
       contactLink: "Open an issue on GitHub",
       contactEnd: "— corrections are the most valuable contribution this project can get.",
       closing: "Find out what you’re owed.",
+    },
+    trust: {
+      title: "Every answer, traced to its source",
+      intro:
+        "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
+      lastCheckedLabel: "Sources last verified",
+      neverChecked: "not yet run",
+      statSchemes: "schemes monitored",
+      statSchemesNote: "official pages re-fetched and diffed against our audited copy",
+      statRules: "clause-cited rules",
+      statRulesNote: "each one links to the exact government source",
+      statDrift: "drifted since audit",
+      statDriftNote: "official text that changed and is queued for human review",
+      howTitle: "How freshness is checked",
+      howBody:
+        "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
+      tableTitle: "Provenance by scheme",
+      tableCaption:
+        "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
+      colScheme: "Scheme",
+      colRules: "Cited rules",
+      colStatus: "Source status",
+      colSource: "Official source",
+      statusVerified: "Verified {date}",
+      statusDrift: "Changed — under review",
+      statusUncovered: "Not auto-monitored",
+      viewRules: "View rules",
+      openSource: "Official page",
+      disclaimer:
+        "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
+      ctaTitle: "See a full rule-by-rule breakdown for any scheme.",
+      ctaLink: "Browse all schemes",
     },
     lifeEvents: {
       eyebrow: "A check for this moment",

@@ -13,6 +13,7 @@ import type { WizardOverlay } from "../overlay";
 
 export const bn: UiDict = {
   "nav": {
+    "trust": "Trust & sources",
     "howItWorks": "এটি কীভাবে কাজ করে",
     "exploreSchemes": "স্কিমগুলি অন্বেষণ করুন",
     "about": "সম্পর্কে",
@@ -318,6 +319,34 @@ export const bn: UiDict = {
     }
   },
   "marketing": {
+    "trust": {
+      "title": "Every answer, traced to its source",
+      "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
+      "lastCheckedLabel": "Sources last verified",
+      "neverChecked": "not yet run",
+      "statSchemes": "schemes monitored",
+      "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
+      "statRules": "clause-cited rules",
+      "statRulesNote": "each one links to the exact government source",
+      "statDrift": "drifted since audit",
+      "statDriftNote": "official text that changed and is queued for human review",
+      "howTitle": "How freshness is checked",
+      "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
+      "tableTitle": "Provenance by scheme",
+      "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
+      "colScheme": "Scheme",
+      "colRules": "Cited rules",
+      "colStatus": "Source status",
+      "colSource": "Official source",
+      "statusVerified": "Verified {date}",
+      "statusDrift": "Changed — under review",
+      "statusUncovered": "Not auto-monitored",
+      "viewRules": "View rules",
+      "openSource": "Official page",
+      "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
+      "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
+      "ctaLink": "Browse all schemes",
+    },
     "home": {
       "heroTitle": "ঠিক কী সরকারি সহায়তা আপনি পাওয়ার যোগ্য তা খুঁজে বের করুন",
       "heroLead": "কয়েকটি সহজ প্রশ্নের উত্তর দিন। অধিকার {schemeCount}টি কেন্দ্রীয় সরকারি প্রকল্পের সরকারি নিয়মগুলি পরীক্ষা করে এবং তার কাজ দেখায় — প্রতিটি দাবি সরকারের নিজস্ব কথার সাথে সংযুক্ত।",

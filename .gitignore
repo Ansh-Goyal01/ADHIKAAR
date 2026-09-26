@@ -43,6 +43,7 @@ Thumbs.db
 TASKS.md
 NOTES.md
 plan.txt
+command.txt
 
 # AI assistant skills lockfile - local tooling, not project code
 skills-lock.json
