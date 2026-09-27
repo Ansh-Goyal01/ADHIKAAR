@@ -430,6 +430,12 @@ export const STEPS: StepDef[] = [
   },
 ];
 
+/** Every answer key the wizard can produce — the allow-list for imported
+ * case files. */
+export const ANSWER_KEYS: ReadonlySet<string> = new Set(
+  STEPS.flatMap((step) => step.fields.map((field) => field.key)),
+);
+
 /** Steps that apply for the current answers (conditions evaluated live). */
 export function visibleSteps(answers: Answers): StepDef[] {
   return STEPS.filter((step) => !step.condition || step.condition(answers));

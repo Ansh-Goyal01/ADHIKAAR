@@ -8,28 +8,9 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ApiError, assess } from "@/lib/api";
 import { useT } from "@/lib/i18n";
-import type { SchemeResult, UserProfile, Verdict } from "@/lib/types";
+import type { SchemeResult, UserProfile } from "@/lib/types";
+import { type VerdictChange, diffVerdicts } from "@/lib/verdict-diff";
 import { VerdictBadge } from "./verdict-badge";
-
-interface VerdictChange {
-  scheme_id: string;
-  short_name: string;
-  before: Verdict;
-  after: Verdict;
-}
-
-/** Diff two result sets by scheme; order follows the simulated run. */
-function diffVerdicts(baseline: SchemeResult[], simulated: SchemeResult[]): VerdictChange[] {
-  const before = new Map(baseline.map((r) => [r.scheme_id, r.verdict]));
-  return simulated
-    .filter((r) => before.has(r.scheme_id) && before.get(r.scheme_id) !== r.verdict)
-    .map((r) => ({
-      scheme_id: r.scheme_id,
-      short_name: r.short_name,
-      before: before.get(r.scheme_id)!,
-      after: r.verdict,
-    }));
-}
 
 type SimState =
   | { kind: "idle" }

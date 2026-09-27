@@ -10,10 +10,23 @@ import {
   MinusCircle,
   Printer,
   RefreshCw,
+  UserCheck,
   UserPlus,
 } from "lucide-react";
 
 import { ApplicationPacket } from "@/components/assess/application-packet";
+import {
+  OperatorBadge,
+  OperatorChecks,
+  OperatorHandoff,
+} from "@/components/assess/assisted-mode";
+import {
+  CasePanel,
+  WhatChanged,
+  clearPendingImport,
+  downloadCase,
+  readPendingImport,
+} from "@/components/assess/case-file";
 import { DocumentPriority } from "@/components/assess/document-priority";
 import { PacketSheet } from "@/components/assess/packet-sheet";
 import { ResultsSkeleton } from "@/components/assess/skeletons";
@@ -36,6 +49,15 @@ import { useToast } from "@/components/ui/toast";
 import { ReadAloud } from "@/components/ui/read-aloud";
 import { VoiceInput } from "@/components/ui/voice-input";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { type Annotations, type OperatorAnnotation, withAnnotation } from "@/lib/assisted";
+import {
+  type CaseFile,
+  buildCase,
+  clearSavedCase,
+  loadSavedCase,
+  saveCase,
+  snapshotOf,
+} from "@/lib/case";
 import { decodeFamily, saveFamilyMembers } from "@/lib/family";
 import { ApiError, assess } from "@/lib/api";
 import { useLanguage, useT } from "@/lib/i18n";
@@ -43,7 +65,9 @@ import { SCHEME_COUNT } from "@/lib/site";
 import type { AssessResponse, SchemeResult, UserProfile } from "@/lib/types";
 import type { DocumentsHave } from "@/lib/packet";
 import { useIsClient } from "@/lib/use-is-client";
+import { type VerdictLike, diffSinceLastCheck } from "@/lib/verdict-diff";
 import {
+  ANSWER_KEYS,
   type Answers,
   STORAGE_KEY,
   answersToProfile,
@@ -153,11 +177,38 @@ function ResultsContent() {
   const [phase, setPhase] = React.useState<Phase>({ kind: "loading" });
   const [followUp, setFollowUp] = React.useState("");
   const [followUpBusy, setFollowUpBusy] = React.useState(false);
+  // Case file: a case imported on /check (handed over via sessionStorage) or
+  // the opt-in saved case restores ticks and annotations, and its last
+  // verdicts become the baseline for "what changed since last time". Read
+  // once, client-side; nothing renders from it before the report loads.
+  const [initialCase] = React.useState<CaseFile | null>(() => {
+    if (typeof window === "undefined") return null;
+    return readPendingImport() ?? loadSavedCase(window.localStorage, ANSWER_KEYS);
+  });
+  const [savedOnDevice, setSavedOnDevice] = React.useState(
+    () => typeof window !== "undefined" && loadSavedCase(window.localStorage, ANSWER_KEYS) !== null,
+  );
+  const [baseline, setBaseline] = React.useState<{ snapshot: VerdictLike[]; since: string } | null>(
+    initialCase ? { snapshot: initialCase.snapshot, since: initialCase.updated_at } : null,
+  );
+  const createdRef = React.useRef<CaseFile | null>(initialCase);
+  React.useEffect(() => clearPendingImport(), []);
   // Application-packet document ticks: one shared state for the tracker,
   // the priority list, and every packet (known document types are shared).
-  const [have, setHave] = React.useState<DocumentsHave>({});
+  const [have, setHave] = React.useState<DocumentsHave>(initialCase?.documents_have ?? {});
   const toggleHave = React.useCallback(
     (key: string) => setHave((prev) => ({ ...prev, [key]: !prev[key] })),
+    [],
+  );
+  // Assisted mode: operator "document seen" annotations. They sit beside the
+  // verdicts and never feed back into the engine.
+  const [assisted, setAssisted] = React.useState(initialCase?.assisted ?? false);
+  const [annotations, setAnnotations] = React.useState<Annotations>(
+    initialCase?.annotations ?? {},
+  );
+  const annotate = React.useCallback(
+    (key: string, change: Partial<OperatorAnnotation>) =>
+      setAnnotations((prev) => withAnnotation(prev, key, change)),
     [],
   );
   // "Print packet": <html data-print="packet"> swaps the printed page from the
@@ -222,6 +273,75 @@ function ResultsContent() {
   const shareUrl = () => {
     const shareCode = code ?? (answers ? encodeAnswers(answers) : null);
     return shareCode ? `${window.location.origin}/results?p=${shareCode}` : null;
+  };
+
+  // Opt-in autosave on this device — never in assisted mode, where the
+  // computer is shared and the case leaves by export instead.
+  const reportResults = phase.kind === "ok" ? phase.response.results : null;
+  React.useEffect(() => {
+    if (!savedOnDevice || assisted || !reportResults || !answers) return;
+    const value = buildCase(
+      createdRef.current,
+      {
+        lang,
+        answers,
+        snapshot: snapshotOf(reportResults),
+        documents_have: have,
+        annotations,
+        assisted,
+      },
+      new Date(),
+    );
+    createdRef.current = value;
+    saveCase(window.localStorage, value);
+  }, [savedOnDevice, assisted, reportResults, answers, lang, have, annotations]);
+
+  const handleSaveChange = (save: boolean) => {
+    setSavedOnDevice(save);
+    if (!save) clearSavedCase(window.localStorage);
+    toast(t(save ? "caseFile.savedToast" : "caseFile.unsavedToast"));
+  };
+
+  const handleExport = () => {
+    if (!reportResults || !answers) return;
+    downloadCase(
+      buildCase(
+        createdRef.current,
+        {
+          lang,
+          answers,
+          snapshot: snapshotOf(reportResults),
+          documents_have: have,
+          annotations,
+          assisted,
+        },
+        new Date(),
+      ),
+    );
+  };
+
+  const handleClear = () => {
+    clearSavedCase(window.localStorage);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage unavailable — nothing stored to clear.
+    }
+    setSavedOnDevice(false);
+    setHave({});
+    setAnnotations({});
+    setBaseline(null);
+    createdRef.current = null;
+    toast(t("caseFile.clearedToast"));
+  };
+
+  const handleImported = (value: CaseFile) => {
+    createdRef.current = value;
+    setHave(value.documents_have);
+    setAnnotations(value.annotations);
+    setAssisted(value.assisted);
+    setBaseline({ snapshot: value.snapshot, since: value.updated_at });
+    router.push(`/results?p=${encodeAnswers(value.answers)}`);
   };
 
   const handleCopyLink = async () => {
@@ -416,6 +536,14 @@ function ResultsContent() {
               <UserPlus className="size-4" aria-hidden="true" />
               {t("family.addMember")}
             </Button>
+            <Button
+              variant={assisted ? "default" : "secondary"}
+              aria-pressed={assisted}
+              onClick={() => setAssisted((on) => !on)}
+            >
+              <UserCheck className="size-4" aria-hidden="true" />
+              {t(assisted ? "assisted.on" : "assisted.toggle")}
+            </Button>
             <ButtonLink variant="ghost" href="/check">
               <RefreshCw className="size-4" aria-hidden="true" />
               {t("results.changeAnswers")}
@@ -424,7 +552,22 @@ function ResultsContent() {
           <p className="print-hidden text-sm leading-relaxed text-muted-foreground">
             {t("family.addMemberHelp")}
           </p>
+          {assisted && (
+            <p className="print-hidden rounded-lg bg-accent-soft p-3 text-sm leading-relaxed text-accent-soft-foreground">
+              {t("assisted.lead")}
+            </p>
+          )}
         </header>
+
+        {baseline && (
+          <WhatChanged
+            diff={diffSinceLastCheck(baseline.snapshot, response.results)}
+            since={new Date(baseline.since).toLocaleDateString(
+              lang === "en" ? "en-IN" : `${lang}-IN`,
+              { day: "numeric", month: "long", year: "numeric" },
+            )}
+          />
+        )}
 
         {groups.entitled.length > 0 && (
           <section aria-label={t("results.entitledSection")} className="flex flex-col gap-5">
@@ -441,6 +584,7 @@ function ResultsContent() {
                 <ResultCard
                   key={result.scheme_id}
                   result={result}
+                  badges={<OperatorBadge result={result} annotations={annotations} />}
                   packet={
                     <ApplicationPacket
                       result={result}
@@ -448,6 +592,15 @@ function ResultsContent() {
                       have={have}
                       onToggle={toggleHave}
                       onPrint={() => setPrintTarget(result.scheme_id)}
+                      extra={
+                        assisted && (
+                          <OperatorChecks
+                            result={result}
+                            annotations={annotations}
+                            onAnnotate={annotate}
+                          />
+                        )
+                      }
                     />
                   }
                 />
@@ -508,6 +661,15 @@ function ResultsContent() {
           </section>
         )}
 
+        <CasePanel
+          saved={savedOnDevice}
+          assisted={assisted}
+          onSaveChange={handleSaveChange}
+          onExport={handleExport}
+          onClear={handleClear}
+          onImported={handleImported}
+        />
+
         <WhatIf profile={response.profile} baseline={response.results} lang={lang} />
 
         <FeedbackForm results={response.results} lang={lang} />
@@ -523,6 +685,9 @@ function ResultsContent() {
           profile={response.profile}
           have={have}
           active={printTarget === result.scheme_id}
+          handoff={
+            assisted && <OperatorHandoff result={result} annotations={annotations} have={have} />
+          }
         />
       ))}
     </>
