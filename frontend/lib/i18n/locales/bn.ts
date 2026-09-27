@@ -1,6 +1,6 @@
 /** Bengali (à¦¬à¦¾à¦‚à¦²à¦¾) â€” MACHINE-TRANSLATED, pending native-speaker review.
  *
- * Generated 2026-07-18 by scripts/generate_locales.py through the
+ * Generated 2026-09-27 by scripts/generate_locales.py through the
  * backend translation pipeline (disk-cached, canonical values copied through).
  * Coverage: all strings translated. Do not hand-edit strings here without also
  * recording the review in the vault sign-off notes; regenerate with:
@@ -13,9 +13,9 @@ import type { WizardOverlay } from "../overlay";
 
 export const bn: UiDict = {
   "nav": {
-    "trust": "Trust & sources",
     "howItWorks": "এটি কীভাবে কাজ করে",
     "exploreSchemes": "স্কিমগুলি অন্বেষণ করুন",
+    "trust": "বিশ্বাস ও উৎস",
     "about": "সম্পর্কে",
     "checkEligibility": "যোগ্যতা পরীক্ষা করুন",
     "openMenu": "মেনু খুলুন",
@@ -37,6 +37,55 @@ export const bn: UiDict = {
     "back": "ফিরে যান",
     "tryAgain": "আবার চেষ্টা করুন",
     "choose": "বেছে নিন"
+  },
+  "assisted": {
+    "toggle": "সহায়ক মোড",
+    "on": "সহায়ক মোড: চালু",
+    "lead": "একজন CSC / Jan Seva Kendra অপারেটর যিনি কাউকে আবেদন করতে সাহায্য করছেন। আপনি যে নথিগুলি দেখেছেন তা চিহ্নিত করুন — এটি ফলাফলের পাশে একটি নোট যোগ করে এবং কখনো পরিবর্তন হয় না। শেয়ার করা কম্পিউটারে, কেসটি এক্সপোর্ট করুন এবং শেষ হলে তা মুছে ফেলুন।",
+    "checksTitle": "অপারেটর: দেখা নথি",
+    "checksLead": "শুধুমাত্র যা আপনি ব্যক্তিগতভাবে দেখেছেন তা চিহ্নিত করুন। উপরের রায় নিয়ম ইঞ্জিনের নিজস্ব থাকে।",
+    "documentSeen": "নথি দেখা হয়েছে —",
+    "noteLabel": "সংক্ষিপ্ত অপারেটর নোট",
+    "notePlaceholder": "যেমন BPL কার্ড নং পরীক্ষা করা হয়েছে (ঐচ্ছিক)",
+    "badge": "অপারেটর দ্বারা যাচাই করা হয়েছে: {seen} এর {total}",
+    "verifiedBy": "অপারেটর দ্বারা যাচাই করা হয়েছে:",
+    "handoffTitle": "অপারেটর হস্তান্তর",
+    "handoffConfirmed": "অপারেটর দ্বারা তথ্য নিশ্চিত করা হয়েছে",
+    "handoffNoneConfirmed": "এখনো কোনোটি নেই।",
+    "handoffPending": "অফিসে এখনও নিশ্চিত করতে হবে।",
+    "handoffMissing": "ডকুমেন্টগুলো এখনও অনুপস্থিত।",
+    "handoffNoneMissing": "কোনোটি নয় — তালিকাভুক্ত সব ডকুমেন্ট হাতে আছে।",
+    "handoffNext": "পরবর্তী কোথায় যাবেন (অফিসিয়াল পেজ থেকে)",
+    "handoffNoOffline": "অফিসিয়াল পেজে কোনো ব্যক্তিগত ধাপ উল্লেখ নেই — নিচের অফিসিয়াল লিঙ্কে অনলাইনে আবেদন করুন।"
+  },
+  "caseFile": {
+    "title": "কেস ফাইল",
+    "haveFile": "পূর্বের চেক থেকে কোনো কেস ফাইল আছে কি?",
+    "lead": "এই চেকটি রাখুন — উত্তর, ডকুমেন্টের টিক এবং অপারেটরের নোট — পরে নিতে বা ফোন ও CSC কম্পিউটারের মধ্যে স্থানান্তর করতে। কোনো নাম বা আইডি নম্বর সংরক্ষণ করা হয় না, এবং আপনি এক্সপোর্ট না করলে এই ডিভাইস থেকে কিছুই বের হয় না।",
+    "saveOnDevice": "এই ডিভাইসে এই কেসটি সংরক্ষণ করুন।",
+    "saveOnDeviceHelp": "পরের বার, আপনি এই চেকের পর থেকে কী পরিবর্তন হয়েছে তা দেখতে পাবেন।",
+    "sharedComputer": "সহায়ক মোড: এই কেসটি এই কম্পিউটারে সংরক্ষিত হয় না। এটি এক্সপোর্ট করে হস্তান্তর করুন, তারপর মুছে ফেলুন।",
+    "export": "কেস ফাইল রপ্তানি করুন",
+    "import": "একটি কেস ফাইল খুলুন",
+    "clear": "এই ডিভাইস থেকে মুছে ফেলুন",
+    "importInvalid": "সেই ফাইলটি Adhikaar কেস ফাইল নয়, অথবা এটি পরিবর্তিত হয়েছে। কিছুই লোড হয়নি।",
+    "imported": "কেস ফাইল খোলা হয়েছে — এর উত্তরগুলো দিয়ে আবার যাচাই করা হচ্ছে।",
+    "savedToast": "এই কেসটি এই ডিভাইসে সংরক্ষিত থাকবে।",
+    "unsavedToast": "এই কেসটি আর এই ডিভাইসে সংরক্ষিত নেই।",
+    "clearedToast": "মুছে ফেলা হয়েছে — এই কেস থেকে কোনো কিছুই এই ডিভাইসে অবশিষ্ট নেই।",
+    "changedTitle": "কী পরিবর্তন হয়েছে {date} থেকে",
+    "noChanges": "তারপর থেকে কোনো রায় পরিবর্তন হয়নি।",
+    "unlocked": "এখনই পৌঁছানোর মধ্যে",
+    "added": "আপনার জন্য নতুন",
+    "lost": "এখন আর মেলেনা",
+    "changed": "অন্যান্য পরিবর্তন"
+  },
+  "demo": {
+    "heading": "একটি ডেমো চেষ্টা করুন",
+    "lead": "একটি নমুনা ব্যক্তির জন্য পূর্ণ রিপোর্ট দেখুন — কোনো প্রশ্ন নয়, কিছু সংরক্ষণ করা হয় না।",
+    "widow": "বিধবা, গ্রামীণ উত্তর প্রদেশ",
+    "student": "OBC শিক্ষার্থী, লাকনৌ",
+    "vendor": "রাস্তার বিক্রেতা, কানপুর"
   },
   "wizardChrome": {
     "loading": "আপনার প্রশ্নগুলি লোড হচ্ছে…",
@@ -92,6 +141,8 @@ export const bn: UiDict = {
     "emptyAction": "আপনার যোগ্যতা পরীক্ষা করুন",
     "errorTitle": "আমরা আপনার প্রতিবেদন শেষ করতে পারিনি",
     "errorFallback": "কিছু অপ্রত্যাশিত ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "useGuidedQuestions": "নির্দেশিত প্রশ্নগুলো ব্যবহার করুন",
+    "explanationsSimplified": "ব্যাখ্যাগুলো এখন সরল করা হয়েছে — আমাদের রাইটিং সহকারী উপলব্ধ নয়। নিচের প্রতিটি রায়, কারণ এবং আবেদন ধাপ এখনও সরাসরি সরকারি নিয়ম থেকে আসে।",
     "needInfoTitle": "আপনার প্রতিবেদনের আগে আরও একটি জিনিস",
     "needInfoFallback": "আপনি কি আপনার বয়স, কাজ এবং পরিবারের আয় সম্পর্কে একটু বেশি ভাগ করে নেবেন?",
     "yourAnswer": "আপনার উত্তর",
@@ -107,6 +158,54 @@ export const bn: UiDict = {
     "valueNote": "আনুষ্ঠানিক সুবিধার পাঠ্য থেকে অনুমান, শুধুমাত্র যেখানে একজন ব্যক্তি এর সাথে পরিমাণ যাচাই করেছেন সেখানেই দেখানো হয়েছে। বাস্তবায়নকারী অফিসের গণনা সর্বদা চূড়ান্ত।",
     "checklistTitle": "সংগ্রহ করার জন্য নথি",
     "checklistLead": "উপরের প্রকল্পগুলির জন্য যা যা প্রয়োজন, তার একটি তালিকা — আপনি সংগ্রহ করার সময় প্রতিটি আইটেম টিক দিন। প্রিন্ট করা হলে, খালি বাক্সগুলি একটি চেকলিস্ট তৈরি করবে যা আপনি অফিসে নিয়ে যেতে পারবেন।"
+  },
+  "packet": {
+    "open": "আবেদন প্রস্তুত করুন",
+    "hide": "আবেদন প্যাকেট লুকান",
+    "title": "আবেদন প্যাকেট",
+    "lead": "এই প্রকল্পের জন্য প্রস্তুত করার সবকিছু: আপনার বিবরণ, এর অফিসিয়াল পৃষ্ঠায় তালিকাভুক্ত নথিগুলি এবং এর অফিসিয়াল পদক্ষেপগুলি।",
+    "worksheetTitle": "আপনার বিবরণ — সাধারণ কার্যপত্রক",
+    "worksheetLead": "বেশিরভাগ আবেদনপত্রে যে ক্ষেত্রগুলি চাওয়া হয়। এটি প্রকল্পের অফিসিয়াল ফর্ম নয় — এগুলি আসল ফর্মে অনুলিপি করুন।",
+    "fields": {
+      "name": "পুরো নাম (Aadhaar অনুযায়ী)",
+      "age": "বয়স",
+      "gender": "লিঙ্গ",
+      "social_category": "সামাজিক বিভাগ",
+      "annual_family_income_inr": "বার্ষিক পারিবারিক আয়",
+      "state": "রাজ্য",
+      "area": "গ্রাম বা শহর",
+      "has_bpl_card": "বিপিএল কার্ড",
+      "has_bank_account": "ব্যাঙ্ক অ্যাকাউন্ট"
+    },
+    "toFill": "পূরণ করতে হবে",
+    "filledFromCheck": "এই যাচাইকরণের আপনার উত্তরগুলি থেকে পূরণ করা মানগুলি এসেছে; খালি স্থানগুলি আপনাকে পূরণ করতে হবে।",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "documentsTitle": "সরকারি পৃষ্ঠায় তালিকাভুক্ত নথি",
+    "documentsProgress": "{total} এর মধ্যে {have} প্রস্তুত",
+    "noDocumentsListed": "অফিসিয়াল পৃষ্ঠায় নথিপত্রের তালিকা নেই — যাওয়ার আগে অফিসে নিশ্চিত করুন।",
+    "askAtOffice": "অফিস বা প্রকল্পের হেল্পলাইনে জিজ্ঞাসা করুন এটি কোথায় পাবেন।",
+    "stepsTitle": "কীভাবে আবেদন করবেন — অফিসিয়াল ধাপগুলি",
+    "stepsSource": "ধাপগুলি প্রকল্পের অফিসিয়াল পৃষ্ঠা থেকে এর নিজস্ব ক্রম অনুসারে উদ্ধৃত করা হয়েছে।",
+    "noStepsListed": "অফিসিয়াল পৃষ্ঠায় আবেদনের ধাপগুলি বর্ণনা করা হয়নি — এটি পরীক্ষা করুন বা অফিসে জিজ্ঞাসা করুন।",
+    "modes": {
+      "online": "অনলাইনে আবেদন করুন",
+      "offline": "ব্যক্তিগতভাবে আবেদন করুন",
+      "csc": "একটি কমন সার্ভিস সেন্টারে (CSC) আবেদন করুন",
+      "other": "আবেদন করার উপায়"
+    },
+    "beforeYouGo": "যাওয়ার আগে নিশ্চিত করুন:",
+    "print": "প্যাকেট প্রিন্ট করুন",
+    "share": "হোয়াটসঅ্যাপে শেয়ার করুন",
+    "shareHeading": "অধিকার থেকে আবেদন প্যাকেট:",
+    "shareMissing": "এখনও সংগ্রহ করতে হবে:",
+    "shareAllDocuments": "তালিকাভুক্ত সমস্ত নথি প্রস্তুত আছে।",
+    "priorityTitle": "প্রথমে এই নথিগুলি সংগ্রহ করুন",
+    "priorityLead": "আপনার কতগুলি প্রকল্পের জন্য প্রতিটি নথি প্রয়োজন তার ভিত্তিতে ক্রমবিন্যাস করা হয়েছে।",
+    "priorityItem": "{document} — আপনার {total}টি প্রকল্পের মধ্যে {count}টির জন্য প্রয়োজন",
+    "priorityAllInHand": "আপনি আপনার প্রকল্পগুলির জন্য প্রয়োজনীয় সমস্ত সাধারণ নথি চিহ্নিত করেছেন। প্রতিটি প্রকল্পের নির্দিষ্ট কোনো নথির জন্য নিচের তালিকাটি দেখুন।",
+    "priorityUnlisted": "আপনার প্রকল্পগুলির মধ্যে {count} টির অফিসিয়াল পৃষ্ঠায় নথিপত্রের তালিকা নেই — সেগুলি অফিসে নিশ্চিত করুন।",
+    "haveIt": "আমার কাছে আছে"
   },
   "nearMiss": {
     "title": "যোগ্যতার কাছাকাছি",
@@ -205,6 +304,8 @@ export const bn: UiDict = {
     "postMatricStudent": "মাধ্যমিকোত্তর ছাত্র",
     "student": "ছাত্র",
     "daughter": "কন্যা, {age}",
+    "children": "পরিবারে {count} জন শিশু",
+    "otherGovtPension": "ইতিমধ্যেই সরকারি পেনশন পান",
     "gender": {
       "female": "মহিলা",
       "male": "পুরুষ",
@@ -318,44 +419,59 @@ export const bn: UiDict = {
       "time": "সাধারণত ১-২ সপ্তাহ"
     }
   },
-  "marketing": {
-    "trust": {
-      "title": "Every answer, traced to its source",
-      "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
-      "lastCheckedLabel": "Sources last verified",
-      "neverChecked": "not yet run",
-      "statSchemes": "schemes monitored",
-      "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
-      "statRules": "clause-cited rules",
-      "statRulesNote": "each one links to the exact government source",
-      "statDrift": "drifted since audit",
-      "statDriftNote": "official text that changed and is queued for human review",
-      "howTitle": "How freshness is checked",
-      "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
-      "tableTitle": "Provenance by scheme",
-      "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
-      "colScheme": "Scheme",
-      "colRules": "Cited rules",
-      "colStatus": "Source status",
-      "colSource": "Official source",
-      "statusVerified": "Verified {date}",
-      "statusDrift": "Changed — under review",
-      "statusUncovered": "Not auto-monitored",
-      "viewRules": "View rules",
-      "openSource": "Official page",
-      "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
-      "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
-      "ctaLink": "Browse all schemes"
+  "catalog": {
+    "title": "প্রকল্পগুলি দেখুন",
+    "lead": "এখানে নথিভুক্ত প্রতিটি কেন্দ্রীয় এবং উত্তর প্রদেশের স্কিম তার সুবিধা, সরকারি সূত্র, এবং — আজ যোগ্যতা যাচাই {schemeCount} স্কিমের জন্য — আমরা যে সঠিক নিয়মগুলো পরীক্ষা করি তা বহন করে। “check coming soon” চিহ্নিত স্কিমগুলোতে মেশিন-ড্রাফটেড নিয়ম রয়েছে যা মানব যাচাইয়ের অপেক্ষায়; আমরা তাদের জন্য যোগ্যতা নির্ধারণ করি না যতক্ষণ না কোনো ব্যক্তি প্রতিটি নিয়ম নিশ্চিত করেন।",
+    "freshnessUnchanged": "সতেজতা: {date} তারিখে আমাদের নিরীক্ষিত পাঠ্যের সাথে {checked} টি myScheme-এর সমস্ত পৃষ্ঠা পুনরায় আনা হয়েছিল এবং তুলনা করা হয়েছিল — কোনো পরিবর্তন পাওয়া যায়নি।",
+    "freshnessChanged": "সতেজতা: সমস্ত {checked} myScheme-উৎসিত পৃষ্ঠাগুলি {date} তারিখে পুনরায় আনা হয়েছিল এবং আমাদের নিরীক্ষিত পাঠ্যের সাথে তুলনা করা হয়েছিল — {changed} পরিবর্তিত হয়েছে এবং তাদের পৃষ্ঠাগুলিতে চিহ্নিত করা হয়েছে।",
+    "searchLabel": "প্রকল্পগুলি অনুসন্ধান করুন",
+    "searchPlaceholder": "নাম বা সুবিধা দ্বারা অনুসন্ধান করুন",
+    "filterCategoryLabel": "বিভাগ অনুসারে ফিল্টার করুন",
+    "filterAudienceLabel": "কার জন্য তা অনুসারে ফিল্টার করুন",
+    "filterLevelLabel": "কেন্দ্রীয় বা রাজ্য প্রকল্প অনুসারে ফিল্টার করুন",
+    "allLevels": "কেন্দ্রীয় এবং রাজ্য",
+    "centralSchemes": "কেন্দ্রীয় প্রকল্পগুলি",
+    "stateScheme": "রাজ্য প্রকল্প — {state}",
+    "allCategories": "সকল বিভাগ",
+    "everyone": "সকলে",
+    "showing": "মোট {total} টি প্রকল্পের মধ্যে {shown} টি দেখানো হচ্ছে",
+    "emptyTitle": "কোনো প্রকল্প মেলেনি",
+    "emptyBody": "অন্য শব্দ ব্যবহার করে দেখুন, অথবা ফিল্টারগুলি সাফ করুন — তাহলে প্রতিটি প্রকল্প ফিরে আসবে।",
+    "emptyClear": "অনুসন্ধান এবং ফিল্টারগুলি সাফ করুন",
+    "individualsOnly": "শুধুমাত্র ব্যক্তিরা",
+    "comingSoon": "যাচাই শীঘ্রই আসছে",
+    "viewDetails": "বিস্তারিত দেখুন",
+    "categories": {
+      "farmers": "কৃষি",
+      "pension": "পেনশন",
+      "insurance": "বীমা",
+      "health": "স্বাস্থ্য",
+      "housing": "আবাসন",
+      "education": "শিক্ষা",
+      "livelihood": "জীবিকা",
+      "household": "পরিবার",
+      "savings": "সঞ্চয়"
     },
+    "audiences": {
+      "women": "নারী ও কন্যা",
+      "farmers": "কৃষক",
+      "workers": "শ্রমিক ও বিক্রেতা",
+      "students": "ছাত্রছাত্রী",
+      "seniors": "প্রবীণ নাগরিক",
+      "disability": "প্রতিবন্ধী ব্যক্তিগণ",
+      "families": "নিম্ন আয়ের পরিবার"
+    }
+  },
+  "marketing": {
     "home": {
       "heroTitle": "ঠিক কী সরকারি সহায়তা আপনি পাওয়ার যোগ্য তা খুঁজে বের করুন",
-      "heroLead": "কয়েকটি সহজ প্রশ্নের উত্তর দিন। অধিকার {schemeCount}টি কেন্দ্রীয় সরকারি প্রকল্পের সরকারি নিয়মগুলি পরীক্ষা করে এবং তার কাজ দেখায় — প্রতিটি দাবি সরকারের নিজস্ব কথার সাথে সংযুক্ত।",
+      "heroLead": "কয়েকটি সরল প্রশ্নের উত্তর দিন। অধিকার {schemeCount} কেন্দ্রীয় এবং উত্তর প্রদেশ সরকারের স্কিমের সরকারি নিয়ম পরীক্ষা করে, তার কাজ দেখায় — প্রতিটি দাবি সরকারের নিজস্ব শব্দের সঙ্গে যুক্ত — এবং আপনাকে প্রতিটি আবেদন প্রস্তুত করতে সাহায্য করে।",
       "ctaCheck": "আপনার যোগ্যতা পরীক্ষা করুন",
       "ctaHow": "দেখুন এটি কিভাবে কাজ করে",
       "heroNote": "বিনামূল্যে · কোনো লগইন নেই · প্রায় 3 মিনিট সময় লাগে",
       "trustGrounded": "সরকারি নথির উপর ভিত্তি করে",
       "trustCited": "প্রতিটি দাবির উৎস উল্লেখ করা হয়েছে",
-      "trustCovered": "{schemeCount}টি কেন্দ্রীয় প্রকল্প অন্তর্ভুক্ত",
+      "trustCovered": "{schemeCount} কেন্দ্রীয় & UP স্কিম কভার করা হয়েছে",
       "trustOpenSource": "মুক্ত উৎস",
       "howTitle": "এটি কীভাবে কাজ করে",
       "howLead": "আপনার পরিস্থিতি থেকে একটি প্রতিবেদন পর্যন্ত যা আপনি রাখতে পারবেন, তিনটি ধাপে।",
@@ -365,7 +481,7 @@ export const bn: UiDict = {
       "step2Title": "আমরা সরকারি নিয়মাবলী যাচাই করি",
       "step2Body": "আপনার উত্তরগুলি প্রতিটি প্রকল্পের প্রকৃত যোগ্যতার শর্তগুলির সাথে যাচাই করা হয় — সরকারি নিজস্ব লেখা থেকে তৈরি নিয়মাবলী দ্বারা, অনুমান করে নয়।",
       "step3Title": "আপনি একটি তথ্যসূত্র সহ প্রতিবেদন পাবেন",
-      "step3Body": "প্রতিটি প্রকল্পের জন্য: কেন আপনি যোগ্য, আপনি কী পাবেন, কোন নথিগুলি আনতে হবে এবং কোথায় আবেদন করতে হবে — প্রতিটি দাবি তার সরকারি উৎসের সাথে সংযুক্ত।",
+      "step3Body": "প্রতিটি স্কিমের জন্য: কেন আপনি যোগ্য, প্রতিটি দাবী তার অফিসিয়াল সূত্রের সঙ্গে যুক্ত — এবং একটি আবেদন প্যাকেট যেখানে সংগ্রহ করতে হবে এমন নথিপত্র, অফিসিয়াল ধাপগুলো, এবং অফিসে কী নিশ্চিত করতে হবে।",
       "differentTitle": "বেশিভাগ টুল অনুসন্ধান করে এবং সারসংক্ষেপ করে। অধিকার সিদ্ধান্ত নেয় — এবং তা প্রমাণ করে।",
       "differentBody1": "একটি চ্যাটবট যা কেবল প্রকল্পের পাঠ্য পুনরুদ্ধার করে, তা আত্মবিশ্বাসী শোনাতে পারে এবং তবুও ভুল হতে পারে — এবং একটি ভুল “আপনি যোগ্য” বাস্তব মানুষের বাস্তব সময় এবং আশা নষ্ট করে। অধিকার ভিন্নভাবে কাজ করে: প্রতিটি যোগ্যতার নিয়ম সরকারি ধারা থেকে লেখা হয়, আপনার উত্তরগুলি সেই নিয়মগুলির বিরুদ্ধে নির্দিষ্টভাবে পরীক্ষা করা হয়, এবং আপনি এটি দেখার আগে একজন যাচাইকারী ব্যাখ্যার প্রতিটি বাক্য উৎসের বিরুদ্ধে নিশ্চিত করে।",
       "differentBody2": "যখন আমরা একই ক্ষেত্রে উভয় পদ্ধতি পরীক্ষা করেছিলাম, তখন সাধারণ ভাষার এআই এমন 16টি অধিকার উদ্ভাবন করেছিল যা বিদ্যমান ছিল না।",
@@ -377,24 +493,52 @@ export const bn: UiDict = {
       "flowVerifier": "যাচাইকারী প্রতিটি দাবি উৎসের সাথে মিলিয়ে দেখেন।",
       "flowCited": "উদ্ধৃত উত্তর আপনি রাখতে পারেন।",
       "readFull": "সম্পূর্ণ ব্যাখ্যা পড়ুন।",
-      "closingTitle": "তিন মিনিট। কোনো লগইন নেই। একটি রিপোর্ট যা আপনি অফিসে নিয়ে যেতে পারেন।"
+      "closingTitle": "তিন মিনিট। লগইন দরকার নেই। একটি প্যাকেট যা আপনি অফিসে নিয়ে যেতে পারেন।"
     },
     "about": {
       "title": "অধিকার মানে “অধিকার” — কারণ এগুলোই তো অধিকার।",
       "intro1": "ভারত বিশ্বের বৃহত্তম কিছু কল্যাণমূলক কর্মসূচি পরিচালনা করে, কিন্তু আপনি কিসের অধিকারী তা জানতে এখনও এমন দক্ষতার প্রয়োজন যা বেশিরভাগ মানুষের নেই: নিয়মগুলি বিভিন্ন পোর্টাল এবং PDF-এ, প্রশাসকদের জন্য লেখা ভাষায় থাকে। অনেক অধিকার দাবিহীন থেকে যায় কারণ মানুষ যোগ্য নয় বলে নয়, বরং তারা কখনও জানতে পারে না যে তারা যোগ্য।",
-      "intro2": "অধিকার সাবধানে সেই ব্যবধান পূরণ করার একটি প্রচেষ্টা। এটি একটি প্রশ্নের উত্তর দেয় — “আমি কিসের অধিকারী?” — {schemeCount}টি কেন্দ্রীয় প্রকল্পের জন্য, সহজ ভাষায়, প্রতিটি দাবি সরকারের নিজস্ব পাঠ্যের সাথে যাচাইযোগ্য। এটি আত্মবিশ্বাসের সাথে ভুল হওয়ার চেয়ে বরং বলবে “নিশ্চিত নই, অফিসে জিজ্ঞাসা করুন”।",
+      "intro2": "Adhikaar হল সেই ফাঁকটি সতর্কতার সঙ্গে বন্ধ করার একটি প্রচেষ্টা। এটি একটি প্রশ্নের উত্তর দেয় — “আমি কী পাওয়ার অধিকারী?” — {schemeCount} কেন্দ্রীয় এবং উত্তর প্রদেশের স্কিমের জন্য, সহজ ভাষায়, প্রতিটি দাবী সরকারী টেক্সটের সঙ্গে ট্রেসযোগ্য, এবং তারপর আবেদন প্রস্তুত করতে সাহায্য করে। এটি আত্মবিশ্বাসের সঙ্গে ভুল হওয়ার চেয়ে “নিশ্চিত নয়, অফিসে জিজ্ঞাসা করুন” বলতই পছন্দ করবে।",
       "openTitle": "ওপেন সোর্স, যাচাইযোগ্য।",
       "openBody": "সমগ্র সিস্টেমটি খোলা: নিয়ম ফাইল (প্রতিটি নিয়মের জন্য একটি অফিসিয়াল পাঠ), মূল্যায়ন ডেটাসেট এবং ফলাফল, এবং এই সাইট। যদি আপনি একটি নিয়ম খুঁজে পান যা ভুল বা সময়ের বাইরে, আপনি সঠিক লাইনটিতে নির্দেশ করতে পারেন — এবং এটি ঠিক করতে পারেন।",
       "linkSource": "গিটহাবে সোর্স কোড এবং নিয়ম ফাইল",
       "linkMyscheme": "আমার স্কিম — অফিসিয়াল স্কিম পোর্টাল",
       "privacyTitle": "গোপনীয়তা, সহজভাবে",
-      "privacyBody": "কোনো অ্যাকাউন্ট এবং লোকেদের ডাটাবেস নেই। আপনার উত্তরগুলি আপনার ব্রাউজারে এবং আপনি যে লিঙ্ক বা রিজুম কোডটি রাখার জন্য বেছে নেন তাতে বাস করে; তারা শুধুমাত্র আপনার প্রতিবেদন গণনা করার জন্য যোগ্যতা ইঞ্জিনে পাঠানো হয় এবং সেখানে সংরক্ষণ করা হয় না।",
+      "privacyBody": "কোনো অ্যাকাউন্ট বা মানুষের ডাটাবেস নেই। আপনার উত্তরগুলো আপনার ব্রাউজারে থাকে — আপনি যে লিঙ্ক বা রিজিউম কোড রাখতে চান, অথবা আপনার ডিভাইসে সংরক্ষণ বা এক্সপোর্ট করা কেস ফাইলে। সেগুলো শুধুমাত্র আপনার রিপোর্ট গণনা করার জন্য এলিজিবিলিটি ইঞ্জিনে পাঠানো হয়, এবং সেখানে সংরক্ষিত হয় না।",
       "finePrintTitle": "সৎ ছোট মুদ্রণ",
       "contactTitle": "যোগাযোগ",
       "contactBody": "একটি নিয়মে একটি ভুল খুঁজে পেয়েছেন, বা আরও স্কিমগুলি কভার করতে সাহায্য করতে চান?",
       "contactLink": "গিটহাবে একটি ইস্যু খোলুন",
       "contactEnd": "— সংশোধনগুলি এই প্রকল্পের জন্য সবচেয়ে মূল্যবান অবদান",
       "closing": "আপনার যোগ্যতা কী"
+    },
+    "trust": {
+      "title": "প্রতিটি উত্তর, তার উৎস থেকে প্রাপ্ত",
+      "intro": "অধিকার সরকারি নিজস্ব শব্দ থেকে যোগ্যতা নির্ধারণ করে, সেগুলির সারাংশ থেকে নয়। প্রতিটি নিয়ম একটি সরকারি ধারা থেকে লেখা হয়েছে এবং এটি যে সঠিক প্রকল্পের পৃষ্ঠা থেকে এসেছে তার একটি লিঙ্ক বহন করে। এই পৃষ্ঠাটি সম্পূর্ণ নিয়মাবলীর উৎস দেখায় — এবং আমরা কীভাবে জানি যে এটি এখনও বর্তমান।",
+      "lastCheckedLabel": "উৎস শেষবার যাচাই করা হয়েছে",
+      "neverChecked": "এখনও চালানো হয়নি",
+      "statSchemes": "পর্যবেক্ষণ করা প্রকল্পগুলি",
+      "statSchemesNote": "সরকারি পৃষ্ঠাগুলি পুনরায় আনা হয়েছে এবং আমাদের নিরীক্ষিত কপির সাথে তুলনা করা হয়েছে",
+      "statRules": "ধারা-উল্লেখিত নিয়মাবলী",
+      "statRulesNote": "প্রতিটি সঠিক সরকারি উৎসের সাথে সংযুক্ত।",
+      "statDrift": "নিরীক্ষার পর থেকে পরিবর্তিত হয়েছে।",
+      "statDriftNote": "সরকারি পাঠ্য যা পরিবর্তিত হয়েছে এবং মানুষের পর্যালোচনার জন্য অপেক্ষায় আছে।",
+      "howTitle": "কিভাবে নতুনত্ব পরীক্ষা করা হয়",
+      "howBody": "একটি মনিটর myScheme থেকে প্রাপ্ত প্রতিটি পৃষ্ঠা পুনরায় সংগ্রহ করে, সেটিকে আমাদের সংরক্ষিত অনুলিপির মতোই পরিষ্কার করে, এবং অর্থপূর্ণ অংশগুলির পার্থক্য নির্ণয় করে। যোগ্যতা, বর্জন, সুবিধা বা নথিপত্রে শব্দগত পরিবর্তনগুলি একজন মানুষের দ্বারা পুনরায় নিরীক্ষার জন্য চিহ্নিত করা হয়, কোনো রায় সেগুলির উপর নির্ভর করার আগে।",
+      "tableTitle": "প্রকল্প অনুসারে উৎস",
+      "tableCaption": "সক্রিয় প্রকল্পগুলি যার জন্য যোগ্যতার যাচাই করা হয়। প্রতিটি তার সরকারি উৎস এবং নিয়মের বিস্তারিত বিবরণের সাথে সংযুক্ত।",
+      "colScheme": "প্রকল্প",
+      "colRules": "উদ্ধৃত নিয়মাবলী",
+      "colStatus": "উৎস স্থিতি",
+      "colSource": "সরকারি উৎস",
+      "statusVerified": "যাচাই করা হয়েছে {date}",
+      "statusDrift": "পরিবর্তিত হয়েছে — পর্যালোচনার অধীনে",
+      "statusUncovered": "স্বয়ংক্রিয়ভাবে নিরীক্ষণ করা হয়নি",
+      "viewRules": "নিয়মাবলী দেখুন",
+      "openSource": "অফিসিয়াল পেজ",
+      "disclaimer": "“যাচাইকৃত” মানে শেষ মনিটর রানে আমাদের নিরীক্ষিত কপির সাথে অফিসিয়াল পৃষ্ঠার লেখা মিলে গেছে — এর মানে এই নয় যে যোগ্যতা ব্যক্তিগতভাবে পুনরায় নিশ্চিত করা হয়েছে। সরকারি লেখা যেকোনো সময় পরিবর্তিত হতে পারে; কাজ করার আগে সর্বদা অফিসিয়াল পোর্টালে নিশ্চিত করুন।",
+      "ctaTitle": "যেকোনো প্রকল্পের জন্য সম্পূর্ণ নিয়ম-ভিত্তিক বিবরণ দেখুন।",
+      "ctaLink": "সমস্ত প্রকল্প ব্রাউজ করুন"
     },
     "lifeEvents": {
       "eyebrow": "এই মুহূর্তের একটি পরীক্ষা",
@@ -421,13 +565,13 @@ export const bn: UiDict = {
       "pipe1Title": "আপনার পরিস্থিতি",
       "pipe1Body": "আপনি কয়েকটি সাধারণ প্রশ্নের উত্তর দেন — বয়স, কাজ, পরিবার। কোন লগইন প্রয়োজন নেই, এবং কোথাও কিছু সঞ্চয় করা হয় না",
       "pipe2Title": "আনুষ্ঠানিক নিয়মগুলি পুনরুদ্ধার করা হয়েছে",
-      "pipe2Body": "স্কিমের পাঠ্যটি সরকারী উত্স থেকে সরাসরি আসে — myScheme এবং আনুষ্ঠানিক নির্দেশিকা — এর বিভাগীয় লেবেল এবং উত্স লিঙ্ক সহ রাখা হয়েছে। {schemeCount} কেন্দ্রীয় স্কিম, {ruleCount} এনকোডেড নিয়ম।",
+      "pipe2Body": "স্কিমের টেক্সট সরাসরি সরকারী সূত্র থেকে আসে — myScheme এবং অফিসিয়াল গাইডলাইনস — তার সেকশন লেবেল এবং সূত্রের লিঙ্কসহ সংরক্ষিত। {schemeCount} কেন্দ্রীয় এবং উত্তর প্রদেশের স্কিম, {ruleCount} এনকোডেড রুল।",
       "pipe3Title": "একটি নিয়ম ইঞ্জিন সিদ্ধান্ত নেয় — এআই নয়",
       "pipe3Body": "প্রতিটি যোগ্যতা শর্ত একটি এক্সিকিউটেবল নিয়ম হিসাবে লেখা হয়েছে। আপনার উত্তরগুলি নির্ণয়াত্মকভাবে তাদের বিরুদ্ধে পরীক্ষা করা হয়: পূরণ করা হয়েছে, পূরণ করা হয়নি বা অজানা। অজানা কখনই একটি অনুমানে পরিণত হয় না — এটি একটি প্রশ্নে পরিণত হয়।",
       "pipe4Title": "একজন ভেরিফায়ার প্রতিটি দাবি পরীক্ষা করে",
       "pipe4Body": "আপনার কাছে পৌঁছানোর আগে, ব্যাখ্যার প্রতিটি বাক্য এটি উদ্ধৃত করা আনুষ্ঠানিক পাঠ্যের বিরুদ্ধে পরীক্ষা করা হয়। দাবিগুলি যা যাচাই করা যায় না তা বাদ দেওয়া হয়।",
       "pipe5Title": "আপনি একটি উদ্ধৃত উত্তর পান",
-      "pipe5Body": "প্রতিটি রায় সঠিক ধারা যা এটি নির্ভর করে, আনুষ্ঠানিক উত্সের একটি লিঙ্ক এবং সততাপূর্ণ 'সম্ভবত' শব্দগুলি সহ আসে যেখানে অফিসটি এখনও একটি তথ্য যাচাই করতে হবে।",
+      "pipe5Body": "প্রতিটি রায়ের সঙ্গে থাকে সঠিক ধারা, অফিসিয়াল সূত্রের লিঙ্ক, এবং সৎ “সম্ভবত” শব্দযুগল যেখানে অফিসকে এখনও কোনো তথ্য যাচাই করতে হবে। আপনি যেসব স্কিমে যোগ্য, সেগুলোর জন্য অফিসিয়াল পেজ থেকে তৈরি একটি আবেদন প্যাকেট পাওয়া যায়।",
       "measuredTitle": "পরিমাপ করা হয়েছে, সততার সাথে",
       "measuredLead": "আমরা একটি সাধারণ AI বেসলাইনের বিরুদ্ধে নিয়ম ইঞ্জিন পরীক্ষা করেছি একই 41টি লেবেলযুক্ত ক্ষেত্রে — একই পুনরুদ্ধার, একই অন্তর্নিহিত মডেল, শুধুমাত্র সিদ্ধান্ত গ্রহণকারী ভিন্ন।",
       "statFpCaption": "নিয়ম ইঞ্জিন দ্বারা দাবি করা মিথ্যা অধিকার (AI বেসলাইন 16টি দাবি করেছে)",
@@ -443,12 +587,16 @@ export const bn: UiDict = {
       "prin3Body": "আপনার পরিবার BPL বা SECC তালিকায় আছে কিনা তা একটি কথোপকথন থেকে পরীক্ষা করা যায় না। যে সিদ্ধান্তগুলি এই ধরনের তথ্যের উপর নির্ভর করে তা \"সম্ভাব্য যোগ্য\" হিসাবে চিহ্নিত করা হয় এবং প্রতিবেদনটি ঠিক কী নিশ্চিত করতে বলে।",
       "prin4Title": "তাজগি দেখা যায়",
       "prin4Body": "প্রতিটি স্কিম পৃষ্ঠায় তার আনুষ্ঠানিক পাঠ্যটি কখন আনা এবং যাচাই করা হয়েছে তার তারিখ দেখানো হয়। যদি পাঠ্যটি একটি লিপ্যন্তর (একটি স্ক্যানকৃত PDF আছে), তাহলে সেটিও প্রকাশ করা হয়।",
+      "prin5Title": "আবেদন প্রস্তুত করা, শুধু রায় নয়",
+      "prin5Body": "প্রতিটি আবেদন প্যাকেট স্কিমের নিজস্ব পেজ থেকে নথিপত্রের তালিকা দেয় — অথবা সৎভাবে বলে যে পেজে কোনো নথি নেই — অফিসিয়াল ধাপগুলো লিখিতভাবে। আপনার সব স্কিমে অনুপস্থিত নথিগুলো কতগুলো স্কিমে তা উন্মুক্ত করে তার ভিত্তিতে র‍্যাঙ্ক করা হয়।",
+      "prin6Title": "একজন ব্যক্তি লুপে থাকে",
+      "prin6Body": "একটি CSC বা Jan Seva Kendra-তে, একজন অপারেটর সহায়ক মোড চালু করতে পারেন এবং তারা যে প্রমাণগুলো দেখেছেন তা চিহ্নিত করতে পারেন। এটি রায়ের পাশে এবং মুদ্রিত হ্যান্ড-অফে একটি নোট হিসেবে প্রদর্শিত হয় — রায়টি কেবল নিয়ম থেকে আসে।",
       "limitsTitle": "এটি কী করতে পারে না (এখনও)",
-      "limitCoverage": "যোগ্যতা পরীক্ষা আজ {schemeCount} কেন্দ্রীয় স্কিম সিদ্ধান্ত নেয়। {pendingCount} আরও ক্যাটালগে নথিভুক্ত রয়েছে যার মেশিন-ড্রাফ্ট করা নিয়মগুলি মানুষের যাচাইয়ের অপেক্ষায় রয়েছে — প্রতিটি শুধুমাত্র তখনই পরীক্ষায় যোগ দেয় যখন একজন ব্যক্তি তার সরকারী উত্সের বিরুদ্ধে প্রতিটি নিয়ম প্রমাণিত করে।",
+      "limitCoverage": "যোগ্যতা যাচাই আজ {schemeCount} কেন্দ্রীয় এবং Uttar Pradesh স্কিম নির্ধারণ করে। {pendingCount} আরও স্কিম ক্যাটালগে নথিভুক্ত আছে, যেগুলোর মেশিন-ড্রাফটেড নিয়ম মানব যাচাইয়ের অপেক্ষায় — প্রতিটি শুধুমাত্র তখনই যাচাইয়ে যুক্ত হয় যখন একজন ব্যক্তি প্রতিটি নিয়মকে তার অফিসিয়াল সূত্রের সাথে নিশ্চিত করে।",
       "limitOutOfScope": "একটি আরও রেফারেন্সের জন্য তালিকাভুক্ত করা হয়েছে: এর আবেদনকারী একটি প্রতিষ্ঠান, একটি ব্যক্তি নয়, তাই একটি ব্যক্তিগত পরীক্ষা প্রয়োগ করা যায় না।",
-      "limitStates": "রাজ্য স্কিমগুলি — প্রায়শই সবচেয়ে প্রাসঙ্গিক — এখনও অন্তর্ভুক্ত নয়, তাই \"এখানে যোগ্য নয়\" কখনই \"কোথাও যোগ্য নয়\" মানে হয় না।",
-      "limitSelfReported": "উত্তরগুলি স্ব-প্রতিবেদিত। চূড়ান্ত সিদ্ধান্ত সর্বদা বাস্তবায়নকারী কর্তৃপক্ষের সাথে থাকে, এবং প্রতিবেদনটি তাদের কাছে নিয়ে যাওয়ার জন্য ডিজাইন করা হয়েছে — তাদের প্রতিস্থাপন করার জন্য নয়। যেখানে একটি রায় শুধুমাত্র একটি তথ্যের উপর নির্ভর করে যা শুধুমাত্র অফিস যাচাই করতে পারে (BPL বা SECC তালিকা), প্রতিবেদনটি এখন ঠিক কী নিশ্চিত করতে এবং কোথায় বলে।",
-      "limitSimplified": "কয়েকটি বিরল-সক্রিয় মানদণ্ড সরলীকৃত করা হয়েছে — উদাহরণস্বরূপ, PM-KISAN-এর সাংবিধানিক-পদস্থ ধারক এবং অনুশীলনকারী পেশাদারদের জন্য বাদ দেওয়া এখন এনকোড করা হয়েছে, যখন ঘোষিত-ফসল এলাকা (PMFBY) এবং প্রতি পরিবারে দুটি অ্যাকাউন্ট (সুখন্যা সমৃদ্ধি) এর সীমাবদ্ধতা নয়। প্রতিটি অবশিষ্ট সরলীকরণ খোলা উত্স নিয়ম ফাইলগুলিতে তালিকাভুক্ত করা হয়েছে, প্রভাবিত নিয়মের পাশে।",
+      "limitStates": "রাজ্য স্কিমগুলোর মধ্যে — যা প্রায়ই সবচেয়ে প্রাসঙ্গিক — এখন পর্যন্ত কেবল Uttar Pradesh-এর স্কিমগুলোই অন্তর্ভুক্ত হয়েছে। অন্য সব রাজ্যের জন্য, “এখানে অযোগ্য” মানে কখনোই “সর্বত্র অযোগ্য” নয়।",
+      "limitSelfReported": "উত্তরগুলো স্ব-প্রতিবেদন ভিত্তিক। চূড়ান্ত সিদ্ধান্ত সর্বদা বাস্তবায়নকারী কর্তৃপক্ষের হাতে থাকে, এবং রিপোর্টটি তাদের কাছে নিয়ে যাওয়ার জন্য তৈরি করা হয়েছে — তাদের পরিবর্তে নয়। যেখানে রায়টি শুধুমাত্র অফিসই যাচাই করতে পারে এমন কোনো তথ্যের উপর নির্ভর করে (BPL বা SECC তালিকা), সেখানে রিপোর্টটি ঠিক কী নিশ্চিত করতে হবে এবং কোথায় তা জানায়।",
+      "limitSimplified": "কয়েকটি বিরলভাবে সক্রিয় হওয়া মানদণ্ড সরল করা হয়েছে — উদাহরণস্বরূপ, নোটিফাইড-ফসল এলাকা (PMFBY), প্রতি পরিবারে দুইটি অ্যাকাউন্টের সীমা (Sukanya Samriddhi) এবং Kanya Sumangala-র জোড়া সন্তান ব্যতিক্রম এনকোড করা হয়নি। প্রতিটি সরলীকরণ ওপেন-সোর্স নিয়ম ফাইলগুলিতে তালিকাভুক্ত আছে, সংশ্লিষ্ট নিয়মের পাশে।",
       "limitLanguages": "ইংরেজি এবং হিন্দির বাইরে, অন্য নয়টি ভাষা মেশিন-অনুবাদ করা হয়েছে এবং এখনও স্থানীয়-ভাষী পর্যালোচনার অপেক্ষায় রয়েছে — কিছু জায়গায় শব্দগুলি অসম্পূর্ণ হতে পারে।",
       "closing": "এটি বোঝার সেরা উপায় হল এটি চেষ্টা করা।"
     }
@@ -465,93 +613,6 @@ export const bn: UiDict = {
     },
     "officialText": "অফিসিয়াল লিখিত",
     "viewSource": "অফিসিয়াল উত্স দেখুন"
-  },
-  "catalog": {
-    "title": "Explore the schemes",
-    "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
-    "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
-    "freshnessChanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
-    "searchLabel": "Search schemes",
-    "searchPlaceholder": "Search by name or benefit",
-    "filterCategoryLabel": "Filter by category",
-    "filterAudienceLabel": "Filter by who it's for",
-    "allCategories": "All categories",
-    "everyone": "Everyone",
-    "showing": "Showing {shown} of {total} schemes",
-    "emptyTitle": "No schemes match",
-    "emptyBody": "Try a different word, or clear the filters — every scheme will come back.",
-    "emptyClear": "Clear search and filters",
-    "individualsOnly": "Individuals only",
-    "comingSoon": "Check coming soon",
-    "viewDetails": "View details",
-    "categories": {
-      "farmers": "Farming",
-      "pension": "Pensions",
-      "insurance": "Insurance",
-      "health": "Health",
-      "housing": "Housing",
-      "education": "Education",
-      "livelihood": "Livelihood",
-      "household": "Household",
-      "savings": "Savings"
-    },
-    "audiences": {
-      "women": "Women & daughters",
-      "farmers": "Farmers",
-      "workers": "Workers & vendors",
-      "students": "Students",
-      "seniors": "Older adults",
-      "disability": "Persons with disabilities",
-      "families": "Low-income families"
-    }
-  },
-  "packet": {
-    "open": "Prepare application",
-    "hide": "Hide application packet",
-    "title": "Application packet",
-    "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
-    "worksheetTitle": "Your details — generic worksheet",
-    "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
-    "fields": {
-      "name": "Full name (as on Aadhaar)",
-      "age": "Age",
-      "gender": "Gender",
-      "social_category": "Social category",
-      "annual_family_income_inr": "Yearly family income",
-      "state": "State",
-      "area": "Village or city",
-      "has_bpl_card": "BPL card",
-      "has_bank_account": "Bank account"
-    },
-    "toFill": "to fill in",
-    "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
-    "yes": "Yes",
-    "no": "No",
-    "documentsTitle": "Documents the official page lists",
-    "documentsProgress": "{have} of {total} ready",
-    "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
-    "askAtOffice": "Ask the office or the scheme helpline where to get this.",
-    "stepsTitle": "How to apply — official steps",
-    "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
-    "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
-    "modes": {
-      "online": "Apply online",
-      "offline": "Apply in person",
-      "csc": "Apply at a Common Service Centre (CSC)",
-      "other": "How to apply"
-    },
-    "beforeYouGo": "Before you go, confirm:",
-    "print": "Print packet",
-    "share": "Share on WhatsApp",
-    "shareHeading": "Application packet from Adhikaar:",
-    "shareMissing": "Still to collect:",
-    "shareAllDocuments": "All listed documents are ready.",
-    "priorityTitle": "Get these documents first",
-    "priorityLead": "Ranked by how many of your schemes each document unlocks.",
-    "priorityItem": "{document} — needed for {count} of your {total} schemes",
-    "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
-    "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
-    "haveIt": "I have it"
   }
 };
 
@@ -629,7 +690,7 @@ export const bnWizard: WizardOverlay = {
     },
     "state": {
       "label": "রাজ্য বা কেন্দ্রশাসিত অঞ্চল",
-      "help": "আমরা বর্তমানে কেন্দ্রীয় সরকারের স্কিমগুলি কভার করি, যা সারা ভারতে প্রযোজ্য।",
+      "help": "কেন্দ্রীয় প্রকল্পগুলি সারা ভারতে প্রযোজ্য। আপনি যদি উত্তর প্রদেশে থাকেন, আমরা এর রাজ্য প্রকল্পগুলিও পরীক্ষা করি।",
       "placeholder": "আপনার রাজ্য বেছে নিন"
     },
     "area": {
@@ -964,10 +1025,30 @@ export const bnWizard: WizardOverlay = {
         }
       }
     },
+    "receives_other_govt_pension": {
+      "label": "আপনি কি ইতিমধ্যেই অন্য কোনো রাজ্য বা কেন্দ্রীয় সরকারি প্রকল্পের অধীনে পেনশন পান — বার্ধক্য, বিধবা, অক্ষমতা বা অনুরূপ?",
+      "help": "উত্তর প্রদেশের বিধবা এবং দিব্যাঙ্গ পেনশন অন্য কোনো সরকারি পেনশনের সাথে দেওয়া হয় না।",
+      "options": {
+        "yes": {
+          "label": "হ্যাঁ"
+        },
+        "no": {
+          "label": "না"
+        },
+        "unsure": {
+          "label": "নিশ্চিত নয়"
+        }
+      }
+    },
     "daughter_age": {
       "label": "যদি আপনার 10 বছরের কম বয়সী একটি কন্যা থাকে, তার বয়স কত?",
       "help": "সুখন্যা সমৃদ্ধি সঞ্চয় অ্যাকাউন্ট খোলা যাবে যতক্ষণ না সে 10 বছর বয়সী হয়। যদি এটি প্রযোজ্য না হয় তবে এটি এড়িয়ে যান।",
       "placeholder": "বছরে বয়স"
+    },
+    "number_of_children": {
+      "label": "আপনার পরিবারে কতজন সন্তান আছে?",
+      "help": "উত্তর প্রদেশের Kanya Sumangala Yojana সর্বাধিক দুটি সন্তান আছে এমন পরিবারের জন্য। যদি এটি প্রযোজ্য না হয় তবে এটি এড়িয়ে যান।",
+      "placeholder": "যেমন 2"
     },
     "is_pregnant": {
       "label": "আপনি বর্তমানে গর্ভবতী কি?",

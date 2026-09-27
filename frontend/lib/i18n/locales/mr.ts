@@ -1,8 +1,8 @@
 /** Marathi (à¤®à¤°à¤¾à¤ à¥€) â€” MACHINE-TRANSLATED, pending native-speaker review.
  *
- * Generated 2026-07-18 by scripts/generate_locales.py through the
+ * Generated 2026-09-27 by scripts/generate_locales.py through the
  * backend translation pipeline (disk-cached, canonical values copied through).
- * Coverage: all strings translated. Do not hand-edit strings here without also
+ * Coverage: 1 strings fell back to English (see generator output). Do not hand-edit strings here without also
  * recording the review in the vault sign-off notes; regenerate with:
  *   node frontend/scripts/i18n-export.mts
  *   backend/.venv/Scripts/python.exe -X utf8 -u scripts/generate_locales.py
@@ -13,9 +13,9 @@ import type { WizardOverlay } from "../overlay";
 
 export const mr: UiDict = {
   "nav": {
-    "trust": "Trust & sources",
     "howItWorks": "कसे कार्य करते",
     "exploreSchemes": "योजना शोधा",
+    "trust": "विश्वास आणि स्रोत",
     "about": "माहिती",
     "checkEligibility": "पात्रता तपासा",
     "openMenu": "मेनू उघडा",
@@ -37,6 +37,55 @@ export const mr: UiDict = {
     "back": "मागे",
     "tryAgain": "पुन्हा प्रयत्न करा",
     "choose": "निवडा"
+  },
+  "assisted": {
+    "toggle": "सहाय्य मोड",
+    "on": "सहाय्य मोड: सुरू",
+    "lead": "CSC / Jan Seva Kendra ऑपरेटरसाठी जो एखाद्याला अर्ज करण्यास मदत करतो. आपण स्वतः पाहिलेल्या दस्तऐवजांना चिन्हांकित करा — यामुळे परिणामाच्या बाजूला एक नोंद जोडली जाते आणि कधीही बदलली जात नाही. सामायिक संगणकावर, केस निर्यात करा आणि आपण पूर्ण केल्यावर ते साफ करा.",
+    "checksTitle": "ऑपरेटर: पाहिलेले दस्तऐवज",
+    "checksLead": "केवळ आपण प्रत्यक्ष पाहिलेलेच चिन्हांकित करा. वरचा निर्णय नियम इंजिनचा स्वतःचा राहतो.",
+    "documentSeen": "दस्तऐवज पाहिला —",
+    "noteLabel": "संक्षिप्त ऑपरेटर नोंद",
+    "notePlaceholder": "उदा. BPL कार्ड क्रमांक तपासला (पर्यायी)",
+    "badge": "ऑपरेटरने सत्यापित केले: {seen} पैकी {total}",
+    "verifiedBy": "ऑपरेटरने सत्यापित केले:",
+    "handoffTitle": "ऑपरेटर हस्तांतरण",
+    "handoffConfirmed": "ऑपरेटरद्वारे पुष्टी केलेली तथ्ये",
+    "handoffNoneConfirmed": "अजून काहीही नाही.",
+    "handoffPending": "कार्यालयात अजून पुष्टी करायचे आहे",
+    "handoffMissing": "दस्तऐवज अजूनही हरवले आहेत",
+    "handoffNoneMissing": "काहीही नाही — सर्व सूचीबद्ध दस्तऐवज हातात आहेत.",
+    "handoffNext": "पुढे कुठे जावे (अधिकृत पृष्ठावरून)",
+    "handoffNoOffline": "अधिकृत पृष्ठावर कोणतेही प्रत्यक्ष पायऱ्या सूचीबद्ध नाहीत — खाली दिलेल्या अधिकृत दुव्यावर ऑनलाइन अर्ज करा."
+  },
+  "caseFile": {
+    "title": "केस फाइल",
+    "haveFile": "पूर्वीच्या तपासणीचा केस फाइल आहे का?",
+    "lead": "हे तपासणी — उत्तरे, दस्तऐवज चिन्हे आणि ऑपरेटर नोट्स — नंतर पुन्हा घेण्यासाठी किंवा फोन व CSC संगणक यांच्यामधून हलवण्यासाठी जतन करा. नाव किंवा ID क्रमांक साठवला जात नाही, आणि आपण ते निर्यात न करता काहीही या उपकरणातून बाहेर जात नाही.",
+    "saveOnDevice": "हे केस या उपकरणावर जतन करा.",
+    "saveOnDeviceHelp": "पुढच्या वेळी, आपण या तपासणीपासून काय बदलले आहे ते पाहाल.",
+    "sharedComputer": "सहाय्य मोड: हे केस या संगणकावर जतन केलेले नाही. ते निर्यात करा जेणेकरून ते देऊ शकाल, नंतर ते साफ करा.",
+    "export": "केस फाइल निर्यात करा",
+    "import": "केस फाइल उघडा",
+    "clear": "या उपकरणातून साफ करा",
+    "importInvalid": "ती फाइल Adhikaar केस फाइल नाही, किंवा ती बदलली गेली आहे. काहीही लोड केले गेले नाही.",
+    "imported": "केस फाइल उघडली — तिच्या उत्तरांसह पुन्हा तपासत आहोत.",
+    "savedToast": "ही केस या उपकरणावर ठेवली जाईल.",
+    "unsavedToast": "ही केस आता या उपकरणावर ठेवली जात नाही.",
+    "clearedToast": "साफ केले — या केसचे काहीही या उपकरणावर उरलेले नाही.",
+    "changedTitle": "{date} पासून काय बदलले?",
+    "noChanges": "त्या नंतर कोणताही निर्णय बदललेला नाही.",
+    "unlocked": "आता नवीनपणे पोहोचण्याजोगे",
+    "added": "आपल्यासाठी नवीन",
+    "lost": "आता जुळत नाही",
+    "changed": "इतर बदल"
+  },
+  "demo": {
+    "heading": "डेमो प्रयत्न करा",
+    "lead": "उदाहरण व्यक्तीसाठी पूर्ण अहवाल पहा — कोणतेही प्रश्न नाहीत, काहीही जतन केले जाणार नाही.",
+    "widow": "विधवा, ग्रामीण उत्तर प्रदेश",
+    "student": "ओबीसी विद्यार्थी, लखनऊ",
+    "vendor": "रस्त्यावरील विक्रेता, कानपूर"
   },
   "wizardChrome": {
     "loading": "तुमच्या प्रश्नांची प्रक्रिया सुरू आहे…",
@@ -92,6 +141,8 @@ export const mr: UiDict = {
     "emptyAction": "आपली पात्रता तपासा",
     "errorTitle": "आपला अहवाल पूर्ण करण्यात आम्हाला अपयश आले",
     "errorFallback": "अपेक्षित गोष्ट झाली नाही. कृपया पुन्हा प्रयत्न करा.",
+    "useGuidedQuestions": "मार्गदर्शित प्रश्न वापरा",
+    "explanationsSimplified": "स्पष्टीकरणे सध्या सोपी केली आहेत — आमचा लेखन सहाय्यक उपलब्ध नाही. खाली दिलेले प्रत्येक निर्णय, कारण आणि अर्जाची पायरी थेट अधिकृत नियमांवरून येते.",
     "needInfoTitle": "आपल्या अहवालापूर्वी एक गोष्ट",
     "needInfoFallback": "आपल्या वय, काम आणि कुटुंबाची उत्पन्न विषयी थोडे माहिती द्या",
     "yourAnswer": "आपले उत्तर",
@@ -107,6 +158,54 @@ export const mr: UiDict = {
     "valueNote": "अधिकृत लाभाच्या मजकुरातील अंदाजे आकडे, हे आकडे केवळ तेव्हाच दाखवले जातात जेव्हा एखाद्या व्यक्तीने त्याची रक्कम पडताळून पाहिली असेल. अंमलबजावणी करणाऱ्या कार्यालयाची गणना नेहमी अंतिम असते.",
     "checklistTitle": "कागदपत्रे गोळा करण्यासाठी",
     "checklistLead": "वरील योजनांसाठी आवश्यक असलेली सर्व कागदपत्रे, एका यादीत — तुम्ही ती गोळा करताच त्यांच्यासमोर टिक करा. छापल्यावर, रिकाम्या चौकटींची एक चेकलिस्ट तयार होते जी तुम्ही कार्यालयात घेऊन जाऊ शकता."
+  },
+  "packet": {
+    "open": "अर्ज तयार करा",
+    "hide": "अर्ज पॅकेट लपवा",
+    "title": "अर्ज पॅकेट",
+    "lead": "या योजनेसाठी तयार ठेवण्यासाठी सर्वकाही: आपले तपशील, त्याच्या अधिकृत पृष्ठावर सूचीबद्ध केलेली कागदपत्रे आणि त्याची अधिकृत प्रक्रिया.",
+    "worksheetTitle": "आपले तपशील — सामान्य कार्यपत्रक",
+    "worksheetLead": "बहुतेक अर्ज फॉर्ममध्ये विचारले जाणारे रकाने. हा योजनेचा अधिकृत फॉर्म नाही — हे खऱ्या फॉर्मवर कॉपी करा.",
+    "fields": {
+      "name": "पूर्ण नाव (आधारनुसार)",
+      "age": "वय",
+      "gender": "लिंग",
+      "social_category": "सामाजिक वर्ग",
+      "annual_family_income_inr": "वार्षिक कौटुंबिक उत्पन्न",
+      "state": "राज्य",
+      "area": "गाव किंवा शहर",
+      "has_bpl_card": "बीपीएल कार्ड",
+      "has_bank_account": "बँक खाते"
+    },
+    "toFill": "भरण्यासाठी",
+    "filledFromCheck": "या तपासणीतील तुमच्या उत्तरांमधून भरलेली मूल्ये येतात; रिकाम्या जागा तुम्हाला भरायच्या आहेत.",
+    "yes": "होय",
+    "no": "नाही",
+    "documentsTitle": "अधिकृत पृष्ठावर सूचीबद्ध केलेली कागदपत्रे",
+    "documentsProgress": "{total} पैकी {have} तयार",
+    "noDocumentsListed": "अधिकृत पानावर कागदपत्रांची यादी नाही — जाण्यापूर्वी कार्यालयात खात्री करा.",
+    "askAtOffice": "हे कोठे मिळेल यासाठी कार्यालयात किंवा योजनेच्या हेल्पलाइनवर विचारा.",
+    "stepsTitle": "अर्ज कसा करावा — अधिकृत पायऱ्या",
+    "stepsSource": "पायऱ्या अधिकृत योजनेच्या पानावरून, त्यांच्या मूळ क्रमाने उद्धृत केल्या आहेत.",
+    "noStepsListed": "अधिकृत पानावर अर्ज करण्याच्या पायऱ्यांचे वर्णन नाही — ते तपासा किंवा कार्यालयात विचारा.",
+    "modes": {
+      "online": "ऑनलाइन अर्ज करा",
+      "offline": "प्रत्यक्ष अर्ज करा",
+      "csc": "सामान्य सेवा केंद्रात (CSC) अर्ज करा",
+      "other": "अर्ज कसे करावे"
+    },
+    "beforeYouGo": "तुम्ही जाण्यापूर्वी, पुष्टी करा:",
+    "print": "पॅकेट छापा",
+    "share": "WhatsApp वर शेअर करा",
+    "shareHeading": "अधिकारकडून अर्ज पॅकेट:",
+    "shareMissing": "अजून गोळा करायचे आहे:",
+    "shareAllDocuments": "सूचीबद्ध सर्व कागदपत्रे तयार आहेत.",
+    "priorityTitle": "हे कागदपत्रे प्रथम मिळवा",
+    "priorityLead": "प्रत्येक कागदपत्र तुमच्या किती योजनांसाठी उपयुक्त आहे, त्यानुसार क्रमवारी.",
+    "priorityItem": "{document} — needed for {count} of your {total} schemes",
+    "priorityAllInHand": "तुमच्या योजनांना आवश्यक असलेली सर्व सामान्य कागदपत्रे तुम्ही तपासली आहेत. प्रत्येक योजनेची खालील यादी तपासा, त्या योजनेसाठी काही विशिष्ट असल्यास.",
+    "priorityUnlisted": "तुमच्या {count} योजनांमध्ये त्यांच्या अधिकृत पानावर कागदपत्रांची यादी नाही — त्यांची कार्यालयात खात्री करा.",
+    "haveIt": "माझ्याकडे आहे"
   },
   "nearMiss": {
     "title": "पात्रता नजीक",
@@ -205,6 +304,8 @@ export const mr: UiDict = {
     "postMatricStudent": "पोस्ट-मॅट्रिक विद्यार्थी",
     "student": "विद्यार्थी",
     "daughter": "मुलगी, {age}",
+    "children": "कुटुंबात {count} मुले",
+    "otherGovtPension": "आधीच सरकारी पेन्शन मिळते",
     "gender": {
       "female": "महिला",
       "male": "पुरुष",
@@ -318,44 +419,59 @@ export const mr: UiDict = {
       "time": "सामान्यत: १-२ आठवडे. "
     }
   },
-  "marketing": {
-    "trust": {
-      "title": "Every answer, traced to its source",
-      "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
-      "lastCheckedLabel": "Sources last verified",
-      "neverChecked": "not yet run",
-      "statSchemes": "schemes monitored",
-      "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
-      "statRules": "clause-cited rules",
-      "statRulesNote": "each one links to the exact government source",
-      "statDrift": "drifted since audit",
-      "statDriftNote": "official text that changed and is queued for human review",
-      "howTitle": "How freshness is checked",
-      "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
-      "tableTitle": "Provenance by scheme",
-      "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
-      "colScheme": "Scheme",
-      "colRules": "Cited rules",
-      "colStatus": "Source status",
-      "colSource": "Official source",
-      "statusVerified": "Verified {date}",
-      "statusDrift": "Changed — under review",
-      "statusUncovered": "Not auto-monitored",
-      "viewRules": "View rules",
-      "openSource": "Official page",
-      "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
-      "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
-      "ctaLink": "Browse all schemes"
+  "catalog": {
+    "title": "योजना शोधा",
+    "lead": "इथे दस्तऐवजित केलेल्या प्रत्येक केंद्र आणि उत्तर प्रदेशच्या योजनेत त्याचे लाभ, अधिकृत स्रोत, आणि — आज पात्रता तपासणी {schemeCount} योजनांसाठी ठरवते — आम्ही तपासत असलेल्या अचूक नियमांचा समावेश आहे. “check coming soon” असे चिन्हांकित योजना मशीन-तयार नियमांसह आहेत, ज्यांची मानवी पडताळणी होण्याची वाट पाहत आहे; व्यक्तीने प्रत्येक नियमाची प्रमाणिती न करता आम्ही त्यांची पात्रता ठरवत नाही.",
+    "freshnessUnchanged": "अद्ययावतता: myScheme-मधून घेतलेली सर्व {checked} पाने {date} रोजी पुन्हा मिळवली आणि आमच्या तपासलेल्या मजकुराशी तुलना केली — कोणतेही बदल आढळले नाहीत.",
+    "freshnessChanged": "ताजेपणा: सर्व {checked} myScheme-स्रोत पृष्ठे आमच्या {date} रोजीच्या तपासलेल्या मजकुराशी पुन्हा मिळवून आणि तुलना केली गेली — {changed} बदलली आहेत आणि त्यांच्या पृष्ठांवर चिन्हांकित केली आहेत.",
+    "searchLabel": "योजना शोधा",
+    "searchPlaceholder": "नाव किंवा लाभाद्वारे शोधा",
+    "filterCategoryLabel": "श्रेणीनुसार फिल्टर करा",
+    "filterAudienceLabel": "कोणासाठी आहे त्यानुसार फिल्टर करा",
+    "filterLevelLabel": "केंद्र किंवा राज्य योजनेनुसार फिल्टर करा",
+    "allLevels": "केंद्र आणि राज्य",
+    "centralSchemes": "केंद्र सरकारच्या योजना",
+    "stateScheme": "राज्य योजना — {state}",
+    "allCategories": "सर्व श्रेणी",
+    "everyone": "सर्वजण",
+    "showing": "{total} योजनांपैकी {shown} योजना दाखवत आहे",
+    "emptyTitle": "कोणतीही योजना जुळत नाही",
+    "emptyBody": "वेगळा शब्द वापरून पहा, किंवा फिल्टर साफ करा — सर्व योजना परत येतील.",
+    "emptyClear": "शोध आणि फिल्टर साफ करा",
+    "individualsOnly": "फक्त व्यक्ती",
+    "comingSoon": "लवकरच तपासणी",
+    "viewDetails": "तपशील पहा",
+    "categories": {
+      "farmers": "कृषी",
+      "pension": "पेन्शन",
+      "insurance": "विमा",
+      "health": "आरोग्य",
+      "housing": "गृह",
+      "education": "शिक्षण",
+      "livelihood": "उपजीविका",
+      "household": "घरगुती",
+      "savings": "बचत"
     },
+    "audiences": {
+      "women": "महिला & मुली",
+      "farmers": "शेतकरी",
+      "workers": "कामगार & विक्रेते",
+      "students": "विद्यार्थी",
+      "seniors": "वृद्ध व्यक्ती",
+      "disability": "अपंग व्यक्ती",
+      "families": "कमी उत्पन्न कुटुंबे"
+    }
+  },
+  "marketing": {
     "home": {
       "heroTitle": "सरकारी मदतीचा तुम्हाला किती लाभ मिळेल याची माहिती घ्या",
-      "heroLead": "थोड्या साध्या प्रश्नांची उत्तरे द्या. अधिकार हे {schemeCount} केंद्र सरकारच्या योजनांच्या अधिकृत नियमांची तपासणी करतो आणि त्याचे काम दाखवतो — प्रत्येक दावा सरकारच्या स्वतःच्या शब्दांशी जोडलेला आहे.",
+      "heroLead": "काही सोपे प्रश्नांची उत्तरे द्या. Adhikaar {schemeCount} केंद्रीय आणि उत्तर प्रदेश सरकारच्या योजनाांच्या अधिकृत नियमांची तपासणी करतो, त्याचे काम दाखवतो — प्रत्येक दाव्याचा संबंध सरकारच्या स्वतःच्या शब्दांशी — आणि प्रत्येक अर्ज तयार करण्यात आपली मदत करतो.",
       "ctaCheck": "आपली पात्रता तपासा",
       "ctaHow": "कसे काम करते हे पाहा",
       "heroNote": "मोफत · लॉगिन नाही · सुमारे ३ मिनिटे लागतात",
       "trustGrounded": "अधिकृत दस्तऐवजांवर आधारित",
       "trustCited": "प्रत्येक दाव्याला संदर्भ दिलेला आहे",
-      "trustCovered": "{schemeCount} केंद्रीय योजना आच्छादित",
+      "trustCovered": "{schemeCount} केंद्रीय & UP योजना समाविष्ट",
       "trustOpenSource": "स्रोत खुला",
       "howTitle": "कसे कार्य करते",
       "howLead": "तुमच्या परिस्थितीतून तुमच्या रिपोर्टपर्यंत तीन पावले",
@@ -365,7 +481,7 @@ export const mr: UiDict = {
       "step2Title": "आम्ही अधिकृत नियम तपासतो",
       "step2Body": "तुमची उत्तरे प्रत्येक योजनेच्या वास्तविक पात्रता कलमांविरुद्ध चाचणी केली जातात — सरकारच्या स्वतःच्या मजकुरातून लिहिलेल्या नियमांनुसार, अंदाजांनुसार नाही.",
       "step3Title": "तुम्हाला एक संदर्भित अहवाल मिळतो",
-      "step3Body": "प्रत्येक योजनेसाठी: तुम्ही का पात्र आहात, तुम्हाला काय मिळेल, कोणते दस्तऐवज आणायचे आणि कोठे अर्ज करायचा आहे — प्रत्येक दावा त्याच्या अधिकृत स्त्रोताशी जोडलेला आहे.",
+      "step3Body": "प्रत्येक योजनेसाठी: आपण पात्र का आहात, प्रत्येक दाव्याचा अधिकृत स्रोताशी संबंध — आणि अर्ज पॅकेज ज्यात गोळा करायची कागदपत्रे, अधिकृत पायऱ्या, आणि कार्यालयात काय पुष्टी करायचे आहे.",
       "differentTitle": "सगळ्या साधनांमध्ये शोध आणि सारांश केला जातो. अधिकार निर्णय घेतो — आणि त्याची पुष्टी देतो.",
       "differentBody1": "एक चॅटबॉट जो फक्त योजना मजकूर पुन्हा मिळवू शकतो तो खात्रीपूर्ण वाटू शकतो आणि तरीही चुकीचा असू शकतो — आणि चुकीचा \"तुम्ही पात्र आहात\" असे खरे लोकांना खरे वेळ आणि आशा खर्च होते. अधिकार वेगळ्या पद्धतीने काम करतो: प्रत्येक पात्रता नियम अधिकृत कलमापासून लिहिला जातो, तुमची उत्तरे त्या नियमांविरुद्ध निर्धारितपणे तपासली जातात, आणि एक सत्यापनकर्ता स्त्रोत विरुद्ध प्रत्येक वाक्याची सत्यापन करतो तुम्ही ते पाहण्यापूर्वी.",
       "differentBody2": "जेव्हा आम्ही दोन्ही दृष्टीकोनांची चाचणी सामान्य प्रकरणांवर केली, साधे भाषेतील AI 16 अधिकार शोधले जे अस्तित्वात नव्हते.",
@@ -377,24 +493,52 @@ export const mr: UiDict = {
       "flowVerifier": "सत्यापनकर्ता प्रत्येक दाव्याची स्रोत विरुद्ध तपासणी करतो",
       "flowCited": "उद्धृत उत्तर आपण ठेवू शकता",
       "readFull": "संपूर्ण स्पष्टीकरण वाचा",
-      "closingTitle": "तीन मिनिटे. कोणतीही लॉगिन नाही. एक अहवाल ज्याचा आपण कार्यालयात वापर करू शकता"
+      "closingTitle": "तीन मिनिटे. लॉगिन नाही. एक पॅकेज जे आपण कार्यालयात घेऊ शकता."
     },
     "about": {
       "title": "अधिकार म्हणजे “हक्क” — कारण हे तुमचे हक्क आहेत",
       "intro1": "भारत जगातील काही सर्वात मोठ्या कल्याणकारी कार्यक्रमांची अंमलबजावणी करतो, परंतु तुम्हाला काय मिळेल याची माहिती करून घेण्यासाठी अजूनही तुम्हाला तज्ज्ञांसारखे ज्ञान आवश्यक आहे: नियम पोर्टल आणि पीडीएफवर आहेत, प्रशासकीय अधिकाऱ्यांसाठी लिहिलेल्या भाषेत. अनेक हक्क न मिळालेले नाहीत कारण लोक पात्र नाहीत, तर कारण त्यांना कधीही हे कळत नाही की ते पात्र आहेत",
-      "intro2": "अधिकार ही त्या अंतराची काळजीपूर्वक भरून काढण्याचा प्रयत्न आहे. ती एक प्रश्नाचे उत्तर देते — “मला काय मिळेल?” — {schemeCount} केंद्रीय योजनांसाठी, साध्या भाषेत, प्रत्येक दावा सरकारच्या स्वतःच्या मजकुराशी संबंधित आहे. ती “नाही माहित, कार्यालयात हे विचारा” असे म्हणण्यापेक्षा खात्रीपूर्वक चुकीचे म्हणणे देणे पसंद करत नाही",
+      "intro2": "Adhikaar हा तो अंतर काळजीपूर्वक भरून काढण्याचा प्रयत्न आहे. तो एक प्रश्नाचे उत्तर देतो — “मी काय हक्कदार आहे?” — {schemeCount} केंद्रीय आणि उत्तर प्रदेश योजनांसाठी, सोप्या भाषेत, प्रत्येक दाव्याचा मागोवा सरकारच्या स्वतःच्या मजकुरापर्यंत घेऊन, आणि नंतर अर्ज तयार करण्यात मदत करतो. तो “निश्चित नाही, हे कार्यालयात विचारा” असे म्हणणे पसंत करतो, आत्मविश्वासाने चूक होण्यापेक्षा.",
       "openTitle": "स्रोत खुला आहे, सत्यापन करण्यायोग्य",
       "openBody": "संपूर्ण प्रणाली खुली आहे: नियम फाइल्स (प्रत्येक नियमासाठी अधिकृत मजकूराचे एक कलम), मूल्यांकन डेटासेट आणि परिणाम, आणि ही साइट. तुम्ही चुकीचा किंवा पुराना नियम शोधता तेव्हा तुम्ही त्या नेमक्या ओळीकडे इशारा करू शकता — आणि ते दुरुस्त करू शकता.",
       "linkSource": "GitHub वर सोर्स कोड आणि नियम फाइल्स",
       "linkMyscheme": "माझी योजना — अधिकृत योजना पोर्टल",
       "privacyTitle": "गोपनीयता, साधेपणाने",
-      "privacyBody": "येथे कोणतीही खाती नाहीत आणि लोकांचा कोणताही डेटाबेस नाही. तुमची उत्तरे तुमच्या ब्राउझरमध्ये आणि तुम्ही ठेवण्यासाठी निवडलेल्या लिंक किंवा रिझ्युमे कोडमध्ये जिवंत आहेत; तुमचा अहवाल गणना करण्यासाठी ते केवळ पात्रता इंजिनला पाठविले जातात, आणि तेथे संग्रहित केले जात नाहीत.",
+      "privacyBody": "कोणतेही खाते किंवा लोकांची डेटाबेस नाही. आपली उत्तरे आपल्या ब्राउझरमध्ये राहतात — आपण जतन करायचा लिंक किंवा रेज्युम कोडमध्ये, किंवा आपल्या डिव्हाइसवर जतन करायचा केस फाइलमध्ये किंवा निर्यात करायचा. ती फक्त आपली अहवाल तयार करण्यासाठी पात्रता इंजिनला पाठवली जातात, आणि तिथे साठवली जात नाहीत.",
       "finePrintTitle": "पारदर्शक छोटा मुद्रित मजकूर",
       "contactTitle": "संपर्क",
       "contactBody": "नियमात चूक सापडली किंवा तुम्हाला अधिक योजनांचा समावेश करण्यात मदत करायची आहे का?",
       "contactLink": "GitHub वर एक समस्या उघडा",
       "contactEnd": "— दुरुस्त्या ही या प्रकल्पासाठी मिळालेली सर्वात मौल्यवान योगदान आहे.",
       "closing": "तुमच्या हक्काची माहिती घ्या."
+    },
+    "trust": {
+      "title": "प्रत्येक उत्तर, त्याच्या स्रोतापर्यंत मागोवा घेऊन",
+      "intro": "Adhikaar पात्रता सरकारच्या स्वतःच्या शब्दांवरून ठरवतो, त्यांचे सारांश न करता. प्रत्येक नियम अधिकृत कलमावरून लिहिला जातो आणि त्यातून आलेल्या अचूक योजना पृष्ठाचा दुवा असतो. हा पृष्ठ संपूर्ण नियमभांडाराची उत्पत्ती दाखवतो — आणि आम्हाला कसे कळते की तो अद्याप चालू आहे.",
+      "lastCheckedLabel": "स्रोतांची शेवटची पडताळणी",
+      "neverChecked": "अजून चालवलेले नाही",
+      "statSchemes": "योजना निरीक्षणात",
+      "statSchemesNote": "अधिकृत पृष्ठे पुन्हा मिळवली आणि आमच्या ऑडिटेड प्रतिकृतीशी तुलना केली",
+      "statRules": "कलम-उल्लेखित नियम",
+      "statRulesNote": "प्रत्येकाची लिंक अचूक सरकारी स्रोताकडे आहे",
+      "statDrift": "ऑडिटनंतर बदललेले",
+      "statDriftNote": "बदललेला अधिकृत मजकूर आणि मानवी पुनरावलोकनासाठी प्रतीक्षेत आहे",
+      "howTitle": "ताजेपणा कसा तपासला जातो",
+      "howBody": "एक मॉनिटर प्रत्येक myScheme-sourced पृष्ठ पुन्हा मिळवतो, ते आमच्या प्रतिबद्ध प्रतीसारखेच स्वच्छ करतो, आणि अर्थपूर्ण विभागांची तुलना करतो. पात्रता, वगळणे, लाभ किंवा दस्तऐवजांतील शब्दबदल मानवी पुनरावलोकनासाठी चिन्हांकित केले जातात, जेणेकरून कोणताही निर्णय त्यावर अवलंबून होण्यापूर्वी पुन्हा तपासला जाईल.",
+      "tableTitle": "योजनेनुसार उत्पत्ती",
+      "tableCaption": "ज्या सक्रिय योजनांची पात्रता तपासणी ठरवते. प्रत्येकाची अधिकृत स्रोत आणि नियमांचे विभाजन यांना दुवा असतो.",
+      "colScheme": "योजना",
+      "colRules": "उल्लेखित नियम",
+      "colStatus": "स्रोत स्थिती",
+      "colSource": "अधिकृत स्रोत",
+      "statusVerified": "पुष्टी केलेले {date}",
+      "statusDrift": "बदलले — पुनरावलोकनाखाली",
+      "statusUncovered": "स्वयंचलितपणे निरीक्षण होत नाही",
+      "viewRules": "नियम पहा",
+      "openSource": "अधिकृत पृष्ठ",
+      "disclaimer": "“पुष्टी” म्हणजे अधिकृत पृष्ठावरील मजकूर आमच्या ऑडिट केलेल्या प्रतिमेशी शेवटच्या मॉनिटर रनमध्ये जुळला — याचा अर्थ असा नाही की पात्रता वैयक्तिकरित्या पुन्हा पुष्टी केली गेली आहे. सरकारी मजकूर कधीही बदलू शकतो; कृती करण्यापूर्वी नेहमी अधिकृत पोर्टलवर पुष्टी करा.",
+      "ctaTitle": "कोणत्याही योजनेसाठी नियम-नियमाने पूर्ण विश्लेषण पहा.",
+      "ctaLink": "सर्व योजना पहा"
     },
     "lifeEvents": {
       "eyebrow": "या क्षणासाठी तपासणी",
@@ -421,13 +565,13 @@ export const mr: UiDict = {
       "pipe1Title": "तुमची परिस्थिती",
       "pipe1Body": "तुम्ही थोड्या साध्या प्रश्नांची उत्तरे द्या — वय, काम, कुटुंब. कोणत्याही लॉगिनची गरज नाही आणि काहीही कोठेही साठवले जात नाही.",
       "pipe2Title": "अधिकृत नियम मिळवले जातात",
-      "pipe2Body": "योजनेचा मजकूर सरकारी स्त्रोतांवरून — myScheme आणि अधिकृत मार्गदर्शक — त्याच्या विभागाच्या लेबल्स आणि स्रोत लिंक्ससह मिळतो. {schemeCount} केंद्रीय योजना, {ruleCount} संकेतित नियम.",
+      "pipe2Body": "योजना मजकूर थेट सरकारी स्रोतांमधून — myScheme आणि अधिकृत मार्गदर्शक — त्याच्या विभाग लेबल्स आणि स्रोत दुव्यांसह ठेवलेला आहे. {schemeCount} केंद्र आणि उत्तर प्रदेश योजना, {ruleCount} एन्कोडेड नियम.",
       "pipe3Title": "नियम इंजिन निर्णय घेते — एआय नाही",
       "pipe3Body": "प्रत्येक पात्रता कलम कार्यक्षम नियम म्हणून लिहिले जाते. तुमची उत्तरे त्यांच्याविरुद्ध निर्धारितपणे तपासली जातात: पूर्ण, अपूर्ण किंवा अनिश्चित. अनिश्चित कधीही अंदाज बनत नाही — ते प्रश्न बनते.",
       "pipe4Title": "सत्यापनकर्ता प्रत्येक दाव्याची तपासणी करतो",
       "pipe4Body": "तुम्हाला काहीही मिळण्यापूर्वी, स्पष्टीकरणाचे प्रत्येक वाक्य त्याच्या संदर्भित अधिकृत मजकूराविरुद्ध तपासले जाते. सत्यापित करण्यायोग्य दावे काढून टाकले जातात.",
       "pipe5Title": "तुम्हाला संदर्भित उत्तर मिळते",
-      "pipe5Body": "प्रत्येक निर्णयासह त्यावर अवलंबून असलेली अचूक कलम, अधिकृत स्त्रोताची लिंक आणि कार्यालयाने अजूनही सत्यापित करणे बाकी असलेल्या तथ्यासाठी \"संभाव्य\" शब्दशः लेखन येते.",
+      "pipe5Body": "प्रत्येक निर्णयास त्यावर आधारलेला अचूक कलम, अधिकृत स्रोताचा दुवा, आणि जिथे कार्यालयाला तथ्याची पडताळणी करायची आहे तिथे प्रामाणिक “likely” शब्दप्रयोग मिळतो. आपण पात्र असलेल्या प्रत्येक योजनेसाठी त्याच्या अधिकृत पृष्ठावरून तयार केलेला अर्ज पॅकेट मिळतो.",
       "measuredTitle": "मोजलेले, पारदर्शकपणे",
       "measuredLead": "आम्ही नियम इंजिनची तुलना त्याच ४१ लेबल केलेल्या प्रकरणांवर केली आहे — त्याच पुनर्प्राप्ती, त्याच अंतर्निहित मॉडेल, फक्त निर्णय घेणारा भिन्न आहे.",
       "statFpCaption": "नियम इंजिन (AI बेसलाइनने १६) द्वारे जाहीर केलेले खोटे हक्क",
@@ -443,12 +587,16 @@ export const mr: UiDict = {
       "prin3Body": "तुमचे कुटुंब BPL किंवा SECC यादीत आहे की नाही हे संभाषणातून तपासता येत नाही. अशा तथ्यांवर आधारित निर्णय \"संभाव्यत: पात्र\" म्हणून चिन्हित केले जातात आणि अहवाल तपासण्यासाठी अचूक काय सांगतो.",
       "prin4Title": "ताजगी दिसते",
       "prin4Body": "प्रत्येक योजना पानावर त्याचा अधिकृत मजकूर केव्हा मिळवला गेला आणि तपासला गेला त्याची तारीख दिसते. जर तो मजकूर प्रतिलेखन असेल (एक स्कॅन केलेला पीडीएफ आहे) तर ते देखील उघड केले जाते.",
+      "prin5Title": "अर्ज तयार करणे, फक्त निर्णय नाही",
+      "prin5Body": "प्रत्येक अर्ज पॅकेटमध्ये योजनेच्या स्वतःच्या पृष्ठावरून दस्तऐवजांची यादी असते — किंवा प्रामाणिकपणे सांगते की पृष्ठावर काहीही सूचीबद्ध नाही — अधिकृत पायऱ्यांसह जसे लिहिले आहे. आपल्या सर्व योजनांमधील हरवलेले दस्तऐवज किती योजना उघडतात यावर आधारित क्रमवारी लावले जातात.",
+      "prin6Title": "व्यक्ती माहितीच्या प्रवाहात राहतो",
+      "prin6Body": "CSC किंवा जनसेवा केंद्रात, ऑपरेटर सहाय्य मोड चालू करू शकतो आणि त्यांनी पाहिलेली पुरावे चिन्हांकित करू शकतो. हे निर्णयाच्या बाजूला आणि मुद्रित हँड‑ऑफवर नोट म्हणून दिसते — निर्णय स्वतः फक्त नियमांमधून येतो.",
       "limitsTitle": "हे काय करू शकत नाही (अजूनही)",
-      "limitCoverage": "पात्रता तपासणी आज {schemeCount} केंद्रीय योजनांचा निर्णय घेते. {pendingCount} अधिक योजना कॅटलॉगमध्ये यंत्राद्वारे तयार केलेल्या नियमांसह आहेत ज्यांची मानवी पडताळणी करण्याची वाट आहे — प्रत्येक व्यक्तीने प्रत्येक नियमाची अधिकृत स्त्रोत विरुद्ध प्रमाणीकरण केल्यानंतरच तपासणीमध्ये सामील होतो.",
+      "limitCoverage": "पात्रता तपासणी आज {schemeCount} केंद्र आणि उत्तर प्रदेश योजना ठरवते. {pendingCount} अधिक योजना कॅटलॉगमध्ये दस्तऐवजीकरण केलेल्या आहेत, ज्यात मशीन‑ड्राफ्टेड नियम मानवी पडताळणीची वाट पाहत आहेत — प्रत्येक फक्त तेव्हा तपासणीत सामील होते जेव्हा व्यक्तीने प्रत्येक नियम त्याच्या अधिकृत स्रोताविरुद्ध प्रमाणित केला आहे.",
       "limitOutOfScope": "एक योजना फक्त संदर्भासाठी यादीला आहे: तिचा अर्जदार संस्था आहे, व्यक्ती नाही, म्हणून व्यक्तिगत तपासणी लागू होऊ शकत नाही.",
-      "limitStates": "राज्य योजना — अनेकदा सर्वात प्रासंगिक — अजूनही समाविष्ट नाहीत, म्हणून \"येथे पात्र नाही\" ही कधीही \"कुठेही पात्र नाही\" असे म्हणता येत नाही.",
-      "limitSelfReported": "उत्तरे स्व-रिपोर्ट केलेले आहेत. अंतिम निर्णय हा कार्यान्वयन अधिकाऱ्याच्या अधीन असतो आणि अहवाल त्यांच्याकडे नेण्यासाठी डिझाइन केलेला आहे — त्यांच्याऐवजी नाही. जिथे निर्णय फक्त कार्यालयाद्वारे सत्यापित केलेल्या तथ्यावर अवलंबून असतो (बीपीएल किंवा एसईसीसी यादी), तिथे अहवाल आता तुम्हाला काय पुष्टी करावी लागेल आणि कुठे ते सांगतो.",
-      "limitSimplified": "काही विरळपणे सेट केलेली मापदंडे सुलभतेसाठी साध्या केली आहेत — उदाहरणार्थ, पीएम-किसानच्या राज्याभिषेक पदाधिकारी आणि व्यावसायिक पेशेवरांसाठी अपवाद आता एन्कोड केले आहेत, तर अधिसूचित-पिक क्षेत्रे (पीएमएफबीवाय) आणि कुटुंबातील दोन खाती प्रति कुटुंब (सुकन्या समृद्धी) मर्यादा नाहीत. प्रत्येक उर्वरित साध्यीकरण उघड-स्त्रोत नियम फाइल्समध्ये सूचीबद्ध आहे, त्या नियमाच्या बाजूला ज्याचा ते परिणाम करतो.",
+      "limitStates": "राज्य योजनांपैकी — ज्या अनेकदा सर्वात संबंधित असतात — फक्त उत्तर प्रदेशच्या योजना आत्तापर्यंत समाविष्ट आहेत. इतर प्रत्येक राज्यासाठी, “not eligible here” याचा अर्थ “कुठेही पात्र नाही” असा कधीही होत नाही.",
+      "limitSelfReported": "उत्तरे स्वयं-निवेदनावर आधारित आहेत. अंतिम निर्णय नेहमी अंमलबजावणी करणाऱ्या अधिकाऱ्यांच्या हातात असतो, आणि अहवाल त्यांच्याकडे नेण्यासाठी तयार केला आहे — त्यांची जागा घेण्यासाठी नाही. जिथे निर्णय फक्त कार्यालय तपासू शकणार्‍या तथ्यावर (BPL किंवा SECC यादी) अवलंबून असतो, तेथे अहवाल नेमके काय पुष्टी करायचे आणि कुठे हे सांगतो.",
+      "limitSimplified": "कमीच लागू होणाऱ्या काही निकषांना सोपे केले आहे — उदाहरणार्थ, सूचित पिकांच्या क्षेत्रे (PMFBY), कुटुंबासाठी दोन-खाते मर्यादा (Sukanya Samriddhi) आणि Kanya Sumangala च्या जुळ्या मुलांच्या अपवादाला कोडमध्ये समाविष्ट केलेले नाही. प्रत्येक सोपेपणा उघड-स्रोत नियम फाइल्समध्ये, त्यावर परिणाम करणाऱ्या नियमाच्या बाजूला सूचीबद्ध आहे.",
       "limitLanguages": "इंग्रजी आणि हिंदी व्यतिरिक्त, इतर नऊ भाषा यंत्राने अनुवादित केल्या आहेत आणि अद्याप मूळ भाषिक पुनरावलोकनाची वाट आहे — काही ठिकाणी शब्दसंगती अपूर्ण असू शकते.",
       "closing": "ते समजून घेण्याचा सर्वात चांगला मार्ग म्हणजे ते प्रयत्न करणे."
     }
@@ -465,93 +613,6 @@ export const mr: UiDict = {
     },
     "officialText": "अधिकृत मजकूर",
     "viewSource": "अधिकृत स्त्रोत पाहा"
-  },
-  "catalog": {
-    "title": "Explore the schemes",
-    "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
-    "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
-    "freshnessChanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
-    "searchLabel": "Search schemes",
-    "searchPlaceholder": "Search by name or benefit",
-    "filterCategoryLabel": "Filter by category",
-    "filterAudienceLabel": "Filter by who it's for",
-    "allCategories": "All categories",
-    "everyone": "Everyone",
-    "showing": "Showing {shown} of {total} schemes",
-    "emptyTitle": "No schemes match",
-    "emptyBody": "Try a different word, or clear the filters — every scheme will come back.",
-    "emptyClear": "Clear search and filters",
-    "individualsOnly": "Individuals only",
-    "comingSoon": "Check coming soon",
-    "viewDetails": "View details",
-    "categories": {
-      "farmers": "Farming",
-      "pension": "Pensions",
-      "insurance": "Insurance",
-      "health": "Health",
-      "housing": "Housing",
-      "education": "Education",
-      "livelihood": "Livelihood",
-      "household": "Household",
-      "savings": "Savings"
-    },
-    "audiences": {
-      "women": "Women & daughters",
-      "farmers": "Farmers",
-      "workers": "Workers & vendors",
-      "students": "Students",
-      "seniors": "Older adults",
-      "disability": "Persons with disabilities",
-      "families": "Low-income families"
-    }
-  },
-  "packet": {
-    "open": "Prepare application",
-    "hide": "Hide application packet",
-    "title": "Application packet",
-    "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
-    "worksheetTitle": "Your details — generic worksheet",
-    "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
-    "fields": {
-      "name": "Full name (as on Aadhaar)",
-      "age": "Age",
-      "gender": "Gender",
-      "social_category": "Social category",
-      "annual_family_income_inr": "Yearly family income",
-      "state": "State",
-      "area": "Village or city",
-      "has_bpl_card": "BPL card",
-      "has_bank_account": "Bank account"
-    },
-    "toFill": "to fill in",
-    "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
-    "yes": "Yes",
-    "no": "No",
-    "documentsTitle": "Documents the official page lists",
-    "documentsProgress": "{have} of {total} ready",
-    "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
-    "askAtOffice": "Ask the office or the scheme helpline where to get this.",
-    "stepsTitle": "How to apply — official steps",
-    "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
-    "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
-    "modes": {
-      "online": "Apply online",
-      "offline": "Apply in person",
-      "csc": "Apply at a Common Service Centre (CSC)",
-      "other": "How to apply"
-    },
-    "beforeYouGo": "Before you go, confirm:",
-    "print": "Print packet",
-    "share": "Share on WhatsApp",
-    "shareHeading": "Application packet from Adhikaar:",
-    "shareMissing": "Still to collect:",
-    "shareAllDocuments": "All listed documents are ready.",
-    "priorityTitle": "Get these documents first",
-    "priorityLead": "Ranked by how many of your schemes each document unlocks.",
-    "priorityItem": "{document} — needed for {count} of your {total} schemes",
-    "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
-    "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
-    "haveIt": "I have it"
   }
 };
 
@@ -629,7 +690,7 @@ export const mrWizard: WizardOverlay = {
     },
     "state": {
       "label": "राज्य किंवा केंद्र शासित प्रदेश",
-      "help": "सध्या आम्ही केंद्र सरकारच्या योजनांवर काम करत आहोत, ज्या संपूर्ण भारतभर लागू होतात.",
+      "help": "केंद्रीय योजना संपूर्ण भारतात लागू आहेत. जर आपण उत्तर प्रदेशमध्ये राहता, तर आम्ही त्याच्या राज्य योजनांचीही तपासणी करतो.",
       "placeholder": "तुमचे राज्य निवडा"
     },
     "area": {
@@ -964,10 +1025,30 @@ export const mrWizard: WizardOverlay = {
         }
       }
     },
+    "receives_other_govt_pension": {
+      "label": "आपण आधीच इतर राज्य किंवा केंद्रीय सरकारी योजनेअंतर्गत पेंशन मिळवत आहात का — वृद्धावस्था, विधवा, अपंगत्व किंवा तत्सम?",
+      "help": "उत्तर प्रदेशची विधवा आणि दिव्यांग पेंशन इतर सरकारी पेंशनसोबत दिली जात नाहीत.",
+      "options": {
+        "yes": {
+          "label": "होय"
+        },
+        "no": {
+          "label": "नाही"
+        },
+        "unsure": {
+          "label": "निश्चित नाही"
+        }
+      }
+    },
     "daughter_age": {
       "label": "तुमच्या मुलीला 10 वर्षांपेक्षा कमी वय असेल तर तिचे वय किती आहे?",
       "help": "सुकन्या समृद्धी बचत खाते तिच्या 10 व्या वर्षापर्यंत उघडले जाऊ शकते. हे लागू नसेल तर हे टाळा.",
       "placeholder": "वर्षांतील वय"
+    },
+    "number_of_children": {
+      "label": "आपल्या कुटुंबात किती मुले आहेत?",
+      "help": "उत्तर प्रदेशची Kanya Sumangala Yojana जास्तीत जास्त दोन मुलांसह कुटुंबांसाठी आहे. जर हे लागू होत नसेल तर हे वगळा.",
+      "placeholder": "उदा. 2"
     },
     "is_pregnant": {
       "label": "तुम्ही सध्या गर्भवती आहात का?",

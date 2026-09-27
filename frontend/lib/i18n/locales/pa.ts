@@ -1,6 +1,6 @@
 /** Punjabi (à¨ªà©°à¨œà¨¾à¨¬à©€) â€” MACHINE-TRANSLATED, pending native-speaker review.
  *
- * Generated 2026-07-18 by scripts/generate_locales.py through the
+ * Generated 2026-09-27 by scripts/generate_locales.py through the
  * backend translation pipeline (disk-cached, canonical values copied through).
  * Coverage: 1 strings fell back to English (see generator output). Do not hand-edit strings here without also
  * recording the review in the vault sign-off notes; regenerate with:
@@ -8,15 +8,14 @@
  *   backend/.venv/Scripts/python.exe -X utf8 -u scripts/generate_locales.py
  */
 
-/* Interim 2026-07-18: 171 missing keys filled with English pending the running locale regeneration. */
 import type { UiDict } from "./en";
 import type { WizardOverlay } from "../overlay";
 
 export const pa: UiDict = {
   "nav": {
-    "trust": "Trust & sources",
     "howItWorks": "ਕਿਵੇਂ ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ",
     "exploreSchemes": "ਯੋਜਨਾਵਾਂ ਦੀ ਪੜਤਾਲ ਕਰੋ",
+    "trust": "ਭਰੋਸਾ ਅਤੇ ਸਰੋਤ",
     "about": "ਬਾਰੇ",
     "checkEligibility": "ਯੋਗਤਾ ਦੀ ਜਾਂਚ ਕਰੋ",
     "openMenu": "ਮੈਨੂਓਪਨ ਕਰੋ",
@@ -38,6 +37,55 @@ export const pa: UiDict = {
     "back": "ਪਿੱਛੇ",
     "tryAgain": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
     "choose": "ਚੁਣੋ"
+  },
+  "assisted": {
+    "toggle": "ਸਹਾਇਕ ਮੋਡ",
+    "on": "ਸਹਾਇਕ ਮੋਡ: ਚਾਲੂ",
+    "lead": "CSC / Jan Seva Kendra ਓਪਰੇਟਰ ਲਈ, ਜੋ ਕਿਸੇ ਨੂੰ ਅਰਜ਼ੀ ਦੇਣ ਵਿੱਚ ਮਦਦ ਕਰ ਰਿਹਾ ਹੈ। ਆਪਣੇ ਲਈ ਤੁਸੀਂ ਦੇਖੀਆਂ ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਚਿੰਨ੍ਹੋ — ਇਸ ਨਾਲ ਨਤੀਜੇ ਦੇ ਨਾਲ ਇੱਕ ਨੋਟ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਹ ਕਦੇ ਨਹੀਂ ਬਦਲਦਾ। ਸਾਂਝੇ ਕੰਪਿਊਟਰ 'ਤੇ, ਕੇਸ ਨੂੰ ਐਕਸਪੋਰਟ ਕਰੋ ਅਤੇ ਜਦੋਂ ਤੁਸੀਂ ਮੁਕੰਮਲ ਕਰ ਲਓ ਤਾਂ ਇਸ ਨੂੰ ਸਾਫ਼ ਕਰੋ।",
+    "checksTitle": "ਓਪਰੇਟਰ: ਦੇਖੀਆਂ ਦਸਤਾਵੇਜ਼ਾਂ",
+    "checksLead": "ਸਿਰਫ਼ ਉਹੀ ਚਿੰਨ੍ਹੋ ਜੋ ਤੁਸੀਂ ਵਿਅਕਤੀਗਤ ਤੌਰ 'ਤੇ ਦੇਖਿਆ ਹੈ। ਉੱਪਰ ਦਿੱਤਾ ਫੈਸਲਾ ਨਿਯਮ ਇੰਜਨ ਦੀ ਆਪਣੀ ਰਹਿੰਦਾ ਹੈ।",
+    "documentSeen": "ਦਸਤਾਵੇਜ਼ ਦੇਖਿਆ —",
+    "noteLabel": "ਛੋਟਾ ਓਪਰੇਟਰ ਨੋਟ",
+    "notePlaceholder": "ਉਦਾਹਰਨ ਲਈ BPL ਕਾਰਡ ਨੰਬਰ ਜਾਂਚਿਆ ਗਿਆ (ਵਿਕਲਪਿਕ)",
+    "badge": "ਆਪਰੇਟਰ ਦੁਆਰਾ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ: {total} ਵਿੱਚੋਂ {seen}",
+    "verifiedBy": "ਆਪਰੇਟਰ ਦੁਆਰਾ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ:",
+    "handoffTitle": "ਆਪਰੇਟਰ ਹਵਾਲਾ",
+    "handoffConfirmed": "ਤੱਥ ਆਪਰੇਟਰ ਦੁਆਰਾ ਪੁਸ਼ਟੀ ਕੀਤੇ ਗਏ",
+    "handoffNoneConfirmed": "ਅਜੇ ਕੋਈ ਨਹੀਂ।",
+    "handoffPending": "ਅਜੇ ਦਫ਼ਤਰ ਵਿੱਚ ਪੁਸ਼ਟੀ ਹੋਣੀ ਬਾਕੀ ਹੈ",
+    "handoffMissing": "ਦਸਤਾਵੇਜ਼ ਅਜੇ ਵੀ ਘੱਟ ਹਨ",
+    "handoffNoneMissing": "ਕੋਈ ਨਹੀਂ — ਸਾਰੇ ਦਰਜ ਦਸਤਾਵੇਜ਼ ਹੱਥ ਵਿੱਚ ਹਨ।",
+    "handoffNext": "ਅਗਲਾ ਕਿੱਥੇ ਜਾਣਾ ਹੈ (ਅਧਿਕਾਰਿਕ ਪੇਜ ਤੋਂ)",
+    "handoffNoOffline": "ਅਧਿਕਾਰਿਕ ਪੇਜ 'ਤੇ ਕੋਈ ਸਾਮਨਾ-ਸਾਮਨਾ ਕਦਮ ਨਹੀਂ ਦਿੱਤੇ — ਹੇਠਾਂ ਦਿੱਤੇ ਅਧਿਕਾਰਿਕ ਲਿੰਕ 'ਤੇ ਆਨਲਾਈਨ ਅਰਜ਼ੀ ਦਿਓ।"
+  },
+  "caseFile": {
+    "title": "ਕੇਸ ਫਾਈਲ",
+    "haveFile": "ਕੀ ਪਿਛਲੀ ਜਾਂਚ ਤੋਂ ਕੋਈ ਕੇਸ ਫਾਈਲ ਹੈ?",
+    "lead": "ਇਸ ਜਾਂਚ ਨੂੰ ਸੰਭਾਲੋ — ਉੱਤਰ, ਦਸਤਾਵੇਜ਼ ਚਿੰਨ੍ਹ ਅਤੇ ਓਪਰੇਟਰ ਨੋਟਸ — ਬਾਅਦ ਵਿੱਚ ਲੈਣ ਲਈ ਜਾਂ ਫੋਨ ਅਤੇ CSC ਕੰਪਿਊਟਰ ਵਿਚਕਾਰ ਲਿਜਾਣ ਲਈ। ਕੋਈ ਨਾਮ ਜਾਂ ID ਨੰਬਰ ਸਟੋਰ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਐਕਸਪੋਰਟ ਨਹੀਂ ਕਰਦੇ, ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਕੁਝ ਵੀ ਨਹੀਂ ਜਾਂਦਾ।",
+    "saveOnDevice": "ਇਸ ਕੇਸ ਨੂੰ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੇਵ ਕਰੋ।",
+    "saveOnDeviceHelp": "ਅਗਲੀ ਵਾਰ, ਤੁਸੀਂ ਇਸ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਕੀ ਬਦਲਿਆ ਹੈ, ਦੇਖੋਗੇ।",
+    "sharedComputer": "ਸਹਾਇਤਾ ਪ੍ਰਾਪਤ ਮੋਡ: ਇਹ ਕੇਸ ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਸੌਂਪਣ ਲਈ ਨਿਰਯਾਤ ਕਰੋ, ਫਿਰ ਇਸਨੂੰ ਸਾਫ਼ ਕਰੋ।",
+    "export": "ਕੇਸ ਫਾਈਲ ਨਿਰਯਾਤ ਕਰੋ",
+    "import": "ਇੱਕ ਕੇਸ ਫਾਈਲ ਖੋਲ੍ਹੋ",
+    "clear": "ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਸਾਫ਼ ਕਰੋ",
+    "importInvalid": "ਉਹ ਫਾਈਲ Adhikaar ਕੇਸ ਫਾਈਲ ਨਹੀਂ ਹੈ, ਜਾਂ ਇਸਨੂੰ ਬਦਲਿਆ ਗਿਆ ਹੈ। ਕੁਝ ਵੀ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਸੀ।",
+    "imported": "ਕੇਸ ਫਾਈਲ ਖੁੱਲ੍ਹ ਗਈ ਹੈ — ਇਸਦੇ ਜਵਾਬਾਂ ਨਾਲ ਦੁਬਾਰਾ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।",
+    "savedToast": "ਇਹ ਕੇਸ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰੱਖਿਆ ਜਾਵੇਗਾ।",
+    "unsavedToast": "ਇਹ ਕੇਸ ਹੁਣ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਰੱਖਿਆ ਗਿਆ ਹੈ।",
+    "clearedToast": "ਸਾਫ ਕੀਤਾ — ਇਸ ਕੇਸ ਤੋਂ ਕੁਝ ਵੀ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਰਹਿੰਦਾ।",
+    "changedTitle": "ਕੀ ਬਦਲਿਆ {date} ਤੋਂ ਬਾਅਦ",
+    "noChanges": "ਉਸ ਤੋਂ ਬਾਅਦ ਕੋਈ ਫੈਸਲਾ ਨਹੀਂ ਬਦਲਿਆ।",
+    "unlocked": "ਹੁਣ ਹੀ ਪਹੁੰਚ ਵਿੱਚ",
+    "added": "ਤੁਹਾਡੇ ਲਈ ਨਵਾਂ",
+    "lost": "ਹੁਣ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ",
+    "changed": "ਹੋਰ ਬਦਲਾਅ"
+  },
+  "demo": {
+    "heading": "ਡੈਮੋ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    "lead": "ਇੱਕ ਨਮੂਨੇ ਵਾਲੇ ਵਿਅਕਤੀ ਲਈ ਪੂਰੀ ਰਿਪੋਰਟ ਦੇਖੋ — ਕੋਈ ਸਵਾਲ ਨਹੀਂ, ਕੁਝ ਵੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।",
+    "widow": "ਵਿਧਵਾ, ਪੇਂਡੂ ਉੱਤਰ ਪ੍ਰਦੇਸ਼",
+    "student": "ਓ.ਬੀ.ਸੀ. ਵਿਦਿਆਰਥੀ, ਲਖਨਊ",
+    "vendor": "ਸਟ੍ਰੀਟ ਵੈਂਡਰ, ਕਾਨਪੁਰ"
   },
   "wizardChrome": {
     "loading": "ਤੁਹਾਡੇ ਸਵਾਲ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…",
@@ -77,6 +125,8 @@ export const pa: UiDict = {
     "noneLead": "ਤੁਸੀਂ ਸਾਨੂੰ ਜੋ ਦੱਸਿਆ ਹੈ, ਉਸਦੇ ਅਧਾਰ ਤੇ, ਕਿਸੇ ਵੀ {count} ਕਵਰ ਕੀਤੇ ਯੋਜਨਾਵਾਂ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ — ਕਾਰਨ ਹੇਠਾਂ ਹਨ, ਅਤੇ ਨਿਯਮ ਜਿਹਨਾਂ ਤੇ ਉਹ ਅਧਾਰਤ ਹਨ, ਲਿੰਕ ਕੀਤੇ ਗਏ ਹਨ.",
     "print": "ਪ੍ਰਿੰਟ ਜਾਂ ਪੀਡੀਐਫ ਦੇ ਤੌਰ ਤੇ ਸੇਵ ਕਰੋ",
     "copyLink": "ਕਾਪੀ ਸਾਂਝਾ ਕਰਨ ਯੋਗ ਲਿੰਕ",
+    "shareWhatsApp": "WhatsApp 'ਤੇ ਸਾਂਝਾ ਕਰੋ",
+    "whatsappMessage": "ਅਧਿਕਾਰ ਤੋਂ ਮੇਰੀ ਸਕੀਮ ਯੋਗਤਾ ਰਿਪੋਰਟ — ਹਰ ਫੈਸਲੇ ਦੀ ਵਿਆਖਿਆ ਕੀਤੀ ਗਈ ਹੈ ਅਤੇ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਦਾ ਹਵਾਲਾ ਦਿੱਤਾ ਗਿਆ ਹੈ:",
     "changeAnswers": "ਮੇਰੇ ਉੱਤਰ ਬਦਲੋ",
     "linkCopied": "ਲਿੰਕ ਕਾਪੀ ਕੀਤਾ — ਇਸ ਲਿੰਕ ਨਾਲ ਕੋਈ ਵੀ ਇਸ ਰਿਪੋਰਟ ਨੂੰ ਵੇਖ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਸਾਵਧਾਨੀ ਨਾਲ ਸਾਂਝਾ ਕਰੋ.",
     "linkCopyFailed": "ਆਪਣੇ ਆਪ ਕਾਪੀ ਨਹੀਂ ਕਰ ਸਕਿਆ - ਤੁਸੀਂ ਪਤਾ ਬਾਰ ਦੀ ਕਾਪੀ ਕਰ ਸਕਦੇ ਹੋ।",
@@ -91,23 +141,71 @@ export const pa: UiDict = {
     "emptyAction": "ਆਪਣੀ ਯੋਗਤਾ ਦੀ ਜਾਂਚ ਕਰੋ",
     "errorTitle": "ਅਸੀਂ ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਪੂਰੀ ਨਹੀਂ ਕਰ ਸਕੇ",
     "errorFallback": "ਕੁਝ ਅਣਕਿਆਸਿਆ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "useGuidedQuestions": "ਗਾਈਡ ਕੀਤੇ ਸਵਾਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ",
+    "explanationsSimplified": "ਵਿਆਖਿਆਵਾਂ ਇਸ ਸਮੇਂ ਸਰਲ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ — ਸਾਡਾ ਲਿਖਣ ਸਹਾਇਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਹੇਠਾਂ ਦਿੱਤਾ ਹਰ ਫੈਸਲਾ, ਕਾਰਨ ਅਤੇ ਅਰਜ਼ੀ ਦਾ ਕਦਮ ਅਜੇ ਵੀ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਤੋਂ ਸਿੱਧਾ ਆਉਂਦਾ ਹੈ।",
     "needInfoTitle": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਹੋਰ ਚੀਜ਼",
     "needInfoFallback": "ਕੀ ਤੁਸੀਂ ਆਪਣੀ ਉਮਰ, ਕੰਮ, ਅਤੇ ਪਰਿਵਾਰਕ ਆਮਦਨ ਬਾਰੇ ਥੋੜਾ ਹੋਰ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ?",
     "yourAnswer": "ਤੁਹਾਡਾ ਜਵਾਬ",
     "plainWords": "ਸਾਧਾਰਨ ਸ਼ਬਦ ਬਿਲਕੁਲ ਠੀਕ ਹਨ।",
     "typeAnswer": "ਆਪਣਾ ਉੱਤਰ ਟਾਈਪ ਕਰੋ",
     "continueToReport": "ਮੇਰੀ ਰਿਪੋਰਟ ਨੂੰ ਜਾਰੀ ਰੱਖੋ",
+    "valueTitle": "ਇਹ ਕਿੰਨਾ ਮੁੱਲ ਹੋ ਸਕਦਾ ਹੈ",
+    "valueTotal": "ਲਗਭਗ {amount} ਪ੍ਰਤੀ ਸਾਲ",
+    "valuePerYear": "{amount} ਪ੍ਰਤੀ ਸਾਲ",
+    "valueCover": "{amount} ਬੀਮਾ ਕਵਰੇਜ",
+    "valueOneTime": "{amount} ਇੱਕ ਵਾਰ",
+    "valueVaries": "ਰਕਮ ਵੱਖ-ਵੱਖ ਹੋ ਸਕਦੀ ਹੈ",
+    "valueNote": "ਅਧਿਕਾਰਿਕ ਲਾਭ ਪਾਠ ਤੋਂ ਅੰਦਾਜ਼ੇ, ਸਿਰਫ਼ ਉਹਥੇ ਦਿਖਾਏ ਜਾਂਦੇ ਹਨ ਜਿੱਥੇ ਵਿਅਕਤੀ ਨੇ ਰਕਮ ਦੀ ਪੁਸ਼ਟੀ ਕੀਤੀ ਹੋਵੇ। ਲਾਗੂ ਕਰਨ ਵਾਲੇ ਦਫ਼ਤਰ ਦੀ ਗਿਣਤੀ ਹਮੇਸ਼ਾ ਅੰਤਿਮ ਹੁੰਦੀ ਹੈ।",
     "checklistTitle": "ਇਕੱਠਾ ਕਰਨ ਲਈ ਦਸਤਾਵੇਜ਼",
-    "checklistLead": "ਉਪਰੋਕਤ ਸਕੀਮਾਂ ਦੁਆਰਾ ਪੁੱਛੀ ਗਈ ਹਰ ਚੀਜ਼, ਇੱਕ ਸੂਚੀ ਵਿੱਚ — ਜਿਵੇਂ ਤੁਸੀਂ ਇਕੱਠਾ ਕਰਦੇ ਹੋ ਉਨ੍ਹਾਂ ਨੂੰ ਟਿਕ ਕਰੋ. ਛਾਪਿਆ ਹੋਇਆ, ਖਾਲੀ ਬਕਸੇ ਇੱਕ ਸੂਚੀ ਬਣਾਉਂਦੇ ਹਨ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਦਫ਼ਤਰ ਵਿੱਚ ਲੈ ਜਾ ਸਕਦੇ ਹੋ.",
-    "shareWhatsApp": "Share on WhatsApp",
-    "whatsappMessage": "My scheme eligibility report from Adhikaar — every verdict explained and cited to the official rules:",
-    "valueTitle": "What this could be worth",
-    "valueTotal": "about {amount} a year",
-    "valuePerYear": "{amount} a year",
-    "valueCover": "{amount} insurance cover",
-    "valueOneTime": "{amount} one-time",
-    "valueVaries": "amount varies",
-    "valueNote": "Estimates from the official benefit text, shown only where a person has verified the amount against it. The implementing office's calculation is always final."
+    "checklistLead": "ਉਪਰੋਕਤ ਸਕੀਮਾਂ ਦੁਆਰਾ ਪੁੱਛੀ ਗਈ ਹਰ ਚੀਜ਼, ਇੱਕ ਸੂਚੀ ਵਿੱਚ — ਜਿਵੇਂ ਤੁਸੀਂ ਇਕੱਠਾ ਕਰਦੇ ਹੋ ਉਨ੍ਹਾਂ ਨੂੰ ਟਿਕ ਕਰੋ. ਛਾਪਿਆ ਹੋਇਆ, ਖਾਲੀ ਬਕਸੇ ਇੱਕ ਸੂਚੀ ਬਣਾਉਂਦੇ ਹਨ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਦਫ਼ਤਰ ਵਿੱਚ ਲੈ ਜਾ ਸਕਦੇ ਹੋ."
+  },
+  "packet": {
+    "open": "ਅਰਜ਼ੀ ਤਿਆਰ ਕਰੋ",
+    "hide": "ਅਰਜ਼ੀ ਪੈਕੇਟ ਲੁਕਾਓ",
+    "title": "ਅਰਜ਼ੀ ਪੈਕੇਟ",
+    "lead": "ਇਸ ਸਕੀਮ ਲਈ ਤਿਆਰ ਕਰਨ ਲਈ ਸਭ ਕੁਝ: ਤੁਹਾਡੇ ਵੇਰਵੇ, ਉਹ ਦਸਤਾਵੇਜ਼ ਜੋ ਇਸਦੇ ਅਧਿਕਾਰਤ ਪੰਨੇ 'ਤੇ ਸੂਚੀਬੱਧ ਹਨ, ਅਤੇ ਇਸਦੇ ਅਧਿਕਾਰਤ ਕਦਮ।",
+    "worksheetTitle": "ਤੁਹਾਡੇ ਵੇਰਵੇ — ਆਮ ਵਰਕਸ਼ੀਟ",
+    "worksheetLead": "ਜ਼ਿਆਦਾਤਰ ਅਰਜ਼ੀ ਫਾਰਮਾਂ ਵਿੱਚ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਖੇਤਰ। ਇਹ ਸਕੀਮ ਦਾ ਅਧਿਕਾਰਤ ਫਾਰਮ ਨਹੀਂ ਹੈ — ਇਹਨਾਂ ਨੂੰ ਅਸਲੀ ਫਾਰਮ 'ਤੇ ਕਾਪੀ ਕਰੋ।",
+    "fields": {
+      "name": "ਪੂਰਾ ਨਾਮ (ਆਧਾਰ ਅਨੁਸਾਰ)",
+      "age": "ਉਮਰ",
+      "gender": "ਲਿੰਗ",
+      "social_category": "ਸਮਾਜਿਕ ਸ਼੍ਰੇਣੀ",
+      "annual_family_income_inr": "ਸਾਲਾਨਾ ਪਰਿਵਾਰਕ ਆਮਦਨ",
+      "state": "ਸੂਬਾ",
+      "area": "ਪਿੰਡ ਜਾਂ ਸ਼ਹਿਰ",
+      "has_bpl_card": "BPL ਕਾਰਡ",
+      "has_bank_account": "ਬੈਂਕ ਖਾਤਾ"
+    },
+    "toFill": "ਭਰਨ ਲਈ",
+    "filledFromCheck": "ਭਰੇ ਹੋਏ ਮੁੱਲ ਤੁਹਾਡੇ ਇਸ ਜਾਂਚ ਦੇ ਉੱਤਰਾਂ ਤੋਂ ਆਉਂਦੇ ਹਨ; ਖਾਲੀ ਥਾਵਾਂ ਤੁਹਾਡੇ ਦੁਆਰਾ ਪੂਰੀਆਂ ਕਰਨੀਆਂ ਹਨ।",
+    "yes": "ਹਾਂ",
+    "no": "ਨਹੀਂ",
+    "documentsTitle": "ਦਸਤਾਵੇਜ਼ ਜੋ ਅਧਿਕਾਰਿਕ ਪੇਜ 'ਤੇ ਦਰਸਾਏ ਗਏ ਹਨ",
+    "documentsProgress": "{total} ਵਿੱਚੋਂ {have} ਤਿਆਰ",
+    "noDocumentsListed": "ਅਧਿਕਾਰਿਕ ਪੇਜ 'ਤੇ ਦਸਤਾਵੇਜ਼ ਦਰਸਾਏ ਨਹੀਂ ਗਏ — ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਦਫ਼ਤਰ 'ਚ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    "askAtOffice": "ਦਫ਼ਤਰ ਜਾਂ ਸਕੀਮ ਹੈਲਪਲਾਈਨ ਤੋਂ ਪੁੱਛੋ ਕਿ ਇਹ ਕਿੱਥੋਂ ਮਿਲ ਸਕਦਾ ਹੈ।",
+    "stepsTitle": "ਅਰਜ਼ੀ ਕਿਵੇਂ ਦੇਣੀ ਹੈ — ਅਧਿਕਾਰਤ ਕਦਮ",
+    "stepsSource": "ਕਦਮ ਅਧਿਕਾਰਤ ਸਕੀਮ ਪੰਨੇ ਤੋਂ, ਉਸੇ ਕ੍ਰਮ ਵਿੱਚ ਲਏ ਗਏ ਹਨ।",
+    "noStepsListed": "ਅਧਿਕਾਰਤ ਪੰਨੇ 'ਤੇ ਅਰਜ਼ੀ ਦੇ ਕਦਮਾਂ ਦਾ ਵਰਣਨ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ — ਇਸਨੂੰ ਜਾਂਚੋ ਜਾਂ ਦਫ਼ਤਰ ਵਿੱਚ ਪੁੱਛੋ।",
+    "modes": {
+      "online": "ਆਨਲਾਈਨ ਅਰਜ਼ੀ ਦਿਓ",
+      "offline": "ਖੁਦ ਜਾ ਕੇ ਅਰਜ਼ੀ ਦਿਓ",
+      "csc": "ਇੱਕ Common Service Centre (CSC) 'ਤੇ ਅਰਜ਼ੀ ਦਿਓ",
+      "other": "ਕਿਵੇਂ ਅਰਜ਼ੀ ਦੇਣੀ ਹੈ"
+    },
+    "beforeYouGo": "ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ, ਪੁਸ਼ਟੀ ਕਰੋ:",
+    "print": "ਪ੍ਰਿੰਟ ਪੈਕੇਟ",
+    "share": "WhatsApp 'ਤੇ ਸਾਂਝਾ ਕਰੋ",
+    "shareHeading": "Adhikaar ਤੋਂ ਅਰਜ਼ੀ ਪੈਕੇਟ:",
+    "shareMissing": "ਹਾਲੇ ਇਕੱਠਾ ਕਰਨਾ ਬਾਕੀ ਹੈ:",
+    "shareAllDocuments": "ਸਾਰੇ ਦਰਜ ਦਸਤਾਵੇਜ਼ ਤਿਆਰ ਹਨ।",
+    "priorityTitle": "ਪਹਿਲਾਂ ਇਹ ਦਸਤਾਵੇਜ਼ ਲਓ",
+    "priorityLead": "ਹਰ ਦਸਤਾਵੇਜ਼ ਕਿੰਨੇ ਸਕੀਮਾਂ ਨੂੰ ਖੋਲ੍ਹਦਾ ਹੈ, ਇਸ ਅਧਾਰ 'ਤੇ ਰੈਂਕ ਕੀਤਾ ਗਿਆ ਹੈ।",
+    "priorityItem": "{document} — ਤੁਹਾਡੀਆਂ {total} ਸਕੀਮਾਂ ਵਿੱਚੋਂ {count} ਲਈ ਲੋੜੀਂਦਾ",
+    "priorityAllInHand": "ਤੁਸੀਂ ਆਪਣੀਆਂ ਸਕੀਮਾਂ ਦੁਆਰਾ ਮੰਗੇ ਗਏ ਹਰ ਆਮ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਚਿੰਨ੍ਹ ਲਗਾ ਦਿੱਤਾ ਹੈ। ਹੇਠਾਂ ਹਰ ਸਕੀਮ ਦੀ ਸੂਚੀ ਚੈੱਕ ਕਰੋ ਕਿ ਕੀ ਕੋਈ ਵਿਸ਼ੇਸ਼ ਦਸਤਾਵੇਜ਼ ਹੈ।",
+    "priorityUnlisted": "ਤੁਹਾਡੀਆਂ {count} ਸਕੀਮਾਂ ਆਪਣੇ ਅਧਿਕਾਰਤ ਪੰਨੇ 'ਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਦਿੰਦੀਆਂ — ਉਹਨਾਂ ਦੀ ਦਫ਼ਤਰ ਵਿੱਚ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    "haveIt": "ਮੇਰੇ ਕੋਲ ਹੈ"
   },
   "nearMiss": {
     "title": "ਯੋਗਤਾ ਦੇ ਨੇੜੇ",
@@ -169,6 +267,22 @@ export const pa: UiDict = {
     "listen": "ਇਸ ਭਾਗ ਨੂੰ ਸੁਣੋ",
     "stop": "ਜ਼ੋਰ ਨਾਲ ਪੜ੍ਹਨਾ ਬੰਦ ਕਰੋ"
   },
+  "voice": {
+    "speak": "ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓ",
+    "stop": "ਸੁਣਨਾ ਬੰਦ ਕਰੋ"
+  },
+  "family": {
+    "addMember": "ਪਰਿਵਾਰ ਦਾ ਮੈਂਬਰ ਸ਼ਾਮਲ ਕਰੋ",
+    "addMemberHelp": "ਪੂਰੇ ਪਰਿਵਾਰ ਲਈ ਇੱਕ ਰਿਪੋਰਟ: ਪਰਿਵਾਰ ਦਾ ਇੱਕ ਮੈਂਬਰ ਸ਼ਾਮਲ ਕਰੋ ਅਤੇ ਸਾਂਝੇ ਵੇਰਵੇ — ਆਮਦਨ, ਘਰ, ਰਾਸ਼ਨ ਕਾਰਡ — ਅੱਗੇ ਚਲੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਦੇ ਨਿੱਜੀ ਸਵਾਲ ਬਾਕੀ ਰਹਿੰਦੇ ਹਨ।",
+    "reportLabel": "ਪਰਿਵਾਰਕ ਹੱਕਦਾਰੀ ਰਿਪੋਰਟ",
+    "entitledTitle": "ਇਕੱਠੇ, ਤੁਹਾਡਾ ਪਰਿਵਾਰ {count} ਲਾਭਾਂ ਦਾ ਹੱਕਦਾਰ ਹੋ ਸਕਦਾ ਹੈ।",
+    "noEntitlementTitle": "ਅਸੀਂ ਅਜੇ ਪਰਿਵਾਰ ਲਈ ਕਿਸੇ ਹੱਕਦਾਰੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕੇ।",
+    "lead": "ਹਰੇਕ ਵਿਅਕਤੀ ਦੀ ਉਹੀ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਦੇ ਵਿਰੁੱਧ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਜਾਂਚ ਕੀਤੀ ਗਈ ਸੀ — ਘਰੇਲੂ ਤੱਥ ਸਾਂਝੇ ਕੀਤੇ ਗਏ ਸਨ, ਹਰ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਉਨ੍ਹਾਂ ਦੇ ਆਪਣੇ ਜਵਾਬ ਹਨ। ਹੇਠਾਂ ਦਿੱਤਾ ਹਰ ਫੈਸਲਾ ਦਰਜ ਹੈ, ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਜਿਵੇਂ ਇੱਕ ਰਿਪੋਰਟ ਵਿੱਚ ਹੁੰਦਾ ਹੈ।",
+    "memberLabel": "ਪਰਿਵਾਰਕ ਮੈਂਬਰ {n}",
+    "needInfo": "ਇਸ ਮੈਂਬਰ ਦੀ ਜਾਂਚ ਪੂਰੀ ਕਰਨ ਲਈ ਇੱਕ ਹੋਰ ਵੇਰਵੇ ਦੀ ਲੋੜ ਹੈ:",
+    "noneForMember": "ਇਸ ਮੈਂਬਰ ਲਈ ਕੋਈ ਵੀ ਸਕੀਮ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ — ਹਾਲਾਤ ਬਦਲਦੇ ਹਨ, ਅਤੇ ਇਹ ਵੀ ਬਦਲ ਸਕਦਾ ਹੈ।",
+    "notMatchedCount": "ਇਸ ਮੈਂਬਰ ਲਈ {count} ਸਕੀਮਾਂ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀਆਂ।"
+  },
   "chips": {
     "heading": "ਤੁਸੀਂ ਸਾਨੂੰ ਜੋ ਦੱਸਿਆ ਹੈ ਉਸਦੇ ਅਧਾਰ ਤੇ",
     "ariaLabel": "ਉਹ ਤੱਥ ਜਿਸ ਤੇ ਇਹ ਰਿਪੋਰਟ ਅਧਾਰਤ ਹੈ",
@@ -190,6 +304,8 @@ export const pa: UiDict = {
     "postMatricStudent": "ਪੋਸਟ-ਮੈਟ੍ਰਿਕ ਵਿਦਿਆਰਥੀ",
     "student": "ਵਿਦਿਆਰਥੀ",
     "daughter": "ਧੀ, {age}",
+    "children": "ਪਰਿਵਾਰ ਵਿੱਚ {count} ਬੱਚੇ",
+    "otherGovtPension": "ਪਹਿਲਾਂ ਹੀ ਸਰਕਾਰੀ ਪੈਨਸ਼ਨ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ",
     "gender": {
       "female": "ਔਰਤ",
       "male": "ਮਰਦ",
@@ -224,6 +340,267 @@ export const pa: UiDict = {
       "other": "ਹੋਰ ਕੰਮ"
     }
   },
+  "docGuides": {
+    "title": "ਇਹ ਦਸਤਾਵੇਜ਼ ਤੁਸੀਂ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹੋ",
+    "lead": "ਤੁਹਾਡੇ ਯੋਜਨਾਵਾਂ ਦੁਆਰਾ ਮੰਗੇ ਗਏ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਵਿਹਾਰਕ ਨੋਟਸ। ਫੀਸਾਂ ਅਤੇ ਸਮਾਂ-ਸਾਰਣੀ ਰਾਜ ਅਨੁਸਾਰ ਵੱਖ-ਵੱਖ ਹੁੰਦੀਆਂ ਹਨ — ਇਨ੍ਹਾਂ ਨੂੰ ਆਮ ਮੰਨੋ, ਸਹੀ ਨਹੀਂ।",
+    "whereLabel": "ਕਿੱਥੇ",
+    "costLabel": "ਲਾਗਤ",
+    "timeLabel": "ਸਮਾਂ",
+    "aadhaar": {
+      "name": "Aadhaar ਕਾਰਡ",
+      "where": "ਕੋਈ ਵੀ Aadhaar Seva Kendra ਜਾਂ Common Service Centre (CSC); ਬੁੱਕ ਕਰੋ ਜਾਂ uidai.gov.in 'ਤੇ ਲੱਭੋ।",
+      "cost": "ਪਹਿਲੀ ਦਰਜਾ ਮੁਫ਼ਤ ਹੈ; ਜ਼ਿਆਦਾਤਰ ਅਪਡੇਟ ਲਗਭਗ ₹50 ਦੀ ਲਾਗਤ ਹੁੰਦੀ ਹੈ।",
+      "time": "ਦਾਖਲਾ ਮਿੰਟਾਂ ਵਿੱਚ ਹੋ ਜਾਂਦਾ ਹੈ; ਕਾਰਡ ਲਗਭਗ 30 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਡਾਕ ਰਾਹੀਂ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ। ਦਾਖਲਾ ਪਰਚੀ ਜਲਦੀ ਹੀ ਸਬੂਤ ਵਜੋਂ ਕੰਮ ਕਰਦੀ ਹੈ।"
+    },
+    "bank_account": {
+      "name": "ਬੈਂਕ ਖਾਤਾ / ਪਾਸਬੁੱਕ",
+      "where": "ਕਿਸੇ ਵੀ ਬੈਂਕ ਦੀ ਸ਼ਾਖਾ, ਇੰਡੀਆ ਪੋਸਟ ਪੇਮੈਂਟਸ ਬੈਂਕ, ਜਾਂ ਬੈਂਕਿੰਗ ਕਾਰਸਪੌਂਡੈਂਟ। ਜਨ ਧਨ (PMJDY) ਖਾਤੇ ਲਈ ਪੁੱਛੋ — ਜ਼ੀਰੋ ਬੈਲੰਸ, ਕੋਈ ਖਰਚਾ ਨਹੀਂ।",
+      "cost": "ਜਨ ਧਨ ਖਾਤਿਆਂ ਲਈ ਮੁਫ਼ਤ।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ ਆਧਾਰ ਨਾਲ ਉਸੇ ਦਿਨ ਖੋਲ੍ਹਿਆ ਜਾਂਦਾ ਹੈ।"
+    },
+    "caste_certificate": {
+      "name": "ਜਾਤੀ / ਸ਼੍ਰੇਣੀ ਸਰਟੀਫਿਕੇਟ",
+      "where": "ਤੁਹਾਡਾ ਤਹਿਸੀਲ / ਐਸ.ਡੀ.ਐਮ. ਦਫ਼ਤਰ, ਜਾਂ ਤੁਹਾਡੇ ਰਾਜ ਦਾ ਈ-ਡਿਸਟ੍ਰਿਕਟ ਪੋਰਟਲ ਔਨਲਾਈਨ।",
+      "cost": "ਰਾਜ 'ਤੇ ਨਿਰਭਰ ਕਰਦੇ ਹੋਏ ਮੁਫ਼ਤ ਤੋਂ ਲਗਭਗ ₹50 ਤੱਕ।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ 2–4 ਹਫ਼ਤੇ।"
+    },
+    "income_certificate": {
+      "name": "ਆਮਦਨ ਸਰਟੀਫਿਕੇਟ",
+      "where": "ਤਹਿਸੀਲ / ਰੈਵਨਿਊ ਦਫ਼ਤਰ, ਜਾਂ ਤੁਹਾਡੇ ਰਾਜ ਦੀ e-district ਪੋਰਟਲ।",
+      "cost": "ਛੋਟਾ (ਆਮ ਤੌਰ 'ਤੇ ₹50 ਤੋਂ ਘੱਟ)।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ 1–3 ਹਫ਼ਤੇ। ਨੋਟ: ਜ਼ਿਆਦਾਤਰ ਰਾਜ ਇਸਨੂੰ 6–12 ਮਹੀਨਿਆਂ ਲਈ ਵੈਧ ਮੰਨਦੇ ਹਨ, ਇਸ ਲਈ ਆਪਣਾ ਮੌਜੂਦਾ ਹੋਣਾ ਜਾਂਚੋ।"
+    },
+    "bpl_card": {
+      "name": "BPL ਲਿਸਟਿੰਗ",
+      "where": "ਤੁਹਾਡੀ ਗ੍ਰਾਮ ਪੰਚਾਇਤ ਜਾਂ ਜ਼ਿਲ੍ਹਾ ਖਾਦ ਅਤੇ ਨਾਗਰਿਕ ਸਪਲਾਈ ਦਫ਼ਤਰ BPL / SECC ਦੀ ਸੂਚੀ ਰੱਖਦਾ ਹੈ; ਉਨ੍ਹਾਂ ਨੂੰ ਕਹੋ ਕਿ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀ ਸ਼ਾਮਲਗੀ ਦੀ ਜਾਂਚ ਕਰੇ।",
+      "cost": "ਸੂਚੀ ਦੀ ਜਾਂਚ ਮੁਫ਼ਤ ਹੈ।",
+      "time": "ਜਾਂਚ ਆਪਣੇ ਆਪ ਵਿੱਚ ਤੇਜ਼ ਹੈ; ਸੂਚੀ ਵਿੱਚ ਇੱਕ ਪਰਿਵਾਰ ਨੂੰ ਜੋੜਨਾ ਇੱਕ ਰਾਜ ਦੀ ਪ੍ਰਕਿਰਿਆ ਹੈ ਜਿਸ ਵਿੱਚ ਬਹੁਤ ਜ਼ਿਆਦਾ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।"
+    },
+    "ration_card": {
+      "name": "ਰਾਸ਼ਨ ਕਾਰਡ",
+      "where": "ਤੁਹਾਡੇ ਰਾਜ ਦਾ ਖੁਰਾਕ ਅਤੇ ਸਿਵਲ ਸਪਲਾਈ ਵਿਭਾਗ — ਔਨਲਾਈਨ ਪੋਰਟਲ ਜਾਂ ਸਥਾਨਕ ਰਾਸ਼ਨ ਦਫ਼ਤਰ।",
+      "cost": "ਮੁਫ਼ਤ ਤੋਂ ਨਾਮਾਤਰ, ਰਾਜ ਅਨੁਸਾਰ।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ 2–4 ਹਫ਼ਤੇ।"
+    },
+    "land_records": {
+      "name": "ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ (ਖਸਰਾ / ਖਤੌਨੀ)",
+      "where": "ਤੁਹਾਡਾ ਪਟਵਾਰੀ ਜਾਂ ਤਹਿਸੀਲ ਦਫ਼ਤਰ; ਜ਼ਿਆਦਾਤਰ ਰਾਜ ਆਪਣੇ ਭੂਲੇਖ / ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਪੋਰਟਲ 'ਤੇ ਤੁਰੰਤ ਔਨਲਾਈਨ ਕਾਪੀਆਂ ਵੀ ਦਿੰਦੇ ਹਨ।",
+      "cost": "ਔਨਲਾਈਨ ਕਾਪੀਆਂ ਮੁਫ਼ਤ ਜਾਂ ਕੁਝ ਰੁਪਏ ਦੀਆਂ ਹੁੰਦੀਆਂ ਹਨ; ਪ੍ਰਮਾਣਿਤ ਕਾਪੀਆਂ ਦੀ ਥੋੜ੍ਹੀ ਜਿਹੀ ਫੀਸ ਲੱਗਦੀ ਹੈ।",
+      "time": "ਆਨਲਾਈਨ: ਤੁਰੰਤ। ਸਰਟੀਫਾਈਡ ਕਾਪੀ: ਕੁਝ ਦਿਨ।"
+    },
+    "disability_certificate": {
+      "name": "ਅਪੰਗਤਾ ਸਰਟੀਫਿਕੇਟ / UDID",
+      "where": "ਸਰਕਾਰੀ ਹਸਪਤਾਲ ਵਿੱਚ ਮੈਡੀਕਲ ਬੋਰਡ; swavlambancard.gov.in 'ਤੇ UDID ਕਾਰਡ ਲਈ ਅਰਜ਼ੀ ਦਿਓ।",
+      "cost": "ਮੁਫ਼ਤ।",
+      "time": "ਮੈਡੀਕਲ ਮੁਲਾਂਕਣ ਸਮੇਤ ਕੁਝ ਹਫ਼ਤੇ।"
+    },
+    "photo": {
+      "name": "ਪਾਸਪੋਰਟ-ਸਾਈਜ਼ ਫੋਟੋਆਂ",
+      "where": "ਕੋਈ ਵੀ ਫੋਟੋ ਸਟੂਡੀਓ।",
+      "cost": "ਲਗਭਗ ₹30–100 ਸੈੱਟ ਲਈ।",
+      "time": "ਉਸੇ ਦਿਨ।"
+    },
+    "age_proof": {
+      "name": "ਉਮਰ ਦਾ ਸਬੂਤ / ਜਨਮ ਸਰਟੀਫਿਕੇਟ",
+      "where": "ਉਹ ਨਗਰ ਨਿਗਮ ਜਾਂ ਗ੍ਰਾਮ ਪੰਚਾਇਤ ਜਿੱਥੇ ਜਨਮ ਰਜਿਸਟਰ ਹੋਇਆ ਸੀ; ਸਕੂਲ ਛੱਡਣ ਦਾ ਸਰਟੀਫਿਕੇਟ ਵੀ ਆਮ ਤੌਰ 'ਤੇ ਕੰਮ ਕਰਦਾ ਹੈ।",
+      "cost": "ਮੁਫ਼ਤ ਤੋਂ ਨਾਮਾਤਰ।",
+      "time": "ਇੱਕ ਨਵੀਂ ਕਾਪੀ ਲਈ ਆਮ ਤੌਰ 'ਤੇ 1-2 ਹਫ਼ਤੇ।"
+    },
+    "residence_proof": {
+      "name": "ਨਿਵਾਸ / ਡੋਮੀਸਾਈਲ ਸਰਟੀਫਿਕੇਟ",
+      "where": "ਤਹਿਸੀਲ ਦਫ਼ਤਰ ਜਾਂ ਤੁਹਾਡੇ ਰਾਜ ਦਾ ਈ-ਡਿਸਟ੍ਰਿਕਟ ਪੋਰਟਲ।",
+      "cost": "ਨਾਮਾਤਰ।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ 1–3 ਹਫ਼ਤੇ।"
+    },
+    "death_certificate": {
+      "name": "ਮੌਤ ਦਾ ਸਰਟੀਫਿਕੇਟ",
+      "where": "ਉਹ ਮੁਨਿਸਪਲ ਬਾਡੀ ਜਾਂ ਗ੍ਰਾਮ ਪੰਚਾਇਤ ਜਿੱਥੇ ਮੌਤ ਦੀ ਰਜਿਸਟਰੇਸ਼ਨ ਹੋਈ ਸੀ।",
+      "cost": "ਮੁਫ਼ਤ ਤੋਂ ਨਾਮਾਤਰ (ਪਹਿਲੀ ਕਾਪੀ ਅਕਸਰ ਮੁਫ਼ਤ ਹੁੰਦੀ ਹੈ)।",
+      "time": "ਆਮ ਤੌਰ 'ਤੇ 1–2 ਹਫ਼ਤੇ।"
+    }
+  },
+  "catalog": {
+    "title": "ਸਕੀਮਾਂ ਦੀ ਖੋਜ ਕਰੋ",
+    "lead": "ਇੱਥੇ ਦਰਜ ਹਰ ਕੇਂਦਰੀ ਅਤੇ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੀ ਸਕੀਮ ਆਪਣੇ ਲਾਭ, ਅਧਿਕਾਰਕ ਸਰੋਤ, ਅਤੇ — {schemeCount} ਸਕੀਮਾਂ ਲਈ ਜਿਨ੍ਹਾਂ ਦੀ ਯੋਗਤਾ ਜਾਂਚ ਅੱਜ ਤੈਅ ਕਰਦੀ ਹੈ — ਉਹ ਸਹੀ ਨਿਯਮ ਜੋ ਅਸੀਂ ਜਾਂਚਦੇ ਹਾਂ, ਸ਼ਾਮਲ ਕਰਦੀ ਹੈ। “check coming soon” ਨਾਲ ਚਿੰਨ੍ਹਿਤ ਸਕੀਮਾਂ ਵਿੱਚ ਮਸ਼ੀਨ-ਤਿਆਰ ਕੀਤੇ ਨਿਯਮ ਹਨ ਜੋ ਮਨੁੱਖੀ ਪੁਸ਼ਟੀ ਦੀ ਉਡੀਕ ਕਰ ਰਹੇ ਹਨ; ਅਸੀਂ ਉਨ੍ਹਾਂ ਦੀ ਯੋਗਤਾ ਦਾ ਨਿਰਣੈ ਨਹੀਂ ਕਰਦੇ ਜਦ ਤੱਕ ਕੋਈ ਵਿਅਕਤੀ ਹਰ ਨਿਯਮ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਲੈਂਦਾ।",
+    "freshnessUnchanged": "ਤਾਜ਼ਗੀ: ਸਾਰੇ {checked} myScheme-ਸਰੋਤ ਵਾਲੇ ਪੇਜਾਂ ਨੂੰ ਮੁੜ-ਫੈਚ ਕੀਤਾ ਗਿਆ ਅਤੇ ਸਾਡੇ ਆਡੀਟ ਕੀਤੇ ਟੈਕਸਟ ਨਾਲ {date} ਨੂੰ ਤੁਲਨਾ ਕੀਤੀ — ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਮਿਲਿਆ।",
+    "freshnessChanged": "ਤਾਜ਼ਗੀ: ਸਾਰੇ {checked} myScheme-ਸਰੋਤ ਪੰਨੇ {date} ਨੂੰ ਸਾਡੇ ਆਡਿਟ ਕੀਤੇ ਪਾਠ ਨਾਲ ਦੁਬਾਰਾ ਪ੍ਰਾਪਤ ਕੀਤੇ ਗਏ ਅਤੇ ਫਰਕ ਕੀਤੇ ਗਏ — {changed} ਬਦਲੇ ਗਏ ਅਤੇ ਉਹਨਾਂ ਦੇ ਪੰਨਿਆਂ 'ਤੇ ਫਲੈਗ ਕੀਤੇ ਗਏ ਹਨ।",
+    "searchLabel": "ਸਕੀਮਾਂ ਲੱਭੋ",
+    "searchPlaceholder": "ਨਾਮ ਜਾਂ ਲਾਭ ਦੁਆਰਾ ਖੋਜੋ",
+    "filterCategoryLabel": "ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ",
+    "filterAudienceLabel": "ਕਿਸ ਲਈ ਹੈ, ਉਸ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ",
+    "filterLevelLabel": "ਕੇਂਦਰੀ ਜਾਂ ਰਾਜ ਯੋਜਨਾ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ",
+    "allLevels": "ਕੇਂਦਰੀ ਅਤੇ ਰਾਜ",
+    "centralSchemes": "ਕੇਂਦਰੀ ਯੋਜਨਾਵਾਂ",
+    "stateScheme": "ਰਾਜ ਯੋਜਨਾ — {state}",
+    "allCategories": "ਸਭ ਸ਼੍ਰੇਣੀਆਂ",
+    "everyone": "ਸਭ",
+    "showing": "ਦਿਖਾ ਰਹੇ ਹਾਂ {shown} ਵਿੱਚੋਂ {total} ਯੋਜਨਾਵਾਂ",
+    "emptyTitle": "ਕੋਈ ਯੋਜਨਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ",
+    "emptyBody": "ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ, ਜਾਂ ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ — ਸਾਰੀਆਂ ਯੋਜਨਾਵਾਂ ਵਾਪਸ ਆ ਜਾਣਗੀਆਂ।",
+    "emptyClear": "ਖੋਜ ਅਤੇ ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ",
+    "individualsOnly": "ਕੇਵਲ ਵਿਅਕਤੀਆਂ",
+    "comingSoon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
+    "viewDetails": "ਵੇਰਵੇ ਦੇਖੋ",
+    "categories": {
+      "farmers": "ਖੇਤੀਬਾੜੀ",
+      "pension": "ਪੈਨਸ਼ਨਾਂ",
+      "insurance": "ਬੀਮਾ",
+      "health": "ਸਿਹਤ",
+      "housing": "ਰਿਹਾਇਸ਼",
+      "education": "ਸਿੱਖਿਆ",
+      "livelihood": "ਰੋਜ਼ੀ-ਰੋਟੀ",
+      "household": "ਘਰੇਲੂ",
+      "savings": "ਬੱਚਤ"
+    },
+    "audiences": {
+      "women": "ਔਰਤਾਂ ਅਤੇ ਧੀਆਂ",
+      "farmers": "ਕਿਸਾਨ",
+      "workers": "ਕਾਮੇ ਅਤੇ ਵਿਕਰੇਤਾ",
+      "students": "ਵਿਦਿਆਰਥੀ",
+      "seniors": "ਬਜ਼ੁਰਗ",
+      "disability": "ਦਿਵਿਆਂਗ ਵਿਅਕਤੀ",
+      "families": "ਘੱਟ ਆਮਦਨ ਵਾਲੇ ਪਰਿਵਾਰ"
+    }
+  },
+  "marketing": {
+    "home": {
+      "heroTitle": "ਪਤਾ ਲਗਾਓ ਕਿ ਤੁਸੀਂ ਬਿਲਕੁਲ ਕਿਹੜੀ ਸਰਕਾਰੀ ਸਹਾਇਤਾ ਦੇ ਹੱਕਦਾਰ ਹੋ।",
+      "heroLead": "ਕੁਝ ਸਧਾਰਨ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ। ਅਧਿਕਾਰ {schemeCount} ਕੇਂਦਰੀ ਅਤੇ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਦੇ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਆਪਣਾ ਕੰਮ ਦਿਖਾਉਂਦਾ ਹੈ — ਹਰ ਦਾਅਵਾ ਸਰਕਾਰ ਦੇ ਆਪਣੇ ਸ਼ਬਦਾਂ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ — ਅਤੇ ਹਰ ਅਰਜ਼ੀ ਤਿਆਰ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦਾ ਹੈ।",
+      "ctaCheck": "ਆਪਣੀ ਯੋਗਤਾ ਦੀ ਜਾਂਚ ਕਰੋ",
+      "ctaHow": "ਦੇਖੋ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ।",
+      "heroNote": "ਮੁਫ਼ਤ · ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ · ਲਗਭਗ 3 ਮਿੰਟ ਲੱਗਦੇ ਹਨ।",
+      "trustGrounded": "ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ਾਂ 'ਤੇ ਅਧਾਰਤ।",
+      "trustCited": "ਹਰ ਦਾਅਵਾ ਪ੍ਰਮਾਣਿਤ।",
+      "trustCovered": "{schemeCount} ਕੇਂਦਰੀ ਅਤੇ ਯੂ.ਪੀ. ਸਕੀਮਾਂ ਸ਼ਾਮਲ ਹਨ।",
+      "trustOpenSource": "ਓਪਨ ਸੋਰਸ।",
+      "howTitle": "ਕਿਵੇਂ ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ",
+      "howLead": "ਤੁਹਾਡੀ ਸਥਿਤੀ ਤੋਂ ਇੱਕ ਰਿਪੋਰਟ ਤੱਕ ਤਿੰਨ ਕਦਮ",
+      "stepLabel": "ਕਦਮ {number}",
+      "step1Title": "ਸਾਨੂੰ ਆਪਣੇ ਬਾਰੇ ਦੱਸੋ",
+      "step1Body": "ਤੁਹਾਡੀ ਉਮਰ, ਕੰਮ ਅਤੇ ਘਰ ਬਾਰੇ ਕੁਝ ਸਾਧਾਰਨ ਸਵਾਲ। ਕੋਈ ਲੌਗਿਨ ਨਹੀਂ, ਕੋਈ ਦਸਤਾਵੇਜ਼ ਨਹੀਂ, ਅਤੇ ਕੁਝ ਵੀ ਸਟੋਰ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ",
+      "step2Title": "ਅਸੀਂ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਦੀ ਜਾਂਚ ਕਰਦੇ ਹਾਂ",
+      "step2Body": "ਤੁਹਾਡੇ ਜਵਾਬ ਹਰ ਯੋਜਨਾ ਦੇ ਅਸਲ ਯੋਗਤਾ ਦੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਵਿਰੁੱਧ ਪਰਖੇ ਜਾਂਦੇ ਹਨ - ਸਰਕਾਰ ਦੇ ਆਪਣੇ ਟੈਕਸਟ ਤੋਂ ਲਿਖੇ ਨਿਯਮਾਂ ਦੁਆਰਾ, ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਦੁਆਰਾ ਨਹੀਂ",
+      "step3Title": "ਤੁਸੀਂ ਇੱਕ ਹਵਾਲਾ ਰਿਪੋਰਟ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹੋ",
+      "step3Body": "ਹਰ ਸਕੀਮ ਲਈ: ਤੁਸੀਂ ਯੋਗ ਕਿਉਂ ਹੋ, ਹਰ ਦਾਅਵਾ ਇਸਦੇ ਅਧਿਕਾਰਤ ਸਰੋਤ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ — ਅਤੇ ਇੱਕ ਅਰਜ਼ੀ ਪੈਕੇਟ ਜਿਸ ਵਿੱਚ ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼, ਅਧਿਕਾਰਤ ਕਦਮ, ਅਤੇ ਦਫ਼ਤਰ ਵਿੱਚ ਕੀ ਪੁਸ਼ਟੀ ਕਰਨੀ ਹੈ, ਸ਼ਾਮਲ ਹਨ।",
+      "differentTitle": "ਜ਼ਿਆਦਾਤਰ ਟੂਲ ਭਾਲਦੇ ਅਤੇ ਸਾਰਾਂਸ਼ ਬਣਾਉਂਦੇ ਹਨ। ਅਧਿਕਾਰ ਫੈਸਲਾ ਕਰਦਾ ਹੈ — ਅਤੇ ਇਸ ਨੂੰ ਸਾਬਤ ਕਰਦਾ ਹੈ।",
+      "differentBody1": "ਇੱਕ ਚੈਟਬੌਟ ਜੋ ਸਿਰਫ ਯੋਜਨਾ ਪਾਠ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ਉਹ ਆਤਮਵਿਸ਼ਵਾਸੀ ਦਿਖਾਈ ਦੇ ਸਕਦਾ ਹੈ ਅਤੇ ਫਿਰ ਵੀ ਗਲਤ ਹੋ ਸਕਦਾ ਹੈ — ਅਤੇ ਇੱਕ ਗਲਤ “ਤੁਸੀਂ ਯੋਗ ਹੋ” ਅਸਲ ਲੋਕਾਂ ਨੂੰ ਅਸਲ ਸਮਾਂ ਅਤੇ ਆਸ ਦੀ ਲਾਗਤ ਆਉਂਦੀ ਹੈ। ਅਧਿਕਾਰ ਵੱਖਰੇ ਤਰੀਕੇ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ: ਹਰ ਯੋਗਤਾ ਨਿਯਮ ਅਧਿਕਾਰਤ ਧਾਰਾ ਤੋਂ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਤੁਹਾਡੇ ਜਵਾਬ ਉਨ੍ਹਾਂ ਨਿਯਮਾਂ ਦੇ ਵਿਰੁੱਧ ਨਿਸ਼ਚਿਤ ਤੌਰ 'ਤੇ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਇੱਕ ਵੈਰੀਫਾਇਰ ਸਾਡੇ ਤੁਹਾਨੂੰ ਦੇਖਣ ਤੋਂ ਪਹਿਲਾਂ ਸਰੋਤ ਦੇ ਵਿਰੁੱਧ ਸਪੱਸ਼ਟੀਕਰਨ ਦੇ ਹਰ ਵਾਕ ਦੀ ਪੁਸ਼ਟੀ ਕਰਦਾ ਹੈ।",
+      "differentBody2": "ਜਦੋਂ ਅਸੀਂ ਦੋਵੇਂ ਪਹੁੰਚਾਂ ਨੂੰ ਇੱਕੋ ਕੇਸਾਂ 'ਤੇ ਪਰਖਿਆ, ਤਾਂ ਸਾਧਾਰਨ-ਭਾਸ਼ਾ ਦਾ ਐਾਈ 16 ਹੱਕਾਂ ਦੀ ਕਾਲਪਨਾ ਕੀਤੀ ਜੋ ਮੌਜੂਦ ਨਹੀਂ ਸੀ।",
+      "differentBody2Strong": "ਅਧਿਕਾਰ ਦੇ ਨਿਯਮ ਇੰਜਣ ਨੇ ਸਿਫ਼ਰ ਕਾਲਪਨਾ ਕੀਤੀ।",
+      "differentBody2End": "ਅਤੇ ਜਦੋਂ ਇਸ ਕੋਲ ਕਾਫ਼ੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਇਹ ਪੁੱਛਦਾ ਹੈ — ਇਹ ਕਦੇ ਅਨੁਮਾਨ ਨਹੀਂ ਲਗਾਉਂਦਾ।",
+      "flowSituation": "ਤੁਹਾਡੀ ਸਥਿਤੀ",
+      "flowRetrieved": "ਸਰਕਾਰੀ ਪਾਠ ਤੋਂ ਅਧਿਕਾਰਤ ਨਿਯਮ ਪ੍ਰਾਪਤ ਕੀਤੇ ਗਏ",
+      "flowDecides": "ਨਿਸ਼ਚਿਤ ਨਿਯਮ ਇੰਜਣ ਫੈਸਲਾ ਕਰਦਾ ਹੈ",
+      "flowVerifier": "ਪੜਤਾਲ ਕਰਨ ਵਾਲਾ ਹਰ ਦਾਅਵੇ ਦੀ ਸਰੋਤ ਦੇ ਵਿਰੁੱਧ ਜਾਂਚ ਕਰਦਾ ਹੈ।",
+      "flowCited": "ਹਵਾਲਾ ਦਿੱਤਾ ਗਿਆ ਜਵਾਬ ਜੋ ਤੁਸੀਂ ਰੱਖ ਸਕਦੇ ਹੋ।",
+      "readFull": "ਪੂਰੀ ਵਿਆਖਿਆ ਪੜ੍ਹੋ।",
+      "closingTitle": "ਤਿੰਨ ਮਿੰਟ। ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ। ਇੱਕ ਪੈਕੇਟ ਜੋ ਤੁਸੀਂ ਦਫ਼ਤਰ ਲੈ ਜਾ ਸਕਦੇ ਹੋ।"
+    },
+    "about": {
+      "title": "ਅਧਿਕਾਰ ਦਾ ਅਰਥ ਹੈ “ਹੱਕ” — ਕਿਉਂਕਿ ਇਹ ਉਹੀ ਹਨ।",
+      "intro1": "ਭਾਰਤ ਦੁਨੀਆ ਦੇ ਕੁਝ ਸਭ ਤੋਂ ਵੱਡੇ ਭਲਾਈ ਪ੍ਰੋਗਰਾਮ ਚਲਾਉਂਦਾ ਹੈ, ਪਰ ਇਹ ਜਾਣਨਾ ਕਿ ਤੁਸੀਂ ਕਿਸ ਚੀਜ਼ ਦੇ ਹੱਕਦਾਰ ਹੋ, ਅਜੇ ਵੀ ਅਜਿਹੀ ਮੁਹਾਰਤ ਦੀ ਲੋੜ ਹੈ ਜੋ ਜ਼ਿਆਦਾਤਰ ਲੋਕਾਂ ਕੋਲ ਨਹੀਂ ਹੈ: ਨਿਯਮ ਪੋਰਟਲਾਂ ਅਤੇ PDF ਵਿੱਚ, ਪ੍ਰਸ਼ਾਸਕਾਂ ਲਈ ਲਿਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਹਨ। ਬਹੁਤ ਸਾਰੇ ਹੱਕ ਇਸ ਲਈ ਦਾਅਵਾ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ ਕਿਉਂਕਿ ਲੋਕ ਯੋਗ ਨਹੀਂ ਹਨ, ਸਗੋਂ ਇਸ ਲਈ ਕਿਉਂਕਿ ਉਹਨਾਂ ਨੂੰ ਕਦੇ ਪਤਾ ਹੀ ਨਹੀਂ ਲੱਗਦਾ ਕਿ ਉਹ ਯੋਗ ਹਨ।",
+      "intro2": "ਅਧਿਕਾਰ ਉਸ ਪਾੜੇ ਨੂੰ ਧਿਆਨ ਨਾਲ ਭਰਨ ਦੀ ਇੱਕ ਕੋਸ਼ਿਸ਼ ਹੈ। ਇਹ ਇੱਕ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ — “ਮੈਂ ਕਿਸ ਚੀਜ਼ ਦਾ ਹੱਕਦਾਰ ਹਾਂ?” — {schemeCount} ਕੇਂਦਰੀ ਅਤੇ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੀਆਂ ਸਕੀਮਾਂ ਲਈ, ਸਾਦੀ ਭਾਸ਼ਾ ਵਿੱਚ, ਹਰ ਦਾਅਵੇ ਨੂੰ ਸਰਕਾਰ ਦੇ ਆਪਣੇ ਪਾਠ ਨਾਲ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਅਤੇ ਫਿਰ ਅਰਜ਼ੀ ਤਿਆਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। ਇਹ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਗਲਤ ਹੋਣ ਦੀ ਬਜਾਏ “ਪੱਕਾ ਪਤਾ ਨਹੀਂ, ਦਫ਼ਤਰ ਵਿੱਚ ਪੁੱਛੋ” ਕਹਿਣਾ ਪਸੰਦ ਕਰੇਗਾ।",
+      "openTitle": "ਓਪਨ ਸੋਰਸ, ਪ੍ਰਮਾਣਿਤ ਕਰਨ ਯੋਗ",
+      "openBody": "ਸਾਰਾ ਸਿਸਟਮ ਖੁੱਲ੍ਹਾ ਹੈ: ਨਿਯਮ ਫਾਈਲਾਂ (ਹਰ ਨਿਯਮ ਲਈ ਅਧਿਕਾਰਤ ਪਾਠ ਦਾ ਇੱਕ ਉਪਬੰਧ), ਮੁਲਾਂਕਣ ਡੇਟਾਸੈੱਟ ਅਤੇ ਨਤੀਜੇ, ਅਤੇ ਇਹ ਸਾਈਟ। ਜੇ ਤੁਸੀਂ ਕੋਈ ਨਿਯਮ ਲੱਭਦੇ ਹੋ ਜੋ ਗਲਤ ਹੈ ਜਾਂ ਸਮੇਂ ਤੋਂ ਬਾਹਰ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਬਿਲਕੁਲ ਉਸ ਲਾਈਨ 'ਤੇ ਇਸ਼ਾਰਾ ਕਰ ਸਕਦੇ ਹੋ - ਅਤੇ ਇਸ ਨੂੰ ਠੀਕ ਕਰ ਸਕਦੇ ਹੋ।",
+      "linkSource": "ਗਿਟਹੱਬ 'ਤੇ ਸਰੋਤ ਕੋਡ ਅਤੇ ਨਿਯਮ ਫਾਈਲਾਂ",
+      "linkMyscheme": "ਮਾਈਸਕੀਮ - ਅਧਿਕਾਰਤ ਸਕੀਮ ਪੋਰਟਲ",
+      "privacyTitle": "ਗੋਪਨੀਯਤਾ, ਸਿਰਫ਼",
+      "privacyBody": "ਕੋਈ ਖਾਤੇ ਨਹੀਂ ਹਨ ਅਤੇ ਲੋਕਾਂ ਦਾ ਕੋਈ ਡਾਟਾਬੇਸ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੇ ਜਵਾਬ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ — ਉਸ ਲਿੰਕ ਜਾਂ ਰੈਜ਼ਿਊਮੇ ਕੋਡ ਵਿੱਚ ਜਿਸਨੂੰ ਤੁਸੀਂ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਜਾਂ ਇੱਕ ਕੇਸ ਫਾਈਲ ਵਿੱਚ ਜਿਸਨੂੰ ਤੁਸੀਂ ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਸੇਵ ਕਰਨਾ ਜਾਂ ਐਕਸਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ। ਉਹ ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਦੀ ਗਣਨਾ ਕਰਨ ਲਈ ਹੀ ਯੋਗਤਾ ਇੰਜਣ ਨੂੰ ਭੇਜੇ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਉੱਥੇ ਸਟੋਰ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।",
+      "finePrintTitle": "ਇਮਾਨਦਾਰ ਛੋਟਾ ਛਪਾਈ",
+      "contactTitle": "ਸੰਪਰਕ",
+      "contactBody": "ਕਿਸੇ ਨਿਯਮ ਵਿੱਚ ਗਲਤੀ ਲੱਭੀ, ਜਾਂ ਹੋਰ ਸਕੀਮਾਂ ਨੂੰ ਕਵਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+      "contactLink": "ਗਿੱਟਹੱਬ 'ਤੇ ਇੱਕ ਮੁੱਦਾ ਖੋਲ੍ਹੋ",
+      "contactEnd": "— ਸੁਧਾਰ ਸਭ ਤੋਂ ਕੀਮਤੀ ਯੋਗਦਾਨ ਹਨ ਜੋ ਇਹ ਪ੍ਰੋਜੈਕਟ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦਾ ਹੈ।",
+      "closing": "ਪਤਾ ਲਗਾਓ ਕਿ ਤੁਹਾਨੂੰ ਕੀ ਮਿਲਣਾ ਚਾਹੀਦਾ ਹੈ।"
+    },
+    "trust": {
+      "title": "ਹਰ ਜਵਾਬ, ਇਸਦੇ ਸਰੋਤ ਤੱਕ ਪਹੁੰਚਾਇਆ ਗਿਆ",
+      "intro": "ਅਧਿਕਾਰ ਸਰਕਾਰ ਦੇ ਆਪਣੇ ਸ਼ਬਦਾਂ ਤੋਂ ਯੋਗਤਾ ਦਾ ਫੈਸਲਾ ਕਰਦਾ ਹੈ, ਨਾ ਕਿ ਉਹਨਾਂ ਦੇ ਸਾਰਾਂਸ਼ ਤੋਂ। ਹਰ ਨਿਯਮ ਇੱਕ ਅਧਿਕਾਰਤ ਧਾਰਾ ਤੋਂ ਲਿਖਿਆ ਗਿਆ ਹੈ ਅਤੇ ਉਸ ਖਾਸ ਸਕੀਮ ਪੰਨੇ ਦਾ ਲਿੰਕ ਰੱਖਦਾ ਹੈ ਜਿੱਥੋਂ ਇਹ ਆਇਆ ਹੈ। ਇਹ ਪੰਨਾ ਪੂਰੇ ਨਿਯਮ ਅਧਾਰ ਦੀ ਉਤਪਤੀ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ — ਅਤੇ ਅਸੀਂ ਕਿਵੇਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਇਹ ਅਜੇ ਵੀ ਮੌਜੂਦਾ ਹੈ।",
+      "lastCheckedLabel": "ਸਰੋਤ ਆਖਰੀ ਵਾਰ ਪ੍ਰਮਾਣਿਤ ਕੀਤੇ ਗਏ",
+      "neverChecked": "ਅਜੇ ਚੱਲਿਆ ਨਹੀਂ",
+      "statSchemes": "ਨਿਗਰਾਨੀ ਅਧੀਨ ਸਕੀਮਾਂ",
+      "statSchemesNote": "ਅਧਿਕਾਰਤ ਪੰਨਿਆਂ ਨੂੰ ਦੁਬਾਰਾ ਪ੍ਰਾਪਤ ਕੀਤਾ ਗਿਆ ਅਤੇ ਸਾਡੀ ਆਡਿਟ ਕੀਤੀ ਕਾਪੀ ਨਾਲ ਤੁਲਨਾ ਕੀਤੀ ਗਈ",
+      "statRules": "ਧਾਰਾ-ਉੱਧਰਿਤ ਨਿਯਮ",
+      "statRulesNote": "ਹਰ ਇੱਕ ਸਹੀ ਸਰਕਾਰੀ ਸਰੋਤ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਹੈ",
+      "statDrift": "ਆਡਿਟ ਤੋਂ ਬਾਅਦ ਬਦਲਿਆ ਹੈ",
+      "statDriftNote": "ਅਧਿਕਾਰਤ ਪਾਠ ਜੋ ਬਦਲਿਆ ਹੈ ਅਤੇ ਮਨੁੱਖੀ ਸਮੀਖਿਆ ਲਈ ਕਤਾਰਬੱਧ ਹੈ",
+      "howTitle": "ਤਾਜ਼ਗੀ ਦੀ ਜਾਂਚ ਕਿਵੇਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ",
+      "howBody": "ਇੱਕ ਮਾਨੀਟਰ myScheme-ਸਰੋਤ ਵਾਲੇ ਹਰ ਪੰਨੇ ਨੂੰ ਦੁਬਾਰਾ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ, ਇਸਨੂੰ ਸਾਡੀ ਪ੍ਰਤੀਬੱਧ ਕਾਪੀ ਵਾਂਗ ਹੀ ਸਾਫ਼ ਕਰਦਾ ਹੈ, ਅਤੇ ਅਰਥ-ਭਰਪੂਰ ਭਾਗਾਂ ਵਿੱਚ ਅੰਤਰ ਵੇਖਦਾ ਹੈ। ਯੋਗਤਾ, ਬੇਦਖਲੀ, ਲਾਭਾਂ, ਜਾਂ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਸ਼ਬਦਾਂ ਦੇ ਬਦਲਾਅ ਨੂੰ ਕਿਸੇ ਵੀ ਫੈਸਲੇ ਦੇ ਉਹਨਾਂ 'ਤੇ ਨਿਰਭਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮਨੁੱਖੀ ਮੁੜ-ਆਡਿਟ ਲਈ ਫਲੈਗ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।",
+      "tableTitle": "ਸਕੀਮ ਅਨੁਸਾਰ ਸਰੋਤ",
+      "tableCaption": "ਚਾਲੂ ਸਕੀਮਾਂ ਜਿਨ੍ਹਾਂ 'ਤੇ ਯੋਗਤਾ ਜਾਂਚ ਫੈਸਲਾ ਕਰਦੀ ਹੈ। ਹਰ ਇੱਕ ਆਪਣੇ ਅਧਿਕਾਰਤ ਸਰੋਤ ਅਤੇ ਨਿਯਮਾਂ ਦੇ ਵੇਰਵੇ ਨਾਲ ਜੁੜੀ ਹੋਈ ਹੈ।",
+      "colScheme": "ਸਕੀਮ",
+      "colRules": "ਦੱਸੇ ਗਏ ਨਿਯਮ",
+      "colStatus": "ਸਰੋਤ ਸਥਿਤੀ",
+      "colSource": "ਅਧਿਕਾਰਤ ਸਰੋਤ",
+      "statusVerified": "ਪ੍ਰਮਾਣਿਤ {date}",
+      "statusDrift": "ਬਦਲਿਆ ਗਿਆ — ਸਮੀਖਿਆ ਅਧੀਨ",
+      "statusUncovered": "ਆਟੋ-ਮਾਨੀਟਰ ਨਹੀਂ",
+      "viewRules": "ਨਿਯਮ ਵੇਖੋ",
+      "openSource": "ਅਧਿਕਾਰਤ ਪੰਨਾ",
+      "disclaimer": "“ਸਾਬਤ” ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਅਧਿਕਾਰਤ ਪੰਨੇ ਦਾ ਟੈਕਸਟ ਸਾਡੀ ਆਡਿਟ ਕੀਤੀ ਕਾਪੀ ਨਾਲ ਆਖਰੀ ਮਾਨੀਟਰ ਚਾਲ ਦੌਰਾਨ ਮੇਲ ਖਾਂਦਾ ਸੀ — ਇਹ ਇਹ ਨਹੀਂ ਦਰਸਾਉਂਦਾ ਕਿ ਯੋਗਤਾ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਦੁਬਾਰਾ ਪੁਸ਼ਟੀ ਕੀਤੀ ਗਈ ਹੈ। ਸਰਕਾਰੀ ਟੈਕਸਟ ਕਿਸੇ ਵੀ ਸਮੇਂ ਬਦਲ ਸਕਦਾ ਹੈ; ਕਿਸੇ ਵੀ ਕਦਮ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਅਧਿਕਾਰਤ ਪੋਰਟਲ 'ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।",
+      "ctaTitle": "ਕਿਸੇ ਵੀ ਯੋਜਨਾ ਲਈ ਨਿਯਮ-ਦਰ-ਨਿਯਮ ਪੂਰਾ ਵਿਸ਼ਲੇਸ਼ਣ ਵੇਖੋ।",
+      "ctaLink": "ਸਾਰੀਆਂ ਯੋਜਨਾਵਾਂ ਵੇਖੋ"
+    },
+    "lifeEvents": {
+      "eyebrow": "ਇਸ ਸਮੇਂ ਲਈ ਇੱਕ ਜਾਂਚ",
+      "relevantTitle": "ਇਹ ਜਾਂਚ ਹੇਠ ਲੱਖੇ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ:",
+      "ctaNote": "ਲਗਭਗ 3 ਮਿੰਟ · ਲੌਗ-ਇਨ ਦੀ ਲੋੜ ਨਹੀਂ · ਜਵਾਬ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਡਿਵਾਈਸ 'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ",
+      "startCheck": "ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ",
+      "widowedTitle": "ਸਾਥੀ ਦੇ ਮਰਨ ਤੋਂ ਬਾਅਦ ਮਦਦ",
+      "widowedLead": "ਵਿਧਵਾਵਾਂ ਲਈ ਮਾਸਿਕ ਪੈਨਸ਼ਨ ਅਤੇ ਬਚੇ ਹੋਏਆਂ ਲਈ ਫਾਇਦੇ ਮੌਜੂਦ ਹਨ, ਪਰ ਬਹੁਤ ਸਾਰੇ ਸਿਰਫ਼ ਇਸ ਲਈ ਨਾ ਮਿਲਦੇ ਹਨ ਕਿ ਦਫ਼ਤਰ ਵਿੱਚ ਕੋਈ ਇਸ ਬਾਰੇ ਨਹੀਂ ਦੱਸਦਾ। ਕੁਝ ਸਧਾਰਨ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ ਅਤੇ ਦੇਖੋ ਕਿ ਤੁਹਾਨੂੰ ਠੀਕ-ਠਾਕ ਕੀ ਮਿਲ ਸਕਦਾ ਹੈ — ਹਰ ਜਵਾਬ ਸਰਕਾਰੀ ਨਿਯਮਾਂ 'ਤੇ ਆਧਾਰਿਤ ਹੈ।",
+      "pregnantTitle": "ਬੱਚੇ ਦੀ ਉਮੀਦ ਹੈ? ਦੇਖੋ ਕਿ ਹੁਣ ਤੁਹਾਨੂੰ ਕਿਹੜੀ ਮਦਦ ਮਿਲ ਸਕਦੀ ਹੈ",
+      "pregnantLead": "ਸਿਹਤ ਆਸ਼ਰਾ ਅਤੇ ਪਰਿਵਾਰਕ ਮਦਦ ਸਕੀਮਾਂ ਲਈ ਖਾਸ ਸਮਾਂ ਹੁੰਦਾ ਹੈ — ਕੁਝ ਦਾ ਦਾਅਵਾ ਗਰਭ ਅਵਸਥਾ ਦੌਰਾਨ ਜਾਂ ਜਨਮ ਤੋਂ ਤੁਰੰਤ ਬਾਅਦ ਲਾਉਣਾ ਪੈਂਦਾ ਹੈ। ਕੁਝ ਸਵਾਲਾਂ ਨਾਲ ਪਤਾ ਲੱਗੇਗਾ ਕਿ ਤੁਹਾਡੇ ਲਈ ਕੀ ਲਾਗੂ ਹੈ, ਅਤੇ ਦਫ਼ਤਰ ਲੈ ਜਾਣ ਲਈ ਸਰਕਾਰੀ ਟੈਕਸਟ ਵੀ ਮਿਲੇਗਾ।",
+      "farmerTitle": "ਛੋਟੀ ਜਿਹੀ ਜ਼ਮੀਨ ਦੀ ਖੇਤੀ ਕਰਦੇ ਹੋ? ਕੁਝ ਮਦਦ ਤੁਹਾਡਾ ਹੱਕ ਹੈ",
+      "farmerLead": "ਕਿਸਾਨ ਪਰਿਵਾਰਾਂ ਲਈ ਆਮਦਨ ਸਹਾਇਤਾ, ਫਸਲ ਬਿਮਾ ਅਤੇ ਪੈਨਸ਼ਨ ਯੋਜਨਾਵਾਂ ਮੌਜੂਦ ਹਨ — ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਕੁਝ ਸ਼ਰਤਾਂ ਹਨ ਜੋ ਅੰਦਾਜ਼ਾ ਲਗਾਉਣਾ ਮੁਸ਼ਕਲ ਹੁੰਦਾ ਹੈ। ਜਾਣੋ ਕਿ ਤੁਹਾਡੇ ਘਰ ਵਾਲੇ ਕਿਹੜੀਆਂ ਯੋਜਨਾਵਾਂ ਲਈ ਅਸਲ ਵਿੱਚ ਯੋਗ ਹਨ, ਜਿਵੇਂ ਕਿ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਵਿੱਚ ਲਿਖਿਆ ਹੈ।",
+      "studentTitle": "ਬੋਨਸ ਜੋ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ਮਿਲ ਸਕਦੇ ਹਨ ਪਰ ਮਿਲ ਰਹੇ ਨਹੀਂ",
+      "studentLead": "ਪੋਸਟ-ਮੈਟ੍ਰਿਕ ਬੋਨਸ ਅਤੇ ਸਿੱਖਿਆ ਸਹਾਇਤਾ ਸ਼੍ਰੇਣੀ, ਆਮਦਨ ਅਤੇ ਕੋਰਸ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ — ਨਿਯਮ ਜੋ ਗਲਤੀ ਨਾਲ ਪੜ੍ਹੇ ਜਾ ਸਕਦੇ ਹਨ। ਆਪਣੇ ਪਰਿਵਾਰ ਦੇ ਵਿਦਿਆਰਥੀ ਲਈ ਜਵਾਬ ਦਿਓ ਅਤੇ ਦੇਖੋ ਕਿ ਕੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਸਰੋਤਾਂ ਨਾਲ ਸਹਿਤ।",
+      "seniorTitle": "ਉਮਰ 60 ਸਾਲ ਤੋਂ ਵੱਧ? ਮਹੀਨਾਵਾਰ ਪੈਨਸ਼ਨ ਸ਼ਾਇਦ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡਾ ਹੱਕ ਹੈ",
+      "seniorLead": "ਬੁੱਢੇਪੇ ਦੀ ਪੈਨਸ਼ਨ ਛੋਟੀ ਪਰ ਅਸਲੀ ਹੈ, ਅਤੇ ਯੋਗਤਾ ਦੇ ਨਿਯਮ ਸਪਸ਼ਟ ਹਨ। ਦੋ ਮਿੰਟ ਦੇ ਸਵਾਲਾਂ ਨਾਲ ਪਤਾ ਲੱਗ ਜਾਵੇਗਾ ਕਿ ਕੀ ਤੁਸੀਂ ਜਾਂ ਤੁਹਾਡੇ ਮਾਪੇ ਇਸ ਲਈ ਡਾਇਰੈਕਟ ਕਰ ਸਕਦੇ ਹਨ — ਅਤੇ ਦਫ਼ਤਰ ਵਿੱਚ ਕੀ ਲੈ ਜਾਣਾ ਹੈ।",
+      "disabilityTitle": "ਅਪਾਹਜ ਹੋਣ ਦੇ ਨਾਲ ਜੀਅ ਰਹੇ ਹੋ? ਆਪਣੇ ਹੱਕਾਂ ਦੀ ਜਾਂਚ ਕਰੋ",
+      "disabilityLead": "ਅਪਾਹਜਤਾ ਪੈਨਸ਼ਨ ਅਤੇ ਸਹਾਇਤਾ ਯੋਜਨਾਵਾਂ ਪ੍ਰਮਾਣਿਤ ਅਪਾਹਜਤਾ ਪ੍ਰਤੀਸ਼ਤ ਅਤੇ ਤੁਹਾਡੇ ਘਰ ਬਾਰੇ ਕੁਝ ਤੱਥਾਂ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ। ਦੇਖੋ ਕਿ ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਤੁਸੀਂ ਕੀ ਡਾਇਰੈਕਟ ਕਰ ਸਕਦੇ ਹੋ।"
+    },
+    "howItWorks": {
+      "title": "ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਇਆ ਗਿਆ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਇਸਦੇ ਕੰਮ ਦੀ ਜਾਂਚ ਕਰ ਸਕੋ",
+      "intro": "ज़्यादातर AI टूल्स पात्रता (eligibility) से जुड़े सवालों के जवाब देने के लिए दस्तावेज़ खोजते हैं और जो मिलता है उसका सारांश देते हैं। यह सही लग सकता है, लेकिन गलत भी हो सकता है। Adhikaar कामों को अलग करता है: भाषा मॉडल (language models) केवल पढ़ते और समझाते हैं — एक निश्चित नियम इंजन (deterministic rules engine) निर्णय लेता है, और एक सत्यापक (verifier) आपको दिखाने से पहले हर दावे की आधिकारिक पाठ से जाँच करता है।",
+      "pipelineTitle": "आपके जवाबों से लेकर उद्धृत रिपोर्ट तक",
+      "pipe1Title": "ਤੁਹਾਡੀ ਸਥਿਤੀ",
+      "pipe1Body": "आप कुछ सरल सवाल जवाब करते हैं — उम्र, काम, परिवार। न लॉगिन की ज़रूरत है, और कुछ भी कहीं भी सहेजा नहीं जाता।",
+      "pipe2Title": "ਅਧਿਕਾਰਤ ਨਿਯਮ ਪ੍ਰਾਪਤ ਕੀਤੇ ਜਾਂਦੇ ਹਨ",
+      "pipe2Body": "योजना का पाठ सीधे सरकारी स्रोतों से आता है — myScheme और आधिकारिक दिशा-निर्देश — अपने अनुभाग लेबल्स और सorce लिंक्स के साथ। {schemeCount} केंद्रीय और उत्तर प्रदेश की योजनाएँ, {ruleCount} कोड किए गए नियम।",
+      "pipe3Title": "ਇੱਕ ਨਿਯਮ ਇੰਜਣ ਫੈਸਲਾ ਕਰਦਾ ਹੈ — ਐਆਈ ਨਹੀਂ",
+      "pipe3Body": "ਹਰ ਯੋਗਤਾ ਦਾ ਨਿਯਮ ਇੱਕ ਕਾਰਜਸ਼ੀਲ ਨਿਯਮ ਵਜੋਂ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਜਵਾਬ ਇਸ ਦੇ ਵਿਰੁੱਧ ਨਿਸ਼ਚਿਤ ਤੌਰ 'ਤੇ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ: ਪੂਰਾ ਹੋਇਆ, ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ, ਜਾਂ ਅਣਜਾਣ। ਅਣਜਾਣ ਕਦੇ ਵੀ ਅਨੁਮਾਨ ਨਹੀਂ ਬਣਦਾ — ਇਹ ਇੱਕ ਸਵਾਲ ਬਣ ਜਾਂਦਾ ਹੈ",
+      "pipe4Title": "ਇੱਕ ਵੈਰੀਫਾਇਰ ਹਰ ਦਾਅਵੇ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ",
+      "pipe4Body": "ਤੁਹਾਨੂੰ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ, ਸਪੱਸ਼ਟੀਕਰਨ ਦਾ ਹਰ ਵਾਕ ਇਸ ਦੇ ਅਧਿਕਾਰਤ ਟੈਕਸਟ ਦੇ ਵਿਰੁੱਧ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ ਜਿਸ ਨੂੰ ਇਹ ਹਵਾਲਾ ਦਿੰਦਾ ਹੈ। ਦਾਅਵੇ ਜੋ ਵੈਰੀਫਾਈ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ ਉਹ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ",
+      "pipe5Title": "ਤੁਸੀਂ ਇੱਕ ਹਵਾਲੇ ਵਾਲਾ ਜਵਾਬ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹੋ",
+      "pipe5Body": "हर निर्णय के साथ वह सटीक धारा (clause) जो इस पर आधारित है, आधिकारिक स्रोत का लिंक, और सच्ची \"संभावित\" (likely) भाषा, जहाँ कार्यालय को तथ्य की पुष्टि करनी होती है। हर योजना जिसके लिए आप पात्र हैं, उसके लिए उसकी आधिकारिक पेज से बनाया गया आवेदन पैकेट मिलता है।",
+      "measuredTitle": "माप, ईमानदारी से",
+      "measuredLead": "हमने नियम इंजन की जाँच एक साधारण AI बेसलाइन के विरुद्ध की, एक ही 41 लेबल किए गए मामलों पर — एक ही रिकवरी (retrieval), एक ही मूल मॉडल, केवल निर्णयकर्ता अलग है।",
+      "statFpCaption": "नियम इंजन द्वारा दावा किए गए गलत हक (false entitlements) (AI बेसलाइन ने 16 दावे किए थे)",
+      "statAccCaption": "योग्यता की सटीकता, AI-ओਨਲੀ बेसलाइन के 57% के मुकाबले",
+      "statFaithCaption": "उसके दावों में से अधिक, जो उद्धृत किए गए आधिकारिक पाठ द्वारा सत्यापित रूप से समर्थित हैं",
+      "measuredNote": "छोटा लेबल किया गया मूल्यांकन सेट — इनका उपयोग जनसांख्यिकीय आँकड़ों के बजाय इंजीनियरिंग गणनाओं के रूप में करें। पूर्ण विधि और कच्चे परिणाम ओपन-सोर्स रिपॉज़िटरी में उपलब्ध हैं।",
+      "principlesTitle": "इसके पीछे के सिद्धांत",
+      "prin1Title": "हम कभी भी कोई हक़ नहीं बनाते",
+      "prin1Body": "गलत “आप योग्य हैं” का असर असली लोगों पर पड़ता है — बस किराया, कतारें और उम्मीद। नियम इंजन केवल उन आधिकारिक शर्तों के आधार पर निष्कर्ष निकाल सकता है जो कोड की गई हैं। हमारे मूल्यांकन में, 92 निर्णयों में इसने शून्य गलत हक़ों का दावा किया — जबकि AI-ओਨਲੀ बेसलाइन ने 16 दावे किए।",
+      "prin2Title": "“पक्का नहीं” एक पहली श्रेणी का जवाब है",
+      "prin2Body": "यहाँ योग्यता नियमों के तीन परिणाम हैं: पूरा हुआ, पूरा नहीं हुआ, और अज्ञात। कोई भी अज्ञात मामला एक सवाल या ईमानदार “एक और जानकारी चाहिए” में बदल जाता है — कभी भी चुपचाप मान लेना नहीं।",
+      "prin3Title": "कुछ तथ्य केवल कार्यालय ही सत्यापित कर सकता है",
+      "prin3Body": "आपके परिवार का BPL या SECC सूची में होना या न होना, बातचीत से जाँचा नहीं जा सकता। ऐसे तथ्यों पर आधारित निर्णयों को “संभावित पात्र” (likely eligible) के रूप में चिह्नित किया जाता है और रिपोर्ट में स्पष्ट रूप से बताया जाता है कि क्या सत्यापित करना है।",
+      "prin4Title": "ताज़गी स्पष्ट रूप से दिखाई देती है",
+      "prin4Body": "हर योजना की पृष्ठ पर उसकी आधिकारिक पाठ्य-सामग्री को कब प्राप्त और सत्यापित किया गया, उसकी तारीख दिखाई जाती है। यदि पाठ्य-सामग्री एक ट्रांसक्रिप्शन (लेखन-रूप) है (जैसे कि एक स्कैन किया गया PDF), तो उसकी जानकारी भी दी जाती है।",
+      "prin5Title": "आवेदन तैयार करना, केवल निर्णय नहीं",
+      "prin5Body": "हर आवेदन पैकेट में योजना की अपनी पृष्ठ से दस्तावेज़ों की सूची दी जाती है — या ईमानदारी से कहा जाता है कि पृष्ठ पर कोई दस्तावेज़ सूचीबद्ध नहीं हैं — आधिकारिक चरणों के अनुसार, जैसा लिखा है। आपके सभी योजनाओं में जो दस्तावेज़ गायब हैं, उन्हें इस आधार पर क्रमबद्ध किया जाता है कि हर दस्तावेज़ कितनी योजनाओं के लिए आवश्यक है।",
+      "prin6Title": "एक व्यक्ति प्रक्रिया से जुड़ा रहता है",
+      "prin6Body": "CSC या जन सेवा केंद्र पर, एक ऑपरेटर सहायता मोड चालू कर सकता है और उन प्रमाणों को चिह्नित कर सकता है जिन्हें उसने देखा है। यह नोट निर्णय के बगल में और छपाई गई हस्त-अनुदान (hand-off) पर दिखाई देता है — निर्णय स्वयं केवल नियमों से ही आता है।",
+      "limitsTitle": "ਇਹ ਕੀ ਨਹੀਂ ਕਰ ਸਕਦਾ (ਹਾਲੇ ਤੱਕ)",
+      "limitCoverage": "ਯੋਗਤਾ ਦੀ ਜਾਂਚ ਅੱਜ {schemeCount} ਕੇਂਦਰੀ ਅਤੇ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਸਕੀਮਾਂ ਦਾ ਨਿਰਣਾ ਲੈਂਦੀ ਹੈ। {pendingCount} ਹੋਰ ਸਕੀਮਾਂ ਕੈਟਲਾਗ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ਾਂ ਨਾਲ ਮੌਜੂਦ ਹਨ, ਜਿਨ੍ਹਾਂ ਦੀਆਂ ਮਸ਼ੀਨ-ਰਚਿਤ ਨਿਯਮਾਂ ਦੀ ਮਨੁੱਖੀ ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਉਡੀਕ ਹੈ — ਹਰ ਇੱਕ ਸਿਰਫ਼ ਉਦੋਂ ਹੀ ਜਾਂਚ ਵਿੱਚ ਸ਼ਾਮਲ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਕਿਸੇ ਨੇ ਉਸਦੇ ਅਧਿਕਾਰਤ ਸਰੋਤ ਦੇ ਵਿਰੁੱਧ ਹਰ ਨਿਯਮ ਦੀ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰ ਲਈ ਹੋਵੇ।",
+      "limitOutOfScope": "ਹਾਲੇ ਇੱਕ ਹੋਰ ਸਿਰਫ਼ ਹਵਾਲੇ ਲਈ ਸੂਚੀਬੱਧ ਹੈ: ਇਸਦਾ ਅਰਜ਼ੀਦਾਰ ਇੱਕ ਸੰਸਥਾ ਹੈ, ਨਾ ਕਿ ਕੋਈ ਵਿਅਕਤੀ, ਇਸ ਲਈ ਨਿੱਜੀ ਜਾਂਚ ਲਾਗੂ ਨਹੀਂ ਹੋ ਸਕਦੀ।",
+      "limitStates": "ਰਾਜ ਸਕੀਮਾਂ ਵਿੱਚੋਂ — ਜੋ ਅਕਸਰ ਸਭ ਤੋਂ ਵੱਧ ਸੰਬੰਧਿਤ ਹੁੰਦੀਆਂ ਹਨ — ਹਾਲੇ ਸਿਰਫ਼ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੀਆਂ ਸਕੀਮਾਂ ਹੀ ਕਵਰ ਹੋਈਆਂ ਹਨ। ਹਰ ਹੋਰ ਰਾਜ ਲਈ, “ਇੱਥੇ ਯੋਗ ਨਹੀਂ” ਦਾ ਮਤਲਬ ਕਦੇ ਵੀ “ਕੋਈ ਥਾਂ ਨਹੀਂ” ਨਹੀਂ ਹੁੰਦਾ।",
+      "limitSelfReported": "ਜਵਾਬ ਆਪਣੇ-ਆਪ ਰਿਪੋਰਟ ਕੀਤੇ ਗਏ ਹਨ। ਅੰਤਿਮ ਨਿਰਣਾ ਹਮੇਸ਼ਾ ਅਮਲ ਕਰਨ ਵਾਲੇ ਅਧਿਕਾਰੀ ਦੇ ਹੱਥਾਂ ਵਿੱਚ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਰਿਪੋਰਟ ਨੂੰ ਉਨ੍ਹਾਂ ਕੋਲ ਲੈ ਜਾਣ ਲਈ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ ਹੈ — ਉਨ੍ਹਾਂ ਦੀ ਥਾਂ ਲੈਣ ਲਈ ਨਹੀਂ। ਜਿੱਥੇ ਕੋਈ ਨਿਰਣਾ ਉਸ ਤੱਥ 'ਤੇ ਆਧਾਰਿਤ ਹੈ ਜਿਸ ਦੀ ਪੁਸ਼ਟੀ ਸਿਰਫ਼ ਦਫ਼ਤਰ ਕਰ ਸਕਦਾ ਹੈ (BPL ਜਾਂ SECC ਸੂਚੀਆਂ), ਰਿਪੋਰਟ ਸਪੱਸ਼ਟ ਤੌਰ 'ਤੇ ਦੱਸਦੀ ਹੈ ਕਿ ਕੀ ਪੁਸ਼ਟੀ ਕਰਨੀ ਹੈ ਅਤੇ ਕਿੱਥੇ।",
+      "limitSimplified": "ਕੁਝ ਘੱਟ ਵਾਰ ਟਰਿਗਰ ਹੋਣ ਵਾਲੇ ਮਾਪਦੰਡ ਸਰਲ ਬਣਾਏ ਗਏ ਹਨ — ਉਦਾਹਰਨ ਲਈ, ਨੋਟਿਫਾਈ ਕੀਤੇ ਫ਼ਸਲ ਖੇਤਰ (PMFBY), ਪਰਿਵਾਰ ਪ੍ਰਤੀ ਦੋ ਖਾਤਿਆਂ ਦੀ ਸੀਮਾ (Sukanya Samriddhi) ਅਤੇ Kanya Sumangala ਦਾ ਜੁੜਵਾਂ ਔਖਤਿਆ ਨਹੀਂ ਕੋਡ ਕੀਤੇ ਗਏ ਹਨ। ਹਰ ਸਰਲੀਕਰਨ ਖੁੱਲ੍ਹੇ-ਸੋਰਸ ਨਿਯਮ ਫਾਈਲਾਂ ਵਿੱਚ ਸੂਚੀਬੱਧ ਹੈ, ਉਸ ਨਿਯਮ ਦੇ ਨਾਲ ਜਿਸ 'ਤੇ ਇਸਦਾ ਪ੍ਰਭਾਵ ਪੈਂਦਾ ਹੈ।",
+      "limitLanguages": "ਅੰਗਰੇਜ਼ੀ ਅਤੇ ਹਿੰਦੀ ਤੋਂ ਇਲਾਵਾ, ਹੋਰ ਨੌਂ ਭਾਸ਼ਾਵਾਂ ਮਸ਼ੀਨ-ਅਨੁਵਾਦਿਤ ਹਨ ਅਤੇ ਅਜੇ ਵੀ ਮੂਲ ਬੋਲੀ ਵਾਲਿਆਂ ਦੀ ਸਮੀਖਿਆ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ — ਕੁਝ ਥਾਵਾਂ 'ਤੇ ਸ਼ਬਦ ਚੋਣ ਅਧੂਰੀ ਹੋ ਸਕਦੀ ਹੈ।",
+      "closing": "ਇਸ ਨੂੰ ਸਮਝਣ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ ਇਸ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    }
+  },
   "citation": {
     "sections": {
       "eligibility": "ਯੋਗਤਾ ਧਾਰਾ",
@@ -236,323 +613,6 @@ export const pa: UiDict = {
     },
     "officialText": "ਅਧਿਕਾਰਤ ਪਾਠ",
     "viewSource": "ਅਧਿਕਾਰਤ ਸਰੋਤ ਵੇਖੋ"
-  },
-  "voice": {
-    "speak": "Answer by speaking",
-    "stop": "Stop listening"
-  },
-  "family": {
-    "addMember": "Add a family member",
-    "addMemberHelp": "One report for the whole household: add a family member and the shared details — income, home, ration card — carry over, so only their personal questions remain.",
-    "reportLabel": "Family entitlement report",
-    "entitledTitle": "Together, your family may be entitled to {count} benefits",
-    "noEntitlementTitle": "We couldn't confirm an entitlement for the family yet",
-    "lead": "Each person was checked separately against the same official rules — household facts were shared, everything personal is their own answers. Every verdict below is cited, exactly as in a single report.",
-    "memberLabel": "Family member {n}",
-    "needInfo": "One more detail is needed to finish this member's check:",
-    "noneForMember": "No scheme matched for this member — circumstances change, and so can this.",
-    "notMatchedCount": "{count} schemes didn't match for this member."
-  },
-  "docGuides": {
-    "title": "How to get these documents",
-    "lead": "Practical notes for the documents your schemes ask for. Fees and timelines vary by state — treat these as typical, not exact.",
-    "whereLabel": "Where",
-    "costLabel": "Cost",
-    "timeLabel": "Time",
-    "aadhaar": {
-      "name": "Aadhaar card",
-      "where": "Any Aadhaar Seva Kendra or Common Service Centre (CSC); book or locate one on uidai.gov.in.",
-      "cost": "First enrolment is free; most updates cost about ₹50.",
-      "time": "Enrolment takes minutes; the card arrives by post within about 30 days. The enrolment slip works as proof sooner."
-    },
-    "bank_account": {
-      "name": "Bank account / passbook",
-      "where": "Any bank branch, India Post Payments Bank, or a banking correspondent. Ask for a Jan Dhan (PMJDY) account — zero balance, no charges.",
-      "cost": "Free for Jan Dhan accounts.",
-      "time": "Usually opened the same day with Aadhaar."
-    },
-    "caste_certificate": {
-      "name": "Caste / category certificate",
-      "where": "Your tehsil / SDM office, or your state’s e-district portal online.",
-      "cost": "Free to about ₹50 depending on the state.",
-      "time": "Typically 2–4 weeks."
-    },
-    "income_certificate": {
-      "name": "Income certificate",
-      "where": "Tehsil / revenue office, or your state’s e-district portal.",
-      "cost": "Nominal (usually under ₹50).",
-      "time": "Typically 1–3 weeks. Note: most states treat it as valid for 6–12 months, so check yours is current."
-    },
-    "bpl_card": {
-      "name": "BPL listing",
-      "where": "Your gram panchayat or the district food & civil supplies office keeps the BPL / SECC list; ask them to check your family’s inclusion.",
-      "cost": "Checking the list is free.",
-      "time": "The check itself is quick; adding a family to the list is a state process that can take much longer."
-    },
-    "ration_card": {
-      "name": "Ration card",
-      "where": "Your state food & civil supplies department — online portal or the local ration office.",
-      "cost": "Free to nominal, by state.",
-      "time": "Typically 2–4 weeks."
-    },
-    "land_records": {
-      "name": "Land records (khasra / khatauni)",
-      "where": "Your patwari or tehsil office; most states also give instant online copies on their bhulekh / land-records portal.",
-      "cost": "Online copies are free or a few rupees; certified copies cost a small fee.",
-      "time": "Online: immediate. Certified copy: a few days."
-    },
-    "disability_certificate": {
-      "name": "Disability certificate / UDID",
-      "where": "The medical board at a government hospital; apply for the UDID card on swavlambancard.gov.in.",
-      "cost": "Free.",
-      "time": "A few weeks including the medical assessment."
-    },
-    "photo": {
-      "name": "Passport-size photographs",
-      "where": "Any photo studio.",
-      "cost": "About ₹30–100 for a set.",
-      "time": "Same day."
-    },
-    "age_proof": {
-      "name": "Proof of age / birth certificate",
-      "where": "The municipal body or gram panchayat where the birth was registered; a school-leaving certificate usually also works.",
-      "cost": "Free to nominal.",
-      "time": "Typically 1–2 weeks for a fresh copy."
-    },
-    "residence_proof": {
-      "name": "Residence / domicile certificate",
-      "where": "Tehsil office or your state’s e-district portal.",
-      "cost": "Nominal.",
-      "time": "Typically 1–3 weeks."
-    },
-    "death_certificate": {
-      "name": "Death certificate",
-      "where": "The municipal body or gram panchayat where the death was registered.",
-      "cost": "Free to nominal (first copy is often free).",
-      "time": "Typically 1–2 weeks."
-    }
-  },
-  "marketing": {
-    "trust": {
-      "title": "Every answer, traced to its source",
-      "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
-      "lastCheckedLabel": "Sources last verified",
-      "neverChecked": "not yet run",
-      "statSchemes": "schemes monitored",
-      "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
-      "statRules": "clause-cited rules",
-      "statRulesNote": "each one links to the exact government source",
-      "statDrift": "drifted since audit",
-      "statDriftNote": "official text that changed and is queued for human review",
-      "howTitle": "How freshness is checked",
-      "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
-      "tableTitle": "Provenance by scheme",
-      "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
-      "colScheme": "Scheme",
-      "colRules": "Cited rules",
-      "colStatus": "Source status",
-      "colSource": "Official source",
-      "statusVerified": "Verified {date}",
-      "statusDrift": "Changed — under review",
-      "statusUncovered": "Not auto-monitored",
-      "viewRules": "View rules",
-      "openSource": "Official page",
-      "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
-      "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
-      "ctaLink": "Browse all schemes"
-    },
-    "home": {
-      "heroTitle": "Find out exactly what government support you’re entitled to",
-      "heroLead": "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central government schemes and shows its work — every claim linked to the government’s own words.",
-      "ctaCheck": "Check your eligibility",
-      "ctaHow": "See how it works",
-      "heroNote": "Free · No login · Takes about 3 minutes",
-      "trustGrounded": "Grounded in official documents",
-      "trustCited": "Every claim cited",
-      "trustCovered": "{schemeCount} central schemes covered",
-      "trustOpenSource": "Open source",
-      "howTitle": "How it works",
-      "howLead": "Three steps from your situation to a report you can keep.",
-      "stepLabel": "Step {number}",
-      "step1Title": "Tell us about yourself",
-      "step1Body": "A few plain questions about your age, work, and household. No login, no documents, and nothing is stored.",
-      "step2Title": "We check the official rules",
-      "step2Body": "Your answers are tested against each scheme’s actual eligibility clauses — by rules written from the government’s own text, not by guesswork.",
-      "step3Title": "You get a cited report",
-      "step3Body": "For every scheme: why you qualify, what you’ll receive, which documents to bring, and where to apply — each claim linked to its official source.",
-      "differentTitle": "Most tools search and summarise. Adhikaar decides — and proves it.",
-      "differentBody1": "A chatbot that merely retrieves scheme text can sound confident and still be wrong — and a wrong “you qualify” costs real people real time and hope. Adhikaar works differently: every eligibility rule is written down from the official clause, your answers are checked against those rules deterministically, and a verifier confirms every sentence of the explanation against the source before you see it.",
-      "differentBody2": "When we tested both approaches on the same cases, the plain-language AI invented 16 entitlements that didn’t exist.",
-      "differentBody2Strong": "Adhikaar’s rules engine invented zero.",
-      "differentBody2End": "And when it doesn’t have enough information, it asks — it never guesses.",
-      "flowSituation": "Your situation",
-      "flowRetrieved": "Official rules retrieved from government text",
-      "flowDecides": "Deterministic rules engine decides",
-      "flowVerifier": "Verifier checks every claim against the source",
-      "flowCited": "Cited answer you can keep",
-      "readFull": "Read the full explanation",
-      "closingTitle": "Three minutes. No login. A report you can take to the office."
-    },
-    "about": {
-      "title": "Adhikaar means “right” — because that’s what these are",
-      "intro1": "India runs some of the largest welfare programmes in the world, but knowing what you’re entitled to still takes expertise most people don’t have: the rules live across portals and PDFs, in language written for administrators. Many entitlements go unclaimed not because people don’t qualify, but because they never find out they do.",
-      "intro2": "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central schemes, in plain language, with every claim traceable to the government’s own text. It would rather say “not sure, ask this at the office” than be confidently wrong.",
-      "openTitle": "Open source, verifiable",
-      "openBody": "The whole system is open: the rules files (one clause of official text per rule), the evaluation dataset and results, and this site. If you find a rule that’s wrong or out of date, you can point at the exact line — and fix it.",
-      "linkSource": "Source code and rule files on GitHub",
-      "linkMyscheme": "myScheme — the official scheme portal",
-      "privacyTitle": "Privacy, simply",
-      "privacyBody": "There are no accounts and no database of people. Your answers live in your browser and in the link or resume code you choose to keep; they are sent to the eligibility engine only to compute your report, and are not stored there.",
-      "finePrintTitle": "The honest fine print",
-      "contactTitle": "Contact",
-      "contactBody": "Found a mistake in a rule, or want to help cover more schemes?",
-      "contactLink": "Open an issue on GitHub",
-      "contactEnd": "— corrections are the most valuable contribution this project can get.",
-      "closing": "Find out what you’re owed."
-    },
-    "lifeEvents": {
-      "eyebrow": "A check for this moment",
-      "relevantTitle": "This check covers, among others:",
-      "ctaNote": "About 3 minutes · No login · Answers stay on your device",
-      "startCheck": "Start the check",
-      "widowedTitle": "Support after losing your spouse",
-      "widowedLead": "A monthly widow pension and survivor benefits exist, but many go unclaimed simply because nobody says so at the office. Answer a few plain questions and see exactly what you can claim — every answer backed by the official rules.",
-      "pregnantTitle": "Expecting a child? Check what support you can claim now",
-      "pregnantLead": "Health cover and family-support schemes have specific windows — some must be claimed during pregnancy or soon after birth. A few questions show what applies to you, with the official text to take along.",
-      "farmerTitle": "Farming a small holding? Some support is yours by right",
-      "farmerLead": "Income support, crop insurance, and pension schemes exist for farming families — with exclusions that are hard to guess. Check which ones your household can actually claim, cited to the official rules.",
-      "studentTitle": "Scholarships your family may be missing",
-      "studentLead": "Post-matric scholarships and education support depend on category, income, and course — rules that are easy to misread. Answer for the student in your family and see what applies, with sources.",
-      "seniorTitle": "Past 60? A monthly pension may already be yours",
-      "seniorLead": "Old-age pensions are small but real, and the eligibility rules are precise. Two minutes of questions show whether you or a parent can claim one — and exactly what to take to the office.",
-      "disabilityTitle": "Living with a disability? Check your entitlements",
-      "disabilityLead": "Disability pensions and support schemes depend on the certified disability percentage and a few facts about your household. See what the official rules say you can claim."
-    },
-    "howItWorks": {
-      "title": "Built so you can check its work",
-      "intro": "Most AI tools answer eligibility questions by searching documents and summarising what they find. That can sound right and be wrong. Adhikaar separates the jobs: language models only read and explain — a deterministic rules engine decides, and a verifier checks every claim against the official text before you see it.",
-      "pipelineTitle": "From your answers to a cited report",
-      "pipe1Title": "Your situation",
-      "pipe1Body": "You answer a few plain questions — age, work, household. No login, and nothing is stored anywhere.",
-      "pipe2Title": "Official rules are retrieved",
-      "pipe2Body": "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central schemes, {ruleCount} encoded rules.",
-      "pipe3Title": "A rules engine decides — not the AI",
-      "pipe3Body": "Each eligibility clause is written down as an executable rule. Your answers are checked against them deterministically: met, not met, or unknown. Unknown never becomes a guess — it becomes a question.",
-      "pipe4Title": "A verifier checks every claim",
-      "pipe4Body": "Before anything reaches you, every sentence of the explanation is checked against the official text it cites. Claims that can’t be verified are dropped.",
-      "pipe5Title": "You get a cited answer",
-      "pipe5Body": "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact.",
-      "measuredTitle": "Measured, honestly",
-      "measuredLead": "We tested the rules engine against a plain AI baseline on the same 41 labeled cases — same retrieval, same underlying model, only the decider differs.",
-      "statFpCaption": "false entitlements asserted by the rules engine (the AI baseline asserted 16)",
-      "statAccCaption": "eligibility accuracy, against 57% for the AI-only baseline",
-      "statFaithCaption": "more of its claims verifiably supported by the cited official text",
-      "measuredNote": "Small labeled evaluation set — treat these as engineering counts, not population statistics. The full methodology and raw results are in the open-source repository.",
-      "principlesTitle": "The principles behind it",
-      "prin1Title": "We never invent an entitlement",
-      "prin1Body": "A wrong “you qualify” costs real people bus fare, queues, and hope. The rules engine can only conclude what the encoded official clauses support. In our evaluation it asserted zero false entitlements across 92 judgments — the AI-only baseline asserted 16.",
-      "prin2Title": "“Not sure” is a first-class answer",
-      "prin2Body": "Eligibility rules have three outcomes here: met, not met, and unknown. Anything unknown turns into a question or an honest “needs one more detail” — never a silent assumption.",
-      "prin3Title": "Some facts only the office can verify",
-      "prin3Body": "Whether your family is on the BPL or SECC list can’t be checked from a conversation. Verdicts that rest on such facts are marked “likely eligible” and the report says exactly what to confirm.",
-      "prin4Title": "Freshness is visible",
-      "prin4Body": "Every scheme page shows the date its official text was fetched and verified. If the text is a transcription (one scanned PDF is), that’s disclosed too.",
-      "limitsTitle": "What this can’t do (yet)",
-      "limitCoverage": "The eligibility check decides {schemeCount} central schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
-      "limitOutOfScope": "One more is listed for reference only: its applicant is an institution, not an individual, so a personal check can’t apply.",
-      "limitStates": "State schemes — often the most relevant — aren’t included yet, so “not eligible here” never means “not eligible anywhere”.",
-      "limitSelfReported": "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report now says exactly what to confirm and where.",
-      "limitSimplified": "A few rarely-triggered criteria are simplified — for example, PM-KISAN’s exclusions for constitutional-post holders and practicing professionals are now encoded, while notified-crop areas (PMFBY) and the two-accounts-per-family cap (Sukanya Samriddhi) are not. Every remaining simplification is listed in the open-source rule files, beside the rule it affects.",
-      "limitLanguages": "Beyond English and Hindi, the other nine languages are machine-translated and still awaiting native-speaker review — wording may be imperfect in places.",
-      "closing": "The best way to understand it is to try it."
-    }
-  },
-  "catalog": {
-    "title": "Explore the schemes",
-    "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
-    "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
-    "freshnessChanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
-    "searchLabel": "Search schemes",
-    "searchPlaceholder": "Search by name or benefit",
-    "filterCategoryLabel": "Filter by category",
-    "filterAudienceLabel": "Filter by who it's for",
-    "allCategories": "All categories",
-    "everyone": "Everyone",
-    "showing": "Showing {shown} of {total} schemes",
-    "emptyTitle": "No schemes match",
-    "emptyBody": "Try a different word, or clear the filters — every scheme will come back.",
-    "emptyClear": "Clear search and filters",
-    "individualsOnly": "Individuals only",
-    "comingSoon": "Check coming soon",
-    "viewDetails": "View details",
-    "categories": {
-      "farmers": "Farming",
-      "pension": "Pensions",
-      "insurance": "Insurance",
-      "health": "Health",
-      "housing": "Housing",
-      "education": "Education",
-      "livelihood": "Livelihood",
-      "household": "Household",
-      "savings": "Savings"
-    },
-    "audiences": {
-      "women": "Women & daughters",
-      "farmers": "Farmers",
-      "workers": "Workers & vendors",
-      "students": "Students",
-      "seniors": "Older adults",
-      "disability": "Persons with disabilities",
-      "families": "Low-income families"
-    }
-  },
-  "packet": {
-    "open": "Prepare application",
-    "hide": "Hide application packet",
-    "title": "Application packet",
-    "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
-    "worksheetTitle": "Your details — generic worksheet",
-    "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
-    "fields": {
-      "name": "Full name (as on Aadhaar)",
-      "age": "Age",
-      "gender": "Gender",
-      "social_category": "Social category",
-      "annual_family_income_inr": "Yearly family income",
-      "state": "State",
-      "area": "Village or city",
-      "has_bpl_card": "BPL card",
-      "has_bank_account": "Bank account"
-    },
-    "toFill": "to fill in",
-    "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
-    "yes": "Yes",
-    "no": "No",
-    "documentsTitle": "Documents the official page lists",
-    "documentsProgress": "{have} of {total} ready",
-    "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
-    "askAtOffice": "Ask the office or the scheme helpline where to get this.",
-    "stepsTitle": "How to apply — official steps",
-    "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
-    "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
-    "modes": {
-      "online": "Apply online",
-      "offline": "Apply in person",
-      "csc": "Apply at a Common Service Centre (CSC)",
-      "other": "How to apply"
-    },
-    "beforeYouGo": "Before you go, confirm:",
-    "print": "Print packet",
-    "share": "Share on WhatsApp",
-    "shareHeading": "Application packet from Adhikaar:",
-    "shareMissing": "Still to collect:",
-    "shareAllDocuments": "All listed documents are ready.",
-    "priorityTitle": "Get these documents first",
-    "priorityLead": "Ranked by how many of your schemes each document unlocks.",
-    "priorityItem": "{document} — needed for {count} of your {total} schemes",
-    "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
-    "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
-    "haveIt": "I have it"
   }
 };
 
@@ -630,7 +690,7 @@ export const paWizard: WizardOverlay = {
     },
     "state": {
       "label": "ਰਾਜ ਜਾਂ ਕੇਂਦਰ ਸ਼ਾਸਿਤ ਪ੍ਰਦੇਸ਼",
-      "help": "ਅਸੀਂ ਵਰਤਮਾਨ ਵਿੱਚ ਕੇਂਦਰীয় ਸਰਕਾਰ ਦੀਆਂ ਯੋਜਨਾਵਾਂ ਨੂੰ 커ਵਰ ਕਰਦੇ ਹਾਂ, ਜੋ ਪੂਰੇ ਭਾਰਤ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।",
+      "help": "ਕੇਂਦਰੀ ਸਕੀਮਾਂ ਸਾਰੇ ਭਾਰਤ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ। ਜੇਕਰ ਤੁਸੀਂ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਵਿੱਚ ਰਹਿੰਦੇ ਹੋ, ਤਾਂ ਅਸੀਂ ਉਸਦੀਆਂ ਰਾਜੀ ਸਕੀਮਾਂ ਦੀ ਜਾਂਚ ਵੀ ਕਰਦੇ ਹਾਂ।",
       "placeholder": "ਆਪਣਾ ਰਾਜ ਚੁਣੋ"
     },
     "area": {
@@ -965,10 +1025,30 @@ export const paWizard: WizardOverlay = {
         }
       }
     },
+    "receives_other_govt_pension": {
+      "label": "ਕੀ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਰਾਜ ਜਾਂ ਕੇਂਦਰ ਸਰਕਾਰੀ ਸਕੀਮ ਦੇ ਤਹਿਤ ਪੈਨਸ਼ਨ ਪ੍ਰਾਪਤ ਕਰ ਰਹੇ ਹੋ — ਬੁੱਢਾਪੇ, ਵਿਧਵਾ, ਅਪਾਹਜ ਜਾਂ ਇਸ ਤਰ੍ਹਾਂ ਦੀ?",
+      "help": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੀ ਵਿਧਵਾ ਅਤੇ ਦਿਵਿਆਂਗ ਪੈਨਸ਼ਨ ਕਿਸੇ ਹੋਰ ਸਰਕਾਰੀ ਪੈਨਸ਼ਨ ਦੇ ਨਾਲ ਨਹੀਂ ਦਿੱਤੀ ਜਾਂਦੀ।",
+      "options": {
+        "yes": {
+          "label": "ਹਾਂ"
+        },
+        "no": {
+          "label": "ਨਹੀਂ"
+        },
+        "unsure": {
+          "label": "ਪਤਾ ਨਹੀਂ"
+        }
+      }
+    },
     "daughter_age": {
       "label": "ਜੇ ਤੁਹਾਡੀ 10 ਸਾਲ ਤੋਂ ਘੱਟ ਉਮਰ ਦੀ ਧੀ ਹੈ, ਤਾਂ ਉਹ ਕਿੰਨੀ ਉਮਰ ਦੀ ਹੈ?",
       "help": "ਸੁਕੰਨਿਆ ਸਮ੍ਰਿੱਧੀ ਬੱਚਤ ਖਾਤਾ ਉਹ 10 ਸਾਲ ਦੀ ਹੋਣ ਤੱਕ ਖੋਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜੇ ਇਹ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ ਤਾਂ ਇਸ ਨੂੰ ਛੱਡ ਦਿਓ।",
       "placeholder": "ਸਾਲਾਂ ਵਿੱਚ ਉਮਰ"
+    },
+    "number_of_children": {
+      "label": "ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਵਿੱਚ ਕਿੰਨੇ ਬੱਚੇ ਹਨ?",
+      "help": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੀ ਕੰਨਿਆ ਸੁਮੰਗਲਾ ਯੋਜਨਾ ਦੋ ਜਾਂ ਘੱਟ ਬੱਚਿਆਂ ਵਾਲੇ ਪਰਿਵਾਰਾਂ ਲਈ ਹੈ। ਜੇਕਰ ਇਹ ਤੁਹਾਡੇ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ ਇਸ ਨੂੰ ਛੱਡ ਦਿਓ।",
+      "placeholder": "ਜਿਵੇਂ 2"
     },
     "is_pregnant": {
       "label": "ਕੀ ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਗਰਭਵਤੀ ਹੋ?",

@@ -3,6 +3,7 @@
     "nav": {
       "howItWorks": "How it works",
       "exploreSchemes": "Explore schemes",
+      "trust": "Trust & sources",
       "about": "About",
       "checkEligibility": "Check eligibility",
       "openMenu": "Open menu",
@@ -24,6 +25,55 @@
       "back": "Back",
       "tryAgain": "Try again",
       "choose": "Choose"
+    },
+    "assisted": {
+      "toggle": "Assisted mode",
+      "on": "Assisted mode: on",
+      "lead": "For a CSC / Jan Seva Kendra operator helping someone apply. Mark the documents you have seen for yourself — this adds a note beside the result and never changes it. On a shared computer, export the case and clear it when you're done.",
+      "checksTitle": "Operator: documents seen",
+      "checksLead": "Tick only what you have seen in person. The verdict above stays the rules engine's own.",
+      "documentSeen": "Document seen —",
+      "noteLabel": "Short operator note",
+      "notePlaceholder": "e.g. BPL card no. checked (optional)",
+      "badge": "Verified by operator: {seen} of {total}",
+      "verifiedBy": "Verified by operator:",
+      "handoffTitle": "Operator hand-off",
+      "handoffConfirmed": "Facts confirmed by the operator",
+      "handoffNoneConfirmed": "None yet.",
+      "handoffPending": "Still to be confirmed at the office",
+      "handoffMissing": "Documents still missing",
+      "handoffNoneMissing": "None — every listed document is in hand.",
+      "handoffNext": "Where to go next (from the official page)",
+      "handoffNoOffline": "The official page lists no in-person steps — apply online at the official link below."
+    },
+    "caseFile": {
+      "title": "Case file",
+      "haveFile": "Have a case file from an earlier check?",
+      "lead": "Keep this check — answers, document ticks and operator notes — to pick up later or move between a phone and a CSC computer. No name or ID number is stored, and nothing leaves this device unless you export it.",
+      "saveOnDevice": "Save this case on this device.",
+      "saveOnDeviceHelp": "Next time, you'll see what changed since this check.",
+      "sharedComputer": "Assisted mode: this case is not saved on this computer. Export it to hand it over, then clear it.",
+      "export": "Export case file",
+      "import": "Open a case file",
+      "clear": "Clear from this device",
+      "importInvalid": "That file isn't an Adhikaar case file, or it has been changed. Nothing was loaded.",
+      "imported": "Case file opened — checking again with its answers.",
+      "savedToast": "This case will be kept on this device.",
+      "unsavedToast": "This case is no longer kept on this device.",
+      "clearedToast": "Cleared — nothing from this case is left on this device.",
+      "changedTitle": "What changed since {date}",
+      "noChanges": "No verdict has changed since then.",
+      "unlocked": "Newly within reach",
+      "added": "New for you",
+      "lost": "No longer matching",
+      "changed": "Other changes"
+    },
+    "demo": {
+      "heading": "Try a demo",
+      "lead": "See a full report for a sample person — no questions, nothing saved.",
+      "widow": "Widow, rural Uttar Pradesh",
+      "student": "OBC student, Lucknow",
+      "vendor": "Street vendor, Kanpur"
     },
     "wizardChrome": {
       "loading": "Loading your questions…",
@@ -79,6 +129,8 @@
       "emptyAction": "Check your eligibility",
       "errorTitle": "We couldn't finish your report",
       "errorFallback": "Something unexpected went wrong. Please try again.",
+      "useGuidedQuestions": "Use the guided questions",
+      "explanationsSimplified": "Explanations are simplified right now — our writing assistant is unavailable. Every verdict, reason and application step below still comes straight from the official rules.",
       "needInfoTitle": "One more thing before your report",
       "needInfoFallback": "Could you share a little more about your age, work, and family income?",
       "yourAnswer": "Your answer",
@@ -94,6 +146,54 @@
       "valueNote": "Estimates from the official benefit text, shown only where a person has verified the amount against it. The implementing office's calculation is always final.",
       "checklistTitle": "Documents to gather",
       "checklistLead": "Everything the schemes above ask for, in one list — tick items off as you collect them. Printed, the empty boxes make a checklist you can carry to the office."
+    },
+    "packet": {
+      "open": "Prepare application",
+      "hide": "Hide application packet",
+      "title": "Application packet",
+      "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
+      "worksheetTitle": "Your details — generic worksheet",
+      "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
+      "fields": {
+        "name": "Full name (as on Aadhaar)",
+        "age": "Age",
+        "gender": "Gender",
+        "social_category": "Social category",
+        "annual_family_income_inr": "Yearly family income",
+        "state": "State",
+        "area": "Village or city",
+        "has_bpl_card": "BPL card",
+        "has_bank_account": "Bank account"
+      },
+      "toFill": "to fill in",
+      "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
+      "yes": "Yes",
+      "no": "No",
+      "documentsTitle": "Documents the official page lists",
+      "documentsProgress": "{have} of {total} ready",
+      "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
+      "askAtOffice": "Ask the office or the scheme helpline where to get this.",
+      "stepsTitle": "How to apply — official steps",
+      "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
+      "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
+      "modes": {
+        "online": "Apply online",
+        "offline": "Apply in person",
+        "csc": "Apply at a Common Service Centre (CSC)",
+        "other": "How to apply"
+      },
+      "beforeYouGo": "Before you go, confirm:",
+      "print": "Print packet",
+      "share": "Share on WhatsApp",
+      "shareHeading": "Application packet from Adhikaar:",
+      "shareMissing": "Still to collect:",
+      "shareAllDocuments": "All listed documents are ready.",
+      "priorityTitle": "Get these documents first",
+      "priorityLead": "Ranked by how many of your schemes each document unlocks.",
+      "priorityItem": "{document} — needed for {count} of your {total} schemes",
+      "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
+      "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
+      "haveIt": "I have it"
     },
     "nearMiss": {
       "title": "Close to qualifying",
@@ -192,6 +292,8 @@
       "postMatricStudent": "post-matric student",
       "student": "student",
       "daughter": "daughter, {age}",
+      "children": "{count} children in family",
+      "otherGovtPension": "already draws a govt pension",
       "gender": {
         "female": "female",
         "male": "male",
@@ -307,13 +409,17 @@
     },
     "catalog": {
       "title": "Explore the schemes",
-      "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
+      "lead": "Every central and Uttar Pradesh scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
       "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
       "freshnessChanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
       "searchLabel": "Search schemes",
       "searchPlaceholder": "Search by name or benefit",
       "filterCategoryLabel": "Filter by category",
       "filterAudienceLabel": "Filter by who it's for",
+      "filterLevelLabel": "Filter by central or state scheme",
+      "allLevels": "Central and state",
+      "centralSchemes": "Central schemes",
+      "stateScheme": "State scheme — {state}",
       "allCategories": "All categories",
       "everyone": "Everyone",
       "showing": "Showing {shown} of {total} schemes",
@@ -347,13 +453,13 @@
     "marketing": {
       "home": {
         "heroTitle": "Find out exactly what government support you’re entitled to",
-        "heroLead": "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central government schemes and shows its work — every claim linked to the government’s own words.",
+        "heroLead": "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central and Uttar Pradesh government schemes, shows its work — every claim linked to the government’s own words — and helps you prepare each application.",
         "ctaCheck": "Check your eligibility",
         "ctaHow": "See how it works",
         "heroNote": "Free · No login · Takes about 3 minutes",
         "trustGrounded": "Grounded in official documents",
         "trustCited": "Every claim cited",
-        "trustCovered": "{schemeCount} central schemes covered",
+        "trustCovered": "{schemeCount} central & UP schemes covered",
         "trustOpenSource": "Open source",
         "howTitle": "How it works",
         "howLead": "Three steps from your situation to a report you can keep.",
@@ -363,7 +469,7 @@
         "step2Title": "We check the official rules",
         "step2Body": "Your answers are tested against each scheme’s actual eligibility clauses — by rules written from the government’s own text, not by guesswork.",
         "step3Title": "You get a cited report",
-        "step3Body": "For every scheme: why you qualify, what you’ll receive, which documents to bring, and where to apply — each claim linked to its official source.",
+        "step3Body": "For every scheme: why you qualify, each claim linked to its official source — and an application packet with the documents to gather, the official steps, and what to confirm at the office.",
         "differentTitle": "Most tools search and summarise. Adhikaar decides — and proves it.",
         "differentBody1": "A chatbot that merely retrieves scheme text can sound confident and still be wrong — and a wrong “you qualify” costs real people real time and hope. Adhikaar works differently: every eligibility rule is written down from the official clause, your answers are checked against those rules deterministically, and a verifier confirms every sentence of the explanation against the source before you see it.",
         "differentBody2": "When we tested both approaches on the same cases, the plain-language AI invented 16 entitlements that didn’t exist.",
@@ -375,24 +481,52 @@
         "flowVerifier": "Verifier checks every claim against the source",
         "flowCited": "Cited answer you can keep",
         "readFull": "Read the full explanation",
-        "closingTitle": "Three minutes. No login. A report you can take to the office."
+        "closingTitle": "Three minutes. No login. A packet you can take to the office."
       },
       "about": {
         "title": "Adhikaar means “right” — because that’s what these are",
         "intro1": "India runs some of the largest welfare programmes in the world, but knowing what you’re entitled to still takes expertise most people don’t have: the rules live across portals and PDFs, in language written for administrators. Many entitlements go unclaimed not because people don’t qualify, but because they never find out they do.",
-        "intro2": "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central schemes, in plain language, with every claim traceable to the government’s own text. It would rather say “not sure, ask this at the office” than be confidently wrong.",
+        "intro2": "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central and Uttar Pradesh schemes, in plain language, with every claim traceable to the government’s own text, and then helps prepare the application. It would rather say “not sure, ask this at the office” than be confidently wrong.",
         "openTitle": "Open source, verifiable",
         "openBody": "The whole system is open: the rules files (one clause of official text per rule), the evaluation dataset and results, and this site. If you find a rule that’s wrong or out of date, you can point at the exact line — and fix it.",
         "linkSource": "Source code and rule files on GitHub",
         "linkMyscheme": "myScheme — the official scheme portal",
         "privacyTitle": "Privacy, simply",
-        "privacyBody": "There are no accounts and no database of people. Your answers live in your browser and in the link or resume code you choose to keep; they are sent to the eligibility engine only to compute your report, and are not stored there.",
+        "privacyBody": "There are no accounts and no database of people. Your answers live in your browser — in the link or resume code you choose to keep, or in a case file you choose to save on your device or export. They are sent to the eligibility engine only to compute your report, and are not stored there.",
         "finePrintTitle": "The honest fine print",
         "contactTitle": "Contact",
         "contactBody": "Found a mistake in a rule, or want to help cover more schemes?",
         "contactLink": "Open an issue on GitHub",
         "contactEnd": "— corrections are the most valuable contribution this project can get.",
         "closing": "Find out what you’re owed."
+      },
+      "trust": {
+        "title": "Every answer, traced to its source",
+        "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
+        "lastCheckedLabel": "Sources last verified",
+        "neverChecked": "not yet run",
+        "statSchemes": "schemes monitored",
+        "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
+        "statRules": "clause-cited rules",
+        "statRulesNote": "each one links to the exact government source",
+        "statDrift": "drifted since audit",
+        "statDriftNote": "official text that changed and is queued for human review",
+        "howTitle": "How freshness is checked",
+        "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
+        "tableTitle": "Provenance by scheme",
+        "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
+        "colScheme": "Scheme",
+        "colRules": "Cited rules",
+        "colStatus": "Source status",
+        "colSource": "Official source",
+        "statusVerified": "Verified {date}",
+        "statusDrift": "Changed — under review",
+        "statusUncovered": "Not auto-monitored",
+        "viewRules": "View rules",
+        "openSource": "Official page",
+        "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
+        "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
+        "ctaLink": "Browse all schemes"
       },
       "lifeEvents": {
         "eyebrow": "A check for this moment",
@@ -419,13 +553,13 @@
         "pipe1Title": "Your situation",
         "pipe1Body": "You answer a few plain questions — age, work, household. No login, and nothing is stored anywhere.",
         "pipe2Title": "Official rules are retrieved",
-        "pipe2Body": "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central schemes, {ruleCount} encoded rules.",
+        "pipe2Body": "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central and Uttar Pradesh schemes, {ruleCount} encoded rules.",
         "pipe3Title": "A rules engine decides — not the AI",
         "pipe3Body": "Each eligibility clause is written down as an executable rule. Your answers are checked against them deterministically: met, not met, or unknown. Unknown never becomes a guess — it becomes a question.",
         "pipe4Title": "A verifier checks every claim",
         "pipe4Body": "Before anything reaches you, every sentence of the explanation is checked against the official text it cites. Claims that can’t be verified are dropped.",
         "pipe5Title": "You get a cited answer",
-        "pipe5Body": "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact.",
+        "pipe5Body": "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact. Each scheme you qualify for gets an application packet built from its official page.",
         "measuredTitle": "Measured, honestly",
         "measuredLead": "We tested the rules engine against a plain AI baseline on the same 41 labeled cases — same retrieval, same underlying model, only the decider differs.",
         "statFpCaption": "false entitlements asserted by the rules engine (the AI baseline asserted 16)",
@@ -441,12 +575,16 @@
         "prin3Body": "Whether your family is on the BPL or SECC list can’t be checked from a conversation. Verdicts that rest on such facts are marked “likely eligible” and the report says exactly what to confirm.",
         "prin4Title": "Freshness is visible",
         "prin4Body": "Every scheme page shows the date its official text was fetched and verified. If the text is a transcription (one scanned PDF is), that’s disclosed too.",
+        "prin5Title": "Preparing the application, not just the verdict",
+        "prin5Body": "Each application packet lists the documents from the scheme’s own page — or says honestly that the page lists none — with the official steps as written. Missing documents across all your schemes are ranked by how many schemes each one unlocks.",
+        "prin6Title": "A person stays in the loop",
+        "prin6Body": "At a CSC or Jan Seva Kendra, an operator can switch on assisted mode and mark the proofs they have seen. That shows as a note beside the verdict and on the printed hand-off — the verdict itself only ever comes from the rules.",
         "limitsTitle": "What this can’t do (yet)",
-        "limitCoverage": "The eligibility check decides {schemeCount} central schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
+        "limitCoverage": "The eligibility check decides {schemeCount} central and Uttar Pradesh schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
         "limitOutOfScope": "One more is listed for reference only: its applicant is an institution, not an individual, so a personal check can’t apply.",
-        "limitStates": "State schemes — often the most relevant — aren’t included yet, so “not eligible here” never means “not eligible anywhere”.",
-        "limitSelfReported": "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report now says exactly what to confirm and where.",
-        "limitSimplified": "A few rarely-triggered criteria are simplified — for example, PM-KISAN’s exclusions for constitutional-post holders and practicing professionals are now encoded, while notified-crop areas (PMFBY) and the two-accounts-per-family cap (Sukanya Samriddhi) are not. Every remaining simplification is listed in the open-source rule files, beside the rule it affects.",
+        "limitStates": "Of the state schemes — often the most relevant — only Uttar Pradesh’s are covered so far. For every other state, “not eligible here” never means “not eligible anywhere”.",
+        "limitSelfReported": "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report says exactly what to confirm and where.",
+        "limitSimplified": "A few rarely-triggered criteria are simplified — for example, notified-crop areas (PMFBY), the two-accounts-per-family cap (Sukanya Samriddhi) and Kanya Sumangala’s twins exception are not encoded. Every simplification is listed in the open-source rule files, beside the rule it affects.",
         "limitLanguages": "Beyond English and Hindi, the other nine languages are machine-translated and still awaiting native-speaker review — wording may be imperfect in places.",
         "closing": "The best way to understand it is to try it."
       }
@@ -539,7 +677,7 @@
       },
       "state": {
         "label": "State or union territory",
-        "help": "We currently cover central government schemes, which apply across India.",
+        "help": "Central schemes apply across India. If you live in Uttar Pradesh, we also check its state schemes.",
         "placeholder": "Choose your state"
       },
       "area": {
@@ -874,10 +1012,30 @@
           }
         }
       },
+      "receives_other_govt_pension": {
+        "label": "Do you already receive a pension under another state or central government scheme — old-age, widow, disability or similar?",
+        "help": "Uttar Pradesh's widow and divyang pensions are not paid alongside another government pension.",
+        "options": {
+          "yes": {
+            "label": "Yes"
+          },
+          "no": {
+            "label": "No"
+          },
+          "unsure": {
+            "label": "Not sure"
+          }
+        }
+      },
       "daughter_age": {
         "label": "If you have a daughter under 10, how old is she?",
         "help": "The Sukanya Samriddhi savings account can be opened until she turns 10. Skip this if it doesn't apply.",
         "placeholder": "Age in years"
+      },
+      "number_of_children": {
+        "label": "How many children are in your family?",
+        "help": "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children. Skip this if it doesn't apply.",
+        "placeholder": "e.g. 2"
       },
       "is_pregnant": {
         "label": "Are you currently pregnant?",

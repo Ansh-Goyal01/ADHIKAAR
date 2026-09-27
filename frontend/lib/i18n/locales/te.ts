@@ -1,6 +1,6 @@
 /** Telugu (à°¤à±†à°²à±à°—à±) â€” MACHINE-TRANSLATED, pending native-speaker review.
  *
- * Generated 2026-07-18 by scripts/generate_locales.py through the
+ * Generated 2026-09-27 by scripts/generate_locales.py through the
  * backend translation pipeline (disk-cached, canonical values copied through).
  * Coverage: all strings translated. Do not hand-edit strings here without also
  * recording the review in the vault sign-off notes; regenerate with:
@@ -13,9 +13,9 @@ import type { WizardOverlay } from "../overlay";
 
 export const te: UiDict = {
   "nav": {
-    "trust": "Trust & sources",
     "howItWorks": "ఎలా పనిచేస్తుంది",
     "exploreSchemes": "పథకాలను అన్వేషించండి",
+    "trust": "నమ్మకం & మూలాలు",
     "about": "గురించి",
     "checkEligibility": "అర్హతను తనిఖీ చేయండి",
     "openMenu": "మెనూను తెరిచివేయండి",
@@ -37,6 +37,55 @@ export const te: UiDict = {
     "back": "వెనుకకు",
     "tryAgain": "మళ్ళీ ప్రయత్నించు",
     "choose": "ఎంచుకోండి"
+  },
+  "assisted": {
+    "toggle": "సహాయ మోడ్",
+    "on": "సహాయ మోడ్: ఆన్",
+    "lead": "CSC / Jan Seva Kendra ఆపరేటర్ ఎవరో వ్యక్తికి దరఖాస్తు చేయడంలో సహాయం చేస్తున్నప్పుడు. మీరు స్వయంగా చూసిన పత్రాలను గుర్తించండి — ఇది ఫలితానికి పక్కన ఒక గమనికను జోడిస్తుంది మరియు ఎప్పుడూ మార్చదు. పంచుకున్న కంప్యూటరులో, కేసును ఎగుమతి చేసి, మీరు పూర్తి చేసినప్పుడు దాన్ని క్లియర్ చేయండి.",
+    "checksTitle": "ఆపరేటర్: చూసిన పత్రాలు",
+    "checksLead": "మీరు వ్యక్తిగతంగా చూసిన వాటిని మాత్రమే టిక్ చేయండి. పై తీర్పు నియమ యంత్రం స్వంతంగా ఉంటుంది.",
+    "documentSeen": "పత్రం చూసారు —",
+    "noteLabel": "సంక్షిప్త ఆపరేటర్ గమనిక",
+    "notePlaceholder": "ఉదాహరణకు BPL కార్డ్ నంబర్ తనిఖీ చేయబడింది (ఐచ్చికం)",
+    "badge": "ఆపరేటర్ ద్వారా నిర్ధారించబడింది: {seen} లో {total}",
+    "verifiedBy": "ఆపరేటర్ ద్వారా నిర్ధారించబడింది:",
+    "handoffTitle": "ఆపరేటర్ హ్యాండ్-ఆఫ్",
+    "handoffConfirmed": "ఆపరేటర్ ద్వారా నిర్ధారించబడిన వాస్తవాలు",
+    "handoffNoneConfirmed": "ఇంకా ఏదీ లేదు.",
+    "handoffPending": "కార్యాలయంలో ఇంకా నిర్ధారించాల్సి ఉంది",
+    "handoffMissing": "పత్రాలు ఇంకా లేవు",
+    "handoffNoneMissing": "ఏదీ లేదు — జాబితాలో ఉన్న ప్రతి పత్రం మీ వద్ద ఉంది.",
+    "handoffNext": "తదుపరి ఎక్కడికి వెళ్లాలి (అధికారిక పేజీ నుండి)",
+    "handoffNoOffline": "అధికారిక పేజీలో వ్యక్తిగత చర్యలు లేవు — క్రింది అధికారిక లింక్‌లో ఆన్‌లైన్‌లో దరఖాస్తు చేయండి."
+  },
+  "caseFile": {
+    "title": "కేసు ఫైల్",
+    "haveFile": "ముందు తనిఖీ నుండి కేసు ఫైల్ మీ వద్ద ఉందా?",
+    "lead": "ఈ తనిఖీని — సమాధానాలు, పత్రం టిక్లు మరియు ఆపరేటర్ గమనికలు — తరువాత తీసుకోవడానికి లేదా ఫోన్ మరియు CSC కంప్యూటర్ మధ్య మార్చడానికి ఉంచండి. పేరు లేదా ID number సేవ్ చేయబడదు, మీరు ఎగుమతి చేయనంత వరకు ఈ పరికరం నుండి ఏదీ బయటకు వెళ్లదు.",
+    "saveOnDevice": "ఈ కేసును ఈ పరికరంలో సేవ్ చేయండి.",
+    "saveOnDeviceHelp": "తదుపరి సారి, మీరు ఈ తనిఖీ నుండి ఏమి మారిందో చూడగలరు.",
+    "sharedComputer": "సహాయ మోడ్: ఈ కేసు ఈ కంప్యూటర్లో సేవ్ చేయబడలేదు. దాన్ని ఎగుమతి చేసి అందించండి, తర్వాత దాన్ని క్లియర్ చేయండి.",
+    "export": "కేసు ఫైల్‌ను ఎగుమతి చేయండి",
+    "import": "కేసు ఫైల్‌ను తెరవండి",
+    "clear": "ఈ పరికరంలో నుండి తొలగించండి",
+    "importInvalid": "ఆ ఫైల్ ఒక Adhikaar కేసు ఫైల్ కాదు, లేదా అది మార్చబడింది. ఏదీ లోడ్ చేయబడలేదు.",
+    "imported": "కేసు ఫైల్ తెరవబడింది — దాని సమాధానాలతో మళ్లీ తనిఖీ చేస్తున్నాం.",
+    "savedToast": "ఈ కేసు ఈ పరికరంలో నిల్వ చేయబడుతుంది.",
+    "unsavedToast": "ఈ కేసు ఇకపై ఈ పరికరంలో నిల్వ చేయబడదు.",
+    "clearedToast": "సఫలీకృతం — ఈ కేసు నుండి ఏదీ ఈ పరికరంలో మిగలలేదు.",
+    "changedTitle": "ఏమి మారింది {date} నుండి",
+    "noChanges": "అప్పటి నుండి ఏ తీర్పు కూడా మారలేదు.",
+    "unlocked": "ఇప్పుడు చేరుకోవడానికి కొత్తగా",
+    "added": "మీ కోసం కొత్తది",
+    "lost": "ఇంకా సరిపోలడం లేదు",
+    "changed": "ఇతర మార్పులు"
+  },
+  "demo": {
+    "heading": "ఒక డెమోను ప్రయత్నించండి",
+    "lead": "ఒక నమూనా వ్యక్తి కోసం పూర్తి నివేదికను చూడండి — ఏ ప్రశ్నలు లేవు, ఏదీ సేవ్ చేయబడలేదు.",
+    "widow": "విధవ, గ్రామీణ ఉత్తరప్రదేశ్",
+    "student": "OBC విద్యార్థి, Lucknow",
+    "vendor": "వీధి విక్రేత, Kanpur"
   },
   "wizardChrome": {
     "loading": "మీ ప్రశ్నలను లోడ్ చేస్తున్నాం…",
@@ -92,6 +141,8 @@ export const te: UiDict = {
     "emptyAction": "మీ అర్హతను తనిఖీ చేయండి",
     "errorTitle": "మేము మీ నివేదికను పూర్తి చేయలేకపోయాము",
     "errorFallback": "అనుకోని విధంగా ఏదో తప్పుగా జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "useGuidedQuestions": "మార్గదర్శక ప్రశ్నలను ఉపయోగించండి",
+    "explanationsSimplified": "వివరణలు ప్రస్తుతం సులభంగా ఉన్నాయి — మా రచనా సహాయకుడు అందుబాటులో లేదు. క్రింద ఉన్న ప్రతి తీర్పు, కారణం మరియు దరఖాస్తు దశ అధికారిక నియమాల నుండి నేరుగా వస్తుంది.",
     "needInfoTitle": "మీ నివేదికకు ముందు మరో విషయం",
     "needInfoFallback": "మీ వయస్సు, పని, మరియు కుటుంబ ఆదాయం గురించి కొంచెం ఎక్కువ పంచుకోవచ్చా?",
     "yourAnswer": "మీ సమాధానం",
@@ -107,6 +158,54 @@ export const te: UiDict = {
     "valueNote": "అధికారిక ప్రయోజన వచనం నుండి అంచనాలు, ఒక వ్యక్తి దానిని ధృవీకరించినప్పుడు మాత్రమే చూపబడతాయి. అమలు చేసే కార్యాలయం యొక్క గణన ఎల్లప్పుడూ తుదిలో ఉంటుంది.",
     "checklistTitle": "సేకరించాల్సిన పత్రాలు",
     "checklistLead": "పైన పేర్కొన్న పథకాలకు అవసరమైనవన్నీ, ఒకే జాబితాలో — మీరు వాటిని సేకరించినప్పుడు టిక్ చేయండి. ప్రింట్ చేసినప్పుడు, ఖాళీ పెట్టెలు మీరు కార్యాలయానికి తీసుకెళ్లగల చెక్‌లిస్ట్‌గా మారతాయి."
+  },
+  "packet": {
+    "open": "దరఖాస్తు సిద్ధం చేయండి",
+    "hide": "దరఖాస్తు ప్యాకెట్‌ను దాచండి",
+    "title": "అప్లికేషన్ ప్యాకెట్",
+    "lead": "ఈ పథకానికి సిద్ధం కావడానికి అవసరమైన అన్ని విషయాలు: మీ వివరాలు, దాని అధికారిక పేజీలో జాబితా చేసిన పత్రాలు, మరియు దాని అధికారిక దశలు.",
+    "worksheetTitle": "మీ వివరాలు — సాధారణ వర్క్షీట్",
+    "worksheetLead": "బహుళ అప్లికేషన్ ఫార్మ్‌లు అడిగే ఫీల్డ్స్. ఇది పథకానికి సంబంధించిన అధికారిక ఫార్మ్ కాదు — వీటిని నిజమైన ఫార్మ్‌లోకి కాపీ చేయండి.",
+    "fields": {
+      "name": "పూర్తి పేరు (Aadhaar లో ఉన్నట్లుగా)",
+      "age": "వయస్సు",
+      "gender": "లింగం",
+      "social_category": "సామాజిక వర్గం",
+      "annual_family_income_inr": "వార్షిక కుటుంబ ఆదాయం",
+      "state": "రాష్ట్రం",
+      "area": "గ్రామం లేదా నగరం",
+      "has_bpl_card": "బిపిఎల్ కార్డు",
+      "has_bank_account": "బ్యాంక్ ఖాతా"
+    },
+    "toFill": "పూరించడానికి",
+    "filledFromCheck": "పూరించిన విలువలు ఈ తనిఖీలో మీ సమాధానాల నుండి వస్తాయి; ఖాళీలు మీకు పూర్తి చేయడానికి ఉన్నాయి.",
+    "yes": "అవును",
+    "no": "లేదు",
+    "documentsTitle": "అధికారిక పేజీ జాబితా చేసిన పత్రాలు",
+    "documentsProgress": "{have} of {total} సిద్ధంగా",
+    "noDocumentsListed": "అధికారిక పేజీ పత్రాలను జాబితా చేయదు — మీరు వెళ్లే ముందు కార్యాలయంలో నిర్ధారించుకోండి.",
+    "askAtOffice": "ఇది ఎక్కడ పొందాలో కార్యాలయం లేదా పథక హెల్ప్‌లైన్‌ను అడగండి.",
+    "stepsTitle": "అప్లై చేయడానికి — అధికారిక దశలు",
+    "stepsSource": "దశలను అధికారిక పథక పేజీ నుండి, దాని స్వంత క్రమంలో ఉల్లేఖించారు.",
+    "noStepsListed": "అధికారిక పేజీలో దరఖాస్తు దశలు వివరించబడలేదు — దాన్ని పరిశీలించండి లేదా కార్యాలయంలో అడగండి.",
+    "modes": {
+      "online": "ఆన్‌లైన్‌లో దరఖాస్తు చేయండి",
+      "offline": "వ్యక్తిగతంగా దరఖాస్తు చేయండి",
+      "csc": "Common Service Centre (CSC) వద్ద దరఖాస్తు చేయండి",
+      "other": "దరఖాస్తు చేయువిధానం"
+    },
+    "beforeYouGo": "వెళ్లే ముందు, నిర్ధారించండి:",
+    "print": "ప్యాకెట్‌ను ముద్రించండి",
+    "share": "వాట్సాప్‌లో పంచుకోండి",
+    "shareHeading": "Adhikaar నుండి దరఖాస్తు ప్యాకెట్:",
+    "shareMissing": "ఇంకా సేకరించాల్సినవి:",
+    "shareAllDocuments": "జాబితాలో ఉన్న అన్ని పత్రాలు సిద్ధంగా ఉన్నాయి.",
+    "priorityTitle": "మొదట ఈ పత్రాలను పొందండి",
+    "priorityLead": "ప్రతి పత్రం మీ పథకాలలో ఎంతమంది అన్లాక్ చేస్తుందో ఆధారంగా ర్యాంక్ చేయబడింది.",
+    "priorityItem": "{document} — మీ {total} పథకాలలో {count} కు అవసరం",
+    "priorityAllInHand": "మీ పథకాలు కోరే ప్రతి సాధారణ పత్రాన్ని మీరు గుర్తించారు. ప్రతి పథకానికి ప్రత్యేకంగా ఏదైనా ఉందో క్రింద ఉన్న జాబితాను పరిశీలించండి.",
+    "priorityUnlisted": "{count} మీ పథకాలు తమ అధికారిక పేజీలో పత్రాలను జాబితా చేయలేదు — ఆ పత్రాలను కార్యాలయంలో నిర్ధారించండి.",
+    "haveIt": "నాకు ఇది ఉంది"
   },
   "nearMiss": {
     "title": "అర్హత సాధించడానికి దగ్గరగా",
@@ -205,6 +304,8 @@ export const te: UiDict = {
     "postMatricStudent": "పోస్ట్-మెట్రిక్ విద్యార్థి",
     "student": "విద్యార్థి",
     "daughter": "కూతురు, {age}",
+    "children": "{count} పిల్లలు కుటుంబంలో",
+    "otherGovtPension": "ఇప్పటికే govt పెన్షన్ పొందుతుంది",
     "gender": {
       "female": "ఆడ",
       "male": "మగ",
@@ -261,7 +362,7 @@ export const te: UiDict = {
       "name": "కులం / వర్గ ధృవీకరణ పత్రం",
       "where": "మీ తహసిల్ / ఎస్‌డిఎం కార్యాలయం, లేదా మీ రాష్ట్ర ఇ-జిల్లా పోర్టల్ ఆన్‌లైన్‌లో.",
       "cost": "రాష్ట్రం మీద ఆధారపడి సుమారు ₹50 వరకు ఉచితం.",
-      "time": "సాధారణంగా 2–4 వారాలు."
+      "time": "సాధారణంగా 2–4 వారాలు"
     },
     "income_certificate": {
       "name": "ఆదాయ ధృవీకరణ పత్రం",
@@ -318,44 +419,59 @@ export const te: UiDict = {
       "time": "సాధారణంగా 1–2 వారాలు."
     }
   },
-  "marketing": {
-    "trust": {
-      "title": "Every answer, traced to its source",
-      "intro": "Adhikaar decides eligibility from the government’s own words, not a summary of them. Every rule is written from an official clause and carries a link to the exact scheme page it came from. This page shows the provenance of the whole rule base — and how we know it’s still current.",
-      "lastCheckedLabel": "Sources last verified",
-      "neverChecked": "not yet run",
-      "statSchemes": "schemes monitored",
-      "statSchemesNote": "official pages re-fetched and diffed against our audited copy",
-      "statRules": "clause-cited rules",
-      "statRulesNote": "each one links to the exact government source",
-      "statDrift": "drifted since audit",
-      "statDriftNote": "official text that changed and is queued for human review",
-      "howTitle": "How freshness is checked",
-      "howBody": "A monitor re-fetches every myScheme-sourced page, cleans it the same way as our committed copy, and diffs the meaning-bearing sections. Wording changes in eligibility, exclusions, benefits, or documents are flagged for a human to re-audit before any verdict relies on them.",
-      "tableTitle": "Provenance by scheme",
-      "tableCaption": "Live schemes the eligibility check decides on. Each links to its official source and rule breakdown.",
-      "colScheme": "Scheme",
-      "colRules": "Cited rules",
-      "colStatus": "Source status",
-      "colSource": "Official source",
-      "statusVerified": "Verified {date}",
-      "statusDrift": "Changed — under review",
-      "statusUncovered": "Not auto-monitored",
-      "viewRules": "View rules",
-      "openSource": "Official page",
-      "disclaimer": "“Verified” means the official page text matched our audited copy on the last monitor run — not that eligibility was individually re-confirmed. Government text can change at any time; always confirm on the official portal before acting.",
-      "ctaTitle": "See a full rule-by-rule breakdown for any scheme.",
-      "ctaLink": "Browse all schemes"
+  "catalog": {
+    "title": "స్కీమ్స్‌ను అన్వేషించండి",
+    "lead": "ఇక్కడ డాక్యుమెంట్ చేయబడిన ప్రతి కేంద్ర మరియు ఉత్తరప్రదేశ్ స్కీమ్ తన ప్రయోజనాలు, అధికారిక మూలాలు, మరియు — {schemeCount} స్కీమ్స్ కోసం నేడు అర్హత తనిఖీ నిర్ణయిస్తుంది — మేము పరిశీలించే ఖచ్చితమైన నియమాలను కలిగి ఉంటుంది. “check coming soon” అని గుర్తించబడిన స్కీమ్స్‌లో యంత్ర-రచన నియమాలు మానవ ధృవీకరణ కోసం వేచివున్నాయి; ప్రతి నియమాన్ని వ్యక్తి సర్టిఫై చేయనంత వరకు మేము వాటి అర్హతను నిర్ణయించము.",
+    "freshnessUnchanged": "తాజాదనం: {checked} myScheme-సోర్స్ చేసిన అన్ని పేజీలు మళ్లీ పొందబడి, {date} న మా ఆడిట్ చేసిన పాఠ్యంతో పోల్చబడ్డాయి — మార్పులు కనుగొనబడలేదు.",
+    "freshnessChanged": "తాజాదనం: {checked} myScheme-సోర్స్ చేసిన అన్ని పేజీలు మళ్లీ పొందబడి, {date} న మా ఆడిట్ చేసిన పాఠ్యంతో పోల్చబడ్డాయి — {changed} పేజీలు మార్పు చెందాయి మరియు వాటి పేజీలపై ఫ్లాగ్ చేయబడ్డాయి.",
+    "searchLabel": "స్కీమ్స్‌ను శోధించండి",
+    "searchPlaceholder": "పేరు లేదా ప్రయోజనంతో శోధించండి",
+    "filterCategoryLabel": "వర్గం ద్వారా ఫిల్టర్ చేయండి",
+    "filterAudienceLabel": "ఎవరికి అనుకూలమో దాని ద్వారా ఫిల్టర్ చేయండి",
+    "filterLevelLabel": "కేంద్ర లేదా రాష్ట్ర పథకము ద్వారా ఫిల్టర్ చేయండి",
+    "allLevels": "కేంద్ర మరియు రాష్ట్ర",
+    "centralSchemes": "కేంద్ర పథకాలు",
+    "stateScheme": "రాష్ట్ర పథకం — {state}",
+    "allCategories": "అన్ని వర్గాలు",
+    "everyone": "అందరూ",
+    "showing": "మొత్తం {total} పథకాలలో {shown} చూపించబడుతున్నాయి",
+    "emptyTitle": "ఏ పథకాలు సరిపోలలేదు",
+    "emptyBody": "వేరే పదాన్ని ప్రయత్నించండి, లేదా ఫిల్టర్లను క్లియర్ చేయండి — అన్ని పథకాలు తిరిగి వస్తాయి",
+    "emptyClear": "శోధన మరియు ఫిల్టర్లను క్లియర్ చేయండి",
+    "individualsOnly": "వ్యక్తిగతంగా మాత్రమే",
+    "comingSoon": "త్వరలో అందుబాటులో ఉంటుంది",
+    "viewDetails": "వివరాలు చూడండి",
+    "categories": {
+      "farmers": "వ్యవసాయం",
+      "pension": "పింఛన్లు",
+      "insurance": "బీమా",
+      "health": "ఆరోగ్యం",
+      "housing": "వసతి",
+      "education": "విద్య",
+      "livelihood": "జీవనోపాధి",
+      "household": "గృహ",
+      "savings": "సేవింగ్స్"
     },
+    "audiences": {
+      "women": "స్త్రీలు & కుమార్తెలు",
+      "farmers": "కৃষకులు",
+      "workers": "కార్మికులు & విక్రేతలు",
+      "students": "విద్యార్థులు",
+      "seniors": "వృద్ధులు",
+      "disability": "వికలాంగులు",
+      "families": "తక్కువ ఆదాయ కుటుంబాలు"
+    }
+  },
+  "marketing": {
     "home": {
       "heroTitle": "ప్రభుత్వ మద్దతు మీకు ఎంత వరకు లభిస్తుందో తెలుసుకోండి",
-      "heroLead": "కొన్ని సాధారణ ప్రశ్నలకు సమాధానం ఇవ్వండి. అధికార్ {schemeCount} కేంద్ర ప్రభుత్వ పథకాల అధికారిక నియమాలను తనిఖీ చేస్తుంది మరియు దాని పనిని చూపిస్తుంది — ప్రతి వాదన ప్రభుత్వం యొక్క స్వంత మాటలకు లింక్ చేయబడి ఉంటుంది.",
+      "heroLead": "కొన్ని సులభమైన ప్రశ్నలకు సమాధానం ఇవ్వండి. అదికార్ {schemeCount} కేంద్ర మరియు ఉత్తరప్రదేశ్ ప్రభుత్వ పథకాల అధికారిక నియమాలను పరిశీలిస్తుంది, తన పని చూపిస్తుంది — ప్రతి క్లెయిమ్ ప్రభుత్వ స్వంత పదాలతో అనుసంధానించబడింది — మరియు మీరు ప్రతి దరఖాస్తును సిద్ధం చేయడంలో సహాయపడుతుంది.",
       "ctaCheck": "మీ అర్హతను తనిఖీ చేయండి",
       "ctaHow": "ఇది ఎలా పనిచేస్తుందో చూడండి",
       "heroNote": "ఉచితం · లాగిన్ అవసరం లేదు · సుమారు 3 నిమిషాలు పడుతుంది",
       "trustGrounded": "అధికారిక పత్రాలపై ఆధారపడి ఉంది",
       "trustCited": "ప్రతి వాదనకు ఉదహరించబడింది",
-      "trustCovered": "{schemeCount} కేంద్ర పథకాలు కవర్ చేయబడ్డాయి",
+      "trustCovered": "{schemeCount} కేంద్ర & యుపి పథకాలు కవర్ చేయబడ్డాయి",
       "trustOpenSource": "ఓపెన్ సోర్స్",
       "howTitle": "ఎలా పనిచేస్తుంది",
       "howLead": "మీ పరిస్థితి నుండి మీరు ఉంచుకోగల నివేదికకు మూడు దశలు",
@@ -365,7 +481,7 @@ export const te: UiDict = {
       "step2Title": "మేము అధికారిక నియమాలను తనిఖీ చేస్తాము",
       "step2Body": "మీ సమాధానాలు ప్రతి పథకం యొక్క వాస్తవ అర్హత నిబంధనలకు వ్యతిరేకంగా పరీక్షించబడతాయి — ప్రభుత్వం యొక్క స్వంత వచనం నుండి రాసిన నియమాల ద్వారా, అనుమానం ద్వారా కాదు",
       "step3Title": "మీరు ఉదహరించబడిన నివేదికను పొందుతారు",
-      "step3Body": "ప్రతి పథకం కోసం: మీరు ఎందుకు అర్హులవుతారు, మీరు ఏమి పొందుతారు, ఏ పత్రాలను తీసుకురావాలి, మరియు ఎక్కడ దరఖాస్తు చేయాలి — ప్రతి వాదన దాని అధికారిక మూలానికి లింక్ చేయబడి ఉంటుంది",
+      "step3Body": "ప్రతి పథకానికి: మీరు అర్హత పొందడానికి కారణం, ప్రతి క్లెయిమ్ దాని అధికారిక మూలానికి లింక్ చేయబడింది — మరియు అవసరమైన పత్రాలతో అప్లికేషన్ ప్యాకెట్, అధికారిక దశలు, మరియు కార్యాలయంలో ఏమి నిర్ధారించాలి.",
       "differentTitle": "చాలా సాధనాలు శోధిస్తాయి మరియు సారాంశం చేస్తాయి. అధికారం నిర్ణయిస్తుంది — మరియు దానిని నిరూపిస్తుంది.",
       "differentBody1": "ఒక స్కీమ్ టెక్స్ట్‌ను మాత్రమే తిరిగి పొందే చాట్‌బాట్ విశ్వాసంగా అనిపించవచ్చు మరియు ఇప్పటికీ తప్పు కావచ్చు — మరియు తప్పు 'మీరు అర్హులు' నిజమైన ప్రజలకు నిజమైన సమయం మరియు ఆశను ఖర్చు చేస్తుంది. అధికారం వేరొక విధంగా పనిచేస్తుంది: ప్రతి అర్హత నియమం అధికారిక క్లాజ్ నుండి వ్రాయబడుతుంది, మీ సమాధానాలు ఆ నియమాలకు వ్యతిరేకంగా నిర్ణయాత్మకంగా తనిఖీ చేయబడతాయి మరియు ఒక ధృవీకరణ ప్రతి వాక్యాన్ని మూలంపై ధృవీకరిస్తుంది. మీరు దానిని చూసే ముందు వివరణ.",
       "differentBody2": "మేము రెండు విధానాలను ఒకే కేసులపై పరీక్షించినప్పుడు, సాధారణ భాష యొక్క AI 16 హక్కులను కల్పించింది, అవి ఉనికిలో లేవు.",
@@ -377,24 +493,52 @@ export const te: UiDict = {
       "flowVerifier": "ధృవీకరించేవారు ప్రతి వాదనను మూలంతో పోల్చారు",
       "flowCited": "ఉదహరించిన సమాధానం మీరు ఉంచుకోవచ్చు",
       "readFull": "పూర్తి వివరణ చదవండి",
-      "closingTitle": "మూడు నిమిషాలు. లాగిన్ అవసరం లేదు. కార్యాలయానికి తీసుకెళ్లగల నివేదిక"
+      "closingTitle": "మూడు నిమిషాలు. లాగిన్ అవసరం లేదు. మీరు కార్యాలయానికి తీసుకెళ్లగల ప్యాకెట్."
     },
     "about": {
       "title": "అధికారం అంటే “హక్కు” — ఎందుకంటే ఇవి అంటే అదే",
       "intro1": "భారతదేశం ప్రపంచంలోని అతిపెద్ద సంక్షేమ కార్యక్రమాలలో కొన్నింటిని నిర్వహిస్తుంది, కానీ మీకు ఏమి లభిస్తుందో తెలుసుకోవడానికి చాలా మందికి నిపుణులుగా ఉండాల్సిన నైపుణ్యం ఉండాలి: నిబంధనలు పోర్టల్స్, పిడిఎఫ్‌లలో అడ్మినిస్ట్రేటర్ల కోసం రాసిన భాషలో ఉన్నాయి. ఎందుకంటే వారు అర్హులు కాకపోవడం కాదు, వారు అర్హులని ఎప్పుడూ తెలుసుకోలేదు కాబట్టి చాలా హక్కులు దావా చేయబడవు",
-      "intro2": "అధికారం ఆ అంతరాన్ని జాగ్రత్తగా మూసివేయడానికి ఒక ప్రయత్నం. ఇది ఒక ప్రశ్నకు సమాధానం ఇస్తుంది — “నేను ఏమి అర్హుడిని?” — {schemeCount} కేంద్ర పథకాలకు, సాధారణ భాషలో, ప్రతి వాదన ప్రభుత్వం యాజమాన్యంలోని వచనానికి ట్రెస్ చేయగలదు. ఇది ధైర్యంగా తప్పు కాకుండా “నిశ్చయంగా లేదు, కార్యాలయంలో ఇది అడగండి” అని చెప్పాలని ఇష్టపడుతుంది",
+      "intro2": "అధికార అనేది ఆ ఖాళీని జాగ్రత్తగా పూరించడానికి ఒక ప్రయత్నం. ఇది ఒక ప్రశ్నకు సమాధానం ఇస్తుంది — “నేను ఏమి హక్కు పొందాను?” — {schemeCount} కేంద్ర మరియు ఉత్తరప్రదేశ్ పథకాలకు, సులభమైన భాషలో, ప్రతి క్లెయిమ్ ప్రభుత్వ అధికారిక పాఠ్యానికి అనుసంధానించబడింది, తరువాత అప్లికేషన్ సిద్ధం చేయడంలో సహాయపడుతుంది. ఇది “నిశ్చయంగా తెలియదు, కార్యాలయంలో అడగండి” అని చెప్పడం ఇష్టపడుతుంది, తప్పుగా నమ్మకంగా చెప్పడానికి బదులు.",
       "openTitle": "ఓపెన్ సోర్స్, ధృవీకరించదగినది",
       "openBody": "మొత్తం వ్యవస్థ తెరిచి ఉంది: నియమాల ఫైల్స్ (ఒక్కో నియమానికి అధికారిక వచనంలో ఒక సూత్రం), మూల్యాంకన డేటాసెట్ మరియు ఫలితాలు, మరియు ఈ సైట్. మీరు తప్పు లేదా అప్‌డేట్ కాని నియమాన్ని కనుగొంటే, మీరు ఖచ్చితమైన పంక్తిని సూచించవచ్చు — మరియు దానిని సరిచేయవచ్చు.",
       "linkSource": "గిట్‌హబ్‌లో సోర్స్ కోడ్ మరియు నియమ ఫైల్స్",
       "linkMyscheme": "myScheme — అధికారిక పథక పోర్టల్",
       "privacyTitle": "గోప్యత, సరళంగా",
-      "privacyBody": "ఇక్కడ ఏవైనా ఖాతాలు లేవు మరియు వ్యక్తుల డేటాబేస్ లేదు. మీ సమాధానాలు మీ బ్రౌజర్‌లో మరియు మీరు ఉంచుకోవడానికి ఎంచుకున్న లింక్ లేదా రిజ్యూమ్ కోడ్‌లో ఉంటాయి; వాటిని మీ నివేదికను లెక్కించడానికి మాత్రమే అర్హత ఇంజన్‌కు పంపబడతాయి మరియు అక్కడ నిల్వ చేయబడవు.",
+      "privacyBody": "ఏ ఖాతాలు లేదా వ్యక్తుల డేటాబేస్ లేదు. మీ సమాధానాలు మీ బ్రౌజర్లోనే ఉంటాయి — మీరు ఉంచుకోవడానికి ఎంచుకున్న లింక్ లేదా రిజ్యూమ్ కోడ్‌లో, లేదా మీరు మీ పరికరంలో సేవ్ చేయడానికి లేదా ఎగుమతి చేయడానికి ఎంచుకున్న కేసు ఫైల్లో. ఇవి మీ నివేదికను గణించడానికి మాత్రమే ఎలిజిబిలిటీ ఇంజిన్‌కు పంపబడతాయి, మరియు అక్కడ నిల్వ చేయబడవు.",
       "finePrintTitle": "నిజాయితీ ఫైన్ ప్రింట్",
       "contactTitle": "సంప్రదించండి",
       "contactBody": "నియమంలో లోపం కనుగొన్నారా, లేదా మరిన్ని పథకాలను కవర్ చేయడంలో సహాయం చేయాలనుకుంటున్నారా?",
       "contactLink": "గిట్‌హబ్‌లో సమస్యను తెరిచివేయండి",
       "contactEnd": "— సవరణలు ఈ ప్రాజెక్ట్‌కు విలువైన సహకారం",
       "closing": "మీకు ఎంత వచ్చిందో తెలుసుకోండి"
+    },
+    "trust": {
+      "title": "ప్రతి సమాధానం, దాని మూలానికి అనుసంధానించబడింది",
+      "intro": "అధికార ప్రభుత్వం స్వయంగా చెప్పిన పదాలతో ఎలిజిబిలిటీని నిర్ణయిస్తుంది, వాటి సారాంశంతో కాదు. ప్రతి నియమం అధికారిక క్లాజ్ నుండి రాయబడింది మరియు అది వచ్చిన ఖచ్చితమైన పథక పేజీకి లింక్‌ను కలిగి ఉంటుంది. ఈ పేజీ మొత్తం నియమాల మూలాన్ని చూపిస్తుంది — మరియు అది ఇంకా ప్రస్తుతమని ఎలా తెలుసుకుంటామో.",
+      "lastCheckedLabel": "మూలాలు చివరిసారి నిర్ధారించబడ్డాయి",
+      "neverChecked": "ఇంకా నడవలేదు",
+      "statSchemes": "స్కీమ్‌లు పర్యవేక్షించబడ్డాయి",
+      "statSchemesNote": "అధికారిక పేజీలు మళ్లీ తీసుకుని, మా ఆడిట్ చేసిన ప్రతితో తేడా చూసారు",
+      "statRules": "విధి-ఉల్లేఖన నియమాలు",
+      "statRulesNote": "ప్రతి ఒక్కటి ఖచ్చితమైన ప్రభుత్వ మూలానికి లింక్ చేస్తుంది",
+      "statDrift": "ఆడిట్ తర్వాత మారిపోయింది",
+      "statDriftNote": "మారిన అధికారిక పాఠ్యం, మానవ సమీక్ష కోసం వరుసలో ఉంది",
+      "howTitle": "తాజాదనం ఎలా తనిఖీ చేయబడుతుంది",
+      "howBody": "ఒక మానిటర్ ప్రతి myScheme-సోర్స్ చేసిన పేజీని మళ్లీ పొందుతుంది, మా కట్టుబడి ఉన్న కాపీలా అదే విధంగా శుభ్రపరుస్తుంది, మరియు అర్ధవంతమైన విభాగాలను తేడాలు చూపిస్తుంది. అర్హత, మినహాయింపులు, ప్రయోజనాలు లేదా పత్రాలలో పదబంధ మార్పులు మానవుడు మళ్లీ ఆడిట్ చేయడానికి గుర్తించబడతాయి, ఏ నిర్ణయానికి కూడా వాటిపై ఆధారపడే ముందు.",
+      "tableTitle": "స్కీమ్ ద్వారా మూలం",
+      "tableCaption": "అర్హత తనిఖీ నిర్ణయించే లైవ్ స్కీమ్స్. ప్రతి ఒక్కటి దాని అధికారిక మూలానికి మరియు నియమాల విభజనకు లింక్ చేస్తుంది.",
+      "colScheme": "స్కీమ్",
+      "colRules": "ఉల్లేఖించిన నియమాలు",
+      "colStatus": "మూల స్థితి",
+      "colSource": "అధికారిక మూలం",
+      "statusVerified": "నిర్ధారించబడింది {date}",
+      "statusDrift": "మార్చబడింది — సమీక్షలో ఉంది",
+      "statusUncovered": "స్వయంచాలకంగా పర్యవేక్షించబడదు",
+      "viewRules": "నియమాలను చూడండి",
+      "openSource": "అధికారిక పేజీ",
+      "disclaimer": "“వెరిఫైడ్” అంటే అధికారిక పేజీ పాఠ్యం మా ఆడిట్ చేసిన ప్రతితో చివరి మానిటర్ రన్‌లో సరిపోలింది — ఇది అర్హతను వ్యక్తిగతంగా మళ్లీ నిర్ధారించబడిందని కాదు. ప్రభుత్వ పాఠ్యం ఎప్పుడైనా మారవచ్చు; చర్య తీసుకునే ముందు ఎల్లప్పుడూ అధికారిక పోర్టల్‌లో నిర్ధారించుకోండి.",
+      "ctaTitle": "ఏ స్కీమ్‌కి అయినా నియమం-నియమంగా పూర్తి విభజనను చూడండి.",
+      "ctaLink": "అన్ని స్కీమ్‌లను బ్రౌజ్ చేయండి"
     },
     "lifeEvents": {
       "eyebrow": "ఈ క్షణం కోసం ఒక తనిఖీ",
@@ -421,13 +565,13 @@ export const te: UiDict = {
       "pipe1Title": "మీ పరిస్థితి",
       "pipe1Body": "మీరు కొన్ని సాధారణ ప్రశ్నలకు సమాధానమిస్తారు — వయస్సు, పని, కుటుంబం. ఎటువంటి లాగిన్ లేదు, మరియు ఏదీ ఎక్కడా నిల్వ చేయబడదు",
       "pipe2Title": "అధికారిక నియమాలు తిరిగి పొందబడ్డాయి",
-      "pipe2Body": "పథక వచనం ప్రభుత్వ మూలాల నుండి నేరుగా వస్తుంది — myScheme మరియు అధికారిక మార్గదర్శకాలు — దాని విభాగ లేబుల్స్ మరియు మూల లింకులతో ఉంచబడుతుంది. {schemeCount} కేంద్ర పథకాలు, {ruleCount} ఎన్‌కోడెడ్ నియమాలు.",
+      "pipe2Body": "స్కీమ్ పాఠ్యం నేరుగా ప్రభుత్వ మూలాల నుండి — myScheme మరియు అధికారిక మార్గదర్శకాలు — దాని విభాగ లేబుళ్లు మరియు మూల లింకులతో ఉంచబడింది. {schemeCount} కేంద్ర మరియు Uttar Pradesh స్కీమ్‌లు, {ruleCount} కోడ్ చేయబడిన నియమాలు.",
       "pipe3Title": "నియమాల యంత్రం నిర్ణయిస్తుంది — ఎయిఐ కాదు",
       "pipe3Body": "ప్రతి అర్హత నిబంధన ఒక అమలు చేయగల నియమంగా వ్రాయబడుతుంది. మీ సమాధానాలు వాటికి వ్యత్తిగతంగా తనిఖీ చేయబడతాయి: సంతృప్తి చెందింది, సంతృప్తి చెందలేదు లేదా తెలియదు. తెలియదు ఎప్పుడూ అనుమానంగా మారదు — ఇది ప్రశ్నగా మారుతుంది.",
       "pipe4Title": "ఒక ధృవీకరణ ప్రతి దావాను తనిఖీ చేస్తుంది",
       "pipe4Body": "ఏదైనా మీకు చేరువడడానికి ముందు, వివరణ యొక్క ప్రతి వాక్యం అధికారిక వచనంతో తనిఖీ చేయబడుతుంది. ధృవీకరించలేని దావాలు విస్మరించబడతాయి.",
       "pipe5Title": "మీరు ఉదహరించబడిన సమాధానాన్ని పొందుతారు",
-      "pipe5Body": "ప్రతి తీర్పు దానిపై ఆధారపడిన ఖచ్చితమైన నిబంధనతో వస్తుంది, అధికారిక మూలానికి లింక్ మరియు ఒక వాస్తవాన్ని ధృవీకరించడానికి కార్యాలయం ఇప్పటికీ ఉన్న చోట 'సంభావ్యం' అనే పదాన్ని నిజాయితీగా ఉంచుతుంది.",
+      "pipe5Body": "ప్రతి తీర్పు దాని ఆధారమైన ఖచ్చితమైన క్లాజ్, అధికారిక మూలానికి లింక్, మరియు కార్యాలయం ఇంకా ఒక వాస్తవాన్ని నిర్ధారించాల్సిన చోట నిజాయితీ “సాధ్యమైన” పదజాలంతో వస్తుంది. మీరు అర్హత పొందే ప్రతి పథకానికి దాని అధికారిక పేజీ నుండి రూపొందించిన దరఖాస్తు ప్యాకెట్ లభిస్తుంది.",
       "measuredTitle": "కొలిచి, నిజాయితీగా",
       "measuredLead": "మేము అదే 41 లేబుల్ కేసులపై సాధారణ AI బేస్‌లైన్‌తో నియమాల ఇంజిన్‌ను పరీక్షించాము — అదే తిరిగి పొందడం, అదే అంతర్లీన మోడల్, మాత్రమే నిర్ణయించేవారు తేడాగా ఉన్నారు.",
       "statFpCaption": "నియమాల ఇంజిన్ (AI బేస్‌లైన్ 16) ద్వారా నిరాధారమైన హక్కులు చేసిన ప్రకటనలు",
@@ -443,12 +587,16 @@ export const te: UiDict = {
       "prin3Body": "మీ కుటుంబం BPL లేదా SECC జాబితాలో ఉందో లేదో సంభాషణ నుండి తనిఖీ చేయలేము. అటువంటి వాస్తవాలపై ఆధారపడిన తీర్పులను “సంభావ్య అర్హులు”గా గుర్తించి, నివేదిక ఖచ్చితంగా ఏమి నిర్ధారించాలో చెబుతుంది.",
       "prin4Title": "తాజాతనం కనిపిస్తుంది",
       "prin4Body": "ప్రతి పథకం పేజీ దాని అధికారిక వచనం ఎప్పుడు తీసుకున్నారు మరియు ధృవీకరించబడిందో తేదీని చూపుతుంది. వచనం ఒక లిప్యంతరణ (ఒక స్కాన్ చేయబడిన PDF) అయితే, అది కూడా బహిర్గతమవుతుంది.",
+      "prin5Title": "దరఖాస్తును సిద్ధం చేయడం, కేవలం తీర్పు మాత్రమే కాదు",
+      "prin5Body": "ప్రతి దరఖాస్తు ప్యాకెట్ పథకపు స్వంత పేజీ నుండి పత్రాలను జాబితా చేస్తుంది — లేదా పేజీలో ఏవీ లేవని నిజాయితీగా చెబుతుంది — అధికారిక దశలతో. మీ అన్ని పథకాలలో లేని పత్రాలు ప్రతి పథకం ఎంతమంది పథకాలను తెరవగలదో ఆధారంగా ర్యాంక్ చేయబడతాయి.",
+      "prin6Title": "వ్యక్తి సమాచారం ప్రవాహంలో ఉంటుంది",
+      "prin6Body": "CSC లేదా జన సేవా కేంద్రంలో, ఒక ఆపరేటర్ సహాయక మోడ్‌ను ఆన్ చేసి, వారు చూసిన సాక్ష్యాలను గుర్తించవచ్చు. అది తీర్పు పక్కన ఒక గమనికగా మరియు ముద్రిత హ్యాండ్‑ఆఫ్‌లో చూపబడుతుంది — తీర్పు స్వయంగా ఎల్లప్పుడూ నియమాల నుండి వస్తుంది.",
       "limitsTitle": "ఇది ఏమి చేయలేదు (ఇంకా)",
-      "limitCoverage": "అర్హత తనిఖీ {schemeCount} కేంద్ర పథకాలను నేడు నిర్ణయిస్తుంది. {pendingCount} మరిన్ని కేటలాగ్‌లో యంత్ర-మొదటి నియమాలు మానవ ధృవీకరణను ఎదురుచూస్తున్నాయి — ప్రతి ఒక్కటి ఒక వ్యక్తి దాని అధికారిక మూలంపై ప్రతి నియమాన్ని ధృవీకరించినప్పుడు మాత్రమే తనిఖీలో చేరుతుంది.",
+      "limitCoverage": "అర్హత తనిఖీ ఈ రోజు {schemeCount} కేంద్ర మరియు ఉత్తరప్రదేశ్ పథకాలను నిర్ణయిస్తుంది. {pendingCount} మరిన్ని క్యాటలాగ్‌లో యంత్ర‑రచన నియమాలతో నమోదు చేయబడి, మానవ నిర్ధారణ కోసం వేచివున్నాయి — ప్రతి పథకం ఒక వ్యక్తి ప్రతి నియమాన్ని దాని అధికారిక మూలంతో సర్టిఫై చేసినప్పుడు మాత్రమే తనిఖీలో చేరుతుంది.",
       "limitOutOfScope": "ఒకటి ఎక్కువ రిఫరెన్స్ కోసం జాబితా చేయబడింది: దరఖాస్తుదారు ఒక సంస్థ, వ్యక్తి కాదు, కాబట్టి వ్యక్తిగత తనిఖీ వర్తించదు.",
-      "limitStates": "రాష్ట్ర పథకాలు — తరచుగా అత్యంత సంబంధితమైనవి — ఇంకా చేర్చబడలేదు, కాబట్టి 'ఇక్కడ అర్హత లేదు' అంటే 'ఏకప్పుడు అర్హత లేదు' అని అర్థం కాదు.",
-      "limitSelfReported": "సమాధానాలు స్వీయ-నివేదించబడతాయి. తుది నిర్ణయం ఎల్లప్పుడూ అమలు చేసే అధికారంతో ఉంటుంది, మరియు నివేదిక వారితో తీసుకెళ్లడానికి రూపొందించబడింది — వారిని భర్తీ చేయడానికి కాదు. ఒక తీర్పు ఒక వాస్తవంపై ఆధారపడి ఉంటే కార్యాలయం మాత్రమే ధృవీకరించగలదు (BPL లేదా SECC జాబితాలు), నివేదిక ఇప్పుడు ఖచ్చితంగా ఏమిని నిర్ధారించాలో మరియు ఎక్కడ ఉందో చెబుతుంది.",
-      "limitSimplified": "కొన్ని అరుదుగా-ట్రిగ్గర్ చేయబడిన ప్రమాణాలు సరళీకృతం చేయబడ్డాయి — ఉదాహరణకు, PM-KISAN యొక్క రాజ్యాంగ పోస్ట్ హోల్డర్లు మరియు అభ్యాస నిపుణుల కోసం మినహాయింపులు ఇప్పుడు ఎన్‌కోడ్ చేయబడ్డాయి, అయితే నోటిఫైడ్-క్రాప్ ప్రాంతాలు (PMFBY) మరియు కుటుంబంలోని రెండు ఖాతాల (సుఖన్యా సమృద్ధి) పరిమితి లేదు. మిగిలిన సరళీకరణలు ప్రభావితమైన నియమం పక్కన ఓపెన్-సోర్స్ నియమ ఫైల్‌లలో జాబితా చేయబడ్డాయి.",
+      "limitStates": "రాష్ట్ర పథకాల్లో — సాధారణంగా అత్యంత సంబంధితమైనవి — ఇప్పటివరకు కేవలం ఉత్తరప్రదేశ్ పథకాలు మాత్రమే కవర్ చేయబడ్డాయి. ఇతర అన్ని రాష్ట్రాల కోసం, “ఇక్కడ అర్హత లేదు” అంటే “ఎక్కడా అర్హత లేదు” అని కాదు.",
+      "limitSelfReported": "సమాధానాలు స్వయంగా నివేదించబడతాయి. తుద నిర్ణయం ఎల్లప్పుడూ అమలు చేసే అధికారిక సంస్థకు చెందుతుంది, మరియు నివేదికను వారికి తీసుకెళ్లడానికి రూపొందించబడింది — వారిని మార్చడానికి కాదు. తీర్పు కార్యాలయం మాత్రమే నిర్ధారించగల వాస్తవంపై (BPL లేదా SECC జాబితాలు) ఆధారపడితే, నివేదిక ఖచ్చితంగా ఏమి నిర్ధారించాలి మరియు ఎక్కడ అని చెబుతుంది.",
+      "limitSimplified": "కొన్ని అరుదుగా ట్రిగ్గర్ అయ్యే ప్రమాణాలు సరళీకరించబడ్డాయి — ఉదాహరణకు, నోటిఫైడ్-క్రాప్ ప్రాంతాలు (PMFBY), కుటుంబానికి రెండు-ఖాతాలు పరిమితి (Sukanya Samriddhi) మరియు Kanya Sumangala యొక్క జంటల మినహాయింపు కోడ్‌లో చేర్చబడలేదు. ప్రతి సరళీకరణను ఓపెన్-సోర్స్ నియమ ఫైళ్లలో, దానికి ప్రభావం చూపే నియమం పక్కన జాబితా చేయబడింది.",
       "limitLanguages": "ఇంగ్లీష్ మరియు హిందీ తర్వాత, ఇతర తొమ్మిది భాషలు యంత్ర-అనువాదం చేయబడ్డాయి మరియు ఇంకా స్థానిక-మాట్లాడే-సమీక్ష వేచి ఉన్నాయి — కొన్ని చోట్ల పదబంధం ఖచ్చితంగా ఉండకపోవచ్చు.",
       "closing": "దీన్ని అర్థం చేసుకోవడానికి ఉత్తమ మార్గం దీన్ని ప్రయత్నించడం."
     }
@@ -465,93 +613,6 @@ export const te: UiDict = {
     },
     "officialText": "అధికారిక వచనం",
     "viewSource": "అధికారిక మూలాన్ని చూడండి"
-  },
-  "catalog": {
-    "title": "Explore the schemes",
-    "lead": "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
-    "freshnessUnchanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
-    "freshnessChanged": "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
-    "searchLabel": "Search schemes",
-    "searchPlaceholder": "Search by name or benefit",
-    "filterCategoryLabel": "Filter by category",
-    "filterAudienceLabel": "Filter by who it's for",
-    "allCategories": "All categories",
-    "everyone": "Everyone",
-    "showing": "Showing {shown} of {total} schemes",
-    "emptyTitle": "No schemes match",
-    "emptyBody": "Try a different word, or clear the filters — every scheme will come back.",
-    "emptyClear": "Clear search and filters",
-    "individualsOnly": "Individuals only",
-    "comingSoon": "Check coming soon",
-    "viewDetails": "View details",
-    "categories": {
-      "farmers": "Farming",
-      "pension": "Pensions",
-      "insurance": "Insurance",
-      "health": "Health",
-      "housing": "Housing",
-      "education": "Education",
-      "livelihood": "Livelihood",
-      "household": "Household",
-      "savings": "Savings"
-    },
-    "audiences": {
-      "women": "Women & daughters",
-      "farmers": "Farmers",
-      "workers": "Workers & vendors",
-      "students": "Students",
-      "seniors": "Older adults",
-      "disability": "Persons with disabilities",
-      "families": "Low-income families"
-    }
-  },
-  "packet": {
-    "open": "Prepare application",
-    "hide": "Hide application packet",
-    "title": "Application packet",
-    "lead": "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
-    "worksheetTitle": "Your details — generic worksheet",
-    "worksheetLead": "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
-    "fields": {
-      "name": "Full name (as on Aadhaar)",
-      "age": "Age",
-      "gender": "Gender",
-      "social_category": "Social category",
-      "annual_family_income_inr": "Yearly family income",
-      "state": "State",
-      "area": "Village or city",
-      "has_bpl_card": "BPL card",
-      "has_bank_account": "Bank account"
-    },
-    "toFill": "to fill in",
-    "filledFromCheck": "Filled values come from your answers in this check; the blanks are yours to complete.",
-    "yes": "Yes",
-    "no": "No",
-    "documentsTitle": "Documents the official page lists",
-    "documentsProgress": "{have} of {total} ready",
-    "noDocumentsListed": "The official page doesn't list documents — confirm at the office before you go.",
-    "askAtOffice": "Ask the office or the scheme helpline where to get this.",
-    "stepsTitle": "How to apply — official steps",
-    "stepsSource": "Steps are quoted from the official scheme page, in its own order.",
-    "noStepsListed": "The official page doesn't describe the application steps — check it or ask at the office.",
-    "modes": {
-      "online": "Apply online",
-      "offline": "Apply in person",
-      "csc": "Apply at a Common Service Centre (CSC)",
-      "other": "How to apply"
-    },
-    "beforeYouGo": "Before you go, confirm:",
-    "print": "Print packet",
-    "share": "Share on WhatsApp",
-    "shareHeading": "Application packet from Adhikaar:",
-    "shareMissing": "Still to collect:",
-    "shareAllDocuments": "All listed documents are ready.",
-    "priorityTitle": "Get these documents first",
-    "priorityLead": "Ranked by how many of your schemes each document unlocks.",
-    "priorityItem": "{document} — needed for {count} of your {total} schemes",
-    "priorityAllInHand": "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
-    "priorityUnlisted": "{count} of your schemes don't list documents on their official page — confirm those at the office.",
-    "haveIt": "I have it"
   }
 };
 
@@ -629,7 +690,7 @@ export const teWizard: WizardOverlay = {
     },
     "state": {
       "label": "రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతం",
-      "help": "మేము ప్రస్తుతం కేంద్ర ప్రభుత్వ పథకాలను కవర్ చేస్తున్నాము, ఇవి భారతదేశం అంతటా వర్తిస్తాయి.",
+      "help": "కేంద్ర యోజనాలు మొత్తం భారతదేశంలో వర్తిస్తాయి. మీరు ఉత్తరప్రదేశ్‌లో ఉంటే, మేము దాని రాష్ట్ర యోజనాలను కూడా పరిశీలిస్తాము.",
       "placeholder": "మీ రాష్ట్రాన్ని ఎంచుకోండి"
     },
     "area": {
@@ -964,10 +1025,30 @@ export const teWizard: WizardOverlay = {
         }
       }
     },
+    "receives_other_govt_pension": {
+      "label": "మీరు ఇప్పటికే మరొక రాష్ట్ర లేదా కేంద్ర ప్రభుత్వ యోజన ద్వారా పింఛను పొందుతున్నారా — వృద్ధాప్య, విధవ, వికలాంగ లేదా ఇలాంటి?",
+      "help": "ఉత్తరప్రదేశ్‌ యొక్క విధవ మరియు వికలాంగ పింఛన్లు మరొక ప్రభుత్వ పింఛనుతో కలిసి చెల్లించబడవు.",
+      "options": {
+        "yes": {
+          "label": "అవును"
+        },
+        "no": {
+          "label": "లేదు"
+        },
+        "unsure": {
+          "label": "నిశ్చయించుకోలేదు"
+        }
+      }
+    },
     "daughter_age": {
       "label": "మీకు 10 సంవత్సరాల లోపు కూతురు ఉంటే, ఆమె వయస్సు ఎంత?",
       "help": "సుఖన్యా సమృద్ధి పొదుపు ఖాతాను 10 సంవత్సరాల వయస్సు వరకు తెరవవచ్చు. ఇది వర్తించనిదే దీన్ని తప్పించండి.",
       "placeholder": "వయస్సు సంవత్సరాలలో"
+    },
+    "number_of_children": {
+      "label": "మీ కుటుంబంలో ఎంత మంది పిల్లలు ఉన్నారు?",
+      "help": "ఉత్తరప్రదేశ్‌ యొక్క Kanya Sumangala Yojana రెండు పిల్లల వరకు ఉన్న కుటుంబాలకు ఉంటుంది. ఇది వర్తించకపోతే దాన్ని దాటండి.",
+      "placeholder": "ఉదాహరణకు 2"
     },
     "is_pregnant": {
       "label": "ప్రస్తుతం మీరు గర్భవతిగా ఉన్నారా?",
