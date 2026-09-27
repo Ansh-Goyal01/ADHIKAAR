@@ -1,8 +1,9 @@
 """Faithfulness judge — RAGAS-style claim-support checking.
 
 Every reason the assessor produced is checked against the official text it cited,
-by an independent model (Groq Llama 3.1 8B — a different family and quota bucket
-than the generator) to reduce self-preference bias. Hallucination rate =
+by the Groq judge model (settings.groq_judge_model; set it to a different
+family than the generator under test, e.g. qwen/qwen3.8-27b, to reduce
+self-preference bias). Hallucination rate =
 unsupported claims / total claims. Claims with no resolvable citation are
 unsupported by definition.
 """

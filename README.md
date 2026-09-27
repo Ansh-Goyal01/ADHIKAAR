@@ -309,7 +309,7 @@ Languages: English, हिन्दी, বাংলা, मराठी, తె
 | Embeddings | BGE-small (ONNX) | CPU-only, no GPU bill |
 | Vector store | Chroma | Built from the committed corpus; instant cold start |
 | Reranker | MiniLM cross-encoder (ONNX) | Local, free, measurably better than BM25 fusion here |
-| LLMs | Gemini 2.5 Flash, with a Groq-hosted open-weight fallback (`GROQ_MODEL`) | Free tiers with automatic fallback routing; all calls disk-cached |
+| LLMs | Gemini 2.5 Flash, with Groq-hosted gpt-oss-120b as fallback and eval judge | Free tiers with automatic fallback routing; all calls disk-cached |
 | Persistence | Browser only (localStorage, JSON case file) | No accounts, no database of people |
 
 ---
@@ -349,7 +349,7 @@ git clone <REPO_URL> adhikaar && cd adhikaar
 # 1 - Keys (both free tiers)
 #     https://aistudio.google.com/apikey  |  https://console.groq.com/keys
 cp .env.example .env        # add GEMINI_API_KEY and GROQ_API_KEY
-                            # optional: GROQ_MODEL (fallback model), PRIMARY_LLM=groq
+                            # optional: GROQ_MODEL (fallback, default openai/gpt-oss-120b), PRIMARY_LLM=groq
 
 # 2 - Backend
 cd backend

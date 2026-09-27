@@ -2,7 +2,8 @@
 
 The free Gemini tier intermittently returns 503 (high demand) or degenerate
 empty outputs. Any failure — transport, parsing, or semantic (via `validate`) —
-falls back to Groq (Llama 3.3 70B) with the JSON schema embedded in the prompt.
+falls back to Groq (settings.groq_model, gpt-oss-120b by default) with the JSON
+schema embedded in the prompt.
 """
 
 import json

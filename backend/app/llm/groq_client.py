@@ -1,4 +1,4 @@
-"""Groq (Llama 3.3 70B) client — secondary model used as the independent eval judge."""
+"""Groq client (gpt-oss-120b by default) — the fallback generator and the eval judge."""
 
 import logging
 import time

@@ -5,7 +5,7 @@ extractor bound "project cost" to `annual_family_income_inr` and flattened a
 conditional ("IF costly project THEN VIII-pass") into an unconditional income
 floor — while the quoted clause stayed word-perfect, so side-by-side clause
 review passed it. This audit closes that gap: an independent-family LLM
-(gpt-oss — neither Gemini nor Llama, the two extractor families) checks every
+(gpt-oss — independent of the Gemini primary extractor) checks every
 rule's encoded condition against its clause for:
 
 - field binding (does the profile field mean what the clause tests?),

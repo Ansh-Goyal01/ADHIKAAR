@@ -27,14 +27,16 @@ class Settings(BaseSettings):
     primary_llm: str = "gemini"
 
     gemini_model: str = "gemini-2.5-flash"
-    groq_model: str = "llama-3.3-70b-versatile"
-    # Faithfulness judge runs on a separate model: its own free-tier quota bucket,
-    # and it reduces self-preference when judging the 70B generator's claims.
-    groq_judge_model: str = "llama-3.1-8b-instant"
-    # Condition-semantics auditor must be family-independent from BOTH rule
-    # extractors (Gemini primary, Llama fallback) — an extractor family judging
+    groq_model: str = "openai/gpt-oss-120b"
+    # Faithfulness judge. Same model as the Groq fallback by default; override
+    # GROQ_JUDGE_MODEL (e.g. qwen/qwen3.8-27b) for a family-independent judge
+    # when the generator under test is gpt-oss.
+    groq_judge_model: str = "openai/gpt-oss-120b"
+    # Condition-semantics auditor, meant to be family-independent from the rule
+    # extractors (Gemini primary, Groq fallback) — an extractor family judging
     # its own structural rewrites is the self-preference risk the audit exists
-    # to remove.
+    # to remove. The Groq fallback is gpt-oss too, so rules drafted through the
+    # fallback are not independently audited by this default.
     semantic_audit_model: str = "openai/gpt-oss-20b"
     # Translation at the edges (app/i18n/translate.py): "llm" (default — the
     # existing free-tier Gemini→Groq plumbing, disk-cached), "indictrans2"
