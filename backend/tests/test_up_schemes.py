@@ -27,7 +27,7 @@ def verdict(scheme_id: str, **facts) -> str:
     return evaluate_scheme(ALL_SCHEMES[scheme_id], UserProfile(**facts)).verdict
 
 
-# --- every UP scheme is live, state-gated and awaiting sign-off ---
+# --- every UP scheme is live, state-gated and human-verified ---
 
 
 @pytest.mark.parametrize("scheme_id", UP_SCHEMES)
@@ -42,9 +42,9 @@ def test_up_scheme_requires_uttar_pradesh_as_a_self_declared_fact(scheme_id: str
 
 
 @pytest.mark.parametrize("scheme_id", UP_SCHEMES)
-def test_up_rules_await_human_sign_off(scheme_id: str) -> None:
+def test_up_rules_are_human_verified(scheme_id: str) -> None:
     for rule in ALL_SCHEMES[scheme_id].rules:
-        assert rule.review_status == "encoded", rule.id
+        assert rule.review_status == "verified", rule.id
         assert rule.source_url == f"https://www.myscheme.gov.in/schemes/{scheme_id}"
 
 

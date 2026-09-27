@@ -15,7 +15,7 @@ rules:
     benefit of the senior citizens in the state.
   source_url: https://www.myscheme.gov.in/schemes/upoaps
   ask: Do you live in Uttar Pradesh?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The eligibility section has no residency clause; this quotes the
     official FAQ (and myScheme lists it as a State scheme for Uttar Pradesh). Residence
     is self-declared (softens to likely_eligible), since the check cannot see a domicile
@@ -29,7 +29,7 @@ rules:
   clause: Age should be between 60 to 150.
   source_url: https://www.myscheme.gov.in/schemes/upoaps
   ask: What is your age?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The 150-year upper bound is not encoded — it excludes no real applicant.
 - id: below-poverty-line-or-income-limit
   kind: require
@@ -60,7 +60,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/upoaps
   ask: Is your household on the BPL list, or is your yearly income within ₹46,080 (village)
     or ₹56,460 (city)?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: OR-group composed by hand from one clause (BPL card OR area-specific
     income cap). "Upto" read as inclusive (≤). The clause says "his/her annual income";
     encoded on annual_family_income_inr, the only income fact the profile holds.

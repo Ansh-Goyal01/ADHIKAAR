@@ -13,7 +13,7 @@ rules:
   clause: The applicant should be a permanent resident of Uttar Pradesh state.
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Are you a permanent resident of Uttar Pradesh?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: '"Permanent resident" is checked against the state the person lives
     in and marked self-declared, so the verdict is at most likely_eligible with a
     residence-proof step.'
@@ -26,7 +26,7 @@ rules:
   clause: The applicant's husband has died.
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Has your husband died?
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant's husband has died.
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Is the applicant a woman?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: Gender follows from the clause (a widow whose husband has died) —
     the same encoding as the verified IGNWPS woman rule.
 - id: age-at-least-18
@@ -48,7 +48,7 @@ rules:
   clause: The age of the applicant should not be less than 18 years.
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: What is your age?
-  review_status: encoded
+  review_status: verified
 - id: family-income-cap-200k
   kind: require
   when:
@@ -59,7 +59,7 @@ rules:
     exceed ₹ 2,00,000/-
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Is your family's total yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: exclude-other-government-pension
   kind: exclude
   when:
@@ -70,4 +70,4 @@ rules:
     or central government.
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Do you already receive a pension under another state or central government scheme?
-  review_status: encoded
+  review_status: verified

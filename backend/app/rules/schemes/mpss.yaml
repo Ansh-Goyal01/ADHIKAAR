@@ -14,7 +14,7 @@ rules:
   clause: Native and under study in Uttar Pradesh.
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Are you a native of Uttar Pradesh studying in Uttar Pradesh?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: '"Native and under study in Uttar Pradesh" is checked against the
     state the person lives in and marked self-declared; where they study is not separately
     asked.'
@@ -28,7 +28,7 @@ rules:
     state educational institutes (subject to budget availability).
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Do you belong to an Other Backward Class (OBC)?
-  review_status: encoded
+  review_status: verified
 - id: post-matric-student
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     classes and uplifting their educational status.
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Are you studying after Class 10 (Class 11 or above, diploma, or degree)?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The eligibility list does not restate the post-matric level; it is
     the scheme's name and purpose (quoted from its details). The course groups in the FAQ
     all start after High School.
@@ -53,7 +53,7 @@ rules:
   clause: The annual income of parents/guardian of the student is upto Rs. 2 Lakh.
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Is your parents' or guardian's yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: '"Upto" read as inclusive (≤). Parents''/guardian''s income is encoded
     on annual_family_income_inr, as in the verified central PMS-SC rule.'
 simplifications:

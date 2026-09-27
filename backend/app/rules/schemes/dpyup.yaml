@@ -13,7 +13,7 @@ rules:
   clause: Applicant must be a permanent resident of Uttar Pradesh.
   source_url: https://www.myscheme.gov.in/schemes/dpyup
   ask: Are you a permanent resident of Uttar Pradesh?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: '"Permanent resident" is checked against the state the person lives
     in and marked self-declared.'
 - id: age-at-least-18
@@ -25,7 +25,7 @@ rules:
   clause: The age of the applicant should be 18 years or more.
   source_url: https://www.myscheme.gov.in/schemes/dpyup
   ask: What is your age?
-  review_status: encoded
+  review_status: verified
 - id: disability-at-least-40
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   clause: Should have a minimum of 40 percent disability.
   source_url: https://www.myscheme.gov.in/schemes/dpyup
   ask: What disability percentage is on your certificate?
-  review_status: encoded
+  review_status: verified
 - id: poverty-line-income
   kind: require
   when:
@@ -59,7 +59,7 @@ rules:
     family per year in urban areas) will be eligible for the grant.
   source_url: https://www.myscheme.gov.in/schemes/dpyup
   ask: Is your family's yearly income within ₹46,080 (village) or ₹56,460 (city)?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: OR-group by area, composed by hand. Limits read as inclusive (≤);
     the FAQ says "under Rs. 56,460" — confirm the boundary. Unlike the UP old-age pension,
     the clause gives no BPL-card alternative, so none is encoded.
@@ -74,7 +74,7 @@ rules:
     receiving free maintenance in government institutions/homes should not be eligible.
   source_url: https://www.myscheme.gov.in/schemes/dpyup
   ask: Do you already receive a pension under another state or central government scheme?
-  review_status: encoded
+  review_status: verified
 simplifications:
 - 'Not encoded: the exclusion for people receiving free maintenance in government
   institutions/homes (no profile fact for it) — the office verifies it.'

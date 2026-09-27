@@ -254,7 +254,7 @@ Eligibility lives in versioned YAML — not in prompts, and not in Python branch
   clause: The annual income of the applicant and her family from all sources should not exceed ₹ 2,00,000/-
   source_url: https://www.myscheme.gov.in/schemes/wpup
   ask: Is your family's total yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
 ```
 
 Because rules are **data**, the system gets several properties for free: every verdict carries its citation, rules are unit-testable in isolation, the frontend publishes the exact logic it applies, and adding a scheme becomes an encoding task rather than an engineering one.
@@ -288,6 +288,7 @@ A scheduled job re-fetches every myScheme-sourced page and diffs it against the 
 | Schemes documented in the catalog | **56** |
 | Schemes the eligibility check decides | **49** — 43 central, 6 Uttar Pradesh |
 | Rules encoded from official text | **155** |
+| Rules certified by a person against their clause | **155** |
 | Languages | **11** |
 | Backend tests | **440** |
 | Frontend unit tests | **20** |
@@ -384,7 +385,6 @@ The API is rate-limited per client IP (10 req/min) and CORS-restricted.
 ## Limitations (honest ones)
 
 - **One state so far.** Six Uttar Pradesh schemes are covered; no other state's schemes are. For anyone outside Uttar Pradesh, *"not eligible here" is not "not eligible anywhere."*
-- **State rules await sign-off.** The Uttar Pradesh rules are encoded from official text and fully unit-tested, but still marked `encoded` until a person certifies each clause.
 - **Self-reported facts.** BPL/SECC membership and state residence cannot be verified from a conversation, so such verdicts are explicitly conditional (*likely eligible*) and the packet lists the proof to carry. Operator annotations record what was seen; they do not change verdicts.
 - **Simplified rules.** Some rarely-triggered criteria are not encoded — e.g. notified-crop areas (PMFBY), Kanya Sumangala's twins exception, the age-as-of-1-July reference date for the UP pre-matric scholarship. Every simplification is listed in its rule file, beside the rule it affects.
 - **PMS-SC provenance.** The official guidelines PDF is a scan; its corpus text is a model transcription cross-checked against the department's pages.
