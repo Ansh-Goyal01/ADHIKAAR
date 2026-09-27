@@ -419,7 +419,7 @@ export const en = {
   },
   catalog: {
     title: "Explore the schemes",
-    lead: "Every central scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
+    lead: "Every central and Uttar Pradesh scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
     freshnessUnchanged:
       "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
     freshnessChanged:
@@ -466,13 +466,13 @@ export const en = {
     home: {
       heroTitle: "Find out exactly what government support you’re entitled to",
       heroLead:
-        "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central government schemes and shows its work — every claim linked to the government’s own words.",
+        "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central and Uttar Pradesh government schemes, shows its work — every claim linked to the government’s own words — and helps you prepare each application.",
       ctaCheck: "Check your eligibility",
       ctaHow: "See how it works",
       heroNote: "Free · No login · Takes about 3 minutes",
       trustGrounded: "Grounded in official documents",
       trustCited: "Every claim cited",
-      trustCovered: "{schemeCount} central schemes covered",
+      trustCovered: "{schemeCount} central & UP schemes covered",
       trustOpenSource: "Open source",
       howTitle: "How it works",
       howLead: "Three steps from your situation to a report you can keep.",
@@ -485,7 +485,7 @@ export const en = {
         "Your answers are tested against each scheme’s actual eligibility clauses — by rules written from the government’s own text, not by guesswork.",
       step3Title: "You get a cited report",
       step3Body:
-        "For every scheme: why you qualify, what you’ll receive, which documents to bring, and where to apply — each claim linked to its official source.",
+        "For every scheme: why you qualify, each claim linked to its official source — and an application packet with the documents to gather, the official steps, and what to confirm at the office.",
       differentTitle: "Most tools search and summarise. Adhikaar decides — and proves it.",
       differentBody1:
         "A chatbot that merely retrieves scheme text can sound confident and still be wrong — and a wrong “you qualify” costs real people real time and hope. Adhikaar works differently: every eligibility rule is written down from the official clause, your answers are checked against those rules deterministically, and a verifier confirms every sentence of the explanation against the source before you see it.",
@@ -500,14 +500,14 @@ export const en = {
       flowVerifier: "Verifier checks every claim against the source",
       flowCited: "Cited answer you can keep",
       readFull: "Read the full explanation",
-      closingTitle: "Three minutes. No login. A report you can take to the office.",
+      closingTitle: "Three minutes. No login. A packet you can take to the office.",
     },
     about: {
       title: "Adhikaar means “right” — because that’s what these are",
       intro1:
         "India runs some of the largest welfare programmes in the world, but knowing what you’re entitled to still takes expertise most people don’t have: the rules live across portals and PDFs, in language written for administrators. Many entitlements go unclaimed not because people don’t qualify, but because they never find out they do.",
       intro2:
-        "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central schemes, in plain language, with every claim traceable to the government’s own text. It would rather say “not sure, ask this at the office” than be confidently wrong.",
+        "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central and Uttar Pradesh schemes, in plain language, with every claim traceable to the government’s own text, and then helps prepare the application. It would rather say “not sure, ask this at the office” than be confidently wrong.",
       openTitle: "Open source, verifiable",
       openBody:
         "The whole system is open: the rules files (one clause of official text per rule), the evaluation dataset and results, and this site. If you find a rule that’s wrong or out of date, you can point at the exact line — and fix it.",
@@ -515,7 +515,7 @@ export const en = {
       linkMyscheme: "myScheme — the official scheme portal",
       privacyTitle: "Privacy, simply",
       privacyBody:
-        "There are no accounts and no database of people. Your answers live in your browser and in the link or resume code you choose to keep; they are sent to the eligibility engine only to compute your report, and are not stored there.",
+        "There are no accounts and no database of people. Your answers live in your browser — in the link or resume code you choose to keep, or in a case file you choose to save on your device or export. They are sent to the eligibility engine only to compute your report, and are not stored there.",
       finePrintTitle: "The honest fine print",
       contactTitle: "Contact",
       contactBody: "Found a mistake in a rule, or want to help cover more schemes?",
@@ -589,7 +589,7 @@ export const en = {
         "You answer a few plain questions — age, work, household. No login, and nothing is stored anywhere.",
       pipe2Title: "Official rules are retrieved",
       pipe2Body:
-        "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central schemes, {ruleCount} encoded rules.",
+        "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central and Uttar Pradesh schemes, {ruleCount} encoded rules.",
       pipe3Title: "A rules engine decides — not the AI",
       pipe3Body:
         "Each eligibility clause is written down as an executable rule. Your answers are checked against them deterministically: met, not met, or unknown. Unknown never becomes a guess — it becomes a question.",
@@ -598,7 +598,7 @@ export const en = {
         "Before anything reaches you, every sentence of the explanation is checked against the official text it cites. Claims that can’t be verified are dropped.",
       pipe5Title: "You get a cited answer",
       pipe5Body:
-        "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact.",
+        "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact. Each scheme you qualify for gets an application packet built from its official page.",
       measuredTitle: "Measured, honestly",
       measuredLead:
         "We tested the rules engine against a plain AI baseline on the same 41 labeled cases — same retrieval, same underlying model, only the decider differs.",
@@ -621,17 +621,23 @@ export const en = {
       prin4Title: "Freshness is visible",
       prin4Body:
         "Every scheme page shows the date its official text was fetched and verified. If the text is a transcription (one scanned PDF is), that’s disclosed too.",
+      prin5Title: "Preparing the application, not just the verdict",
+      prin5Body:
+        "Each application packet lists the documents from the scheme’s own page — or says honestly that the page lists none — with the official steps as written. Missing documents across all your schemes are ranked by how many schemes each one unlocks.",
+      prin6Title: "A person stays in the loop",
+      prin6Body:
+        "At a CSC or Jan Seva Kendra, an operator can switch on assisted mode and mark the proofs they have seen. That shows as a note beside the verdict and on the printed hand-off — the verdict itself only ever comes from the rules.",
       limitsTitle: "What this can’t do (yet)",
       limitCoverage:
-        "The eligibility check decides {schemeCount} central schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
+        "The eligibility check decides {schemeCount} central and Uttar Pradesh schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
       limitOutOfScope:
         "One more is listed for reference only: its applicant is an institution, not an individual, so a personal check can’t apply.",
       limitStates:
-        "State schemes — often the most relevant — aren’t included yet, so “not eligible here” never means “not eligible anywhere”.",
+        "Of the state schemes — often the most relevant — only Uttar Pradesh’s are covered so far. For every other state, “not eligible here” never means “not eligible anywhere”.",
       limitSelfReported:
-        "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report now says exactly what to confirm and where.",
+        "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report says exactly what to confirm and where.",
       limitSimplified:
-        "A few rarely-triggered criteria are simplified — for example, PM-KISAN’s exclusions for constitutional-post holders and practicing professionals are now encoded, while notified-crop areas (PMFBY) and the two-accounts-per-family cap (Sukanya Samriddhi) are not. Every remaining simplification is listed in the open-source rule files, beside the rule it affects.",
+        "A few rarely-triggered criteria are simplified — for example, notified-crop areas (PMFBY), the two-accounts-per-family cap (Sukanya Samriddhi) and Kanya Sumangala’s twins exception are not encoded. Every simplification is listed in the open-source rule files, beside the rule it affects.",
       limitLanguages:
         "Beyond English and Hindi, the other nine languages are machine-translated and still awaiting native-speaker review — wording may be imperfect in places.",
       closing: "The best way to understand it is to try it.",

@@ -35,6 +35,8 @@ export function HowItWorksContent() {
     { title: t("marketing.howItWorks.prin2Title"), body: t("marketing.howItWorks.prin2Body") },
     { title: t("marketing.howItWorks.prin3Title"), body: t("marketing.howItWorks.prin3Body") },
     { title: t("marketing.howItWorks.prin4Title"), body: t("marketing.howItWorks.prin4Body") },
+    { title: t("marketing.howItWorks.prin5Title"), body: t("marketing.howItWorks.prin5Body") },
+    { title: t("marketing.howItWorks.prin6Title"), body: t("marketing.howItWorks.prin6Body") },
   ];
 
   const coverage = t("marketing.howItWorks.limitCoverage", {
