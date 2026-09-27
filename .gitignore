@@ -47,3 +47,10 @@ command.txt
 
 # AI assistant skills lockfile - local tooling, not project code
 skills-lock.json
+
+# AI-assistant briefs and agent instructions (local only)
+claude-code-prompt-*.md
+codex-handoff-*.md
+frontend/AGENTS.md
+CLAUDE.md
+.claude/
