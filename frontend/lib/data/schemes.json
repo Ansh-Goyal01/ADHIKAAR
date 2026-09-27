@@ -454,7 +454,11 @@
     "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
    }
   ],
-  "benefit_value": null,
+  "benefit_value": {
+   "label": "₹1,000 per month",
+   "amount_inr": 12000,
+   "period": "month"
+  },
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -822,7 +826,11 @@
     "source_url": "https://www.myscheme.gov.in/schemes/ksy"
    }
   ],
-  "benefit_value": null,
+  "benefit_value": {
+   "label": "₹1,000–₹5,000 at each of six stages of a daughter's life",
+   "amount_inr": 0,
+   "period": "varies"
+  },
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -921,7 +929,11 @@
     "source_url": "https://www.myscheme.gov.in/schemes/mpss"
    }
   ],
-  "benefit_value": null,
+  "benefit_value": {
+   "label": "₹230–₹1,200 per month (by course group)",
+   "amount_inr": 0,
+   "period": "varies"
+  },
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1773,7 +1785,11 @@
     "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
    }
   ],
-  "benefit_value": null,
+  "benefit_value": {
+   "label": "₹3,500 per year (day students)",
+   "amount_inr": 3500,
+   "period": "year"
+  },
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -3022,7 +3038,11 @@
     "source_url": "https://www.myscheme.gov.in/schemes/wpup"
    }
   ],
-  "benefit_value": null,
+  "benefit_value": {
+   "label": "₹1,000 per month",
+   "amount_inr": 12000,
+   "period": "month"
+  },
   "out_of_scope": false,
   "out_of_scope_reason": ""
  }
