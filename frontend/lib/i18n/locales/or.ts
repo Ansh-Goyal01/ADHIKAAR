@@ -2,7 +2,7 @@
  *
  * Generated 2026-09-27 by scripts/generate_locales.py through the
  * backend translation pipeline (disk-cached, canonical values copied through).
- * Coverage: 6 strings fell back to English (see generator output). Do not hand-edit strings here without also
+ * Coverage: all strings translated. Do not hand-edit strings here without also
  * recording the review in the vault sign-off notes; regenerate with:
  *   node frontend/scripts/i18n-export.mts
  *   backend/.venv/Scripts/python.exe -X utf8 -u scripts/generate_locales.py
@@ -125,7 +125,7 @@ export const or: UiDict = {
     "noneLead": "ଆପଣ ଆମ୍ବାଙ୍କୁ ଯେବି ଜଣାଇଥିବା ତଥ୍ୟ ଅନୁସାରେ, କୌଣସି {count} ଆଚ୍ଛାଦିତ ଯୋଜନା ମିଳିନାହି — କାରଣଗୁଡିକ ତଳେ, ଏବଂ ନିୟମଗୁଡିକ ଲିଙ୍କ ହୋଇଛନ୍ତି ।",
     "print": "ପ୍ରିଣ୍ଟ କି ପିଡିଏଫ ରୂପେ ସାଭ କରନ୍ତୁ",
     "copyLink": "ଅନ୍ୟାନ୍ତ ସାଝା କରିବଲ ଲିଙ୍କ ନକଲ କରନ୍ତୁ",
-    "shareWhatsApp": "WhatsApp ରେ ସେୟାର କରନ୍ତୁ",
+    "shareWhatsApp": "WhatsApp-ରେ ସେୟାର କରନ୍ତୁ",
     "whatsappMessage": "Adhikaar ରୁ ମୋର ସ୍କିମ୍ ଯୋଗ୍ୟତା ରିପୋର୍ଟ — ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତି ସରକାରୀ ନିୟମ ଅନୁଯାୟୀ ବ୍ୟାଖ୍ୟା ଏବଂ ଉଦ୍ଧୃତ କରାଯାଇଛି:",
     "changeAnswers": "ମୋ ଉତ୍ତରଗୁଡିକ ବଦଳନ୍ତୁ",
     "linkCopied": "ଲିଙ୍କ ନକଲ ହୋଇଛି — ଏହା ସହିତ ଯେ କେହି ଏହି ରିପୋର୍ଟ ଦେଖିବ, ସତର୍କତାରେ ସାଝା କରନ୍ତୁ ।",
@@ -155,6 +155,7 @@ export const or: UiDict = {
     "valueCover": "{amount} ବୀମା ଆବରଣ",
     "valueOneTime": "{amount} ଥରେ ମାତ୍ର",
     "valueVaries": "ପରିମାଣ ଭିନ୍ନ ହୋଇପାରେ",
+    "valueNotSummed": "ମୋଟ ରାଶିରେ ନାହିଁ — ସରକାରୀ ପେନସନ୍ ସାଧାରଣତଃ ଏକତ୍ର ଦିଆଯାଏ ନାହିଁ",
     "valueNote": "ସରକାରୀ ଲାଭ ବିବରଣୀରୁ ଆକଳନ, କେବଳ ସେଠାରେ ଦର୍ଶାଯାଇଛି ଯେଉଁଠାରେ ଜଣେ ବ୍ୟକ୍ତି ପରିମାଣକୁ ସେହି ବିବରଣୀ ସହ ମେଳ ଖାଉଥିବା ପ୍ରମାଣିତ କରିଛନ୍ତି। କାର୍ଯ୍ୟକାରୀ କାର୍ଯ୍ୟାଳୟର ଗଣନା ସର୍ବଦା ଚୂଡ଼ାନ୍ତ।",
     "checklistTitle": "ସଂଗ୍ରହ କରିବା ଦଲିଲ",
     "checklistLead": "ଉପରୋକ୍ତ ଯୋଜନା ପାଇଁ ସମସ୍ତ କିଛି, ଏକ ତାଲିକାରେ — ଆପଣ ସଂଗ୍ରହ କରିବା ବସ୍ତୁ ଗୁଡିକ ଚିହ୍ନିତ କରନ୍ତୁ। ମୁଦ୍ରିତ, ଖାଲି ବକ୍ସ ଗୁଡିକ ଏକ ତାଲିକା ତିଆରି କରନ୍ତୁ ଯାହା ଆପଣ କାର୍ଯାଲୟକୁ ନିଯାଇ ପାରିବେ।"
@@ -362,7 +363,7 @@ export const or: UiDict = {
       "name": "ଜାତି / ଶ୍ରେଣୀ ସ୍ପଷ୍ଟିକରଣ ପତ୍ର",
       "where": "ଆପଣଙ୍କ ଥାନା / SDM କାର୍ଯ୍ୟାଳୟ, କିମ୍ବା ଆପଣଙ୍କ ରାଜ୍ୟର e-district ପୋର୍ଟାଲ୍ ଅନଲାଇନ୍‌ରେ।",
       "cost": "ରାଜ୍ୟ ଅନୁଯାୟୀ ପ୍ରାୟ ₹50 ପର୍ଯ୍ୟନ୍ତ ମାଗଣା।",
-      "time": "ସାଧାରଣତଃ 2–4 ସପ୍ତାହ।"
+      "time": "ସାଧାରଣତଃ ୨–୪ ସପ୍ତାହ।"
     },
     "income_certificate": {
       "name": "ଆୟ ପ୍ରମାଣପତ୍ର",
@@ -690,7 +691,7 @@ export const orWizard: WizardOverlay = {
     },
     "state": {
       "label": "ରାଜ୍ୟ କିଅବା ସଙ୍ଘ କ୍ଷେତ୍ର",
-      "help": "Central schemes apply across India. If you live in Uttar Pradesh, we also check its state schemes.",
+      "help": "କେନ୍ଦ୍ରୀୟ ଯୋଜନାଗୁଡ଼ିକ ସାରା ଭାରତରେ ପ୍ରଯୁଜ୍ୟ। ଯଦି ଆପଣ ଉତ୍ତର ପ୍ରଦେଶରେ ବାସ କରନ୍ତି, ତେବେ ଆମେ ସେହି ରାଜ୍ୟର ଯୋଜନାଗୁଡ଼ିକୁ ମଧ୍ୟ ଯାଞ୍ଚ କରିବା।",
       "placeholder": "ଆପଣଙ୍କ ରାଜ୍ୟ ବଛନ୍ତୁ"
     },
     "area": {
@@ -1026,8 +1027,8 @@ export const orWizard: WizardOverlay = {
       }
     },
     "receives_other_govt_pension": {
-      "label": "Do you already receive a pension under another state or central government scheme — old-age, widow, disability or similar?",
-      "help": "Uttar Pradesh's widow and divyang pensions are not paid alongside another government pension.",
+      "label": "ଆପଣ କି ପୂର୍ବରୁ ଅନ୍ୟ କୌଣସି ରାଜ୍ୟ କିମ୍ବା କେନ୍ଦ୍ର ସରକାରଙ୍କ ଯୋଜନା ଅଧୀନରେ ପେନ୍ସନ୍ ପାଉଛନ୍ତି — ବୃଦ୍ଧାବସ୍ଥା, ବିଧବା, ଅସୁସ୍ଥତା କିମ୍ବା ସେହି ପ୍ରକାରର?",
+      "help": "ଉତ୍ତର ପ୍ରଦେଶର ବିଧବା ଏବଂ ଦିବ୍ୟାଙ୍ଗ ପେନ୍ସନ୍ ଅନ୍ୟ କୌଣସି ସରକାରୀ ପେନ୍ସନ୍ ସହିତ ଏକସାଙ୍ଗରେ ଦିଆଯାଏ ନାହିଁ।",
       "options": {
         "yes": {
           "label": "ହଁ"
@@ -1046,9 +1047,9 @@ export const orWizard: WizardOverlay = {
       "placeholder": "ବର୍ଷ ରେ ବୟସ"
     },
     "number_of_children": {
-      "label": "How many children are in your family?",
-      "help": "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children. Skip this if it doesn't apply.",
-      "placeholder": "e.g. 2"
+      "label": "ଆପଣଙ୍କ ପରିବାରରେ କେତେ ପିଲା ଅଛନ୍ତି?",
+      "help": "ଉତ୍ତର ପ୍ରଦେଶର କନ୍ୟା ସୁମଙ୍ଗଳା ଯୋଜନା ସର୍ବାଧିକ ଦୁଇଟି ପିଲା ଥିବା ପରିବାର ପାଇଁ ଅଟେ। ଯଦି ଏହା ଆପଣଙ୍କ ପାଇଁ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ, ତେବେ ଏହାକୁ ଛାଡ଼ି ଦିଅନ୍ତୁ।",
+      "placeholder": "ଯଥା: 2"
     },
     "is_pregnant": {
       "label": "କି ଆପଣ ବର୍ତ୍ତମାନରେ ଗର୍ଭବତୀ?",

@@ -143,6 +143,7 @@
       "valueCover": "{amount} insurance cover",
       "valueOneTime": "{amount} one-time",
       "valueVaries": "amount varies",
+      "valueNotSummed": "not in the total — government pensions are usually not paid together",
       "valueNote": "Estimates from the official benefit text, shown only where a person has verified the amount against it. The implementing office's calculation is always final.",
       "checklistTitle": "Documents to gather",
       "checklistLead": "Everything the schemes above ask for, in one list — tick items off as you collect them. Printed, the empty boxes make a checklist you can carry to the office."

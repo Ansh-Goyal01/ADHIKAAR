@@ -157,6 +157,7 @@ export const en = {
     valueCover: "{amount} insurance cover",
     valueOneTime: "{amount} one-time",
     valueVaries: "amount varies",
+    valueNotSummed: "not in the total — government pensions are usually not paid together",
     valueNote:
       "Estimates from the official benefit text, shown only where a person has verified the amount against it. The implementing office's calculation is always final.",
     checklistTitle: "Documents to gather",

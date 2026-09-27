@@ -8,7 +8,7 @@
 
 [![Schemes](https://img.shields.io/badge/schemes-49_live_%2F_56_documented-8B3A1D)](#coverage)
 [![Rules](https://img.shields.io/badge/encoded_rules-155-8B3A1D)](#rules-as-code)
-[![Tests](https://img.shields.io/badge/tests-460_passing-2E7D32)](#quickstart)
+[![Tests](https://img.shields.io/badge/tests-462_passing-2E7D32)](#quickstart)
 [![False entitlements](https://img.shields.io/badge/false_entitlements-0-2E7D32)](#results)
 [![Languages](https://img.shields.io/badge/languages-11-8B3A1D)](#multilingual-by-construction)
 [![Python](https://img.shields.io/badge/python-3.11-3776AB)](#stack)
@@ -291,7 +291,7 @@ A scheduled job re-fetches every myScheme-sourced page and diffs it against the 
 | Rules certified by a person against their clause | **155** |
 | Languages | **11** |
 | Backend tests | **440** |
-| Frontend unit tests | **20** |
+| Frontend unit tests | **22** |
 
 Uttar Pradesh schemes: Old Age Pension, Widow Pension, Divyang Pension, Mukhyamantri Kanya Sumangala Yojana, Post-Matric Scholarship (OBC), and SC/ST Pre-Matric Scholarship.
 

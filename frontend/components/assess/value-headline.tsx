@@ -2,6 +2,7 @@
 
 import { IndianRupee } from "lucide-react";
 
+import { type ValueEntry, annualTotal, isRecurring } from "@/lib/benefit-total";
 import { useT } from "@/lib/i18n";
 import { getScheme } from "@/lib/schemes";
 import type { SchemeResult } from "@/lib/types";
@@ -11,14 +12,10 @@ import type { SchemeResult } from "@/lib/types";
  * human-verified entries — the same nothing-unverified-is-live invariant as
  * rules, so this section is invisible until entries are certified.
  * Amounts are annualized at the source (amount_inr); recurring entries sum
- * into the headline figure, cover/one-time entries list below it. */
+ * into the headline figure (only the largest pension — see annualTotal),
+ * cover/one-time entries list below it. */
 
-type Entry = {
-  schemeId: string;
-  shortName: string;
-  amountInr: number;
-  period: string;
-};
+type Entry = ValueEntry & { shortName: string };
 
 function entriesFor(results: SchemeResult[]): Entry[] {
   return results.flatMap((r) => {
@@ -28,6 +25,7 @@ function entriesFor(results: SchemeResult[]): Entry[] {
     return [
       {
         schemeId: r.scheme_id,
+        category: scheme.category,
         shortName: scheme.short_name,
         amountInr: value.amount_inr,
         period: value.period,
@@ -36,21 +34,17 @@ function entriesFor(results: SchemeResult[]): Entry[] {
   });
 }
 
-const RECURRING = new Set(["year", "month"]);
-
 export function ValueHeadline({ results }: { results: SchemeResult[] }) {
   const t = useT();
 
   const entries = entriesFor(results);
   if (entries.length === 0) return null;
 
-  const annualTotal = entries
-    .filter((e) => RECURRING.has(e.period))
-    .reduce((sum, e) => sum + e.amountInr, 0);
+  const { total, pensionsNotSummed } = annualTotal(entries);
 
   const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
   const entryLine = (e: Entry) => {
-    if (RECURRING.has(e.period)) return t("results.valuePerYear", { amount: rupees(e.amountInr) });
+    if (isRecurring(e)) return t("results.valuePerYear", { amount: rupees(e.amountInr) });
     if (e.period === "cover") return t("results.valueCover", { amount: rupees(e.amountInr) });
     if (e.period === "one_time") return t("results.valueOneTime", { amount: rupees(e.amountInr) });
     return t("results.valueVaries");
@@ -67,15 +61,16 @@ export function ValueHeadline({ results }: { results: SchemeResult[] }) {
         </span>
         <div className="flex flex-col gap-1.5">
           <h2 className="font-semibold">{t("results.valueTitle")}</h2>
-          {annualTotal > 0 && (
+          {total > 0 && (
             <p className="font-serif text-2xl font-semibold tracking-tight">
-              {t("results.valueTotal", { amount: rupees(annualTotal) })}
+              {t("results.valueTotal", { amount: rupees(total) })}
             </p>
           )}
           <ul className="flex flex-col gap-0.5 text-sm leading-relaxed text-muted-foreground">
             {entries.map((e) => (
               <li key={e.schemeId}>
                 {e.shortName} — {entryLine(e)}
+                {pensionsNotSummed.includes(e.schemeId) && ` (${t("results.valueNotSummed")})`}
               </li>
             ))}
           </ul>
