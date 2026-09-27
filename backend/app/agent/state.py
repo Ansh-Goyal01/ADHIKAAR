@@ -260,3 +260,6 @@ class AgentState(TypedDict, total=False):
     retrieved: list[RetrievedChunk]
     assessments: list[SchemeAssessment]
     results: list[SchemeResult]
+    # True when any explained verdict shipped a template summary because the
+    # LLM explainer was unavailable — verdicts and packets are unaffected.
+    explanations_simplified: bool

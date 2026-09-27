@@ -214,6 +214,11 @@ def rules_assess_and_compose(state: AgentState) -> AgentState:
     verdicts = [v for v in verdicts if not _is_out_of_state(all_rules[v.scheme_id], v)]
 
     summaries = _llm_summaries(state, verdicts)
+    # not_eligible always uses its template by design; any other verdict
+    # without an LLM summary means the explainer was unavailable.
+    simplified = any(
+        v.verdict != "not_eligible" and v.scheme_id not in summaries for v in verdicts
+    )
 
     results = []
     for verdict in verdicts:
@@ -249,4 +254,9 @@ def rules_assess_and_compose(state: AgentState) -> AgentState:
             )
         )
     results.sort(key=lambda r: VERDICT_ORDER[r.verdict])
-    return {"results": results, "assessments": [], "status": "ok"}
+    return {
+        "results": results,
+        "assessments": [],
+        "status": "ok",
+        "explanations_simplified": simplified,
+    }

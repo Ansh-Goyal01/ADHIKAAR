@@ -131,4 +131,7 @@ export interface AssessResponse {
   question: string | null;
   profile: UserProfile;
   results: SchemeResult[];
+  /** Summaries fell back to fixed templates (LLM unavailable); verdicts,
+   * reasons and packets are unaffected. */
+  explanations_simplified?: boolean;
 }

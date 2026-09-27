@@ -409,15 +409,21 @@ function ResultsContent() {
         title={t("results.errorTitle")}
         body={phase.message}
         action={
-          <Button
-            variant="secondary"
-            onClick={() => {
-              if (answers) void runAssessment("", answersToProfile(answers));
-            }}
-          >
-            <RefreshCw className="size-4" aria-hidden="true" />
-            {t("common.tryAgain")}
-          </Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                if (answers) void runAssessment("", answersToProfile(answers));
+              }}
+            >
+              <RefreshCw className="size-4" aria-hidden="true" />
+              {t("common.tryAgain")}
+            </Button>
+            <ButtonLink variant="ghost" href="/check">
+              {t("results.useGuidedQuestions")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
         }
       />
     );
@@ -558,6 +564,15 @@ function ResultsContent() {
             </p>
           )}
         </header>
+
+        {response.explanations_simplified && (
+          <p
+            role="status"
+            className="print-hidden rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info"
+          >
+            {t("results.explanationsSimplified")}
+          </p>
+        )}
 
         {baseline && (
           <WhatChanged

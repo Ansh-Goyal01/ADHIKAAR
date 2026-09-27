@@ -150,6 +150,7 @@ def assess(request: AssessRequest) -> AssessResponse:
         question=state.get("question"),
         profile=state["profile"],
         results=state.get("results", []),
+        explanations_simplified=state.get("explanations_simplified", False),
     )
     # Outbound edge: prose → user's language. Verdicts, scheme names, amounts,
     # URLs, and citations are language-invariant by construction.

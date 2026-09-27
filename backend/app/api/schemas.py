@@ -59,6 +59,10 @@ class AssessResponse(BaseModel):
     question: str | None = Field(default=None, description="Set when status is need_info")
     profile: UserProfile
     results: list[SchemeResult] = []
+    explanations_simplified: bool = Field(
+        default=False,
+        description="Summaries fell back to fixed templates (LLM unavailable); verdicts unaffected",
+    )
 
 
 class SchemeSummary(BaseModel):

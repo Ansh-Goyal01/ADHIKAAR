@@ -143,6 +143,8 @@ export const en = {
     emptyAction: "Check your eligibility",
     errorTitle: "We couldn't finish your report",
     errorFallback: "Something unexpected went wrong. Please try again.",
+    useGuidedQuestions: "Use the guided questions",
+    explanationsSimplified: "Explanations are simplified right now — our writing assistant is unavailable. Every verdict, reason and application step below still comes straight from the official rules.",
     needInfoTitle: "One more thing before your report",
     needInfoFallback: "Could you share a little more about your age, work, and family income?",
     yourAnswer: "Your answer",
