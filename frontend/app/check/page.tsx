@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bookmark, FileText, Pencil } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, FileText, Pencil, Sparkles } from "lucide-react";
 
 import { Container } from "@/components/site/container";
-import { Button } from "@/components/ui/button";
+import { CaseImportButton } from "@/components/assess/case-file";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup } from "@/components/ui/radio-group";
@@ -13,6 +14,7 @@ import { Select } from "@/components/ui/select";
 import { ReadAloud } from "@/components/ui/read-aloud";
 import { Stepper } from "@/components/ui/stepper";
 import { useToast } from "@/components/ui/toast";
+import { DEMO_PROFILES } from "@/lib/demo-profiles";
 import {
   clearFamilyMembers,
   encodeFamily,
@@ -478,6 +480,35 @@ export default function CheckPage() {
             </button>
           )}
         </div>
+
+        {stepIndex === 0 && (
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <span>{t("caseFile.haveFile")}</span>
+            <CaseImportButton variant="ghost" />
+          </div>
+        )}
+
+        {stepIndex === 0 && (
+          <div className="flex flex-col gap-2 rounded-xl border border-dashed border-border p-4">
+            <p className="flex items-center gap-1.5 text-sm font-medium">
+              <Sparkles className="size-4 text-accent" aria-hidden="true" />
+              {t("demo.heading")}
+            </p>
+            <p className="text-sm text-muted-foreground">{t("demo.lead")}</p>
+            <div className="flex flex-wrap gap-2">
+              {DEMO_PROFILES.map((demo) => (
+                <ButtonLink
+                  key={demo.id}
+                  size="sm"
+                  variant="secondary"
+                  href={`/results?p=${encodeAnswers(demo.answers)}`}
+                >
+                  {t(`demo.${demo.id}`)}
+                </ButtonLink>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </Container>
   );

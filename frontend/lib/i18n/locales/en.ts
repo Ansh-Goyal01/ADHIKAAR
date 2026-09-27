@@ -74,6 +74,13 @@ export const en = {
     lost: "No longer matching",
     changed: "Other changes",
   },
+  demo: {
+    heading: "Try a demo",
+    lead: "See a full report for a sample person — no questions, nothing saved.",
+    widow: "Widow, rural Uttar Pradesh",
+    student: "OBC student, Lucknow",
+    vendor: "Street vendor, Kanpur",
+  },
   wizardChrome: {
     loading: "Loading your questions…",
     stepOf: "Step {current} of {total}",
