@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { TickLabel } from "@/components/ui/tick-label";
 import { useT } from "@/lib/i18n";
 import {
   type DocumentsHave,
@@ -15,6 +16,8 @@ import {
   packetShareText,
 } from "@/lib/packet";
 import type { ApplicationMode, SchemeResult, UserProfile } from "@/lib/types";
+import { optionValue, rupees, useFields } from "@/lib/use-facts";
+import type { FieldDef } from "@/lib/wizard";
 
 type T = ReturnType<typeof useT>;
 
@@ -41,26 +44,18 @@ function Inline({ text }: { text: string }) {
   );
 }
 
-function worksheetValue(t: T, row: WorksheetRow): string {
+function worksheetValue(t: T, row: WorksheetRow, fields: Map<string, FieldDef>): string {
   const { field, value } = row;
   if (value === null) return "";
   if (typeof value === "boolean") return value ? t("packet.yes") : t("packet.no");
-  if (field === "annual_family_income_inr") return `₹${Number(value).toLocaleString("en-IN")}`;
-  if (field === "gender" || field === "area") {
-    const group = field === "gender" ? "gender" : "area";
-    const key = `chips.${group}.${value}`;
-    const out = t(key);
-    return out === key ? String(value) : out;
-  }
-  if (field === "social_category") {
-    const text = String(value);
-    return text.length <= 3 ? text.toUpperCase() : text.replace(/_/g, " ");
-  }
-  return String(value);
+  if (field === "annual_family_income_inr") return rupees(Number(value));
+  const option = fields.get(field)?.options?.find((o) => o.value === optionValue(String(value)));
+  return option?.label ?? String(value);
 }
 
 export function Worksheet({ profile }: { profile: UserProfile }) {
   const t = useT();
+  const fields = useFields();
   const rows = buildWorksheet(profile);
   return (
     <div>
@@ -73,7 +68,7 @@ export function Worksheet({ profile }: { profile: UserProfile }) {
           <div key={row.field} className="flex items-baseline justify-between gap-3 border-b border-dashed border-border pb-1">
             <dt className="text-muted-foreground">{t(`packet.fields.${row.field}`)}</dt>
             <dd className={row.filled ? "ink text-lg" : "text-muted-foreground"}>
-              {row.filled ? worksheetValue(t, row) : t("packet.toFill")}
+              {row.filled ? worksheetValue(t, row, fields) : t("packet.toFill")}
             </dd>
           </div>
         ))}
@@ -117,7 +112,7 @@ export function ApplicationSteps({ modes, pageUrl }: { modes: ApplicationMode[];
                 }
                 if (step.kind === "note") {
                   return (
-                    <li key={j} className="list-none rounded-md bg-muted px-2.5 py-1.5 text-xs text-muted-foreground">
+                    <li key={j} className="list-none bg-muted px-2.5 py-1.5 text-xs text-muted-foreground">
                       <Inline text={step.text} />
                     </li>
                   );
@@ -169,7 +164,7 @@ export function DocumentTrackerList({
               <Inline text={item.text} />
             </p>
           ))}
-        <p className="flex items-start gap-2 rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info">
+        <p className="flex items-start gap-2 bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info">
           <FileWarning className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {t("packet.noDocumentsListed")}
         </p>
@@ -197,19 +192,13 @@ export function DocumentTrackerList({
         const checked = Boolean(have[key]);
         return (
           <li key={index}>
-            <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-foreground">
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={() => onToggle(key)}
-                className="mt-1 size-4 shrink-0 accent-accent"
-              />
-              <span className={checked ? "text-muted-foreground line-through" : undefined}>
+            <TickLabel checked={checked} onChange={() => onToggle(key)}>
+              <span className={checked ? "text-muted-foreground" : undefined}>
                 <Inline text={item.text} />
               </span>
-            </label>
+            </TickLabel>
             {!checked && showGuides && (
-              <p className="print-hidden mt-0.5 ml-6.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="print-hidden mt-1 ml-8.5 text-xs leading-relaxed text-muted-foreground">
                 {item.guide_key
                   ? `${t(`docGuides.${item.guide_key}.where`)} ${t(`docGuides.${item.guide_key}.time`)}`
                   : t("packet.askAtOffice")}

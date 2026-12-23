@@ -16,16 +16,25 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
-checks:
-- id: no-account-yet
-  text: You do not have a bank account yet. This scheme opens a first, zero-balance account.
-  clause: PMJDY provides universal banking services for every unbanked household
-  source_url: https://www.myscheme.gov.in/schemes/pmjdy
-  skip_when:
+- id: exclude-has-account
+  kind: exclude
+  when:
     field: has_bank_account
     op: eq
-    value: false
+    value: true
+  clause: the focus on opening of accounts shifting from “every household” to “every unbanked
+    adult”
+  source_url: https://www.myscheme.gov.in/schemes/pmjdy
+  ask: Do you have a bank account?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not have a bank account yet. This scheme opens a first, zero-balance
+    account.
   review_status: encoded
+  notes_for_reviewer: The page says the scheme is for unbanked adults but lists no refusal
+    for people who already have an account. Offering a "first bank account" to someone who
+    has one is not useful, so the check leaves it out.
 simplifications:
 - The scheme has been made more attractive with upward revision in (i) OD limit from Rs. 5,000/-
   to Rs. 10,000/- and (ii) Accidental insurance cover on RuPay card holders from Rs.1 lakh

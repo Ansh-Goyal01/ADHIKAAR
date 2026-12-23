@@ -28,7 +28,7 @@ def test_website_rules_are_up_to_date() -> None:
     live = script.load_all_rules()
     assert [s["scheme_id"] for s in stored] == list(live)
     for scheme in stored:
-        doc = {k: scheme[k] for k in ("short_name", "name", "category")}
+        doc = {k: scheme[k] for k in ("short_name", "name", "category", "page_url")}
         assert scheme == script.engine_scheme(live[scheme["scheme_id"]], doc), (
             "rules changed — run scripts/generate_scheme_data.py"
         )

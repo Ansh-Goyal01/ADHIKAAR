@@ -25,7 +25,6 @@ export interface SchemeData {
   state: string | null;
   ministry: string;
   page_url: string;
-  references: { title: string; url: string }[];
   fetched_at: string | null;
   benefit_snippet: string;
   /** 0 while a scheme's rules are still being written. */

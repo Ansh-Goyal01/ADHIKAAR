@@ -9,28 +9,6 @@
   "state": null,
   "ministry": "Ministry Of Health & Family Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.pmjay.gov.in/about/pmjay"
-   },
-   {
-    "title": "Guidelines For Beneficiary Identification",
-    "url": "https://sha.uk.gov.in//ScannedDocs/WebSite/Uploads/BIS/beneficiary-identification-guidelineson-6-5-19.pdf"
-   },
-   {
-    "title": "Guidelines On Payment For Special Cases",
-    "url": "https://pmjay.gov.in/sites/default/files/2020-05/NHA-Guidelines-for-Special-Cases-vFinal_0.pdf"
-   },
-   {
-    "title": "Guidelines On Claim Settlement",
-    "url": "https://www.pmjay.gov.in/sites/default/files/2018-07/GuidelinesonClaimSettlement_0.pdf"
-   },
-   {
-    "title": "UMANG",
-    "url": "https://web.umang.gov.in/landing/department/pradhan-mantri-jan-arogya-yojana.html"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Financial Health Insurance Cover: Annual Hospitalization Coverage: Cashless coverage up to ₹5,00,000/- per family per year.",
   "rule_count": 5,
@@ -53,16 +31,6 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/apy",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "https://jansuraksha.gov.in/Files/APY/ENGLISH/APY.pdf"
-   },
-   {
-    "title": "APY Subscriber Contribution Chart",
-    "url": "https://www.npscra.nsdl.co.in/nsdl/scheme-details/APY_Subscribers_Contribution_Chart_1.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Upon exit on attaining 60 years The subscriber shall receive the following three benefits on attaining the age of 60: (i) Guaranteed minimum pension amount: Each subscriber under APY shall receive a guaranteed minimum…",
   "rule_count": 4,
@@ -85,20 +53,6 @@
   "state": null,
   "ministry": "Ministry Of Minority Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/bhmnsp",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf"
-   },
-   {
-    "title": "FAQ",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_F.pdf"
-   },
-   {
-    "title": "User Manual For OTR Number Generation",
-    "url": "https://scholarships.gov.in/public/FAQ/renewalstudentfaqs.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "For Class IX & X: ₹5,000/- each. For Class XI & XII: ₹6,000/- each.",
   "rule_count": 3,
@@ -117,16 +71,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/cmhtp-crwtp-smile",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://socialjustice.gov.in/schemes/99"
-   },
-   {
-    "title": "User Manual: Transgender Certificate & ID Card",
-    "url": "https://transgender.dosje.gov.in/docs/TG%20Certificate%20User%20Manual.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Health insurance cover of ₹5,00,000/- (Five Lakh Rupees) per year. Coverage is provided in the form of Ayushman Bharat Plus health insurance.",
   "rule_count": 1,
@@ -145,12 +89,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/csspremsobcsi",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/dadra_Pre-Matric%20Scholarship%20for%20OBC%20students.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Scholarship Hostellers: Class 3rd to 10th: ₹ 500/- per month for 10 months. Day Scholars: Class 1st to 10th: ₹ 100/- per month for 10 months.",
   "rule_count": 4,
@@ -169,20 +107,6 @@
   "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/csss-cus",
-  "references": [
-   {
-    "title": "Guidelines (2024)",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf"
-   },
-   {
-    "title": "User Manual",
-    "url": "https://scholarships.gov.in/public/FAQ/training_of_users_nsp.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Rate of Scholarship ₹12,000/-per annum at the Graduation level for the first three years of College and University courses. ₹20,000 per annum at the Post-graduation level.",
   "rule_count": 5,
@@ -201,20 +125,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/dacssiselosobcebc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/Guidelines%20ISEL%20Scheme%20(wef%2001%20Oct%202017).pdf"
-   },
-   {
-    "title": "Amendment Reg. Income Criteria",
-    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/RICfor%20ISSC.pdf"
-   },
-   {
-    "title": "Check Claim Details On UMANG",
-    "url": "https://web.umang.gov.in/landing/department/dr-ambedkar-central-sector-scheme-of-interest-subsidy.html"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Under the scheme, interest payable by the students availing the education loans of the IBA for the period of moratorium (i.e.",
   "rule_count": 3,
@@ -233,16 +143,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/dpyup",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://sspy-up.gov.in/docs/Pension_note.pdf"
-   },
-   {
-    "title": "Online Application",
-    "url": "https://sspy-up.gov.in/oap/public_new/UserRegistrationForm.aspx?Scheme=HandicapPension"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "The Department of Empowerment of Persons with Disabilities provides a grant at the rate of Rs. 1,000/- per month per beneficiary",
   "rule_count": 5,
@@ -265,24 +165,6 @@
   "state": null,
   "ministry": "Ministry Of Textiles",
   "page_url": "https://www.myscheme.gov.in/schemes/gispw",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.txcindia.gov.in/html/Guidlines%20Revised%20GIS.pdf"
-   },
-   {
-    "title": "Application Format",
-    "url": "https://www.txcindia.gov.in/html/Format1.PDF"
-   },
-   {
-    "title": "List Of LIC Offices",
-    "url": "https://www.txcindia.gov.in/html/list_of_LIC.PDF"
-   },
-   {
-    "title": "Scheme Details",
-    "url": "https://www.txcindia.gov.in/html/GIS%20progress%20sub.htm"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "In the event of the natural death of the member, Sum assured of ₹60,000/- will become payable to the nominee.",
   "rule_count": 3,
@@ -301,12 +183,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/hepsn",
-  "references": [
-   {
-    "title": "Guideline",
-    "url": "https://www.ugc.gov.in/pdfnews/1112642_Person-with-Disability-guidelines.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Provision of Facilities and Financial assistance The HEPSN scheme has three components.",
   "rule_count": 0,
@@ -325,20 +201,6 @@
   "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/igndps",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "https://nsap.dord.gov.in/Guidelines/dps.pdf"
-   },
-   {
-    "title": "Office Memorandum",
-    "url": "https://nsap.dord.gov.in/Guidelines/social_audit_guidelines.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://nsap.dord.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "A pension of ₹300/- per month is provided to Divyangjan between 18-79 years. A pension of ₹500/- per month will be provided to Divyangjan aged 80 years and above.",
   "rule_count": 3,
@@ -361,20 +223,6 @@
   "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/ignwps",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://nsap.dord.gov.in/Guidelines/wps.pdf"
-   },
-   {
-    "title": "NSAP FAQs",
-    "url": "https://nsap.dord.gov.in/circular.do?method=faq"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://nsap.dord.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "A pension of ₹ 300/- per month is provided to Widows between 40 years and 79 years. For persons who are 80 years and above, the pension is ₹ 500/- per month.",
   "rule_count": 5,
@@ -397,20 +245,6 @@
   "state": null,
   "ministry": "Ministry Of Science And Technology",
   "page_url": "https://www.myscheme.gov.in/schemes/inspire-she",
-  "references": [
-   {
-    "title": "FAQs",
-    "url": "https://online-inspire.gov.in/Content/SHEFAQs.pdf"
-   },
-   {
-    "title": "Application Process & Documents Required",
-    "url": "https://online-inspire.gov.in/Content/guidelines.pdf"
-   },
-   {
-    "title": "Brochure",
-    "url": "https://online-inspire.gov.in/content/INSPIRE_Brochure.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "The scholarship is valued at ₹ 80,000/- per annum. Each candidate will receive an annual scholarship @ ₹ 5000/- per month with a total value of ₹ 60,000/-.",
   "rule_count": 0,
@@ -429,20 +263,6 @@
   "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/kcc",
-  "references": [
-   {
-    "title": "Details-1",
-    "url": "https://pib.gov.in/FactsheetDetails.aspx?Id=148600"
-   },
-   {
-    "title": "Details-2",
-    "url": "https://sbi.co.in/web/agri-rural/agriculture-banking/crop-loan/kisan-credit-card"
-   },
-   {
-    "title": "Notification",
-    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/04MCKCC030720171E79A08735884C429CF26F5414AB36D9.PDF"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Fixation of credit limit/Loan amount The short-term limit to arrive for the first year: For farmers raising a single crop in a year: Scale of finance for the crop (as decided by District Level Technical Committee) x…",
   "rule_count": 1,
@@ -461,20 +281,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/ksy",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://mksy.up.gov.in/women_welfare/pdf/ae0a20105201932342.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://mksy.up.gov.in/women_welfare/index.php"
-   },
-   {
-    "title": "Registration",
-    "url": "https://mksy.up.gov.in/women_welfare/citizen/guest_login.php"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "Kanya Sumangala Yojana will be applicable in six categories. The categories of beneficiary classification and distribution of funds for them are determined as follows:- First PhaseAt the birth of a girl child.Rs.",
   "rule_count": 4,
@@ -497,28 +303,6 @@
   "state": null,
   "ministry": "Ministry Of Labour and Employment",
   "page_url": "https://www.myscheme.gov.in/schemes/lws-h",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.labour.gov.in/static/uploads/2025/07/ecf840b243c79655eff64977f76a234b.pdf"
-   },
-   {
-    "title": "PIB Press Release (17th June 2025)",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2136882&reg=48&lang=2"
-   },
-   {
-    "title": "PIB Press Release (17th March 2025)",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2111758&reg=48&lang=2"
-   },
-   {
-    "title": "Special Package To Beedi Industry",
-    "url": "https://www.pib.gov.in/newsite/erelcontent.aspx?relid=63990&reg=48&lang=2"
-   },
-   {
-    "title": "Health Care For Unorganised Workers",
-    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1846956&reg=48&lang=2"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "General Healthcare Healthcare facilities are provided to workers and their dependants through a network of 10 hospitals and 285 dispensaries. Financial assistance of ₹300/- is provided for the purchase of spectacles.",
   "rule_count": 0,
@@ -537,12 +321,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/mpss",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.backwardwelfareup.gov.in/en/page/postmatric"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "Course group-wise determined rates for scholarship S No.GroupCourseHostel Rates (Rs/month)Day scholar Rates (Rs/month)1Group -1Degree and Master Degree Courses, M.",
   "rule_count": 4,
@@ -565,12 +343,6 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/mssc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://dea.gov.in/files/budget_division_documents/MSSC.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Investment Options: Provide attractive and secure investment options for girls and women. Interest Rate: Offers fixed interest of 7.5% per annum, compounded quarterly.",
   "rule_count": 1,
@@ -589,12 +361,6 @@
   "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/nfbs",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "₹ 20000/ - will be given as a lump sum assistance to such surviving member of the household of the deceased poor, who after local inquiry, is found to be the head of the household.",
   "rule_count": 2,
@@ -613,24 +379,6 @@
   "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/nmmss",
-  "references": [
-   {
-    "title": "Guidelines 1",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://dsel.education.gov.in/en/scheme/nmmss"
-   },
-   {
-    "title": "Guidelines 2",
-    "url": "https://dsel.education.gov.in/sites/default/files/NMMSS_Guidelines_22.pdf"
-   },
-   {
-    "title": "National Scholarship Portal",
-    "url": "https://scholarships.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Under this scheme, 1,00,000 fresh scholarships @ ₹12,000/- per annum (₹1,000 per month) are awarded to the meritorious students every year at Class IX level, which can be continued upto Class Xll.",
   "rule_count": 4,
@@ -649,20 +397,6 @@
   "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://nsap.dord.gov.in/Guidelines/social_audit_guidelines.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://nsap.dord.gov.in/"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://nsap.dord.gov.in/circular.do?method=faq"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "₹200 per month for beneficiaries aged 60–79 years. ₹500 per month for beneficiaries aged 80 years and above.",
   "rule_count": 2,
@@ -685,12 +419,6 @@
   "state": null,
   "ministry": "Ministry of Fisheries,Animal Husbandry and Dairying",
   "page_url": "https://www.myscheme.gov.in/schemes/nswf",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://dahd.nic.in/related-links/centrally-sponsored-national-scheme-welfare-fishermen#:~:text=The%20Centrally%20Sponsored%20'National%20Scheme,period%20through%20saving%20cum%20relief"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "",
   "rule_count": 0,
@@ -709,16 +437,6 @@
   "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/nts-ug",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-UG_3103.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "₹3,000 per month as scholarship assistance during the Bachelor's degree programme. Note:* No contingency grant is provided under the scheme.",
   "rule_count": 0,
@@ -737,16 +455,6 @@
   "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/pg-igssgc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_SGC1819.pdf"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://scholarships.gov.in/public/FAQ/FAQ_SGC1819.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Nature of Assistance Available Under the Scheme Amount of fellowship: ₹36,200/- per annum for a period of two years only i.e. full duration of a PG course.",
   "rule_count": 0,
@@ -765,12 +473,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-daksh",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "https://socialjustice.gov.in/schemes/100"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Key benefits: Training free of cost for the trainees, 100% grants by Government. Stipend will be given to trainees during the period of training.",
   "rule_count": 4,
@@ -789,24 +491,6 @@
   "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
-   },
-   {
-    "title": "E-KYC",
-    "url": "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf"
-   },
-   {
-    "title": "New Farmer Registration Form",
-    "url": "https://pmkisan.gov.in/RegistrationFormupdated.aspx"
-   },
-   {
-    "title": "Know Your Registration",
-    "url": "https://www.pmkisan.gov.in/KnowYour_Registration.aspx"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Financial Assistance: An amount of ₹6,000/- per year in 3 equal installments of ₹2,000/- every four months is provided to each eligible family.",
   "rule_count": 6,
@@ -829,40 +513,6 @@
   "state": null,
   "ministry": "Ministry Of Housing & Urban Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://mohua.gov.in/pm_svandhi/FAQ.pdf"
-   },
-   {
-    "title": "Offline Application Form",
-    "url": "https://www.pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=PM+SVANidhi+LAF.pdf&path=MiscFiles"
-   },
-   {
-    "title": "Check Application Status",
-    "url": "https://pmsvanidhi.mohua.gov.in/Schemes/SearchVendor"
-   },
-   {
-    "title": "User Manuals For Applicant",
-    "url": "https://pmsvanidhi.mohua.gov.in/Schemes/UserManual"
-   },
-   {
-    "title": "Pre-Application Steps",
-    "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles"
-   },
-   {
-    "title": "Helpdesk",
-    "url": "https://pmsvanidhi.mohua.gov.in/Home/Contact"
-   },
-   {
-    "title": "Application Submission/Log In",
-    "url": "https://pmsvanidhi.mohua.gov.in/Login"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Working Capital Loan: 1st Tranche: Loan up to ₹15,000/-; repayment within 12 months. 2nd Tranche: Loan up to ₹25,000/-; repayment within 18 months. 3rd Tranche: Loan up to ₹50,000/-; repayment within 36 months.",
   "rule_count": 2,
@@ -885,32 +535,6 @@
   "state": null,
   "ministry": "Ministry Of Labour and Employment",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-sym",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.labour.gov.in/offerings/schemes-and-services/details/pm-sym-QTOzATMtQWa"
-   },
-   {
-    "title": "PIB Press Release (4th March 2025)",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2108082&reg=48&lang=2"
-   },
-   {
-    "title": "User Manual For Application",
-    "url": "https://maandhan.in/showfile.php?lang=1&level=1&ls_id=171&lid=260&page=101"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=79&lid=63&page=74"
-   },
-   {
-    "title": "Revival SoA Update Process",
-    "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=104&lid=88&page=101"
-   },
-   {
-    "title": "CSC Locator",
-    "url": "https://findmycsc.nic.in/csc/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "A minimum assured pension of ₹3,000/- per month is provided to the subscriber after attaining the age of 60 years.",
   "rule_count": 7,
@@ -929,16 +553,6 @@
   "state": null,
   "ministry": "Ministry Of Minority Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pm-vikas",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://pmvikas.minorityaffairs.gov.in/uploads/documents/Guidelines-PM-VIKAS.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://pmvikas.minorityaffairs.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "1) Skill training (both traditional and modern). 2) Education support (8th std, 10th std. and 12th std.). 3) Leadership and entrepreneurship support for women. 4) Stipend support to trainees.",
   "rule_count": 3,
@@ -957,20 +571,6 @@
   "state": null,
   "ministry": "Ministry Of Rural Development",
   "page_url": "https://www.myscheme.gov.in/schemes/pmay-g",
-  "references": [
-   {
-    "title": "Guidelines (Hindi)",
-    "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-Hindi_book_final.pdf"
-   },
-   {
-    "title": "Guidelines (ENGLISH)",
-    "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://pmayg.dord.gov.in/netiayHome/home.aspx"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Financial Assistance of ₹ 1,20,000 per unit for plain areas; and ₹ 1,30,000 per unit for hilly areas, difficult areas, and IAP districts (Himalayan states, North-Eastern states, and Union Territories of Jammu &…",
   "rule_count": 7,
@@ -993,20 +593,6 @@
   "state": null,
   "ministry": "Ministry Of Housing And Urban Affairs",
   "page_url": "https://pmaymis.gov.in/PMAYMIS2_2024/PmayDefault.aspx",
-  "references": [
-   {
-    "title": "Operational Guidelines of PMAY-U 2.0",
-    "url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
-   },
-   {
-    "title": "Frequently asked questions",
-    "url": "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html"
-   },
-   {
-    "title": "PMAY-U 2.0 explainer (PIB, September 2024)",
-    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024930405701.pdf"
-   }
-  ],
   "fetched_at": "2026-12-23",
   "benefit_snippet": "Building on your own land, or buying in a partnership project (income up to ₹3 lakh): up to ₹2.5 lakh a home from the central and state governments together.",
   "rule_count": 3,
@@ -1025,20 +611,6 @@
   "state": null,
   "ministry": "Ministry Of Housing & Urban Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/pmay-u",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://pmay-urban.gov.in/"
-   },
-   {
-    "title": "MIS Portal",
-    "url": "https://pmaymis.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "States/UTs*BLC &amp;amp; AHPARHISSAssam, Arunachal Pradesh, Meghalaya, Manipur, Mizoram, Nagaland, Tripura, Sikkim, Himachal Pradesh, Uttarakhand, UTs of Jammu and Kashmir, Puducherry, and DelhiCentral Govt.",
   "rule_count": 4,
@@ -1057,24 +629,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/pmcup",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarship.up.gov.in/PDFS/GO/PreScst(class%209-10)%20niyamawali%202016.pdf"
-   },
-   {
-    "title": "Amendment",
-    "url": "https://scholarship.up.gov.in/PDFS/GO/202324/Adobe%20Scan%2028-Sept-2023%20sc%20and%20other%20pre.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://scholarship.up.gov.in/index.aspx"
-   },
-   {
-    "title": "Registration",
-    "url": "https://scholarship.up.gov.in/RegistrationNew.aspx"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "Component-1 ₹3,500/- per annum (Day Students). ₹7,000/- per annum (residential students). Component-2 ₹3,500/- per annum (Day Students). ₹8,000/- per annum (residential students).",
   "rule_count": 7,
@@ -1097,44 +651,6 @@
   "state": null,
   "ministry": "Ministry Of Micro, Small and Medium Enterprises",
   "page_url": "https://www.myscheme.gov.in/schemes/pmegp",
-  "references": [
-   {
-    "title": "Guidelines-2023",
-    "url": "https://msme.gov.in/sites/default/files/Revisedguidelines07.12.2023.pdf"
-   },
-   {
-    "title": "Guidelines-2022",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/PMEGP_Guidelines_Certified_2022_3.pdf"
-   },
-   {
-    "title": "Final Guidelines For Second Loan",
-    "url": "https://msme.gov.in/sites/default/files/final-guidlines-for-2nd-loan.pdf"
-   },
-   {
-    "title": "Exemption Of COVID Vears Viz. FY 2020-21 & FY 2021-22 While Considering Profitability Of Existing PMEGP/REGP/ MUDRA Units Applying For 2hd Loan Under PMEGP",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Circular%20-%20issued.pdf"
-   },
-   {
-    "title": "Receipt Of Applications In Physical Form Under PMEGP",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Drfat%20signed.pdf"
-   },
-   {
-    "title": "Return Or Refund Of PMEGP Margin Money Subsidy",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/SoP_Compendium_14_12_2023.pdf"
-   },
-   {
-    "title": "Agency Wise Contact Details",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/dynamicdistrict/officeSearchForm.jsp"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://www.kviconline.gov.in/pmegpeportal/jsp/FAQ.jsp"
-   },
-   {
-    "title": "Scheme URL",
-    "url": "https://msme.gov.in/1-prime-ministers-employment-generation-programme-pmegp"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Funds under PMEGP Scheme will be available under two major heads: 1. Margin Money Subsidy* a) Funds will be allocated under annual Budget Estimates toward disbursement of Margin Money (subsidy) for setting up new…",
   "rule_count": 1,
@@ -1153,20 +669,6 @@
   "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/pmfby",
-  "references": [
-   {
-    "title": "Official Website",
-    "url": "https://pmfby.gov.in/"
-   },
-   {
-    "title": "Guidelines",
-    "url": "https://pmfby.gov.in/pdf/Revamped%20Operational%20Guidelines_17th%20August%202020.pdf"
-   },
-   {
-    "title": "FAQ",
-    "url": "https://pmfby.gov.in/pdf/FAQ%E2%80%93For%20Portal.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Affordable Premiums:*** The maximum premium payable by the farmer will be 2% for the Kharif food and oilseed crops.",
   "rule_count": 2,
@@ -1189,16 +691,6 @@
   "state": null,
   "ministry": "Ministry Of Health And Family Welfare",
   "page_url": "https://beneficiary.nha.gov.in/",
-  "references": [
-   {
-    "title": "FAQs on benefits for senior citizens (National Health Authority)",
-    "url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
-   },
-   {
-    "title": "Cabinet decision, 11 September 2024 (PIB)",
-    "url": "https://nha.gov.in/img/resources/Press_Release.pdf"
-   }
-  ],
   "fetched_at": "2026-12-23",
   "benefit_snippet": "Free hospital treatment worth up to ₹5 lakh a year for the family's members aged 70 and above, shared between them. Families already covered by PM-JAY get this ₹5 lakh on top, only for members aged 70 and above.",
   "rule_count": 1,
@@ -1217,19 +709,9 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmjdy",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://pmjdy.gov.in/files/E-Documents/PMJDY_BROCHURE_ENG.pdf"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://www.pmjdy.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Basic Savings Bank Deposit Account (BSBDA) Any Indian citizen eligible to open a regular bank account can open a BSBDA. Such an account does not require any minimum balance maintenance.",
-  "rule_count": 1,
+  "rule_count": 2,
   "closed": false,
   "benefit_value": null,
   "out_of_scope": false,
@@ -1245,12 +727,6 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmjjby",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "PMJJBY offers one- year term life cover of ₹ 2.00 Lakh to all the subscribers in the age group of 18-50 years.1. It covers death due to any reason.",
   "rule_count": 3,
@@ -1273,32 +749,6 @@
   "state": null,
   "ministry": "Ministry of Women and Child Development",
   "page_url": "https://www.myscheme.gov.in/schemes/pmmvy",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://wcd.delhi.gov.in/wcd/pradhan-mantri-matru-vandana-yojana-pmmvy"
-   },
-   {
-    "title": "Enrolments Under PMMVY",
-    "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1846142"
-   },
-   {
-    "title": "Mission Shakti Guidelines",
-    "url": "https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf"
-   },
-   {
-    "title": "Citizen Training Video",
-    "url": "https://pmmvy.wcd.gov.in/Home/TrainingVideo"
-   },
-   {
-    "title": "FAQ",
-    "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/pmmvyfaq.pdf"
-   },
-   {
-    "title": "Mobile App Link",
-    "url": "https://play.google.com/store/apps/details?id=com.mission_shakti.pmmvy_application&hl=en_IN"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "The cash incentives is provided in two instalments for the first child as per the schedule provided in table below: Scheme Condition for First Child Instalment ConditionsAmount (in Rs.)First InstalmentOn registration of…",
   "rule_count": 4,
@@ -1317,16 +767,6 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmmy",
-  "references": [
-   {
-    "title": "Scheme Brochure",
-    "url": "https://www.mudra.org.in/Default/DownloadFile/MudraLoan-SalientFeatures-English.pdf"
-   },
-   {
-    "title": "Scheme FAQs",
-    "url": "https://www.mudra.org.in/FAQ"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "The scheme has been classified under four categories as 'SHISHU', 'KISHORE' , 'TARUN' and 'TARUN PLUS' to signify the stage of growth / development and funding needs of the beneficiary micro unit/ entrepreneur.",
   "rule_count": 0,
@@ -1345,12 +785,6 @@
   "state": null,
   "ministry": "Ministry of Social Justice and Empowerment",
   "page_url": "https://socialjustice.gov.in/schemes/25",
-  "references": [
-   {
-    "title": "Official scheme document (PDF)",
-    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/PMS_for_SCs_Scheme_Guidelines.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Duration and Renewal of Awards 12.1 The award once made will be payable up to the completion of the course subject to satisfactory academic performance and attendance of 75% in every academic year.",
   "rule_count": 3,
@@ -1373,12 +807,6 @@
   "state": null,
   "ministry": "Ministry Of Finance",
   "page_url": "https://www.myscheme.gov.in/schemes/pmsby",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "On Death- the Nominee shall get Rs. 2 Lakhs. Total and irrecoverable loss of both eyes or loss of use of both hands or feet or loss of sight of one eye and loss of use of hand or foot- Subscriber shall get Rs. 2 Lakhs.",
   "rule_count": 3,
@@ -1401,20 +829,6 @@
   "state": null,
   "ministry": "Ministry Of Petroleum and Natural Gas",
   "page_url": "https://www.myscheme.gov.in/schemes/pmuy",
-  "references": [
-   {
-    "title": "Scheme Guidelines",
-    "url": "http://nadia.gov.in/DISHA/DISHASchemeGuidelines/Pradhan%20Mantri%20UJJWALA%20Yojna%20Guideline.pdf"
-   },
-   {
-    "title": "Additional Guidelines",
-    "url": "https://www.pmuy.gov.in/index.aspx"
-   },
-   {
-    "title": "Additional Guidelines",
-    "url": "https://mopng.gov.in/en/marketing/pmuy"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Rs. 1600 for a connection 14.2kg cylinder or Rs. 1150 for a 5 kg cylinder. Additionally, All PMUY beneficiaries will be provided with first LPG refill and Stove (hot plate) both free of cost along with their deposit…",
   "rule_count": 4,
@@ -1437,20 +851,6 @@
   "state": null,
   "ministry": "Ministry Of Micro, Small and Medium Enterprises",
   "page_url": "https://www.myscheme.gov.in/schemes/pmv",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://pmvishwakarma.gov.in/Home/EbookPdf"
-   },
-   {
-    "title": "FAQ",
-    "url": "https://pmvishwakarma.gov.in/Home/FAQ"
-   },
-   {
-    "title": "Official Website",
-    "url": "https://pmvishwakarma.gov.in/"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Recognition: Recognition as Vishwakarma through Certificate and ID Card 1. Skilling: Skill Verification followed by 5-7 days (40 hours) of Basic Training Interested candidates can also enrol for 15 days (120 hours) of…",
   "rule_count": 3,
@@ -1473,12 +873,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/post-dis",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Maintenance Allowance (₹ per Month): Group 1: All Bachelor’s/Post-Graduate Degree Courses in Medicine, Engineering/Technology, Planning/Architecture, Fashion Technology, Management, Business/Finance Administration,…",
   "rule_count": 5,
@@ -1497,12 +891,6 @@
   "state": null,
   "ministry": "Ministry Of Tribal Affairs",
   "page_url": "https://www.myscheme.gov.in/schemes/post-st",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://scholarships.gov.in/public/schemeGuidelines/PostMatricUmbrella_tripura.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Stipend: The student will be entitled to stipend as per rates listed below. CoursesHostellersDay ScholarBachelor, Master Degree, MPhil/PhD degree leading to Degree, PG Diploma, in professional courses in various streams…",
   "rule_count": 4,
@@ -1521,12 +909,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pre-dis",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Maintenance Allowance (₹ per Month): Day Scholars: 500, Hostellers: 800.1. Book Grant: ₹ 1000/- per annum.1. Disability Allowances (₹ per Annum): Visually Impaired: ₹4,000. Hearing Impaired: ₹2,000.",
   "rule_count": 4,
@@ -1545,12 +927,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/pre-sc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://socialjustice.gov.in/public/ckeditor/upload/90101653029266.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Day Scholar: ₹3500 Per Annum1. Hosteller: ₹7000 for Hostellers. Additional benefits for Person with Disability (PwD)* studying in private unaided Schools - Divyang (Disabled) students are eligible for an additional…",
   "rule_count": 4,
@@ -1569,24 +945,6 @@
   "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/psgs-dip",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.aicte-india.org/sites/default/files/stdc/Pragati/AICTE%20Pragati%20Scheme%20Guidelines_Diploma.pdf"
-   },
-   {
-    "title": "Official Portal",
-    "url": "https://scholarships.gov.in/"
-   },
-   {
-    "title": "FAQs",
-    "url": "https://www.aicte-india.org/downloads/FAQ_PRAGATI%20AND%20SAKSHAM.pdf"
-   },
-   {
-    "title": "Registration Link",
-    "url": "https://scholarships.gov.in/registrations/#/"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "₹ 50,000/- per annum for every year of study, i.e. maximum 3 years for first-year admitted students and maximum 2 years for second-year admitted students, through lateral entry as lump sum amount towards payment of…",
   "rule_count": 5,
@@ -1605,12 +963,6 @@
   "state": null,
   "ministry": "Ministry Of Agriculture and Farmers Welfare",
   "page_url": "https://www.myscheme.gov.in/schemes/rkvyshfshc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://www.soilhealth.dac.gov.in/home"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Soil Health Card: Provides a Soil Health Card containing detailed soil analysis results. Soil Testing Facility: Provides free or affordable access to soil testing services.",
   "rule_count": 1,
@@ -1629,16 +981,6 @@
   "state": null,
   "ministry": "Ministry of Women and Child Development",
   "page_url": "https://www.myscheme.gov.in/schemes/sag",
-  "references": [
-   {
-    "title": "Official Website",
-    "url": "https://wcdhry.gov.in/schemes-for-women/scheme-for-adolescent-girls/"
-   },
-   {
-    "title": "Guidelines",
-    "url": "https://www.wcd.gov.in/images/uploaded/1706599962_GW1l1U0D10.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Nutritional Benefits: The applicant receives supplementary nutrition containing 600 calories, 18-20 grams of protein and micronutrients. The supplementary nutrition is provided in the form of Take Home Ration (THR).",
   "rule_count": 3,
@@ -1657,16 +999,6 @@
   "state": null,
   "ministry": "Ministry of Education",
   "page_url": "https://www.myscheme.gov.in/schemes/sak-deg",
-  "references": [
-   {
-    "title": "Guidelines (AY 2021-22)",
-    "url": "https://www.aicte-india.org/sites/default/files/stdc/AICTE%20Saksham%20Scheme%20Guidelines_Degree.pdf"
-   },
-   {
-    "title": "FAQs And Forms",
-    "url": "https://www.aicte-india.org/sites/default/files/stdc/FAQs-Saksham%20Scheme.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "₹50,000/- per annum for every year of study i.e. maximum 4 years for the first year admitted students and maximum 3 years for the second year admitted students through lateral entry as lump sum amount towards payment of…",
   "rule_count": 5,
@@ -1685,12 +1017,6 @@
   "state": null,
   "ministry": "Ministry of Finance (Department of Posts)",
   "page_url": "https://www.indiapost.gov.in/VAS/Pages/PMODashboard/SukanyaSamriddhiAccount.aspx",
-  "references": [
-   {
-    "title": "Official scheme document (PDF)",
-    "url": "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf"
-   }
-  ],
   "fetched_at": "2026-07-10",
   "benefit_snippet": "Deposits.-(1) The account may be opened with a minimum initia l deposit of two hundred and fifty rupees and in multiples of fifty rupees thereafter and sub sequent deposits shall be in multiples of fifty rup ees subject…",
   "rule_count": 1,
@@ -1713,12 +1039,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/tce-sc",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/95131767944207.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Full tuition fee and non-refundable charges shall be paid. For private sector institutions, the fee support is subject to a ceiling of ₹2,00,000 per annum per student. Academic Allowance: ₹86,000 in the first year.",
   "rule_count": 5,
@@ -1737,16 +1057,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/tce-swd",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
-   },
-   {
-    "title": "Rights Of Persons With Disabilities Act 2016",
-    "url": "https://www.indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Payment of Full tuition fee and non-refundable charges (Ceiling of ₹ 2.00 LPA per student for private sector institutions)1. Living expenses: ₹ 3000/- per month per student.1.",
   "rule_count": 3,
@@ -1765,16 +1075,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/upoaps",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://sspy-up.gov.in/docs/oap_yojna_vishya.pdf"
-   },
-   {
-    "title": "Application Form",
-    "url": "https://sspy-up.gov.in/docs/form_oap.pdf"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "",
   "rule_count": 3,
@@ -1793,16 +1093,6 @@
   "state": null,
   "ministry": "Ministry Of Social Justice and Empowerment",
   "page_url": "https://www.myscheme.gov.in/schemes/vdcspds",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://nationaltrust.nic.in/vikaas-scheme/"
-   },
-   {
-    "title": "Registered Centers List",
-    "url": "https://thenationaltrust.in/content/centre-sanctioned-list.php"
-   }
-  ],
   "fetched_at": "2026-07-12",
   "benefit_snippet": "Day Care: RO should provide day-care facilities to PwDs for at least 6 hours in a day(between 8 am to 6 pm) along with age specific activities.1.",
   "rule_count": 2,
@@ -1821,20 +1111,6 @@
   "state": "Uttar Pradesh",
   "ministry": "",
   "page_url": "https://www.myscheme.gov.in/schemes/wpup",
-  "references": [
-   {
-    "title": "Guidelines",
-    "url": "https://sspy-up.gov.in/docs/widow_Guidlines_2021.pdf"
-   },
-   {
-    "title": "Department Website",
-    "url": "https://mahilakalyan.up.nic.in/OurProgram.aspx"
-   },
-   {
-    "title": "Apply Online",
-    "url": "https://sspy-up.gov.in/"
-   }
-  ],
   "fetched_at": "2026-09-26",
   "benefit_snippet": "Financial Assistance : ₹1,000/- per month",
   "rule_count": 6,

@@ -56,7 +56,6 @@ export interface FieldDef {
 export interface StepDef {
   id: string;
   title: string;
-  lead?: string;
   fields: FieldDef[];
   condition?: (answers: Answers) => boolean;
 }
@@ -79,7 +78,6 @@ export const STEPS: StepDef[] = [
   {
     id: "about",
     title: "About you",
-    lead: "Most schemes depend on age and life situation — this is the foundation of your report.",
     fields: [
       {
         key: "age",
@@ -125,7 +123,6 @@ export const STEPS: StepDef[] = [
   {
     id: "place",
     title: "Where you live",
-    lead: "A few schemes work differently in villages and cities.",
     fields: [
       {
         key: "state",
@@ -153,7 +150,6 @@ export const STEPS: StepDef[] = [
   {
     id: "work",
     title: "Your work and income",
-    lead: "This helps us check farmer, vendor, artisan, and income-linked schemes.",
     fields: [
       {
         key: "occupation",
@@ -329,7 +325,6 @@ export const STEPS: StepDef[] = [
   {
     id: "household",
     title: "Your household",
-    lead: "These answers decide the housing, health, and cooking-gas schemes.",
     fields: [
       {
         key: "social_category",
@@ -406,7 +401,6 @@ export const STEPS: StepDef[] = [
   {
     id: "family",
     title: "You and your family",
-    lead: "Last set — pensions, insurance, savings, and health cover.",
     fields: [
       {
         key: "has_bank_account",

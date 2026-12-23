@@ -8,6 +8,7 @@ import { ArrowRight, Download, Trash2, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import { TickLabel } from "@/components/ui/tick-label";
 import { type CaseFile, caseFileName, parseCaseFile } from "@/lib/case";
 import { useT } from "@/lib/i18n";
 import type { CaseDiff, VerdictChange } from "@/lib/verdict-diff";
@@ -125,22 +126,14 @@ export function CasePanel({
     <div className="flex max-w-2xl flex-col gap-4">
       <p className="text-muted-foreground">{t("caseFile.lead")}</p>
       {assisted ? (
-        <p className="rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info">
+        <p className="border border-verdict-info-border bg-verdict-info-soft p-3 text-verdict-info">
           {t("caseFile.sharedComputer")}
         </p>
       ) : (
-        <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed">
-          <input
-            type="checkbox"
-            checked={saved}
-            onChange={(e) => onSaveChange(e.target.checked)}
-            className="mt-1 size-5 shrink-0 accent-primary"
-          />
-          <span>
-            <span className="font-medium">{t("caseFile.saveOnDevice")}</span>{" "}
-            <span className="text-muted-foreground">{t("caseFile.saveOnDeviceHelp")}</span>
-          </span>
-        </label>
+        <TickLabel checked={saved} onChange={onSaveChange}>
+          <span className="font-medium">{t("caseFile.saveOnDevice")}</span>{" "}
+          <span className="text-muted-foreground">{t("caseFile.saveOnDeviceHelp")}</span>
+        </TickLabel>
       )}
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" size="sm" onClick={onExport}>

@@ -16,6 +16,7 @@ export type SectionKey =
 export interface SchemeText {
   sections: Partial<Record<SectionKey, string>>;
   rules: { id: string; kind: "require" | "exclude"; clause: string; source_url: string }[];
+  references: { title: string; url: string }[];
 }
 
 export const SCHEME_TEXTS = data as Record<string, SchemeText>;

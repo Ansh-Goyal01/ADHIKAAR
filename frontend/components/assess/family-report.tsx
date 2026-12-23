@@ -12,6 +12,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { assessProfile } from "@/lib/engine/assess";
+import { useWithPackets } from "@/lib/use-packets";
 import { encodeFamily, saveFamilyMembers } from "@/lib/family";
 import { useT } from "@/lib/i18n";
 import type { AssessResponse, SchemeResult } from "@/lib/types";
@@ -75,7 +76,16 @@ export function FamilyReport({ members }: { members: Answers[] }) {
   );
   const fits = reports.flatMap((r) => r.results.filter(isEntitled));
   // One checklist for the household, each scheme once.
-  const unique = [...new Map(fits.map((r) => [r.scheme_id, r] as const)).values()];
+  const { results: unique, ready: packetsReady } = useWithPackets(
+    React.useMemo(
+      () => [
+        ...new Map(
+          reports.flatMap((r) => r.results.filter(isEntitled)).map((r) => [r.scheme_id, r] as const),
+        ).values(),
+      ],
+      [reports],
+    ),
+  );
   const shareUrl = () => `${window.location.origin}/results?f=${encodeFamily(members)}`;
 
   return (
@@ -134,7 +144,7 @@ export function FamilyReport({ members }: { members: Answers[] }) {
         <Member key={index} index={index} report={report} />
       ))}
 
-      {unique.length > 0 && (
+      {packetsReady && unique.length > 0 && (
         <section className="flex flex-col gap-4">
           <h2 className="display text-3xl">{t("results.checklistTitle")}</h2>
           <DocumentChecklist results={unique} />

@@ -39,6 +39,28 @@
     "clause": "Those who own mechanized farming equipment. Those who have Kisan cards with a credit limit of ₹50,000/-. Those owning refrigerators and landlines.",
     "source_url": "https://www.myscheme.gov.in/schemes/ab-pmjay"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.pmjay.gov.in/about/pmjay"
+   },
+   {
+    "title": "Guidelines For Beneficiary Identification",
+    "url": "https://sha.uk.gov.in//ScannedDocs/WebSite/Uploads/BIS/beneficiary-identification-guidelineson-6-5-19.pdf"
+   },
+   {
+    "title": "Guidelines On Payment For Special Cases",
+    "url": "https://pmjay.gov.in/sites/default/files/2020-05/NHA-Guidelines-for-Special-Cases-vFinal_0.pdf"
+   },
+   {
+    "title": "Guidelines On Claim Settlement",
+    "url": "https://www.pmjay.gov.in/sites/default/files/2018-07/GuidelinesonClaimSettlement_0.pdf"
+   },
+   {
+    "title": "UMANG",
+    "url": "https://web.umang.gov.in/landing/department/pradhan-mantri-jan-arogya-yojana.html"
+   }
   ]
  },
  "apy": {
@@ -75,6 +97,16 @@
     "clause": "From 1st October, 2022, any citizen who is or has been an income tax payer, shall not be eligible to join APY.",
     "source_url": "https://www.myscheme.gov.in/schemes/apy"
    }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "https://jansuraksha.gov.in/Files/APY/ENGLISH/APY.pdf"
+   },
+   {
+    "title": "APY Subscriber Contribution Chart",
+    "url": "https://www.npscra.nsdl.co.in/nsdl/scheme-details/APY_Subscribers_Contribution_Chart_1.pdf"
+   }
   ]
  },
  "bhmnsp": {
@@ -104,6 +136,20 @@
     "clause": "The annual income of the student’s parent/guardian from all sources does not exceed Rs.2.00 lakh.",
     "source_url": "https://www.myscheme.gov.in/schemes/bhmnsp"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_G.pdf"
+   },
+   {
+    "title": "FAQ",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/1053_F.pdf"
+   },
+   {
+    "title": "User Manual For OTR Number Generation",
+    "url": "https://scholarships.gov.in/public/FAQ/renewalstudentfaqs.pdf"
+   }
   ]
  },
  "cmhtp-crwtp-smile": {
@@ -120,6 +166,16 @@
     "kind": "require",
     "clause": "The applicant should be Transgender.",
     "source_url": "https://www.myscheme.gov.in/schemes/cmhtp-crwtp-smile"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://socialjustice.gov.in/schemes/99"
+   },
+   {
+    "title": "User Manual: Transgender Certificate & ID Card",
+    "url": "https://transgender.dosje.gov.in/docs/TG%20Certificate%20User%20Manual.pdf"
    }
   ]
  },
@@ -155,6 +211,12 @@
     "kind": "exclude",
     "clause": "The scholarship will be tenable only in such institutions and for such pre-matriculation courses",
     "source_url": "https://www.myscheme.gov.in/schemes/csspremsobcsi"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/dadra_Pre-Matric%20Scholarship%20for%20OBC%20students.pdf"
    }
   ]
  },
@@ -198,6 +260,20 @@
     "clause": "Students who are already availing the benefit from any other scholarship schemes including State-run scholarship schemes/ fee waiver & reimbursement schemes are not eligible.",
     "source_url": "https://www.myscheme.gov.in/schemes/csss-cus"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines (2024)",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf"
+   },
+   {
+    "title": "User Manual",
+    "url": "https://scholarships.gov.in/public/FAQ/training_of_users_nsp.pdf"
+   }
   ]
  },
  "dacssiselosobcebc": {
@@ -226,6 +302,20 @@
     "kind": "require",
     "clause": "Dr Ambedkar Central Sector Scheme of Interest Subsidy on Educational Loans for Overseas Studies for Other Backward Classes (OBCs) and Economically Backward Classes (EBCs)",
     "source_url": "https://www.myscheme.gov.in/schemes/dacssiselosobcebc"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/Guidelines%20ISEL%20Scheme%20(wef%2001%20Oct%202017).pdf"
+   },
+   {
+    "title": "Amendment Reg. Income Criteria",
+    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/RICfor%20ISSC.pdf"
+   },
+   {
+    "title": "Check Claim Details On UMANG",
+    "url": "https://web.umang.gov.in/landing/department/dr-ambedkar-central-sector-scheme-of-interest-subsidy.html"
    }
   ]
  },
@@ -268,6 +358,16 @@
     "clause": "The person getting pension/grant/assistance under the applicant's old age pension, widow pension, socialist pension or any other similar scheme and the person receiving free maintenance in government institutions/homes should not be eligible.",
     "source_url": "https://www.myscheme.gov.in/schemes/dpyup"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/Pension_note.pdf"
+   },
+   {
+    "title": "Online Application",
+    "url": "https://sspy-up.gov.in/oap/public_new/UserRegistrationForm.aspx?Scheme=HandicapPension"
+   }
   ]
  },
  "gispw": {
@@ -297,6 +397,24 @@
     "clause": "The Powerloom weavers who are between 18 to 59 years of age.",
     "source_url": "https://www.myscheme.gov.in/schemes/gispw"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.txcindia.gov.in/html/Guidlines%20Revised%20GIS.pdf"
+   },
+   {
+    "title": "Application Format",
+    "url": "https://www.txcindia.gov.in/html/Format1.PDF"
+   },
+   {
+    "title": "List Of LIC Offices",
+    "url": "https://www.txcindia.gov.in/html/list_of_LIC.PDF"
+   },
+   {
+    "title": "Scheme Details",
+    "url": "https://www.txcindia.gov.in/html/GIS%20progress%20sub.htm"
+   }
   ]
  },
  "hepsn": {
@@ -307,7 +425,13 @@
    "application": "### Application mode: Offline\n\nApplication for specific projects should be sent in the prescribed [Proforma For financial assistance under the scheme to assist for college to facilitate higher Education for Person (HEPSN) Scheme ](https://www.ugc.gov.in/pdfnews/1112642_Person-with-Disability-guidelines.pdf)on Page number 6 along with the College Development proposal.\n\n**Procedure for release of grant**\n> **Component 1.** Honorarium to the coordinator and other budgetary provisions @ Rs.50,000/- per year will be released for the 1st year after approval of the proposal. Subsequent grants will be released on the basis of an audited utilization certificate and statement of expenditure.\n\n> **Component 2.** The grant will be released upon receipt of detailed plans and estimate as per UGC building guidelines.\n\n> **Component 3.** 90% of the grant allocated will be released as 1st installment and the remaining 10% on a reimbursement basis, upon receipt of the audited statement of expenditure and utilization certificate.",
    "documents": "1. Aadhaar Card.\n1. 2-Passport Sized Photograph (Signed Across).\n1. Residential Certificate.\n1. Disability Certificate.\n1. Details of the Bank Account (Bank Name, Branch Name, Address, IFSC, etc).\n1. Proof of the Latest Educational Qualification (Passing Certificate or Marksheet)\n1. Bonafide Certificate from the School/College\n1. Any other document required by the College or the District Social Welfare Office."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Guideline",
+    "url": "https://www.ugc.gov.in/pdfnews/1112642_Person-with-Disability-guidelines.pdf"
+   }
+  ]
  },
  "igndps": {
   "sections": {
@@ -334,6 +458,20 @@
     "kind": "require",
     "clause": "The applicant should belong to the below poverty line.",
     "source_url": "https://www.myscheme.gov.in/schemes/igndps"
+   }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "https://nsap.dord.gov.in/Guidelines/dps.pdf"
+   },
+   {
+    "title": "Office Memorandum",
+    "url": "https://nsap.dord.gov.in/Guidelines/social_audit_guidelines.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://nsap.dord.gov.in/"
    }
   ]
  },
@@ -376,6 +514,20 @@
     "clause": "The applicant should belong to a household living below the poverty line according to the criteria prescribed by the Govt. of India.",
     "source_url": "https://www.myscheme.gov.in/schemes/ignwps"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://nsap.dord.gov.in/Guidelines/wps.pdf"
+   },
+   {
+    "title": "NSAP FAQs",
+    "url": "https://nsap.dord.gov.in/circular.do?method=faq"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://nsap.dord.gov.in/"
+   }
   ]
  },
  "inspire-she": {
@@ -386,7 +538,21 @@
    "application": "### Application mode: Online\n\n> **Call for Applications**\n\nThe call for applications will be advertised on the [INSPIRE Web Portal](https://www.online-inspire.gov.in).\n\n> **Application Process**\n\n**Step 1:** Log in to the portal by entering the registered email id as user name and the registered password. If you are already logged in, go to Step 2.\n**Step 2:** Upon logging in, a screen will appear where you have to click the ‘Scholarship’ link.\n**Step 3:** Click the Related Link icon in the right-hand corner. To view and print the Offer Letter, please click the ‘View Offer Letter’ link. Please read the Offer Letter carefully before going to Step 4.\n**Step 4:** Fill in the State Bank of India Account details carefully in the respective fields. Upload a scanned copy of the first page of the SBI passbook containing the account number and name.\n**Step 5:** Press Submit button. After the successful submission of bank details, a pop-up message will appear stating that ‘Your bank details updated successfully’.\n**Step 6:** Go to the Related Link icon. Click the ‘Documents for BSc/MSc’ icon.\n**Step 7:** Upload your documents one by one by selecting ‘Documents for the year’, ‘Mark Sheets’ and ‘Performance Report’.\n**Step 8:** Press Submit button. After successful submission of Performance Reports and Mark Sheets, a pop-up message will appear stating that ‘Documents uploaded and submitted for approval. You will be notified if your documents are incomplete or need further clarification’.\n**Step 9:** Press the Logout button.\n\n> **Intimation of Selection**\n\n1. As the Department receives a large number of applications, the selection process on average takes at least four months from the last date of submission of the application.\n1. All selected candidates shall receive a Provisional Offer Letter on their web portal account informing them that they are selected for the scholarship. Provisionally selected students are required to log into the online portal to download the offer letter.\n1. A list of selected and rejected students will also be displayed on the home page of INSPIRE Web Portal.\n\n**NOTE: DO NOT SEND ANY DOCUMENTS BY POST**\n\n[Official Guidelines for Online Application](https://www.online-inspire.gov.in/Account/popupdocument)",
    "documents": "> **During Application**\n\n1. Class XII Mark Sheets(mandatory)\n1. Class X Mark Sheet/Certificate (for proof of date of birth)(mandatory)\n1. [Endorsement Certificate](https://online-inspire.gov.in/Content/EndorsementFormForB.Sc.pdf) in the prescribed format, signed by the Principal of the College/Director of the Institute/Registrar of the University (mandatory)1. Eligibility Note/Advisory Note (if provided by the State/Central Board) (not mandatory)\n1. Front page of SBI Bank Passbook (containing Account Number and your name)\n1. BSc/Int. MSc [Performance Report](https://online-inspire.gov.in/Content/Format%20SHE%20Performance%20Report.pdf)1. [BSc/Int. MSc. annual or semester Mark Sheets](https://online-inspire.gov.in/Content/Format%20SHE%20Performance%20Report.pdf)\n\n> **Upon Selection**\n\nSelected candidates will have to upload the required documents on their web portal within the prescribed time limit (time limit mentioned in the offer letter) for further consideration by the Department."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "FAQs",
+    "url": "https://online-inspire.gov.in/Content/SHEFAQs.pdf"
+   },
+   {
+    "title": "Application Process & Documents Required",
+    "url": "https://online-inspire.gov.in/Content/guidelines.pdf"
+   },
+   {
+    "title": "Brochure",
+    "url": "https://online-inspire.gov.in/content/INSPIRE_Brochure.pdf"
+   }
+  ]
  },
  "kcc": {
   "sections": {
@@ -401,6 +567,20 @@
     "kind": "require",
     "clause": "Farmers - individual/joint borrowers who are owner cultivators; Tenant farmers, oral lessees & share croppers;",
     "source_url": "https://www.myscheme.gov.in/schemes/kcc"
+   }
+  ],
+  "references": [
+   {
+    "title": "Details-1",
+    "url": "https://pib.gov.in/FactsheetDetails.aspx?Id=148600"
+   },
+   {
+    "title": "Details-2",
+    "url": "https://sbi.co.in/web/agri-rural/agriculture-banking/crop-loan/kisan-credit-card"
+   },
+   {
+    "title": "Notification",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/04MCKCC030720171E79A08735884C429CF26F5414AB36D9.PDF"
    }
   ]
  },
@@ -437,6 +617,20 @@
     "clause": "There should be a maximum of two children in the family.",
     "source_url": "https://www.myscheme.gov.in/schemes/ksy"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://mksy.up.gov.in/women_welfare/pdf/ae0a20105201932342.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://mksy.up.gov.in/women_welfare/index.php"
+   },
+   {
+    "title": "Registration",
+    "url": "https://mksy.up.gov.in/women_welfare/citizen/guest_login.php"
+   }
   ]
  },
  "lws-h": {
@@ -447,7 +641,29 @@
    "application": "### Application mode: Offline\n\n**Step 1:** The applicant must approach the nearest permanent dispensary, mobile dispensary, or empaneled hospital operated by the Labour Welfare Organisation in their respective region.\n**Step 2:** The applicant must submit a formal request for the required medical treatment or financial reimbursement along with their valid worker identity card and relevant medical prescriptions.\n**Step 3:** For major critical treatments such as cancer, heart ailments, or kidney transplantation, the applicant must submit a request and obtain prior administrative approval from the concerned regional Welfare Commissioner before commencing the medical treatment.\n**Step 4:** The applicant must submit the final medical expenditure bills, receipts, and prescribed application forms to the regional Welfare Commissioner's office for the successful release of financial reimbursements and subsistence allowances.",
    "documents": "- Valid Identity Card of the Worker.\n- Medical Prescription or Treatment Recommendation Letter (Required for Surgeries, Tuberculosis, Cancer, Heart, Kidney, Mental Diseases, Leprosy, and Spectacles).\n- Original Bills and Receipts of Medical Expenditure (Required for Treatment Reimbursement Claims).\n- Prior Approval Letter from the Welfare Commissioner (Required for Heart Ailments, Kidney Treatment, and Cancer Treatments).\n- Birth Certificates of Children (Required for Maternity Benefits and Family Planning Operation Scheme)."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.labour.gov.in/static/uploads/2025/07/ecf840b243c79655eff64977f76a234b.pdf"
+   },
+   {
+    "title": "PIB Press Release (17th June 2025)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2136882&reg=48&lang=2"
+   },
+   {
+    "title": "PIB Press Release (17th March 2025)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2111758&reg=48&lang=2"
+   },
+   {
+    "title": "Special Package To Beedi Industry",
+    "url": "https://www.pib.gov.in/newsite/erelcontent.aspx?relid=63990&reg=48&lang=2"
+   },
+   {
+    "title": "Health Care For Unorganised Workers",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1846956&reg=48&lang=2"
+   }
+  ]
  },
  "mpss": {
   "sections": {
@@ -482,6 +698,12 @@
     "clause": "The annual income of parents/guardian of the student is upto Rs. 2 Lakh.",
     "source_url": "https://www.myscheme.gov.in/schemes/mpss"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.backwardwelfareup.gov.in/en/page/postmatric"
+   }
   ]
  },
  "mssc": {
@@ -498,6 +720,12 @@
     "kind": "require",
     "clause": "This scheme is only for women and girl children.",
     "source_url": "https://www.myscheme.gov.in/schemes/mssc"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://dea.gov.in/files/budget_division_documents/MSSC.pdf"
    }
   ]
  },
@@ -520,6 +748,12 @@
     "kind": "require",
     "clause": "The family of the applicant must be living Below Poverty Line (BPL).",
     "source_url": "https://www.myscheme.gov.in/schemes/nfbs"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf"
    }
   ]
  },
@@ -557,6 +791,24 @@
     "clause": "Each State/UT will conduct its own test at the 8th-grade level for the selection of students.",
     "source_url": "https://www.myscheme.gov.in/schemes/nmmss"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines 1",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://dsel.education.gov.in/en/scheme/nmmss"
+   },
+   {
+    "title": "Guidelines 2",
+    "url": "https://dsel.education.gov.in/sites/default/files/NMMSS_Guidelines_22.pdf"
+   },
+   {
+    "title": "National Scholarship Portal",
+    "url": "https://scholarships.gov.in/"
+   }
   ]
  },
  "nsap-ignoaps": {
@@ -580,6 +832,20 @@
     "clause": "The applicant should belong to a Below Poverty Line (BPL) household.",
     "source_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://nsap.dord.gov.in/Guidelines/social_audit_guidelines.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://nsap.dord.gov.in/"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://nsap.dord.gov.in/circular.do?method=faq"
+   }
   ]
  },
  "nswf": {
@@ -587,7 +853,13 @@
    "details": "The National Scheme of Welfare of Fishermen is a centrally sponsored scheme that provides financial assistance to fishermen. They can use these for constructing houses and community halls for both recreation and work purposes. Further, through the amount availed under this scheme, fishermen can install tube wells.\n\n**Objectives-**\n\n1. Provide fishermen with basic amenities such as housing, community halls, tube well for drinking water.\n1. Ensure Financial And Social Securities Of Fishermen And Their Families.\n1. Upgrade The Standard Of Living Of Fishermen.\n1. Educate And Train Fishermen In Advanced Technical Technologies So That They Can Learn Scientific Ways Of Fishing.",
    "eligibility": "**Eligibility Criteria for Inland Fishermen**\n\n1. Fishermen living in coastal areas and with whom the respective States and Union Territories have officially licensed are eligible for this scheme.\n1. The age of fishermen must be below 60 years old.\n1. Applicant fishermen must belong to the BPL (Below Poverty Line) category.\n1. They must be engaged in full-time activities inland.\n\n**Eligibility Criteria for Marine Fishermen**\n\nAll marine fishermen who operate under State, Union Territories, and FISHCOPFED are eligible for this government scheme for fishermen. However, there are other eligibility parameters marine fishermen must fulfill. These include -\n\n1. Their respective States and Union Territories must officially license marine fishermen.\n1. They must involve themselves in full-time activities at sea.\n1. They must be a member of the Welfare Society or Federation or Cooperative Society.\n1. Please note that the fishermen under FISHCOPFED can avail of funds available under the insurance component only."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://dahd.nic.in/related-links/centrally-sponsored-national-scheme-welfare-fishermen#:~:text=The%20Centrally%20Sponsored%20'National%20Scheme,period%20through%20saving%20cum%20relief"
+   }
+  ]
  },
  "nts-ug": {
   "sections": {
@@ -597,7 +869,17 @@
    "application": "### Application mode: Online\n\n> **New Registration****:**\n\n**Step 1:** Visit the [New Registration](https://scholarships.gov.in/otrapplication/#/) page of the National Scholarships Portal.\n**Step 2:** Guidelines for Registration will appear. Scroll to the bottom. Read the undertaking carefully and Accept the Terms. Click “Next”.\n**Step 3:** In the next window, enter your mobile number and OTP. Then click “Verify”.\n**Step 4:** After successful verification, continue with e-KYC process (as applicable).\n**Step 5:** Once completed, your reference number will be generated and the same will be sent to your registered phone number.\n> **Process for OTR ID Number Generation****:**\n\n**Step 1:** Download and install [AadhaarFaceRD](https://play.google.com/store/apps/details?id=in.gov.uidai.facerd) services in the android device.\n**Step 2:** Download and install the [NSP OTR](https://play.google.com/store/apps/details?id=in.gov.scholarships.nspotr&pli=1) App from the Google Play Store.\n**Step 3:** After opening the mobile app Select the option “eKYC with FaceAuth” highlighted in red.\n**Step 4:** Enter the allotted reference number and click on “Send OTP” to receive OTP on your mobile no.\n**Step 5:** Enter the received OTP and captcha in the screen and click Next.\n**Step 6:** Click on “Proceed for Face Authentication” button highlighted in red.\n**Step 7:** UIDAI AadhaarFaceRD services will be invoked for face authentication. Ensure AadhaarFaceRD services are preinstalled on your device.\n**Step 8:** On Successful completion of face-authentication OTR no. will be generated and will also be sent on your registered mobile no.\n> **Fresh Application****:**\n\n**Step 1:** Visit the applicant [Login ](https://scholarships.gov.in/otrapplication/#/login-page)page of the National Scholarships Portal Enter your One Time Registration (OTR) number and password.\n**Step 2:** Type the Captcha and click “Login”.\n**Step 3:** On the next screen, provide the OTP received on your registered mobile number. You will be directed to the Password Reset screen. Create a new password and confirm.\n**Step 4:** Click “Submit”. You will be directed to the “Applicant’s Dashboard”.\n**Step 5:** On the left pane, click “Application Form”. The fields marked as * are compulsory. Fill in the details and upload the documents.\n**Step 6:** You can either click on “Save as Draft” to complete the application later. Else, click “Final Submit” to submit the application.\n> **Track Payment Status****:**\n\nThe student can track their payment status from the template “Know Your Payment” in the [Public Financial Management System (PFMS) Portal](https://pfms.nic.in/static/NewLayoutCommonContent.aspx?RequestPagename=static/TrackNSPpayments.aspx) either by indicating their Aadhaar Number, Bank Account number or NSP Application ID.\n**NOTE 1:** The National Scholarships Portal will provide the timelines for opening & closing of the portal.\n**NOTE 2:** Online applications will be verified at two levels i.e. by the Institute, where the student is studying and thereafter by the concerned State Higher Education Department or any other Agency/ Official nominated by the State as State Nodal Agency (both for fresh and renewal applicants).\n**NOTE 3:** Students will not be permanently debarred for scholarships due to delay in renewal or verification. However, students will have to submit renewal applications within a cut-off date. Renewal for that year will not be allowed if an applicant misses this deadline.",
    "documents": "- Recent passport-size photograph.\n- Signature.\n- Thumb impression.\n- Admission proof through AIEE.\n- Aadhaar number.\n- Aadhaar-linked bank account details.\n- Any other documents prescribed by ICAR or the concerned University."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-UG_3103.pdf"
+   }
+  ]
  },
  "pg-igssgc": {
   "sections": {
@@ -607,7 +889,17 @@
    "exclusions": "1. Admission to PG Course in Distance education mode is not covered under the scheme.\n2. Those Deemed Universities which do not receive funds from the Central/ State Government are not eligible institutions under the scheme.\n3. In a family if one son and one daughter are available then the girl child will not be considered for scholarship under the scheme.",
    "application": "### Application mode: Online\n\n> **Procedure for Applying**\n\n> **New Registration****:**\n\n**Step 1:** Visit the [New Registration](https://scholarships.gov.in/otrapplication/#/) page of the National Scholarships Portal.\n**Step 2:** Guidelines for Registration will appear. Scroll to the bottom. Read the undertaking carefully and Accept the Terms. Click “Next”.\n**Step 3:** In the next window, enter your mobile number and OTP. Then click “Verify”.\n**Step 4:** After successful verification, continue with e-KYC process (as applicable).\n**Step 5:** Once completed, your reference number will be generated and the same will be sent to your registered phone number.\n> **Process for OTR ID Number Generation****:**\n\n**Step 1:** Download and install [AadhaarFaceRD](https://play.google.com/store/apps/details?id=in.gov.uidai.facerd) services in the android device.\n**Step 2:** Download and install the [NSP OTR](https://play.google.com/store/apps/details?id=in.gov.scholarships.nspotr&pli=1) App from the Google Play Store.\n**Step 3:** After opening the mobile app Select the option “eKYC with FaceAuth” highlighted in red.\n**Step 4:** Enter the allotted reference number and click on “Send OTP” to receive OTP on your mobile no.\n**Step 5:** Enter the received OTP and captcha in the screen and click Next.\n**Step 6:** Click on “Proceed for Face Authentication” button highlighted in red.\n**Step 7:** UIDAI AadhaarFaceRD services will be invoked for face authentication. Ensure AadhaarFaceRD services are preinstalled on your device.\n**Step 8:** On Successful completion of face-authentication OTR no. will be generated and will also be sent on your registered mobile no.\n> **Fresh Application****:**\n\n**Step 1:** Visit the applicant [Login ](https://scholarships.gov.in/otrapplication/#/login-page)page of the National Scholarships Portal Enter your One Time Registration (OTR) number and password.\n**Step 2:** Type the Captcha and click “Login”.\n**Step 3:** On the next screen, provide the OTP received on your registered mobile number. You will be directed to the Password Reset screen. Create a new password and confirm.\n**Step 4:** Click “Submit”. You will be directed to the “Applicant’s Dashboard”.\n**Step 5:** On the left pane, click “Application Form”. The fields marked as * are compulsory. Fill in the details and upload the documents.\n**Step 6:** You can either click on “Save as Draft” to complete the application later. Else, click “Final Submit” to submit the application.\n> **Track Payment Status****:**\n\nThe student can track their payment status from the template “Know Your Payment” in the [Public Financial Management System (PFMS) Portal](https://pfms.nic.in/static/NewLayoutCommonContent.aspx?RequestPagename=static/TrackNSPpayments.aspx) either by indicating their Aadhaar Number, Bank Account number or NSP Application ID.\n\n> **Notes**\n\n- Applications will be invited once a year on the National e-Scholarship Portal of the Government of India. 2. Short notifications will also be uploaded on the UGC website.\n- Incomplete applications will be summarily rejected. Only verified online applications will be considered for the award of scholarship.\n- An affidavit regarding the single girl child status may be uploaded as per the format given in Annexure-II.\n- The joining report as per Annexure-I has to be uploaded."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_SGC1819.pdf"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://scholarships.gov.in/public/FAQ/FAQ_SGC1819.pdf"
+   }
+  ]
  },
  "pm-daksh": {
   "sections": {
@@ -641,6 +933,12 @@
     "kind": "require",
     "clause": "- Applicant from OBC or EWS must have an annual family income below ₹3,00,000/- . - Applicant from SC, DNT, or Safai Mitras (including Waste Pickers) has no income limit.",
     "source_url": "https://www.myscheme.gov.in/schemes/pm-daksh"
+   }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "https://socialjustice.gov.in/schemes/100"
    }
   ]
  },
@@ -690,6 +988,24 @@
     "clause": "The following categories of beneficiaries of higher economic status shall not be eligible: ... Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practice.",
     "source_url": "https://www.myscheme.gov.in/schemes/pm-kisan"
    }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+   },
+   {
+    "title": "E-KYC",
+    "url": "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf"
+   },
+   {
+    "title": "New Farmer Registration Form",
+    "url": "https://pmkisan.gov.in/RegistrationFormupdated.aspx"
+   },
+   {
+    "title": "Know Your Registration",
+    "url": "https://www.pmkisan.gov.in/KnowYour_Registration.aspx"
+   }
   ]
  },
  "pm-svanidhi": {
@@ -712,6 +1028,40 @@
     "kind": "require",
     "clause": "Street vendors in possession of Certificate of Vending / Identity Card issued by Urban Local Bodies (ULBs). The vendors, who have been identified in the survey but have not been issued Certificate of Vending / Identity Card. Street Vendors left out of the ULB-led identification survey or who have started vending after completion of the survey and have been issued a Letter of Recommendation (LoR) to that effect by the ULB / Town Vending Committee (TVC).",
     "source_url": "https://www.myscheme.gov.in/schemes/pm-svanidhi"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://mohua.gov.in/pm_svandhi/FAQ.pdf"
+   },
+   {
+    "title": "Offline Application Form",
+    "url": "https://www.pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=PM+SVANidhi+LAF.pdf&path=MiscFiles"
+   },
+   {
+    "title": "Check Application Status",
+    "url": "https://pmsvanidhi.mohua.gov.in/Schemes/SearchVendor"
+   },
+   {
+    "title": "User Manuals For Applicant",
+    "url": "https://pmsvanidhi.mohua.gov.in/Schemes/UserManual"
+   },
+   {
+    "title": "Pre-Application Steps",
+    "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=FAQEng.pdf&path=MiscFiles"
+   },
+   {
+    "title": "Helpdesk",
+    "url": "https://pmsvanidhi.mohua.gov.in/Home/Contact"
+   },
+   {
+    "title": "Application Submission/Log In",
+    "url": "https://pmsvanidhi.mohua.gov.in/Login"
    }
   ]
  },
@@ -767,6 +1117,32 @@
     "clause": "Holding membership in the Employees' Provident Fund Organization scheme. Holding membership in the National Pension Scheme. Holding membership in the Employees' State Insurance Corporation scheme.",
     "source_url": "https://www.myscheme.gov.in/schemes/pm-sym"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.labour.gov.in/offerings/schemes-and-services/details/pm-sym-QTOzATMtQWa"
+   },
+   {
+    "title": "PIB Press Release (4th March 2025)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2108082&reg=48&lang=2"
+   },
+   {
+    "title": "User Manual For Application",
+    "url": "https://maandhan.in/showfile.php?lang=1&level=1&ls_id=171&lid=260&page=101"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=79&lid=63&page=74"
+   },
+   {
+    "title": "Revival SoA Update Process",
+    "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=104&lid=88&page=101"
+   },
+   {
+    "title": "CSC Locator",
+    "url": "https://findmycsc.nic.in/csc/"
+   }
   ]
  },
  "pm-vikas": {
@@ -795,6 +1171,16 @@
     "kind": "require",
     "clause": "The Age of the applicant should be 14 to 45 years for skilling and education component and 18 to 45 years for Women Leadership and Entrepreneurship Component",
     "source_url": "https://www.myscheme.gov.in/schemes/pm-vikas"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://pmvikas.minorityaffairs.gov.in/uploads/documents/Guidelines-PM-VIKAS.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://pmvikas.minorityaffairs.gov.in/"
    }
   ]
  },
@@ -849,6 +1235,20 @@
     "clause": "Any member of the family earning more than Rs.10,000 per month",
     "source_url": "https://www.myscheme.gov.in/schemes/pmay-g"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines (Hindi)",
+    "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-Hindi_book_final.pdf"
+   },
+   {
+    "title": "Guidelines (ENGLISH)",
+    "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://pmayg.dord.gov.in/netiayHome/home.aspx"
+   }
   ]
  },
  "pmay-u-2": {
@@ -877,6 +1277,20 @@
     "kind": "exclude",
     "clause": "having no pucca house anywhere in the country",
     "source_url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+   }
+  ],
+  "references": [
+   {
+    "title": "Operational Guidelines of PMAY-U 2.0",
+    "url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+   },
+   {
+    "title": "Frequently asked questions",
+    "url": "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html"
+   },
+   {
+    "title": "PMAY-U 2.0 explainer (PIB, September 2024)",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024930405701.pdf"
    }
   ]
  },
@@ -912,6 +1326,20 @@
     "kind": "require",
     "clause": "4. The town/city in which the family resides must be covered under the scheme.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmay-u"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://pmay-urban.gov.in/uploads/guidelines/Operational-Guidelines-of-PMAY-U-2.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://pmay-urban.gov.in/"
+   },
+   {
+    "title": "MIS Portal",
+    "url": "https://pmaymis.gov.in/"
    }
   ]
  },
@@ -966,6 +1394,24 @@
     "clause": "Component 1: Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmcup"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarship.up.gov.in/PDFS/GO/PreScst(class%209-10)%20niyamawali%202016.pdf"
+   },
+   {
+    "title": "Amendment",
+    "url": "https://scholarship.up.gov.in/PDFS/GO/202324/Adobe%20Scan%2028-Sept-2023%20sc%20and%20other%20pre.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://scholarship.up.gov.in/index.aspx"
+   },
+   {
+    "title": "Registration",
+    "url": "https://scholarship.up.gov.in/RegistrationNew.aspx"
+   }
   ]
  },
  "pmegp": {
@@ -983,6 +1429,44 @@
     "kind": "require",
     "clause": "1. Any individual, above 18 years of age.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmegp"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines-2023",
+    "url": "https://msme.gov.in/sites/default/files/Revisedguidelines07.12.2023.pdf"
+   },
+   {
+    "title": "Guidelines-2022",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/PMEGP_Guidelines_Certified_2022_3.pdf"
+   },
+   {
+    "title": "Final Guidelines For Second Loan",
+    "url": "https://msme.gov.in/sites/default/files/final-guidlines-for-2nd-loan.pdf"
+   },
+   {
+    "title": "Exemption Of COVID Vears Viz. FY 2020-21 & FY 2021-22 While Considering Profitability Of Existing PMEGP/REGP/ MUDRA Units Applying For 2hd Loan Under PMEGP",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Circular%20-%20issued.pdf"
+   },
+   {
+    "title": "Receipt Of Applications In Physical Form Under PMEGP",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Drfat%20signed.pdf"
+   },
+   {
+    "title": "Return Or Refund Of PMEGP Margin Money Subsidy",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/SoP_Compendium_14_12_2023.pdf"
+   },
+   {
+    "title": "Agency Wise Contact Details",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dynamicdistrict/officeSearchForm.jsp"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/jsp/FAQ.jsp"
+   },
+   {
+    "title": "Scheme URL",
+    "url": "https://msme.gov.in/1-prime-ministers-employment-generation-programme-pmegp"
    }
   ]
  },
@@ -1008,6 +1492,20 @@
     "clause": "Farmers must possess a valid and authenticated land ownership certificate or a valid land tenure agreement.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmfby"
    }
+  ],
+  "references": [
+   {
+    "title": "Official Website",
+    "url": "https://pmfby.gov.in/"
+   },
+   {
+    "title": "Guidelines",
+    "url": "https://pmfby.gov.in/pdf/Revamped%20Operational%20Guidelines_17th%20August%202020.pdf"
+   },
+   {
+    "title": "FAQ",
+    "url": "https://pmfby.gov.in/pdf/FAQ%E2%80%93For%20Portal.pdf"
+   }
   ]
  },
  "pmjay-70": {
@@ -1025,6 +1523,16 @@
     "clause": "All senior citizens aged 70 or above, regardless of economic status, are eligible",
     "source_url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
    }
+  ],
+  "references": [
+   {
+    "title": "FAQs on benefits for senior citizens (National Health Authority)",
+    "url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+   },
+   {
+    "title": "Cabinet decision, 11 September 2024 (PIB)",
+    "url": "https://nha.gov.in/img/resources/Press_Release.pdf"
+   }
   ]
  },
  "pmjdy": {
@@ -1041,6 +1549,22 @@
     "kind": "require",
     "clause": "If minors above ten years apply, they will require support from their legal guardians for administering their PMJDY account.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmjdy"
+   },
+   {
+    "id": "exclude-has-account",
+    "kind": "exclude",
+    "clause": "the focus on opening of accounts shifting from “every household” to “every unbanked adult”",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmjdy"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://pmjdy.gov.in/files/E-Documents/PMJDY_BROCHURE_ENG.pdf"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://www.pmjdy.gov.in/"
    }
   ]
  },
@@ -1069,6 +1593,12 @@
     "kind": "require",
     "clause": "The applicant must hold an individual bank / post office account.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmjjby"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf"
    }
   ]
  },
@@ -1106,6 +1636,32 @@
     "clause": "The scheme is applicable only for the first live birth. If a beneficiary delivers twins/ triplets/ quadruplets in her second pregnancy, with one or more children being girl, she will receive incentive for second girl child",
     "source_url": "https://www.myscheme.gov.in/schemes/pmmvy"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://wcd.delhi.gov.in/wcd/pradhan-mantri-matru-vandana-yojana-pmmvy"
+   },
+   {
+    "title": "Enrolments Under PMMVY",
+    "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1846142"
+   },
+   {
+    "title": "Mission Shakti Guidelines",
+    "url": "https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf"
+   },
+   {
+    "title": "Citizen Training Video",
+    "url": "https://pmmvy.wcd.gov.in/Home/TrainingVideo"
+   },
+   {
+    "title": "FAQ",
+    "url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/pmmvyfaq.pdf"
+   },
+   {
+    "title": "Mobile App Link",
+    "url": "https://play.google.com/store/apps/details?id=com.mission_shakti.pmmvy_application&hl=en_IN"
+   }
   ]
  },
  "pmmy": {
@@ -1116,7 +1672,17 @@
    "application": "### Application mode: Online\n\nThe following are the pre-requisites for the enrolment process:\n\n- ID Proof\n- Address Proof\n- Passport size photograph\n- Applicant Signature\n- Proof of Identity / Address of Business Enterprises\n\n**Step 01:** Go to PM MUDRA [official website](https://www.mudra.org.in) and after that  select the [Udyamimitra portal ](https://udyamimitra.in/)\n**Step 02:** Click on Mudra loan \"Apply Now\"\n**Step 03:** Select one of the following :  New entrepreneur/ Existing Entrepreneur/Self-employed professional\n**Step 04:** Then fill in the name of the applicant, email and Mobile number and Generate OTP\n#### After Successful Registration\n**Step 01**: Fill in Personal Details and Professional Details.\n**Step 02:** Select hand-holding agencies if any help is required for preparing project proposals etc.,  otherwise click \"Loan Application Center\" and apply.\n**Step 03:** Select the category of loan required - Mudra Shishu / Mudra Kishore/ Mudra Tarun.\n**Step 04:** The applicant then needs to fill in the Business Information like business name, business activity, etc. and select industry type like Manufacturing, Service, Trading or activities allied to agriculture.\n**Step 05:** Fill in other information like owner  details, existing Banking/ Credit facilities, proposed  credit facilities, future estimates and preferred lender.\n**Step 06:** Attach all required Documents i.e.  ID proof, Address proof, Applicant photo, Applicant Signature, Proof of Identity/ Address of Business Enterprise, etc.\n**Step 07:** Once the application is submitted, an Application Number gets generated which needs to be kept for future reference.",
    "documents": "##### For Shishu Loan\n\n- Proof of Identity – Self- attested copy of Voter’s ID Card / Driving Licence / PAN Card / Aadhaar Card / Passport / Photo IDs issued by Govt. authority etc.\n- Proof of Residence: Recent telephone bill / electricity bill / property tax receipt (not older than 2 months) / Voter’s ID Card / Aadhar Card / Passport of Individual / Proprietor / Partners Bank passbook or latest account statement duly attested by Bank Officials / Domicile Certificate / Certificate issued by Govt. Authority / Local Panchayat / Municipality etc.\n- Applicant’s recent coloured Photograph (2 copies) not older than 6 months.\n- Quotation of Machinery / other items to be purchased.\n- Name of supplier / details of machinery / price of machinery and / or items to be purchased.\n- Proof of Identity / Address of the Business Enterprise – Copies of relevant Licences / Registration Certificates / Other Documents pertaining to the ownership, identity of address of business unit, if any.\n\n##### **For Kishore, Tarun and Tarun Plus Loan**\n\n- Proof of Identity - Self attested copy of Voter’s ID card / Driving License / PAN Card / Aadhar Card/Passport.\n- Proof of Residence - Recent telephone bill, electricity bill, property tax receipt (not older than 2 months), Voter’s ID card, Aadhar Card & Passport of Proprietor/Partners/Directors.\n- Applicant’s recent coloured Photograph (2 copies) not older than 6 months.\n- Proof of Identity/Address of the Business Enterprise -Copies of relevant licenses/registration certificates/other documents pertaining to the ownership, identity and address of business unit.\n- Applicant should not be defaulter in any Bank/Financial institution.\n- Statement of accounts (for the last six months), from the existing banker, if any.\n- Last two years balance sheets of the units along with income tax/sales tax return etc. (Applicable for all cases from Rs.2 Lacs and above).\n- Projected balance sheets for one year in case of working capital limits and for the period of the loan in case of term loan (Applicable for all cases from Rs.2 Lacs and above).\n1. Sales achieved during the current financial year up to the date of submission of application.\n1. Project report (for the proposed project) containing details of technical & economic viability.\n1. Memorandum and Articles of Association of the company/Partnership Deed of Partners etc.\n1. In absence of third party guarantee, Asset & Liability statement from the borrower including Directors & Partners may be sought to know the net-worth."
   },
-  "rules": []
+  "rules": [],
+  "references": [
+   {
+    "title": "Scheme Brochure",
+    "url": "https://www.mudra.org.in/Default/DownloadFile/MudraLoan-SalientFeatures-English.pdf"
+   },
+   {
+    "title": "Scheme FAQs",
+    "url": "https://www.mudra.org.in/FAQ"
+   }
+  ]
  },
  "pms-sc": {
   "sections": {
@@ -1143,6 +1709,12 @@
     "kind": "require",
     "clause": "Scholarships will be paid to the students whose parents'/guardians' income from all sources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during the last Financial Year.",
     "source_url": "https://socialjustice.gov.in/schemes/25"
+   }
+  ],
+  "references": [
+   {
+    "title": "Official scheme document (PDF)",
+    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/PMS_for_SCs_Scheme_Guidelines.pdf"
    }
   ]
  },
@@ -1171,6 +1743,12 @@
     "kind": "require",
     "clause": "Individual bank account holders of participating banks ... who give their consent to join / enable auto-debit will be enrolled into the scheme.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmsby"
+   }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf"
    }
   ]
  },
@@ -1207,6 +1785,20 @@
     "clause": "An adult woman belonging to a poor household and not having an LPG connection in her household will be eligible under UJJWALA 2.0.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmuy"
    }
+  ],
+  "references": [
+   {
+    "title": "Scheme Guidelines",
+    "url": "http://nadia.gov.in/DISHA/DISHASchemeGuidelines/Pradhan%20Mantri%20UJJWALA%20Yojna%20Guideline.pdf"
+   },
+   {
+    "title": "Additional Guidelines",
+    "url": "https://www.pmuy.gov.in/index.aspx"
+   },
+   {
+    "title": "Additional Guidelines",
+    "url": "https://mopng.gov.in/en/marketing/pmuy"
+   }
   ]
  },
  "pmv": {
@@ -1236,6 +1828,20 @@
     "kind": "exclude",
     "clause": "A person in government service and their family members shall not be eligible.",
     "source_url": "https://www.myscheme.gov.in/schemes/pmv"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://pmvishwakarma.gov.in/Home/EbookPdf"
+   },
+   {
+    "title": "FAQ",
+    "url": "https://pmvishwakarma.gov.in/Home/FAQ"
+   },
+   {
+    "title": "Official Website",
+    "url": "https://pmvishwakarma.gov.in/"
    }
   ]
  },
@@ -1278,6 +1884,12 @@
     "clause": "A scholarship holder under this scheme cannot hold any other scholarship or stipend.",
     "source_url": "https://www.myscheme.gov.in/schemes/post-dis"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
+   }
   ]
  },
  "post-st": {
@@ -1312,6 +1924,12 @@
     "kind": "exclude",
     "clause": "A scholarship holder under this scheme will not hold any other scholarship/stipend.",
     "source_url": "https://www.myscheme.gov.in/schemes/post-st"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://scholarships.gov.in/public/schemeGuidelines/PostMatricUmbrella_tripura.pdf"
    }
   ]
  },
@@ -1349,6 +1967,12 @@
     "clause": "The applicant should be a regular, full-time student studying in Classes IX and X",
     "source_url": "https://www.myscheme.gov.in/schemes/pre-dis"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
+   }
   ]
  },
  "pre-sc": {
@@ -1383,6 +2007,12 @@
     "kind": "require",
     "clause": "provides financial assistance to Scheduled Caste students studying in Classes IX and X",
     "source_url": "https://www.myscheme.gov.in/schemes/pre-sc"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://socialjustice.gov.in/public/ckeditor/upload/90101653029266.pdf"
    }
   ]
  },
@@ -1426,6 +2056,24 @@
     "clause": "If it is found that the student is in receipt of financial assistance in the shape of scholarship/any emoluments, salary, stipend, etc. from any other source during her course of study in the institute, the scholarship shall be discontinued.",
     "source_url": "https://www.myscheme.gov.in/schemes/psgs-dip"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.aicte-india.org/sites/default/files/stdc/Pragati/AICTE%20Pragati%20Scheme%20Guidelines_Diploma.pdf"
+   },
+   {
+    "title": "Official Portal",
+    "url": "https://scholarships.gov.in/"
+   },
+   {
+    "title": "FAQs",
+    "url": "https://www.aicte-india.org/downloads/FAQ_PRAGATI%20AND%20SAKSHAM.pdf"
+   },
+   {
+    "title": "Registration Link",
+    "url": "https://scholarships.gov.in/registrations/#/"
+   }
   ]
  },
  "rkvyshfshc": {
@@ -1442,6 +2090,12 @@
     "kind": "require",
     "clause": "The applicant must be a farmer.",
     "source_url": "https://www.myscheme.gov.in/schemes/rkvyshfshc"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://www.soilhealth.dac.gov.in/home"
    }
   ]
  },
@@ -1470,6 +2124,16 @@
     "kind": "require",
     "clause": "The applicant should be an adolescent girl in the age group of 14-18 years.",
     "source_url": "https://www.myscheme.gov.in/schemes/sag"
+   }
+  ],
+  "references": [
+   {
+    "title": "Official Website",
+    "url": "https://wcdhry.gov.in/schemes-for-women/scheme-for-adolescent-girls/"
+   },
+   {
+    "title": "Guidelines",
+    "url": "https://www.wcd.gov.in/images/uploaded/1706599962_GW1l1U0D10.pdf"
    }
   ]
  },
@@ -1512,6 +2176,16 @@
     "clause": "The grant of scholarship is subject to the condition that the student does not receive any financial assistance in the shape of scholarship/any emoluments, salary, stipend, etc. from any other source",
     "source_url": "https://www.myscheme.gov.in/schemes/sak-deg"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines (AY 2021-22)",
+    "url": "https://www.aicte-india.org/sites/default/files/stdc/AICTE%20Saksham%20Scheme%20Guidelines_Degree.pdf"
+   },
+   {
+    "title": "FAQs And Forms",
+    "url": "https://www.aicte-india.org/sites/default/files/stdc/FAQs-Saksham%20Scheme.pdf"
+   }
   ]
  },
  "sukanya-samriddhi": {
@@ -1527,6 +2201,12 @@
     "kind": "require",
     "clause": "The account may be opened by one of the guardian in the name of a girl child, who has not attained the age of ten years as on the date of opening of the account.",
     "source_url": "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf"
+   }
+  ],
+  "references": [
+   {
+    "title": "Official scheme document (PDF)",
+    "url": "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf"
    }
   ]
  },
@@ -1569,6 +2249,12 @@
     "clause": "The applicant shall not receive benefits under any other similar scholarship scheme of the Central Government or a State Government for the same course of study.",
     "source_url": "https://www.myscheme.gov.in/schemes/tce-sc"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://socialjustice.gov.in/writereaddata/UploadFile/95131767944207.pdf"
+   }
   ]
  },
  "tce-swd": {
@@ -1598,6 +2284,16 @@
     "clause": "The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.",
     "source_url": "https://www.myscheme.gov.in/schemes/tce-swd"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "http://disabilityaffairs.gov.in/upload/uploadfiles/files/scholarship2(1).pdf"
+   },
+   {
+    "title": "Rights Of Persons With Disabilities Act 2016",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf"
+   }
   ]
  },
  "upoaps": {
@@ -1624,6 +2320,16 @@
     "clause": "Applicant should be below poverty line or his/her annual income should be upto for Rural Areas Rs. 46,080/- and Urban Areas Rs. 56,460/-.",
     "source_url": "https://www.myscheme.gov.in/schemes/upoaps"
    }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/oap_yojna_vishya.pdf"
+   },
+   {
+    "title": "Application Form",
+    "url": "https://sspy-up.gov.in/docs/form_oap.pdf"
+   }
   ]
  },
  "vdcspds": {
@@ -1647,6 +2353,16 @@
     "kind": "require",
     "clause": "Beneficiary should have one of the disabilities under the National Trust Act, 1999, which are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilitities.",
     "source_url": "https://www.myscheme.gov.in/schemes/vdcspds"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://nationaltrust.nic.in/vikaas-scheme/"
+   },
+   {
+    "title": "Registered Centers List",
+    "url": "https://thenationaltrust.in/content/centre-sanctioned-list.php"
    }
   ]
  },
@@ -1695,6 +2411,20 @@
     "kind": "exclude",
     "clause": "The applicant should not be receiving pension from any other scheme of the state or central government.",
     "source_url": "https://www.myscheme.gov.in/schemes/wpup"
+   }
+  ],
+  "references": [
+   {
+    "title": "Guidelines",
+    "url": "https://sspy-up.gov.in/docs/widow_Guidlines_2021.pdf"
+   },
+   {
+    "title": "Department Website",
+    "url": "https://mahilakalyan.up.nic.in/OurProgram.aspx"
+   },
+   {
+    "title": "Apply Online",
+    "url": "https://sspy-up.gov.in/"
    }
   ]
  }

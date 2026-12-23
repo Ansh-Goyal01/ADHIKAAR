@@ -1,7 +1,6 @@
 /** Everything the results page shows about each scheme, worked out locally. */
 
 import engineData from "../data/engine.json";
-import packetData from "../data/packets.json";
 import type { AssessResponse, ConfirmationStep, SchemeResult, UserProfile, Verdict } from "../types";
 import {
   type EngineScheme,
@@ -13,18 +12,6 @@ import {
 } from "./evaluate";
 
 export const ENGINE_SCHEMES = engineData as unknown as EngineScheme[];
-
-type Packet = Pick<
-  SchemeResult,
-  | "page_url"
-  | "references"
-  | "documents"
-  | "how_to_apply"
-  | "document_guide_keys"
-  | "application_modes"
-  | "document_items"
->;
-const PACKETS = packetData as unknown as Record<string, Packet>;
 
 const ORDER: Record<Verdict, number> = {
   // One group: what matters to a reader is how closely a scheme fits them.
@@ -50,8 +37,6 @@ export function assessProfile(input: UserProfile): AssessResponse {
     const result = evaluateScheme(scheme, profile);
     if (isOutOfState(result)) continue;
     const { verdict, findings } = result;
-    const entitled = verdict === "eligible" || verdict === "likely_eligible";
-    const packet = PACKETS[scheme.scheme_id];
     const confirmations: ConfirmationStep[] =
       verdict === "likely_eligible" ? result.confirmations : [];
     results.push({
@@ -66,10 +51,10 @@ export function assessProfile(input: UserProfile): AssessResponse {
         .map((f) => f.rule.ask),
       confirmations,
       near_miss: findNearMiss(scheme, result, profile),
-      ...packet,
-      // Application steps only where there is something to apply for.
-      application_modes: entitled ? packet.application_modes : [],
-      document_items: entitled ? packet.document_items : [],
+      page_url: scheme.page_url,
+      document_guide_keys: [],
+      application_modes: [],
+      document_items: [],
     });
   }
   results.sort(

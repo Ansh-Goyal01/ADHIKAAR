@@ -56,6 +56,7 @@ export interface EngineScheme {
   short_name: string;
   name: string;
   category: string;
+  page_url: string;
   rules: EngineRule[];
   checks?: OfficialCheck[];
   availability?: Availability;

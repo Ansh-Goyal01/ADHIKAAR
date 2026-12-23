@@ -71,12 +71,9 @@ export interface SchemeResult {
   missing_info: string[];
   near_miss: NearMiss | null;
   page_url: string;
-  references: { title: string; url: string }[];
-  documents: string;
-  how_to_apply: string;
   /** Language-invariant keys of common documents; guides render per key. */
   document_guide_keys: string[];
-  /** Application packet, only on eligible / likely_eligible results. */
+  /** Application packet: added by useWithPackets, on fitting results only. */
   application_modes: ApplicationMode[];
   document_items: DocumentItem[];
 }

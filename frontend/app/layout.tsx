@@ -1,16 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 // Self-hosted: no request to a font server, and builds work offline.
-import "@fontsource-variable/anek-latin/standard.css";
-import "@fontsource-variable/anek-devanagari/wght.css";
-import "@fontsource-variable/anek-bangla/wght.css";
-import "@fontsource-variable/anek-tamil/wght.css";
-import "@fontsource-variable/anek-telugu/wght.css";
-import "@fontsource-variable/anek-gujarati/wght.css";
-import "@fontsource-variable/anek-kannada/wght.css";
-import "@fontsource-variable/anek-malayalam/wght.css";
-import "@fontsource-variable/anek-gurmukhi/wght.css";
-import "@fontsource-variable/anek-odia/wght.css";
+import "./fonts/fonts.css";
 
 import "./globals.css";
 

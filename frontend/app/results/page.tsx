@@ -43,6 +43,7 @@ import {
   snapshotOf,
 } from "@/lib/case";
 import { ENGINE_SCHEMES, assessProfile } from "@/lib/engine/assess";
+import { useWithPackets } from "@/lib/use-packets";
 import { openQuestions } from "@/lib/engine/questions";
 import { decodeFamily, saveFamilyMembers } from "@/lib/family";
 import { useLanguage, useRuleText, useT } from "@/lib/i18n";
@@ -138,7 +139,9 @@ function Report({ start }: { start: Answers }) {
     () => assessProfile(answersToProfile(answers)),
     [answers],
   );
-  const fits = results.filter(entitled);
+  const { results: fits, ready: packetsReady } = useWithPackets(
+    React.useMemo(() => results.filter(entitled), [results]),
+  );
   const undecided = results.filter((r) => r.verdict === "need_more_info");
   const out = results.filter((r) => r.verdict === "not_eligible" && !r.availability);
   const closed = results.filter((r) => r.availability);
@@ -340,22 +343,24 @@ function Report({ start }: { start: Answers }) {
                     defaultOpen={i === 0}
                     badges={<OperatorBadge result={result} annotations={annotations} />}
                     packet={
-                      <ApplicationPacket
-                        result={result}
-                        profile={profile}
-                        have={have}
-                        onToggle={toggleHave}
-                        onPrint={() => setPrintTarget(result.scheme_id)}
-                        extra={
-                          assisted && (
-                            <OperatorChecks
-                              result={result}
-                              annotations={annotations}
-                              onAnnotate={annotate}
-                            />
-                          )
-                        }
-                      />
+                      packetsReady && (
+                        <ApplicationPacket
+                          result={result}
+                          profile={profile}
+                          have={have}
+                          onToggle={toggleHave}
+                          onPrint={() => setPrintTarget(result.scheme_id)}
+                          extra={
+                            assisted && (
+                              <OperatorChecks
+                                result={result}
+                                annotations={annotations}
+                                onAnnotate={annotate}
+                              />
+                            )
+                          }
+                        />
+                      )
                     }
                   />
                 ))}
@@ -367,7 +372,7 @@ function Report({ start }: { start: Answers }) {
             <Undecided results={undecided} answers={answers} onAnswer={onAnswer} />
           )}
 
-          {fits.length > 0 && (
+          {packetsReady && fits.length > 0 && (
             <DocumentPriority results={fits} have={have} onToggle={toggleHave} />
           )}
 
@@ -393,9 +398,11 @@ function Report({ start }: { start: Answers }) {
             <h2 id="more" className="display border-b-[1.5px] border-foreground pb-2 text-2xl">
               {t("report.moreTools")}
             </h2>
-            <Tool title={t("results.checklistTitle")}>
-              <DocumentChecklist results={fits} have={have} onToggle={toggleHave} />
-            </Tool>
+            {packetsReady && (
+              <Tool title={t("results.checklistTitle")}>
+                <DocumentChecklist results={fits} have={have} onToggle={toggleHave} />
+              </Tool>
+            )}
             <Tool title={t("whatIf.title")}>
               <WhatIf profile={profile} baseline={results} />
             </Tool>
@@ -450,18 +457,19 @@ function Report({ start }: { start: Answers }) {
           </p>
         </Container>
       </div>
-      {fits.map((result) => (
-        <PacketSheet
-          key={result.scheme_id}
-          result={result}
-          profile={profile}
-          have={have}
-          active={printTarget === result.scheme_id}
-          handoff={
-            assisted && <OperatorHandoff result={result} annotations={annotations} have={have} />
-          }
-        />
-      ))}
+      {packetsReady &&
+        fits.map((result) => (
+          <PacketSheet
+            key={result.scheme_id}
+            result={result}
+            profile={profile}
+            have={have}
+            active={printTarget === result.scheme_id}
+            handoff={
+              assisted && <OperatorHandoff result={result} annotations={annotations} have={have} />
+            }
+          />
+        ))}
     </>
   );
 }

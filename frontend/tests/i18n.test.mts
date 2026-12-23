@@ -42,7 +42,15 @@ for (const lang of LANGS) {
   const locale = (await import(`../lib/i18n/locales/${lang}.ts`)) as Record<string, Tree>;
   const ui = flat(locale[lang]);
   const wizard = locale[`${lang}Wizard`] as unknown as {
-    fields: Record<string, { label?: string; options?: Record<string, { label?: string }> }>;
+    fields: Record<
+      string,
+      {
+        label?: string;
+        help?: string;
+        placeholder?: string;
+        options?: Record<string, { label?: string }>;
+      }
+    >;
   };
 
   test(`${lang}: every screen text is translated`, () => {
@@ -65,6 +73,8 @@ for (const lang of LANGS) {
     for (const field of STEPS.flatMap((step) => step.fields)) {
       const overlay = wizard.fields[field.key];
       assert.ok(overlay?.label, `${field.key} has no label`);
+      assert.equal(!overlay.help, !field.help, `${field.key}: help text`);
+      assert.equal(!overlay.placeholder, !field.placeholder, `${field.key}: placeholder`);
       // State names stay in English; yes / no / not sure are shared words.
       if (field.key === "state" || field.type === "yesno") continue;
       for (const option of field.options ?? []) {

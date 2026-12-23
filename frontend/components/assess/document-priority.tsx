@@ -1,5 +1,6 @@
 "use client";
 
+import { TickLabel } from "@/components/ui/tick-label";
 import { useT } from "@/lib/i18n";
 import { type DocumentsHave, rankMissingDocuments } from "@/lib/packet";
 import type { SchemeResult } from "@/lib/types";
@@ -55,15 +56,13 @@ export function DocumentPriority({
                   {t(`docGuides.${entry.key}.where`)}
                 </p>
               </div>
-              <label className="print-hidden flex cursor-pointer items-start gap-2 self-start font-medium">
-                <input
-                  type="checkbox"
-                  checked={Boolean(have[`doc:${entry.key}`])}
-                  onChange={() => onToggle(`doc:${entry.key}`)}
-                  className="mt-0.5 size-5 accent-primary"
-                />
+              <TickLabel
+                className="print-hidden self-start font-medium"
+                checked={Boolean(have[`doc:${entry.key}`])}
+                onChange={() => onToggle(`doc:${entry.key}`)}
+              >
                 {t("packet.haveIt")}
-              </label>
+              </TickLabel>
             </li>
           ))}
         </ol>

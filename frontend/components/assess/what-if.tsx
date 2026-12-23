@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { TickLabel } from "@/components/ui/tick-label";
 import { assessProfile } from "@/lib/engine/assess";
 import { useT } from "@/lib/i18n";
 import { useSchemeName } from "@/lib/use-scheme-name";
@@ -49,15 +50,9 @@ export function WhatIf({ profile, baseline }: { profile: UserProfile; baseline: 
           />
         </Field>
       </div>
-      <label className="flex w-fit cursor-pointer items-center gap-2.5 font-medium">
-        <input
-          type="checkbox"
-          className="size-5 accent-primary"
-          checked={hasBpl}
-          onChange={(e) => setHasBpl(e.target.checked)}
-        />
+      <TickLabel className="w-fit font-medium" checked={hasBpl} onChange={setHasBpl}>
         {t("whatIf.bplCard")}
-      </label>
+      </TickLabel>
       <div aria-live="polite" className="border-t border-border pt-4">
         {changes.length === 0 ? (
           <p className="text-muted-foreground">{t("whatIf.noChange")}</p>

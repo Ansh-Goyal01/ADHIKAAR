@@ -70,7 +70,7 @@ export function ReadAloud({ text, className }: { text: string; className?: strin
       aria-pressed={speaking}
       aria-label={label}
       title={label}
-      className={`print-hidden inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className ?? ""}`}
+      className={`print-hidden inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className ?? ""}`}
     >
       {speaking ? (
         <Square className="size-4" aria-hidden="true" />

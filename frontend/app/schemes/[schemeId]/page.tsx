@@ -77,7 +77,7 @@ export default async function SchemeDetailPage({
   const { schemeId } = await params;
   const scheme = getScheme(schemeId);
   if (!scheme) notFound();
-  const { sections, rules } = SCHEME_TEXTS[scheme.scheme_id];
+  const { sections, rules, references } = SCHEME_TEXTS[scheme.scheme_id];
   const availability = ENGINE_SCHEMES.find((s) => s.scheme_id === schemeId)?.availability;
   const checks = ENGINE_SCHEMES.find((s) => s.scheme_id === schemeId)?.checks ?? [];
   const instead = availability?.replaced_by ? getScheme(availability.replaced_by) : undefined;
@@ -194,10 +194,10 @@ export default async function SchemeDetailPage({
         </Part>
       )}
 
-      {scheme.references.length > 0 && (
+      {references.length > 0 && (
         <Part id="section-refs" title="Official documents">
           <ul className="flex flex-col gap-2">
-            {scheme.references.map((ref) => (
+            {references.map((ref) => (
               <li key={ref.url}>
                 <OutLink href={ref.url}>{ref.title}</OutLink>
               </li>

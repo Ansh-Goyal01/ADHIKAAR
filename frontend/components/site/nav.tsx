@@ -87,7 +87,7 @@ export function SiteNav() {
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-base text-foreground transition-colors duration-150 hover:bg-muted"
+                className="px-3 py-2.5 text-base text-foreground transition-colors duration-150 hover:bg-muted"
               >
                 {t(key)}
               </Link>

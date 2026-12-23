@@ -3,9 +3,12 @@
 Writes to frontend/lib/data/:
   engine.json    the executable rules — the website decides eligibility from
                  this, in the visitor's browser
-  packets.json   documents and application steps, parsed once here
+  packets.json   documents and application steps, parsed once here; loaded
+                 after the verdicts are on screen
   schemes.json   the browsable catalogue: names, benefits, labels
-  scheme-texts.json  full official text and clauses, for the scheme pages only
+  counts.json    the few totals every page needs
+  scheme-texts.json  full official text, clauses and references, for the scheme
+                 pages only
   freshness.json when the catalogue was last compared with the live pages
 
 Re-run after any corpus or rules change:
@@ -34,6 +37,7 @@ PLAIN_NAMES = ROOT / "data" / "scheme_names.json"
 BENEFIT_VALUES = ROOT / "data" / "benefit_values.yaml"
 OUT = ROOT / "frontend" / "lib" / "data" / "schemes.json"
 FRESHNESS_OUT = ROOT / "frontend" / "lib" / "data" / "freshness.json"
+COUNTS_OUT = ROOT / "frontend" / "lib" / "data" / "counts.json"
 ENGINE_OUT = ROOT / "frontend" / "lib" / "data" / "engine.json"
 TEXTS_OUT = ROOT / "frontend" / "lib" / "data" / "scheme-texts.json"
 PACKETS_OUT = ROOT / "frontend" / "lib" / "data" / "packets.json"
@@ -175,6 +179,7 @@ def engine_scheme(rules: SchemeRules, doc: dict) -> dict:
         "short_name": doc["short_name"],
         "name": doc["name"],
         "category": doc["category"],
+        "page_url": doc["page_url"],
         "rules": [],
     }
     for rule in rules.rules:
@@ -216,10 +221,6 @@ def packet(doc: dict) -> dict:
     documents = sections.get("documents", "")
     application = sections.get("application", "")
     return {
-        "page_url": doc["page_url"],
-        "references": doc.get("references", []),
-        "documents": documents,
-        "how_to_apply": application,
         "document_guide_keys": guide_keys_for(documents),
         "application_modes": [m.model_dump() for m in parse_application_modes(application)],
         "document_items": [
@@ -269,6 +270,7 @@ def main() -> None:
                 if sections.get(key)
             },
             "rules": rules,
+            "references": doc.get("references", []),
         }
         schemes.append(
             {
@@ -283,7 +285,6 @@ def main() -> None:
                 "state": scheme_state(doc["scheme_id"]),
                 "ministry": doc["ministry"],
                 "page_url": doc["page_url"],
-                "references": doc.get("references", []),
                 "fetched_at": doc.get("fetched_at"),
                 "benefit_snippet": first_sentences(sections.get("benefits", "")),
                 "rule_count": len(rules),
@@ -301,7 +302,17 @@ def main() -> None:
     TEXTS_OUT.write_text(
         json.dumps(texts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    print(f"{len(schemes)} schemes -> {OUT.name}, {TEXTS_OUT.name}")
+    live = [s for s in schemes if s["rule_count"] and not s["out_of_scope"]]
+    still_open = [s for s in live if not s["closed"]]
+    counts = {
+        "schemes": len(still_open),
+        "closed": len(live) - len(still_open),
+        "catalog": len(schemes),
+        "out_of_scope": sum(1 for s in schemes if s["out_of_scope"]),
+        "rules": sum(s["rule_count"] for s in still_open),
+    }
+    COUNTS_OUT.write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(schemes)} schemes -> {OUT.name}, {TEXTS_OUT.name}, {COUNTS_OUT.name}")
 
     freshness = latest_freshness_summary()
     FRESHNESS_OUT.write_text(

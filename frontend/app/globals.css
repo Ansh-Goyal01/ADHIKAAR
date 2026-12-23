@@ -18,11 +18,7 @@
 @theme {
   /* One family drawn for Indian scripts, so all eleven languages look like the
      same site. The browser downloads only the scripts on the page. */
-  --font-sans:
-    "Anek Latin Variable", "Anek Devanagari Variable", "Anek Bangla Variable",
-    "Anek Tamil Variable", "Anek Telugu Variable", "Anek Gujarati Variable",
-    "Anek Kannada Variable", "Anek Malayalam Variable", "Anek Gurmukhi Variable",
-    "Anek Odia Variable", system-ui, sans-serif;
+  --font-sans: "Anek", var(--script), system-ui, sans-serif;
 
   --color-background: #ffffff;
   --color-foreground: #000000;

@@ -1,6 +1,6 @@
 /** Wizard string overlays: wizard.ts stays the canonical (English) source of
  * questions and logic; a locale overlays only STRINGS on top of it, keyed by
- * step id / field key / option value. Missing keys fall back to English;
+ * field key and option value. Missing keys fall back to English;
  * tests/i18n.test.mts reports them, and they never break the page. */
 
 import type { FieldDef } from "@/lib/wizard";
@@ -15,7 +15,6 @@ export interface FieldOverlay {
 }
 
 export interface WizardOverlay {
-  steps?: Record<string, { title?: string; lead?: string }>;
   fields?: Record<string, FieldOverlay>;
 }
 

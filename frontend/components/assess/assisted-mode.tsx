@@ -6,7 +6,7 @@ import { ShieldCheck, UserCheck } from "lucide-react";
 
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
-import { TickBox } from "@/components/ui/tick-box";
+import { TickLabel } from "@/components/ui/tick-label";
 import {
   type Annotations,
   NOTE_MAX_LENGTH,
@@ -50,19 +50,13 @@ export function OperatorChecks({
           const { text, lang } = ruleText(step.text);
           return (
             <li key={key} className="flex flex-col gap-2.5 py-3">
-              <label className="flex cursor-pointer items-start gap-3 has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring">
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={annotation?.seen ?? false}
-                  onChange={(e) => onAnnotate(key, { seen: e.target.checked })}
-                />
-                <TickBox />
-                <span className="leading-snug">
-                  <span className="sr-only">{t("assisted.documentSeen")} </span>
-                  <span lang={lang}>{text}</span>
-                </span>
-              </label>
+              <TickLabel
+                checked={annotation?.seen ?? false}
+                onChange={(seen) => onAnnotate(key, { seen })}
+              >
+                <span className="sr-only">{t("assisted.documentSeen")} </span>
+                <span lang={lang}>{text}</span>
+              </TickLabel>
               {annotation?.seen && (
                 <Input
                   aria-label={t("assisted.noteLabel")}
