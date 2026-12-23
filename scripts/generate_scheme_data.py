@@ -1,31 +1,50 @@
-"""Generate frontend/lib/data/schemes.json from the committed corpus + rules repository.
+"""Generate the frontend's data from the committed corpus + rules repository.
 
-The Explore pages are statically generated from this file so they stay fast and
-readable even when the free-tier backend is cold. Re-run after any corpus or
-rules change:  python -X utf8 scripts/generate_scheme_data.py
+Writes to frontend/lib/data/:
+  engine.json    the executable rules — the website decides eligibility from
+                 this, in the visitor's browser
+  packets.json   documents and application steps, parsed once here
+  schemes.json   the browsable catalogue: names, benefits, labels
+  scheme-texts.json  full official text and clauses, for the scheme pages only
+  freshness.json when the catalogue was last compared with the live pages
+
+Re-run after any corpus or rules change:
+  cd backend && uv run python ../scripts/generate_scheme_data.py
 """
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.rules.application import parse_application_modes, parse_document_items  # noqa: E402
+from app.rules.doc_guides import guide_keys_for  # noqa: E402
+from app.rules.engine import Condition, SchemeRules  # noqa: E402
+from app.rules.loader import load_all_rules  # noqa: E402
+
 CORPUS_DIR = ROOT / "data" / "corpus"
 RULES_DIR = ROOT / "backend" / "app" / "rules" / "schemes"
 FRESHNESS_DIR = ROOT / "data" / "freshness"
+PLAIN_NAMES = ROOT / "data" / "scheme_names.json"
 BENEFIT_VALUES = ROOT / "data" / "benefit_values.yaml"
 OUT = ROOT / "frontend" / "lib" / "data" / "schemes.json"
 FRESHNESS_OUT = ROOT / "frontend" / "lib" / "data" / "freshness.json"
+ENGINE_OUT = ROOT / "frontend" / "lib" / "data" / "engine.json"
+TEXTS_OUT = ROOT / "frontend" / "lib" / "data" / "scheme-texts.json"
+PACKETS_OUT = ROOT / "frontend" / "lib" / "data" / "packets.json"
 
-# Schemes deliberately outside Adhikaar's scope â€” the applicant is not an
+# Schemes deliberately outside Adhikaar's scope — the applicant is not an
 # individual, so the eligibility check can never apply. Distinct from
 # "coming soon" (a rules-pending state): this is a final, honest exclusion.
 OUT_OF_SCOPE = {
     "hepsn": (
         "This grant is applied for by a college or institution, not by an "
-        "individual â€” so a personal eligibility check doesn't apply."
+        "individual — so a personal eligibility check doesn't apply."
     ),
 }
 
@@ -34,7 +53,7 @@ def strip_markdown(text: str) -> str:
     """Corpus sections are markdown-ish; catalog snippets must be plain prose."""
     out = re.sub(r"^\s{0,3}#{1,6}\s*", "", text, flags=re.MULTILINE)  # headings
     out = re.sub(r"^\s{0,3}>\s?", "", out, flags=re.MULTILINE)  # blockquotes
-    # list markers â€” bullets tolerate a missing space after the marker ("-Cashlessâ€¦")
+    # list markers — bullets tolerate a missing space after the marker ("-Cashless…")
     out = re.sub(r"^\s*(?:[-*+]\s*|\d+\.\s+)", "", out, flags=re.MULTILINE)
     out = re.sub(r"\*\*([^*]+)\*\*", r"\1", out)  # bold
     out = re.sub(r"\*([^*]+)\*", r"\1", out)  # italics
@@ -47,13 +66,13 @@ def first_sentences(text: str, max_chars: int = 220) -> str:
     """A short, clean snippet for catalog cards."""
     flat = re.sub(r"\s+", " ", strip_markdown(text or "")).strip()
     # bullets glued to the previous sentence survive line-based stripping
-    # ("â€¦per year.- Comprehensiveâ€¦") â€” a sentence break is what was meant
+    # ("…per year.- Comprehensive…") — a sentence break is what was meant
     flat = re.sub(r"\.\s*-\s+", ". ", flat)
     if len(flat) <= max_chars:
         return flat
     cut = flat[:max_chars]
     last_stop = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
-    return cut[: last_stop + 1] if last_stop > 80 else cut.rsplit(" ", 1)[0] + "â€¦"
+    return cut[: last_stop + 1] if last_stop > 80 else cut.rsplit(" ", 1)[0] + "…"
 
 
 def load_rules(scheme_id: str) -> list[dict]:
@@ -70,6 +89,13 @@ def load_rules(scheme_id: str) -> list[dict]:
         }
         for rule in doc.get("rules", [])
     ]
+
+
+def is_closed(scheme_id: str) -> bool:
+    path = RULES_DIR / f"{scheme_id}.yaml"
+    if not path.exists():
+        return False
+    return bool(yaml.safe_load(path.read_text(encoding="utf-8")).get("availability"))
 
 
 def scheme_state(scheme_id: str) -> str | None:
@@ -128,16 +154,128 @@ def latest_freshness_summary() -> dict | None:
     }
 
 
+def condition_json(condition: Condition) -> dict:
+    """Only the form that is set, so the browser never sees null branches."""
+    if condition.any is not None:
+        return {"any": [condition_json(c) for c in condition.any]}
+    if condition.all is not None:
+        return {"all": [condition_json(c) for c in condition.all]}
+    return {"field": condition.field, "op": condition.op, "value": condition.value}
+
+
+def one_line(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def engine_scheme(rules: SchemeRules, doc: dict) -> dict:
+    """One scheme's rules as the browser engine reads them. Optional keys are
+    written only when they differ from the engine's defaults."""
+    out: dict = {
+        "scheme_id": rules.scheme_id,
+        "short_name": doc["short_name"],
+        "name": doc["name"],
+        "category": doc["category"],
+        "rules": [],
+    }
+    for rule in rules.rules:
+        row: dict = {
+            "id": rule.id,
+            "kind": rule.kind,
+            "when": condition_json(rule.when),
+            "clause": one_line(rule.clause),
+            "source_url": rule.source_url,
+            "ask": one_line(rule.ask),
+        }
+        if rule.self_declared:
+            row["self_declared"] = True
+            row["verify_hint"] = one_line(rule.verify_hint)
+        if rule.if_unknown == "confirm":
+            row["if_unknown"] = "confirm"
+            row["confirm_text"] = one_line(rule.confirm_text)
+        out["rules"].append(row)
+    if rules.checks:
+        out["checks"] = [
+            {
+                "id": check.id,
+                "text": one_line(check.text),
+                "clause": one_line(check.clause),
+                "source_url": check.source_url,
+                **({"skip_when": condition_json(check.skip_when)} if check.skip_when else {}),
+            }
+            for check in rules.checks
+        ]
+    if rules.availability:
+        out["availability"] = rules.availability.model_dump(
+            exclude={"review_status"}, exclude_none=True
+        )
+    return out
+
+
+def packet(doc: dict) -> dict:
+    sections = doc.get("sections", {})
+    documents = sections.get("documents", "")
+    application = sections.get("application", "")
+    return {
+        "page_url": doc["page_url"],
+        "references": doc.get("references", []),
+        "documents": documents,
+        "how_to_apply": application,
+        "document_guide_keys": guide_keys_for(documents),
+        "application_modes": [m.model_dump() for m in parse_application_modes(application)],
+        "document_items": [
+            i.model_dump(exclude_none=True) for i in parse_document_items(documents)
+        ],
+    }
+
+
+def write_engine_data() -> None:
+    docs = {
+        doc["scheme_id"]: doc
+        for doc in (
+            json.loads(p.read_text(encoding="utf-8")) for p in sorted(CORPUS_DIR.glob("*.json"))
+        )
+    }
+    live = load_all_rules()
+    engine = [engine_scheme(rules, docs[sid]) for sid, rules in live.items()]
+    packets = {sid: packet(docs[sid]) for sid in live}
+    for path, data in ((ENGINE_OUT, engine), (PACKETS_OUT, packets)):
+        path.write_text(
+            json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+        )
+    print(f"{len(engine)} schemes -> {ENGINE_OUT.name}, {PACKETS_OUT.name}")
+
+
 def main() -> None:
+    write_engine_data()
     benefit_values = load_benefit_values()
+    plain_names = json.loads(PLAIN_NAMES.read_text(encoding="utf-8"))
     schemes = []
+    texts = {}
     for path in sorted(CORPUS_DIR.glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         sections = doc.get("sections", {})
+        rules = load_rules(doc["scheme_id"])
+        texts[doc["scheme_id"]] = {
+            "sections": {
+                key: sections[key]
+                for key in (
+                    "details",
+                    "benefits",
+                    "eligibility",
+                    "exclusions",
+                    "application",
+                    "documents",
+                )
+                if sections.get(key)
+            },
+            "rules": rules,
+        }
         schemes.append(
             {
                 "scheme_id": doc["scheme_id"],
                 "short_name": doc["short_name"],
+                # Everyday words for people who don't know the acronym.
+                "plain_name": plain_names.get(doc["scheme_id"]),
                 "name": doc["name"],
                 "category": doc["category"],
                 # myScheme labels state schemes "State" or "State/ UT".
@@ -148,19 +286,8 @@ def main() -> None:
                 "references": doc.get("references", []),
                 "fetched_at": doc.get("fetched_at"),
                 "benefit_snippet": first_sentences(sections.get("benefits", "")),
-                "sections": {
-                    key: sections[key]
-                    for key in (
-                        "details",
-                        "benefits",
-                        "eligibility",
-                        "exclusions",
-                        "application",
-                        "documents",
-                    )
-                    if sections.get(key)
-                },
-                "rules": load_rules(doc["scheme_id"]),
+                "rule_count": len(rules),
+                "closed": is_closed(doc["scheme_id"]),
                 "benefit_value": benefit_values.get(doc["scheme_id"]),
                 "out_of_scope": doc["scheme_id"] in OUT_OF_SCOPE,
                 "out_of_scope_reason": OUT_OF_SCOPE.get(doc["scheme_id"], ""),
@@ -171,7 +298,10 @@ def main() -> None:
     OUT.write_text(
         json.dumps(schemes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    print(f"{len(schemes)} schemes -> {OUT}")
+    TEXTS_OUT.write_text(
+        json.dumps(texts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    print(f"{len(schemes)} schemes -> {OUT.name}, {TEXTS_OUT.name}")
 
     freshness = latest_freshness_summary()
     FRESHNESS_OUT.write_text(

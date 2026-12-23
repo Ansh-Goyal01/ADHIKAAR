@@ -1,17 +1,12 @@
-/** Mirrors backend/app/agent/state.py + app/api/schemas.py */
+/** Shared types. UserProfile and NearMiss mirror backend/app/agent/state.py. */
+
+import type { Availability, Finding } from "./engine/evaluate";
 
 export type Verdict = "eligible" | "likely_eligible" | "not_eligible" | "need_more_info";
 
-export interface VerifiedCitation {
-  chunk_id: string;
+export interface Citation {
   quote: string;
-  section: string;
   source_url: string;
-}
-
-export interface VerifiedReason {
-  text: string;
-  citations: VerifiedCitation[];
 }
 
 export interface NearMissCondition {
@@ -51,10 +46,15 @@ export interface DocumentItem {
   guide_key?: string | null;
 }
 
-/** A self-declared fact behind a likely_eligible verdict, keyed by rule id. */
+/** One thing a likely_eligible verdict still rests on. */
 export interface ConfirmationStep {
   rule_id: string;
+  /** self_declared: an office will verify it. unanswered: a question settles it.
+   * unchecked: official text no question covers. */
+  kind: "self_declared" | "unanswered" | "unchecked";
   text: string;
+  clause: string;
+  source_url: string;
 }
 
 export interface SchemeResult {
@@ -62,23 +62,23 @@ export interface SchemeResult {
   scheme_name: string;
   short_name: string;
   verdict: Verdict;
-  summary: string;
-  reasons: VerifiedReason[];
+  /** Every rule with how it came out for this person. */
+  findings: Finding[];
+  confirmations: ConfirmationStep[];
+  /** Set when the scheme no longer takes applications. */
+  availability: Availability | null;
+  /** Questions still needed before a verdict (need_more_info only). */
   missing_info: string[];
-  confirm_before_applying?: string[];
-  documents: string;
-  /** R4 — language-invariant keys of common documents detected in `documents`;
-   * localized how-to guides render per key (docGuides dictionary). */
-  document_guide_keys?: string[];
-  how_to_apply: string;
+  near_miss: NearMiss | null;
   page_url: string;
   references: { title: string; url: string }[];
-  dropped_claims: number;
-  near_miss?: NearMiss | null;
-  /** Application packet — set only on eligible / likely_eligible results. */
-  application_modes?: ApplicationMode[];
-  document_items?: DocumentItem[];
-  confirmations?: ConfirmationStep[];
+  documents: string;
+  how_to_apply: string;
+  /** Language-invariant keys of common documents; guides render per key. */
+  document_guide_keys: string[];
+  /** Application packet, only on eligible / likely_eligible results. */
+  application_modes: ApplicationMode[];
+  document_items: DocumentItem[];
 }
 
 export interface UserProfile {
@@ -96,6 +96,7 @@ export interface UserProfile {
   has_bank_account?: boolean | null;
   pays_income_tax?: boolean | null;
   is_student?: boolean | null;
+  has_daughter?: boolean | null;
   daughter_age?: number | null;
   family_member_in_govt_service?: boolean | null;
   receives_govt_pension_over_10k?: boolean | null;
@@ -103,7 +104,8 @@ export interface UserProfile {
   is_practicing_registered_professional?: boolean | null;
   cultivates_crops?: boolean | null;
   has_land_ownership_or_tenure_docs?: boolean | null;
-  house_type?: "kutcha" | "pucca" | null;
+  /** "none": the family has no house at all. */
+  house_type?: "kutcha" | "pucca" | "none" | null;
   owns_motorized_vehicle?: boolean | null;
   is_pmjay_priority_category?: boolean | null;
   has_lpg_connection?: boolean | null;
@@ -119,19 +121,35 @@ export interface UserProfile {
     | "intellectual_disability"
     | "multiple_disabilities"
     | "other"
+    | "none"
     | null;
   bereavement_event?: boolean | null;
   receives_other_govt_pension?: boolean | null;
   number_of_children?: number | null;
+  /** Children a pregnant woman or new mother had before this baby. */
+  earlier_children?: number | null;
+  applicant_pays_income_tax?: boolean | null;
+  applicant_monthly_income_inr?: number | null;
+  member_earns_over_10k?: boolean | null;
+  has_pf_esi_or_nps?: boolean | null;
+  govt_job_is_group_d?: boolean | null;
+  household_has_listed_assets?: boolean | null;
+  family_owns_pucca_house?: boolean | null;
+  study_level?:
+    | "school_1_8"
+    | "school_9_10"
+    | "school_11_12"
+    | "diploma"
+    | "degree"
+    | "postgraduate"
+    | "other"
+    | null;
+  is_first_year_student?: boolean | null;
+  receives_other_scholarship?: boolean | null;
   notes?: string;
 }
 
 export interface AssessResponse {
-  status: "ok" | "need_info";
-  question: string | null;
   profile: UserProfile;
   results: SchemeResult[];
-  /** Summaries fell back to fixed templates (LLM unavailable); verdicts,
-   * reasons and packets are unaffected. */
-  explanations_simplified?: boolean;
 }

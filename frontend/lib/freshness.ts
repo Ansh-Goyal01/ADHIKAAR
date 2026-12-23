@@ -34,11 +34,13 @@ export const CHANGED_COUNT = FRESHNESS
   : 0;
 
 /** Whether the monitor's last run actually verified this scheme: it must be
- * myScheme-sourced (the 2 PDF-sourced docs aren't covered) and its re-fetch
+ * myScheme-sourced and its re-fetch
  * must not have failed. */
 export function wasChecked(scheme: SchemeData): boolean {
   return (
     FRESHNESS !== null &&
+    // Added after the last run: that run cannot vouch for it.
+    (scheme.fetched_at ?? "") <= FRESHNESS.generated_at.slice(0, 10) &&
     scheme.page_url.includes("myscheme.gov.in") &&
     !FRESHNESS.fetch_failures.includes(scheme.scheme_id)
   );
