@@ -28,9 +28,6 @@ rules:
   ask: Do you have a bank account?
   self_declared: false
   verify_hint: ''
-  if_unknown: confirm
-  confirm_text: You do not have a bank account yet. This scheme opens a first, zero-balance
-    account.
   review_status: encoded
   notes_for_reviewer: The page says the scheme is for unbanked adults but lists no refusal
     for people who already have an account. Offering a "first bank account" to someone who
