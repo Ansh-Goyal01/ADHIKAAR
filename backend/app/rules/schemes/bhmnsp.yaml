@@ -1,5 +1,5 @@
 scheme_id: bhmnsp
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: gender-female
   kind: require
@@ -47,6 +47,15 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+availability:
+  status: closed
+  note: This scholarship has been merged into the Pre-Matric and Post-Matric scholarships
+    for minorities and is not being extended.
+  source_title: Lok Sabha Unstarred Question 987, Ministry of Minority Affairs, 8 February
+    2024
+  source_url: https://eparlib.nic.in/bitstream/123456789/2974364/1/AU987.pdf
+  checked_on: '2026-12-23'
+  review_status: encoded
 simplifications:
 - An Income certificate, issued by a Competent Authority in the State/UTs Governments is required
   in respect of parent/guardian of the student.

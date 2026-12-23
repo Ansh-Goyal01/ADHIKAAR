@@ -1,0 +1,26 @@
+scheme_id: pmjay-70
+version: '2026-12-23'
+rules:
+- id: age-70-or-above
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 70
+  clause: All senior citizens aged 70 or above, regardless of economic status, are eligible
+  source_url: https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf
+  ask: What is your age?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+checks:
+- id: one-government-health-scheme
+  text: You do not use CGHS or another government health scheme. If you do, you must choose
+    between that and this one.
+  clause: must choose either their existing scheme benefits or those under AB PM-JAY.
+  source_url: https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded

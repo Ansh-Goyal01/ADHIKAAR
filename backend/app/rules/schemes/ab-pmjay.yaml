@@ -1,11 +1,8 @@
 scheme_id: ab-pmjay
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: secc-priority-category
   kind: require
-  self_declared: true
-  verify_hint: Check your household in the Ayushman Bharat beneficiary list at mera.pmjay.gov.in,
-    or call the PM-JAY helpline 14555, or ask an Ayushman Mitra at an empanelled hospital.
   when:
     any:
     - field: is_pmjay_priority_category
@@ -14,50 +11,117 @@ rules:
     - field: has_bpl_card
       op: eq
       value: true
-  clause: Eligibility is based on the SECC 2011 deprivation and occupational criteria — e.g.
-    landless households deriving a major part of their income from manual casual labour, and
-    listed urban occupational categories (ragpicker, domestic worker, street vendor, construction
-    worker, sanitation worker and similar).
+    - all:
+      - field: area
+        op: eq
+        value: rural
+      - any:
+        - field: social_category
+          op: eq
+          value: sc
+        - field: social_category
+          op: eq
+          value: st
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: is_street_vendor
+        op: eq
+        value: true
+  clause: PM-JAY covered all such families who fall into at least one of the following six
+    deprivation criteria and automatic inclusion. For urban areas, the following 11 occupational
+    categories of workers are eligible for the scheme
   source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
   ask: Does your household match an SECC deprivation category (e.g. landless manual labour)
     or a listed occupational category, or hold a BPL/priority ration card?
-  review_status: verified
+  self_declared: true
+  verify_hint: Check your household in the Ayushman Bharat beneficiary list at mera.pmjay.gov.in,
+    or call the PM-JAY helpline 14555, or ask an Ayushman Mitra at an empanelled hospital.
+  review_status: encoded
+  notes_for_reviewer: 'Added two groups the official list names: SC/ST households in villages
+    and street vendors in towns.'
 - id: exclude-monthly-income-over-10k
   kind: exclude
   when:
-    field: annual_family_income_inr
-    op: gt
-    value: 120000
-  clause: Households earning a monthly income above ₹10,000/- are excluded.
+    all:
+    - field: annual_family_income_inr
+      op: gt
+      value: 120000
+    - field: member_earns_over_10k
+      op: eq
+      value: true
+  clause: Those earning a monthly income above ₹10,000/-.
   source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
-  ask: Is your family's income above ₹10,000 per month?
-  review_status: verified
+  ask: Does anyone in your household earn more than ₹10,000 a month?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: Nobody in the household earns more than ₹10,000 a month.
+  review_status: encoded
+  notes_for_reviewer: The official limit is about one earner; the old rule compared the whole
+    family's income with it and turned away families with two small incomes.
 - id: exclude-government-employee
   kind: exclude
   when:
     field: family_member_in_govt_service
     op: eq
     value: true
-  clause: Households with any member employed in government are excluded.
+  clause: Those employed by the government.
   source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
   ask: Is anyone in your household a government employee?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: exclude-motorized-vehicle
   kind: exclude
   when:
     field: owns_motorized_vehicle
     op: eq
     value: true
-  clause: Households owning a motorised two/three/four wheeler or fishing boat are excluded
-    (SECC automatic exclusion).
+  clause: Those who own a two, three, or four-wheeler or a motorized fishing boat.
   source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
   ask: Does your household own a motorised vehicle or fishing boat?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
+- id: exclude-listed-assets
+  kind: exclude
+  when:
+    field: household_has_listed_assets
+    op: eq
+    value: true
+  clause: Those who own mechanized farming equipment. Those who have Kisan cards with a credit
+    limit of ₹50,000/-. Those owning refrigerators and landlines.
+  source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
+  ask: Does your household have a fridge, a landline phone, farm machinery, or a Kisan Credit
+    Card with a limit of ₹50,000 or more?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: The household has no fridge, landline phone, farm machinery, or Kisan Credit
+    Card with a limit of ₹50,000 or more.
+  review_status: encoded
+checks:
+- id: five-acres
+  text: The family owns less than 5 acres of farmland.
+  clause: Those owning 5 acres or more of agricultural land.
+  source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: solid-house
+  text: The family does not live in a well-built, solid house of its own.
+  clause: Those with decent, solidly built houses.
+  source_url: https://www.myscheme.gov.in/schemes/ab-pmjay
+  skip_when:
+    field: house_type
+    op: eq
+    value: kutcha
+  review_status: encoded
 simplifications:
-- The "monthly income above ₹10,000" exclusion is tested on yearly income (monthly incomes
-  are converted ×12 at extraction, so the ₹1,20,000/year threshold is the exact equivalent)
-  — households with strongly seasonal income may be classified differently than a literal
-  month-by-month test.
 - Full SECC 2011 deprivation/occupational criteria are approximated by a self-declared priority-category
   / BPL proxy — final eligibility rests on the household's presence in the SECC/PMJAY beneficiary
   list.

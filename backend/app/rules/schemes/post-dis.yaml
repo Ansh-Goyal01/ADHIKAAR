@@ -1,5 +1,5 @@
 scheme_id: post-dis
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: is-student
   kind: require
@@ -60,11 +60,32 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: A scholarship holder under this scheme cannot hold any other scholarship or stipend.
+  source_url: https://www.myscheme.gov.in/schemes/post-dis
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: at-most-two-children
+  text: No more than two children in your family get this scholarship.
+  clause: Scholarship will not be given to more than two students from a family.
+  source_url: https://www.myscheme.gov.in/schemes/post-dis
+  review_status: encoded
+- id: not-repeating
+  text: You are not repeating the same class.
+  clause: If a student has to repeat a class, he/she would not get any scholarship for that
+    class for a second (or subsequent) year.
+  source_url: https://www.myscheme.gov.in/schemes/post-dis
+  review_status: encoded
 simplifications:
 - State-specific notification and enrollment windows
 - Document formalities
-- 'Not modeled: Scholarship will not be given to more than two students from a family.'
-- 'Not modeled: If a student has to repeat a class, he/she would not get any scholarship for
-  that class for a second (or subsequent) year.'
-- 'Not modeled: A scholarship holder under this scheme cannot hold any other scholarship or
-  stipend.'

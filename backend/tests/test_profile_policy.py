@@ -20,19 +20,16 @@ def test_three_decisive_facts_override_model_hesitation():
 
 
 def test_location_and_gender_do_not_count_as_decisive():
-    # gender="male" keeps this focused on the fact-counting policy: a woman would
-    # now decisively reach MSSC (a gender-only scheme) and correctly proceed —
-    # covered by test_gender_alone_reaches_mssc_entitlement below.
     profile = UserProfile(marital_status="widowed", gender="male", state="Bihar")
     assert run_with_extraction(profile, says_enough=False) == "need_info"
 
 
-def test_gender_alone_reaches_mssc_entitlement():
-    """Mahila Samman Savings Certificate is open to any woman — so stating only
-    gender=female decisively reaches an entitlement, and abstaining would hide
-    it. The gate proceeds (rules-informed), not the fact count."""
+def test_gender_alone_is_not_enough_now_that_mssc_is_closed():
+    """Mahila Samman Savings Certificate was open to any woman, so gender alone
+    used to reach an entitlement. It stopped taking deposits after 31 March
+    2025, and a closed scheme must never let the gate through."""
     profile = UserProfile(gender="female")
-    assert run_with_extraction(profile, says_enough=False) == "ok"
+    assert run_with_extraction(profile, says_enough=False) == "need_info"
 
 
 def test_model_yes_is_respected_even_when_sparse():

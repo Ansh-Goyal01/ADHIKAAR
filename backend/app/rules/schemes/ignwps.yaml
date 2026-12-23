@@ -1,5 +1,5 @@
 scheme_id: ignwps
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: widowed
   kind: require
@@ -17,10 +17,12 @@ rules:
     field: gender
     op: eq
     value: female
-  clause: The applicant must be a widow (the pension is for women who lost their husband).
+  clause: The applicant must be a widow in the age group of 40-79 years.
   source_url: https://www.myscheme.gov.in/schemes/ignwps
   ask: Is the applicant a woman?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: age-at-least-40
   kind: require
   when:
@@ -37,11 +39,12 @@ rules:
     field: age
     op: lte
     value: 79
-  clause: The applicant must be a widow in the age group of 40-79 years. (From 80 years the
-    Indira Gandhi National Old Age Pension Scheme applies.)
+  clause: The applicant must be a widow in the age group of 40-79 years.
   source_url: https://www.myscheme.gov.in/schemes/ignwps
   ask: What is your age?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: bpl-household
   kind: require
   self_declared: true

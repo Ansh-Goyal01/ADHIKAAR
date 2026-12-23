@@ -1,5 +1,5 @@
 scheme_id: sag
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-between-14-and-18
   kind: require
@@ -43,9 +43,15 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+checks:
+- id: covered-area
+  text: You live in an area the scheme covers and your State Government has listed you. The
+    Anganwadi centre can tell you.
+  clause: The applicant should belong to the covered areas under the scheme, including Aspirational
+    Districts of States, including Assam and North-Eastern States.
+  source_url: https://www.myscheme.gov.in/schemes/sag
+  review_status: encoded
 simplifications:
 - State-specific implementation details
 - Enrollment and document formalities
-- 'Not modeled: identified by the concerned State Government'
-- 'Not modeled: belong to the covered areas under the scheme'
 - 'Not modeled: The applicant should have an Aadhaar number to avail benefits under the scheme.'

@@ -1,5 +1,5 @@
 scheme_id: pm-sym
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-between-18-and-40
   kind: require
@@ -32,17 +32,21 @@ rules:
 - id: monthly-income-not-above-15000
   kind: require
   when:
-    field: annual_family_income_inr
-    op: lte
-    value: 180000
-    any: null
-    all: null
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 180000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 15000
   clause: The applicant must have a monthly income of ₹15,000/- or less.
   source_url: https://www.myscheme.gov.in/schemes/pm-sym
-  ask: What is your family's annual income?
+  ask: How much do you yourself earn in a month?
   self_declared: false
   verify_hint: ''
-  review_status: verified
+  review_status: encoded
+  notes_for_reviewer: The ceiling is personal. A family total of ₹1.8 lakh or less proves
+    it; above that the applicant's own income decides.
 - id: has-bank-account
   kind: require
   when:
@@ -61,48 +65,76 @@ rules:
 - id: exclude-income-tax-payer
   kind: exclude
   when:
-    field: pays_income_tax
-    op: eq
-    value: true
-    any: null
-    all: null
-  clause: The applicant must not be - An income tax payer.
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: An income tax payer.
   source_url: https://www.myscheme.gov.in/schemes/pm-sym
-  ask: Do you or any family member pay income tax?
+  ask: Do you yourself pay income tax?
   self_declared: false
   verify_hint: ''
-  review_status: verified
+  review_status: encoded
+  notes_for_reviewer: About the applicant, not the family.
 - id: exclude-engaged-in-organized-sector
   kind: exclude
   when:
-    field: null
-    op: null
-    value: null
-    any:
-    - field: family_member_in_govt_service
-      op: eq
-      value: true
-      any: null
-      all: null
-    - field: is_practicing_registered_professional
-      op: eq
-      value: true
-      any: null
-      all: null
-    all: null
-  clause: The applicant must not be - Engaged in the organized sector.
+    field: occupation
+    op: eq
+    value: govt service
+  clause: Engaged in the organized sector.
   source_url: https://www.myscheme.gov.in/schemes/pm-sym
-  ask: Are you or any family member engaged in the organized sector?
+  ask: What work do you do?
   self_declared: false
   verify_hint: ''
-  review_status: verified
+  if_unknown: confirm
+  confirm_text: You do not have a regular government or company job.
+  review_status: encoded
+  notes_for_reviewer: The old rule used "any family member in government service", which turned
+    away workers because of a relative's job.
+- id: exclude-epfo-esic-nps-member
+  kind: exclude
+  when:
+    field: has_pf_esi_or_nps
+    op: eq
+    value: true
+  clause: Holding membership in the Employees' Provident Fund Organization scheme. Holding
+    membership in the National Pension Scheme. Holding membership in the Employees' State
+    Insurance Corporation scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-sym
+  ask: Do you have a PF, ESI or National Pension System account through a job?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You have no PF, ESI or National Pension System account through a job.
+  review_status: encoded
+checks:
+- id: unorganised-worker
+  text: You work in the unorganised sector, for example as a daily-wage, domestic, farm or
+    street worker.
+  clause: The applicant must be an unorganised worker.
+  source_url: https://www.myscheme.gov.in/schemes/pm-sym
+  skip_when:
+    any:
+    - field: is_street_vendor
+      op: eq
+      value: true
+    - field: occupation
+      op: eq
+      value: daily wage
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: is_vishwakarma_trade_artisan
+      op: eq
+      value: true
+  review_status: encoded
 simplifications:
 - The scheme is implemented by the Life Insurance Corporation of India and Common Services
   Centres.
 - The applicant must make regular age-specific monthly contributions.
-- 'Not modeled: unorganised worker'
 - 'Not modeled: mobile phone ownership'
-- 'Not modeled: EPFO membership'
-- 'Not modeled: NPS membership'
-- 'Not modeled: ESIC membership'
 - 'Not modeled: The applicant must possess a mobile phone.'

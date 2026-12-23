@@ -1,5 +1,5 @@
 scheme_id: dacssiselosobcebc
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: is-student
   kind: require
@@ -45,6 +45,14 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+availability:
+  status: paused
+  note: The bank that handles this scheme says fresh applications are not being accepted until
+    further orders.
+  source_title: Canara Bank, nodal bank for the scheme
+  source_url: https://canarabank.com/pages/dr-ambedkar-central-scheme-of-interest-subsidy
+  checked_on: '2026-12-23'
+  review_status: encoded
 simplifications:
 - The scheme will be implemented by the Nodal Bank as per the MoU between the Banks and the
   Ministry of Social Justice & Empowerment.
@@ -55,8 +63,7 @@ simplifications:
   M.Phil or PhD levels abroad for the [listed courses](https://socialjustice.gov.in/writereaddata/UploadFile/Guidelines%20ISEL%20Scheme%20(wef%2001%20Oct%202017).pdf).'
 - 'Not modeled: The applicant should have availed loan from a scheduled bank under the Education
   Loan Scheme of the Indian Banks Association (IBA) for the purpose.'
-- 'Not modeled: Economically Backward Classes (EBCs) also qualify, but the closed
-  social_category vocabulary (general/sc/st/obc/minority) cannot express EBC, so
-  the social-category rule admits OBC only — EBC applicants are wrongly denied
-  (2026-07-14 semantic audit, certified: kept — needs an ebc category or income-based
-  route, a schema decision).'
+- 'Not modeled: Economically Backward Classes (EBCs) also qualify, but the closed social_category
+  vocabulary (general/sc/st/obc/minority) cannot express EBC, so the social-category rule
+  admits OBC only — EBC applicants are wrongly denied (2026-07-14 semantic audit, certified:
+  kept — needs an ebc category or income-based route, a schema decision).'

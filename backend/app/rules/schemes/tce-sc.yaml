@@ -1,5 +1,5 @@
 scheme_id: tce-sc
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: social-category-sc
   kind: require
@@ -25,6 +25,66 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: beyond-class-12
+  kind: require
+  when:
+    any:
+    - field: study_level
+      op: eq
+      value: degree
+    - field: study_level
+      op: eq
+      value: postgraduate
+    - field: study_level
+      op: eq
+      value: diploma
+  clause: The applicant should be pursuing a course beyond Class 12 in a notified institution.
+  source_url: https://www.myscheme.gov.in/schemes/tce-sc
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: first-year-student
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The applicant should be a first-year student of the approved course for consideration
+    under the fresh scholarship category.
+  source_url: https://www.myscheme.gov.in/schemes/tce-sc
+  ask: Are you in the first year of your course (or second year by lateral entry)?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: The applicant shall not receive benefits under any other similar scholarship scheme
+    of the Central Government or a State Government for the same course of study.
+  source_url: https://www.myscheme.gov.in/schemes/tce-sc
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: notified-institution
+  text: Your college is on the scheme's list of notified institutions.
+  clause: The applicant should have secured admission to a notified institution identified
+    under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/tce-sc
+  review_status: encoded
+- id: at-most-two-children
+  text: No more than two children in your family get this scholarship.
+  clause: More than 2 siblings from the same family shall not be eligible to receive benefits
+    under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/tce-sc
+  review_status: encoded
 simplifications:
 - The applicant should be admitted through the prescribed admission process and satisfy the
   merit requirements applicable to the institution/course.
@@ -33,19 +93,6 @@ simplifications:
 - The scholarship shall be stopped if the applicant fails to get promoted to the next academic
   year and shall be restored only after promotion to the next class/year.
 - Unutilized slots reserved for girls may be transferred to eligible male students.
-- 'Not modeled: The applicant should have secured admission to a notified institution identified
-  under the scheme.'
-- 'Not modeled: The applicant should be pursuing a course beyond Class 12 in a notified institution.'
-- 'Not modeled: The applicant should be a first-year student of the approved course for consideration
-  under the fresh scholarship category.'
-- 'Not modeled: The applicant shall not be eligible for a fresh scholarship if he/she is already
-  studying in the 2nd year or a higher year of the course.'
-- 'Not modeled: The applicant shall not be eligible if he/she is not studying in a notified
-  institution covered under the scheme.'
-- 'Not modeled: The applicant shall not receive benefits under any other similar scholarship
-  scheme of the Central Government or a State Government for the same course of study.'
-- 'Not modeled: More than 2 siblings from the same family shall not be eligible to receive
-  benefits under the scheme.'
 - 'Not modeled: The applicant shall not be eligible if the annual family income exceeds ₹8,00,000.'
 - 'Not modeled: 30% of the scholarship slots are reserved for eligible Scheduled Caste girl
   students.'

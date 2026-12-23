@@ -1,5 +1,5 @@
 scheme_id: gispw
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-at-least-18
   kind: require
@@ -43,6 +43,15 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+availability:
+  status: closed
+  note: This scheme ran till 2019-20. Weavers are now pointed to PMJJBY and PMSBY for life
+    and accident cover.
+  source_title: Lok Sabha Unstarred Question 2769, Ministry of Textiles
+  source_url: https://eparlib.sansad.in/bitstream/123456789/3013214/1/AU2769_99YLh6.pdf
+  checked_on: '2026-12-23'
+  replaced_by: pmjjby
+  review_status: encoded
 simplifications:
 - The scheme will be universally applicable for powerloom workers/weavers irrespective of
   their status with reference to BPL/APL categories.

@@ -1,5 +1,5 @@
 scheme_id: pmay-u
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: annual-family-income
   kind: require
@@ -46,14 +46,22 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pmay-u
   ask: Do you reside in an urban area?
   review_status: verified
+availability:
+  status: replaced
+  note: This scheme has been replaced by PMAY-U 2.0, which has different income limits.
+  source_title: Operational Guidelines of PMAY-U 2.0, Ministry of Housing and Urban Affairs
+  source_url: https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf
+  checked_on: '2026-12-23'
+  replaced_by: pmay-u-2
+  review_status: encoded
 simplifications:
-- 'Not modeled: The family must not have previously availed benefits of any
-  housing-related scheme of the Government of India (no field tracks past housing
-  benefits; an earlier draft wrongly bound this to BPL-card status).'
-- 'Not modeled: The specific town/city must be covered under the scheme — city
-  coverage is not tracked; the check only verifies urban residence.'
-- The income bands (EWS up to ₹3,00,000; LIG to ₹6,00,000; MIG-1 to ₹12,00,000;
-  MIG-2 to ₹18,00,000) determine which vertical applies; the check only verifies
-  the family falls inside the overall ₹18,00,000 ceiling.
+- 'Not modeled: The family must not have previously availed benefits of any housing-related
+  scheme of the Government of India (no field tracks past housing benefits; an earlier draft
+  wrongly bound this to BPL-card status).'
+- 'Not modeled: The specific town/city must be covered under the scheme — city coverage is
+  not tracked; the check only verifies urban residence.'
+- The income bands (EWS up to ₹3,00,000; LIG to ₹6,00,000; MIG-1 to ₹12,00,000; MIG-2 to ₹18,00,000)
+  determine which vertical applies; the check only verifies the family falls inside the overall
+  ₹18,00,000 ceiling.
 - The mission covers all statutory towns and notified urban areas as per Census 2011.
 - Aadhaar is mandatory for all eligible beneficiaries under the scheme.

@@ -1,0 +1,31 @@
+{
+ "scheme_id": "pmay-u-2",
+ "short_name": "PMAY-U 2.0",
+ "name": "Pradhan Mantri Awas Yojana - Urban 2.0",
+ "category": "housing",
+ "level": "Central",
+ "ministry": "Ministry Of Housing And Urban Affairs",
+ "page_url": "https://pmaymis.gov.in/PMAYMIS2_2024/PmayDefault.aspx",
+ "references": [
+  {
+   "title": "Operational Guidelines of PMAY-U 2.0",
+   "url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+  },
+  {
+   "title": "Frequently asked questions",
+   "url": "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html"
+  },
+  {
+   "title": "PMAY-U 2.0 explainer (PIB, September 2024)",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024930405701.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-23",
+ "sections": {
+  "details": "PMAY-U 2.0 replaced the first PMAY-Urban mission on 1 September 2024 and runs for five years. It helps city families build, buy or rent a home.\n\n_Adhikaar wrote this summary from the ministry's guidelines and FAQ. Text in quotation marks is the official wording._",
+  "benefits": "- Building on your own land, or buying in a partnership project (income up to ₹3 lakh): up to ₹2.5 lakh a home from the central and state governments together.\n- Home loan subsidy (income up to ₹9 lakh): up to ₹1.80 lakh, paid in five yearly instalments, for a loan of up to ₹25 lakh on a house worth up to ₹35 lakh.\n- Affordable rental housing for workers, migrants, students and others.",
+  "eligibility": "- \"Families belonging to EWS/LIG/MIG category, living in urban areas\", \"having no pucca house anywhere in the country\"\n- EWS: \"Households having an annual income up to ₹3.0 lakh.\"\n- LIG: \"Households having an annual income from ₹3.0 lakh up to ₹6.0 lakh.\"\n- MIG: \"Households having an annual income from ₹6 lakh up to ₹9 lakh.\"\n- A widowed, unmarried or separated person can get the house in their own name.\n- A person allotted a house under any government housing scheme in the last 20 years \"shall not be eligible to seek benefit under PMAY-U 2.0.\"",
+  "application": "### Application mode: Online\n\n1. Open https://pmaymis.gov.in/PMAYMIS2_2024/PmayDefault.aspx and choose to apply for PMAY-U 2.0.\n1. Fill in the application and choose the kind of help you need.\n\n### Application mode: Offline\n\n1. Go to your municipality (Urban Local Body) or a Common Service Centre.\n1. Give them the application form with your documents.",
+  "documents": "- Aadhaar card\n- Bank account details\n- Income certificate\n- Proof of address\n- Land ownership papers, if you are building on your own land\n- Signed undertaking that the family owns no pucca house"
+ }
+}

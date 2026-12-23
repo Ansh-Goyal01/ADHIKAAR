@@ -1,5 +1,5 @@
 scheme_id: ksy
-version: '2026-09-26'
+version: '2026-12-23'
 rules:
 - id: uttar-pradesh-resident
   kind: require
@@ -16,23 +16,23 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/ksy
   ask: Does your family live in Uttar Pradesh?
   review_status: verified
-  notes_for_reviewer: Residence is self-declared; the verify hint lists the proofs the
-    clause itself names.
+  notes_for_reviewer: Residence is self-declared; the verify hint lists the proofs the clause
+    itself names.
 - id: has-a-daughter
   kind: require
   when:
     field: daughter_age
     op: gte
     value: 0
-  clause: 'Kanya Sumangala Yojana will be applicable in six categories. … First Phase: At
-    the birth of a girl child.'
+  clause: At the birth of a girl child.
   source_url: https://www.myscheme.gov.in/schemes/ksy
   ask: Do you have a daughter? How old is she?
   review_status: verified
   notes_for_reviewer: 'Judgement call: the check models a parent or guardian applying for
     a daughter, so "has a daughter" is encoded as daughter_age being known (≥ 0). Which of
-    the six phases applies depends on her stage (birth, vaccination, class 1, 6 or 9,
-    graduation admission) — not encoded; see simplifications.'
+    the six phases applies depends on her stage (birth, vaccination, class 1, 6 or 9, graduation
+    admission) — not encoded; see simplifications. Quote replaced with the exact official
+    wording (Dec 2026); the rule itself is unchanged.'
 - id: family-income-cap-300k
   kind: require
   when:
@@ -54,14 +54,18 @@ rules:
   ask: How many children are in your family?
   review_status: verified
   notes_for_reviewer: The twins exception (a girl child admissible as the third child when
-    the second delivery is twins) is not encoded — a family with three children through
-    twins would get a false not_eligible here. Listed under simplifications.
+    the second delivery is twins) is not encoded — a family with three children through twins
+    would get a false not_eligible here. Listed under simplifications.
+checks:
+- id: payment-stage
+  text: 'Your daughter has reached one of the payment stages: birth, full vaccination by age
+    1, starting Class 1, 6 or 9, or a degree or diploma after Class 12.'
+  clause: Kanya Sumangala Yojana will be applicable in six categories.
+  source_url: https://www.myscheme.gov.in/schemes/ksy
+  review_status: encoded
 simplifications:
 - 'Not encoded: the twins exception to the two-children limit ("If a woman has twins from
   the second delivery, the benefit will also be admissible to the girl child as the third
   child"). A family in that situation should confirm at the office.'
-- 'Not encoded: "Maximum of two girls in a family will be able to get the benefit" and
-  which of the six phases the daughter currently qualifies for (depends on her birth,
-  vaccination and school stage).'
-- 'The check models a parent or guardian applying for a daughter; a girl applying herself
-  at graduation/diploma admission (sixth phase) is not modelled.'
+- The check models a parent or guardian applying for a daughter; a girl applying herself at
+  graduation/diploma admission (sixth phase) is not modelled.

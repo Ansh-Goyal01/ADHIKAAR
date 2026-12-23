@@ -1,5 +1,5 @@
 scheme_id: mssc
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: female-gender
   kind: require
@@ -15,6 +15,13 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+availability:
+  status: closed
+  note: This scheme stopped taking new deposits after 31 March 2025.
+  source_title: Department of Posts, SB Order No. 03/2025
+  source_url: https://utilities.cept.gov.in/dop/pdfbind.ashx?id=11628
+  checked_on: '2026-12-23'
+  review_status: encoded
 simplifications:
 - The scheme is available through Post Offices and eligible Public and Private Sector Banks.
 - The scheme offers a 2-year tenure with an interest rate of 7.5% per annum (compounded quarterly)

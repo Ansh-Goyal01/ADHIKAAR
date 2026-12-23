@@ -153,7 +153,13 @@ def test_likely_eligible_verdict_carries_rule_keyed_confirmations() -> None:
     )
     assert result.verdict == "likely_eligible"
     assert result.confirmations == [
-        ConfirmationStep(rule_id="bpl", text="Confirm at the Gram Panchayat office.")
+        ConfirmationStep(
+            rule_id="bpl",
+            text="Confirm at the Gram Panchayat office.",
+            kind="self_declared",
+            clause="clause",
+            source_url=result.confirmations[0].source_url,
+        )
     ]
     assert result.confirm_before_applying == ["Confirm at the Gram Panchayat office."]
 

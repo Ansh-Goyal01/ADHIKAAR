@@ -1,5 +1,5 @@
 scheme_id: cmhtp-crwtp-smile
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: is-transgender
   kind: require
@@ -15,6 +15,10 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
-simplifications:
-- 'Not modeled: The applicant should not be availing similar benefits from any other schemes
-  of the Central Government or State Government.'
+checks:
+- id: no-similar-benefit
+  text: You do not already get a similar benefit from another central or state scheme.
+  clause: The applicant should not be availing similar benefits from any other schemes of
+    the Central Government or State Government.
+  source_url: https://www.myscheme.gov.in/schemes/cmhtp-crwtp-smile
+  review_status: encoded

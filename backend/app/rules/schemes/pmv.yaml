@@ -1,5 +1,5 @@
 scheme_id: pmv
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: vishwakarma-trade-artisan
   kind: require
@@ -7,16 +7,16 @@ rules:
     field: is_vishwakarma_trade_artisan
     op: eq
     value: true
-  clause: The applicant should be an artisan or craftsperson working with hands and tools,
-    engaged in an unorganized sector on a self-employment basis, in one of the 18 family-based
-    traditional trades mentioned in the scheme (carpenter, boat maker, armourer, blacksmith,
-    hammer and tool kit maker, locksmith, goldsmith, potter, sculptor/stone carver, cobbler,
-    mason, basket/mat/broom maker, doll and toy maker, barber, garland maker, washerman, tailor,
-    fishing net maker).
+  clause: The applicant should be an artisan or craftsperson working with hands and tools.
+    The applicant should be engaged in an unorganized sector on a self-employment basis. The
+    applicant should be engaged in one of the 18 family-based traditional trades mentioned
+    in the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pmv
   ask: Is your work one of the 18 Vishwakarma trades, done by hand with tools, self-employed
     in the unorganized sector?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: minimum-age-18
   kind: require
   when:
@@ -38,11 +38,22 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pmv
   ask: Are you or any family member in government service?
   review_status: verified
+checks:
+- id: no-similar-loan
+  text: You have not taken a loan from a similar government scheme (PMEGP, PM SVANidhi, Mudra)
+    in the last 5 years.
+  clause: The applicant should not have availed loans under similar credit-based schemes of
+    the Central Government or State Government for self-employment/ business development,
+    e.g. PMEGP, PM SVANidhi, Mudra, in the past 5 years.
+  source_url: https://www.myscheme.gov.in/schemes/pmv
+  review_status: encoded
+- id: one-per-family
+  text: Nobody else in your family has registered for PM Vishwakarma.
+  clause: The registration and benefits under the Scheme shall be restricted to one member
+    of the family.
+  source_url: https://www.myscheme.gov.in/schemes/pmv
+  review_status: encoded
 simplifications:
-- 'Official exclusion not yet encoded: persons who availed credit-based self-employment schemes
-  (e.g. PMEGP, PM SVANidhi, Mudra) in the past 5 years.'
-- The one-registration-per-family restriction is not modeled.
-- 'The govt-service exclusion covers the applicant AND family: the wizard ask ("Are
-  you or any family member...") captures self despite the field name saying family
-  member (2026-07-14 semantic audit flag refuted at the wizard layer, certified;
-  vocabulary description aligned).'
+- 'The govt-service exclusion covers the applicant AND family: the wizard ask ("Are you or
+  any family member...") captures self despite the field name saying family member (2026-07-14
+  semantic audit flag refuted at the wizard layer, certified; vocabulary description aligned).'

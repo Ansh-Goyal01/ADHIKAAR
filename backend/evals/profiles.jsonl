@@ -1,0 +1,67 @@
+{"case_id": "widow-45-bpl-farm-labourer", "profile": {"age": 45, "gender": "female", "marital_status": "widowed", "state": "Bihar", "area": "rural", "has_bpl_card": true, "occupation": "daily wage", "is_farmer_with_land": false, "has_bank_account": true, "pays_income_tax": false}}
+{"case_id": "farmer-62-odisha-bpl-land", "profile": {"age": 62, "gender": "male", "state": "Odisha", "area": "rural", "has_bpl_card": true, "is_farmer_with_land": true, "cultivates_crops": true, "has_land_ownership_or_tenure_docs": true, "has_bank_account": true, "pays_income_tax": false, "family_member_in_govt_service": false, "receives_govt_pension_over_10k": false, "occupation": "farmer"}}
+{"case_id": "vendor-30-delhi-cov", "profile": {"age": 30, "state": "Delhi", "area": "urban", "is_street_vendor": true, "has_vending_certificate_or_lor": true, "has_bank_account": true, "pays_income_tax": false, "occupation": "street vendor"}}
+{"case_id": "sc-student-income-2l", "profile": {"is_student": true, "study_level": "degree", "age": 19, "gender": "female", "social_category": "sc", "state": "Uttar Pradesh", "is_first_year_student": true, "annual_family_income_inr": 200000}}
+{"case_id": "sc-student-income-3l", "profile": {"is_student": true, "study_level": "degree", "age": 20, "social_category": "sc", "state": "Rajasthan", "annual_family_income_inr": 320000}}
+{"case_id": "tailor-35-family-trade", "profile": {"age": 35, "state": "Uttar Pradesh", "area": "urban", "is_vishwakarma_trade_artisan": true, "family_member_in_govt_service": false, "has_bank_account": true, "pays_income_tax": false, "occupation": "artisan", "is_street_vendor": false}}
+{"case_id": "tailor-40-govt-spouse", "profile": {"age": 40, "gender": "male", "marital_status": "married", "is_vishwakarma_trade_artisan": true, "family_member_in_govt_service": true, "occupation": "artisan"}}
+{"case_id": "disabled-25-bpl-85pct", "profile": {"age": 25, "disability_percent": 85, "has_bpl_card": true, "state": "Madhya Pradesh", "area": "rural"}}
+{"case_id": "disabled-30-bpl-60pct", "profile": {"age": 30, "disability_percent": 60, "has_bpl_card": true, "state": "Chhattisgarh", "area": "rural"}}
+{"case_id": "widow-39-bpl-boundary", "profile": {"age": 39, "gender": "female", "marital_status": "widowed", "has_bpl_card": true, "state": "Jharkhand", "area": "rural"}}
+{"case_id": "widow-40-bpl-boundary", "profile": {"age": 40, "gender": "female", "marital_status": "widowed", "has_bpl_card": true, "state": "Uttar Pradesh", "area": "rural"}}
+{"case_id": "widow-79-bpl-boundary", "profile": {"age": 79, "gender": "female", "marital_status": "widowed", "has_bpl_card": true, "state": "Tamil Nadu", "area": "rural"}}
+{"case_id": "widow-82-bpl", "profile": {"age": 82, "gender": "female", "marital_status": "widowed", "has_bpl_card": true, "state": "Kerala", "area": "rural"}}
+{"case_id": "woman-28-bpl-no-lpg", "profile": {"age": 28, "gender": "female", "marital_status": "married", "has_bpl_card": true, "has_lpg_connection": false, "state": "Rajasthan", "area": "rural"}}
+{"case_id": "man-30-bpl-no-lpg", "profile": {"age": 30, "gender": "male", "has_bpl_card": true, "has_lpg_connection": false}}
+{"case_id": "father-daughter-7", "profile": {"age": 34, "gender": "male", "daughter_age": 7, "has_bank_account": true, "pays_income_tax": false}}
+{"case_id": "father-daughter-12", "profile": {"age": 38, "daughter_age": 12, "has_bank_account": true, "pays_income_tax": false}}
+{"case_id": "daughter-9-boundary", "profile": {"gender": "female", "daughter_age": 9, "has_bank_account": true}}
+{"case_id": "daughter-just-10-boundary", "profile": {"daughter_age": 10}}
+{"case_id": "farmer-45-taxpayer", "profile": {"age": 45, "state": "Punjab", "is_farmer_with_land": true, "cultivates_crops": true, "has_land_ownership_or_tenure_docs": true, "pays_income_tax": true, "applicant_pays_income_tax": true, "occupation": "farmer"}}
+{"case_id": "farmer-38-govt-clerk", "profile": {"age": 38, "occupation": "govt service", "family_member_in_govt_service": true, "govt_job_is_group_d": false, "is_farmer_with_land": true}}
+{"case_id": "tenant-farmer-28", "profile": {"age": 28, "is_farmer_with_land": false, "cultivates_crops": true, "has_land_ownership_or_tenure_docs": true, "has_bank_account": true, "pays_income_tax": false, "occupation": "farmer"}}
+{"case_id": "need-info-widow", "profile": {"gender": "female", "marital_status": "widowed", "state": "Bihar"}}
+{"case_id": "need-info-farmer", "profile": {"occupation": "farmer", "state": "Maharashtra"}}
+{"case_id": "mason-59-bpl-boundary", "profile": {"age": 59, "state": "West Bengal", "area": "rural", "is_vishwakarma_trade_artisan": true, "has_bpl_card": true, "family_member_in_govt_service": false, "occupation": "artisan"}}
+{"case_id": "senior-60-bpl-boundary", "profile": {"age": 60, "has_bpl_card": true, "state": "West Bengal", "area": "rural"}}
+{"case_id": "pmay-kutcha-motorcycle", "profile": {"house_type": "kutcha", "area": "rural", "state": "Uttar Pradesh", "has_bpl_card": true, "owns_motorized_vehicle": true}}
+{"case_id": "pmay-kutcha-eligible", "profile": {"house_type": "kutcha", "area": "rural", "state": "Assam", "owns_motorized_vehicle": false, "family_member_in_govt_service": false, "pays_income_tax": false, "family_owns_pucca_house": false}}
+{"case_id": "senior-69-bank", "profile": {"age": 69, "has_bank_account": true, "pays_income_tax": false, "state": "Maharashtra", "area": "urban"}}
+{"case_id": "vendor-new-no-lor", "profile": {"is_street_vendor": true, "has_vending_certificate_or_lor": false, "state": "Maharashtra", "area": "urban", "occupation": "street vendor"}}
+{"case_id": "apy-41-boundary", "profile": {"age": 41, "has_bank_account": true, "pays_income_tax": false, "occupation": "self employed"}}
+{"case_id": "apy-40-boundary", "profile": {"age": 40, "has_bank_account": true, "pays_income_tax": false, "occupation": "daily wage"}}
+{"case_id": "pmjjby-50-boundary", "profile": {"age": 50, "has_bank_account": true, "pays_income_tax": false, "occupation": "self employed"}}
+{"case_id": "pmjjby-51-boundary", "profile": {"age": 51, "has_bank_account": true, "pays_income_tax": false, "occupation": "self employed"}}
+{"case_id": "obc-student-income-2l", "profile": {"is_student": true, "study_level": "degree", "age": 18, "social_category": "obc", "is_first_year_student": true, "annual_family_income_inr": 200000}}
+{"case_id": "apy-30-taxpayer", "profile": {"age": 30, "occupation": "salaried", "pays_income_tax": true, "applicant_pays_income_tax": true, "has_bank_account": true}}
+{"case_id": "ignoaps-75-not-bpl", "profile": {"age": 75, "has_bpl_card": false}}
+{"case_id": "barber-24-family-trade", "profile": {"age": 24, "is_vishwakarma_trade_artisan": true, "has_bank_account": true, "family_member_in_govt_service": false, "pays_income_tax": false, "occupation": "artisan"}}
+{"case_id": "powerloom-weaver-32", "profile": {"age": 32, "state": "Maharashtra", "occupation": "powerloom weaver", "is_vishwakarma_trade_artisan": false}}
+{"case_id": "domestic-worker-mumbai", "profile": {"age": 35, "gender": "female", "marital_status": "married", "state": "Maharashtra", "area": "urban", "is_pmjay_priority_category": true, "occupation": "daily wage"}}
+{"case_id": "govt-pensioner-65", "profile": {"age": 65, "receives_govt_pension_over_10k": true, "is_farmer_with_land": true, "has_bpl_card": false}}
+{"case_id": "up-widow-58-village", "profile": {"age": 58, "gender": "female", "marital_status": "widowed", "state": "Uttar Pradesh", "area": "rural", "annual_family_income_inr": 40000, "receives_other_govt_pension": false}}
+{"case_id": "up-man-67-lucknow-bpl", "profile": {"age": 67, "gender": "male", "state": "Uttar Pradesh", "area": "urban", "has_bpl_card": true}}
+{"case_id": "up-divyang-35-45pct", "profile": {"age": 35, "state": "Uttar Pradesh", "area": "rural", "disability_percent": 45, "annual_family_income_inr": 36000, "receives_other_govt_pension": false}}
+{"case_id": "up-divyang-40-30pct", "profile": {"age": 40, "state": "Uttar Pradesh", "area": "urban", "disability_percent": 30, "annual_family_income_inr": 50000, "receives_other_govt_pension": false}}
+{"case_id": "up-newborn-daughter-kanpur", "profile": {"state": "Uttar Pradesh", "area": "urban", "daughter_age": 0, "number_of_children": 2, "annual_family_income_inr": 150000}}
+{"case_id": "up-three-children-prayagraj", "profile": {"state": "Uttar Pradesh", "area": "urban", "daughter_age": 4, "number_of_children": 3, "annual_family_income_inr": 100000}}
+{"case_id": "up-obc-bcom-lucknow", "profile": {"is_student": true, "study_level": "degree", "age": 20, "social_category": "obc", "state": "Uttar Pradesh", "area": "urban", "annual_family_income_inr": 180000}}
+{"case_id": "up-sc-class9-agra", "profile": {"is_student": true, "study_level": "school_9_10", "age": 14, "social_category": "sc", "state": "Uttar Pradesh", "area": "urban", "annual_family_income_inr": 120000}}
+{"case_id": "up-widow-50-income-unknown", "profile": {"age": 50, "gender": "female", "marital_status": "widowed", "state": "Uttar Pradesh", "area": "rural"}}
+{"case_id": "up-senior-70-city-unsure", "profile": {"age": 70, "state": "Uttar Pradesh", "area": "urban"}}
+{"case_id": "bihar-widow-62-up-control", "profile": {"age": 62, "gender": "female", "marital_status": "widowed", "state": "Bihar", "area": "rural", "annual_family_income_inr": 40000, "receives_other_govt_pension": false}}
+{"case_id": "ho-kisan-clean-eligible", "profile": {"is_farmer_with_land": true, "family_member_in_govt_service": false, "pays_income_tax": false, "receives_govt_pension_over_10k": false}}
+{"case_id": "ho-kisan-professional", "profile": {"is_farmer_with_land": true, "is_practicing_registered_professional": true, "family_member_in_govt_service": false, "pays_income_tax": false, "receives_govt_pension_over_10k": false}}
+{"case_id": "ho-kisan-govt-clerk-family", "profile": {"is_farmer_with_land": true, "cultivates_crops": true, "family_member_in_govt_service": true, "govt_job_is_group_d": false}}
+{"case_id": "ho-kisan-tenant-no-land", "profile": {"is_farmer_with_land": false, "cultivates_crops": true}}
+{"case_id": "ho-kisan-pension-10k-boundary", "profile": {"is_farmer_with_land": true, "receives_govt_pension_over_10k": true, "govt_job_is_group_d": false, "pays_income_tax": false, "family_member_in_govt_service": false}}
+{"case_id": "ho-pmuy-clean-eligible", "profile": {"age": 35, "gender": "female", "has_bpl_card": true, "has_lpg_connection": false}}
+{"case_id": "ho-pmuy-male-applicant", "profile": {"age": 30, "gender": "male", "has_bpl_card": true, "has_lpg_connection": false}}
+{"case_id": "ho-pmuy-existing-lpg", "profile": {"age": 40, "gender": "female", "is_pmjay_priority_category": true, "has_lpg_connection": true}}
+{"case_id": "ho-pmuy-minor", "profile": {"age": 17, "gender": "female", "has_bpl_card": true, "has_lpg_connection": false}}
+{"case_id": "ho-pmuy-poverty-unknown", "profile": {"age": 45, "gender": "female", "marital_status": "married", "has_lpg_connection": false}}
+{"case_id": "ho-pmssc-clean-eligible", "profile": {"is_student": true, "study_level": "school_11_12", "social_category": "sc", "annual_family_income_inr": 200000}}
+{"case_id": "ho-pmssc-income-over-cap", "profile": {"is_student": true, "study_level": "degree", "social_category": "sc", "is_first_year_student": false, "annual_family_income_inr": 350000}}
+{"case_id": "ho-pmssc-obc-student", "profile": {"is_student": true, "study_level": "degree", "social_category": "obc", "annual_family_income_inr": 100000}}
+{"case_id": "ho-pmssc-pre-matric", "profile": {"is_student": true, "study_level": "school_9_10", "social_category": "sc", "annual_family_income_inr": 150000}}
+{"case_id": "ho-pmssc-income-boundary", "profile": {"is_student": true, "study_level": "diploma", "social_category": "sc", "annual_family_income_inr": 250000}}

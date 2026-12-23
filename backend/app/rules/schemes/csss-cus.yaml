@@ -1,5 +1,5 @@
 scheme_id: csss-cus
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: annual-family-income-at-most-450000
   kind: require
@@ -44,22 +44,57 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: degree-course
+  kind: require
+  when:
+    any:
+    - field: study_level
+      op: eq
+      value: degree
+    - field: study_level
+      op: eq
+      value: postgraduate
+  clause: The applicant must be pursuing regular degree courses.
+  source_url: https://www.myscheme.gov.in/schemes/csss-cus
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: Students who are already availing the benefit from any other scholarship schemes
+    including State-run scholarship schemes/ fee waiver & reimbursement schemes are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/csss-cus
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: above-80th-percentile
+  text: Your Class 12 marks put you in the top 20% of your board and stream.
+  clause: The applicant must be above the 80th percentile of successful candidates in the
+    relevant stream from the respective Board of Examination in Class 12th
+  source_url: https://www.myscheme.gov.in/schemes/csss-cus
+  review_status: encoded
+- id: regular-recognised-college
+  text: You study full time at a recognised college, not by correspondence or distance mode.
+  clause: Students who are pursuing correspondence or distance mode or pursuing Diploma courses
+    are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/csss-cus
+  review_status: encoded
 simplifications:
 - The students are required to have Aadhaar seeded bank accounts opened in their name.
 - The scholarship will be disbursed directly into the Aadhar seeded bank accounts of the beneficiaries
   through Direct Benefit Transfer (DBT).
-- 'Not modeled: Applicant must be above the 80th percentile of successful candidates in the
-  relevant stream from the respective Board of Examination in Class 12th of 10+2 pattern or
-  equivalent.'
-- 'Not modeled: The applicant must be pursuing courses at colleges/ institutions recognized
-  by the All India Council for Technical Education and the respective Regulatory Bodies concerned.'
 - 'Not modeled: For renewal of scholarship in each year of study, besides getting at least
   50% marks in the Annual Examination, maintenance of adequate attendance should be at least
   75%.'
 - 'Not modeled: For renewal of scholarship in each year of study, besides getting at least
   50% marks in the Annual Examination, maintenance of adequate attendance should be at least
   75%.'
-- 'Not modeled: Students who are pursuing correspondence or distance mode or pursuing Diploma
-  courses are not eligible.'
-- 'Not modeled: Students who are already availing the benefit from any other scholarship schemes
-  including State-run scholarship schemes/ fee waiver & reimbursement schemes are not eligible.'

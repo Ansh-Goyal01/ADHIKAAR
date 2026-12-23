@@ -1,5 +1,5 @@
 scheme_id: nmmss
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: is-student
   kind: require
@@ -45,19 +45,45 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: class-8-to-12
+  kind: require
+  when:
+    any:
+    - field: study_level
+      op: eq
+      value: school_1_8
+    - field: study_level
+      op: eq
+      value: school_9_10
+    - field: study_level
+      op: eq
+      value: school_11_12
+  clause: Each State/UT will conduct its own test at the 8th-grade level for the selection
+    of students.
+  source_url: https://www.myscheme.gov.in/schemes/nmmss
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+checks:
+- id: selection-test
+  text: You sat, or will sit, your state's selection test in Class 8, with at least 55% marks
+    in Class 7 (50% for SC/ST).
+  clause: The students must have minimum of 55 % marks or equivalent grade in Class VII examination
+    for appearing in selection test for award of scholarship (relaxable by 5% for SC/ST students).
+  source_url: https://www.myscheme.gov.in/schemes/nmmss
+  review_status: encoded
+- id: government-day-school
+  text: You go to a government, aided or local-body school. Private, residential, Kendriya
+    and Navodaya schools do not count.
+  clause: The students should be studying as regular student in a Government, Government-aided
+    and local body school.
+  source_url: https://www.myscheme.gov.in/schemes/nmmss
+  review_status: encoded
 simplifications:
 - State-specific notification and enrollment windows
 - Document formalities for scholarship application
-- 'Not modeled: The students studying in "Kendriya Vidyalayas and Jawahar Navodaya Vidyalayas"
-  are not entitled to get scholarships under this scheme.'
-- 'Not modeled: Those students studying in Residential Schools run by the Centre/ State Government
-  Institutions, where facilities like boarding, lodging, and education are provided and students
-  studying in private schools are also not eligible for the scholarship under the scheme.'
 - 'Not modeled: No scholarship shall be available for studies abroad for any course.'
-- 'Not modeled: No scholarship at this stage is payable for studying diploma/certificate level
-  courses.'
-- 'Not modeled: The students should be studying as regular student in a Government, Government-aided
-  and local body school.'
 - 'Not modeled: The students must pass both the MAT and the SAT with at least 40 % marks in
   aggregate taken together for these two tests. For the SC/ST students, this cut-off will
   be 32% marks.'

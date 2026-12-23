@@ -1,12 +1,12 @@
 scheme_id: mpss
-version: '2026-09-26'
+version: '2026-12-23'
 rules:
 - id: uttar-pradesh-native
   kind: require
   self_declared: true
   verify_hint: Keep a domicile / residence certificate for Uttar Pradesh ready, along with
-    your OBC caste certificate and your parents' income certificate — the scholarship
-    portal verifies them.
+    your OBC caste certificate and your parents' income certificate — the scholarship portal
+    verifies them.
   when:
     field: state
     op: eq
@@ -15,9 +15,8 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Are you a native of Uttar Pradesh studying in Uttar Pradesh?
   review_status: verified
-  notes_for_reviewer: '"Native and under study in Uttar Pradesh" is checked against the
-    state the person lives in and marked self-declared; where they study is not separately
-    asked.'
+  notes_for_reviewer: '"Native and under study in Uttar Pradesh" is checked against the state
+    the person lives in and marked self-declared; where they study is not separately asked.'
 - id: other-backward-class
   kind: require
   when:
@@ -35,15 +34,15 @@ rules:
     field: is_post_matric_student
     op: eq
     value: true
-  clause: At present, post matric scholarship scheme is being operated in online mode by
-    the Department of Backward Classes Welfare with the objective of developing backward
-    classes and uplifting their educational status.
+  clause: At present, post matric scholarship scheme is being operated in online mode by the
+    Department of Backward Classes Welfare with the objective of developing backward classes
+    and uplifting their educational status.
   source_url: https://www.myscheme.gov.in/schemes/mpss
   ask: Are you studying after Class 10 (Class 11 or above, diploma, or degree)?
   review_status: verified
-  notes_for_reviewer: The eligibility list does not restate the post-matric level; it is
-    the scheme's name and purpose (quoted from its details). The course groups in the FAQ
-    all start after High School.
+  notes_for_reviewer: The eligibility list does not restate the post-matric level; it is the
+    scheme's name and purpose (quoted from its details). The course groups in the FAQ all
+    start after High School.
 - id: parents-income-cap-200k
   kind: require
   when:
@@ -56,6 +55,10 @@ rules:
   review_status: verified
   notes_for_reviewer: '"Upto" read as inclusive (≤). Parents''/guardian''s income is encoded
     on annual_family_income_inr, as in the verified central PMS-SC rule.'
-simplifications:
-- 'Not encoded: study at a government, aided or recognized state institution, and
-  "subject to budget availability" — the portal verifies the institution.'
+checks:
+- id: recognised-institution-in-up
+  text: You study in Uttar Pradesh at a government-aided or recognised institution.
+  clause: Students from Other Backwards Classes study in all government-aided and recognized
+    state educational institutes (subject to budget availability).
+  source_url: https://www.myscheme.gov.in/schemes/mpss
+  review_status: encoded

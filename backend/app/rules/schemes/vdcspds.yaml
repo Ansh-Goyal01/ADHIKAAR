@@ -1,5 +1,5 @@
 scheme_id: vdcspds
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-at-least-10
   kind: require
@@ -15,17 +15,29 @@ rules:
   kind: require
   when:
     any:
-    - { field: disability_type, op: eq, value: autism }
-    - { field: disability_type, op: eq, value: cerebral_palsy }
-    - { field: disability_type, op: eq, value: intellectual_disability }
-    - { field: disability_type, op: eq, value: multiple_disabilities }
-  clause: Beneficiary should have one of the disabilities under the National Trust Act,
-    1999, which are Autism, Cerebral Palsy, Mental Retardation (Intellectual Disability)
-    and Multiple Disabilities.
+    - field: disability_type
+      op: eq
+      value: autism
+    - field: disability_type
+      op: eq
+      value: cerebral_palsy
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+    - field: disability_type
+      op: eq
+      value: multiple_disabilities
+  clause: Beneficiary should have one of the disabilities under the National Trust
+    Act, 1999, which are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilitities.
   source_url: https://www.myscheme.gov.in/schemes/vdcspds
   ask: Is the disability on the certificate Autism, Cerebral Palsy, Intellectual Disability,
     or Multiple Disabilities?
   review_status: verified
-simplifications:
-- 'Not modeled: Beneficiary should not be simultaneously enrolled under the Samarth or
-    Gharaunda scheme.'
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the
+    rule itself is unchanged.
+checks:
+- id: not-in-samarth-or-gharaunda
+  text: The person is not already enrolled in the Samarth or Gharaunda scheme.
+  clause: PwD should not be simultaneously enrolled under Samarth or Gharaunda scheme.
+  source_url: https://www.myscheme.gov.in/schemes/vdcspds
+  review_status: encoded

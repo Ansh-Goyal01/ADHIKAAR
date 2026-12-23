@@ -1,5 +1,5 @@
 scheme_id: nsap-ignoaps
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: age-60-or-above
   kind: require
@@ -20,8 +20,9 @@ rules:
     field: has_bpl_card
     op: eq
     value: true
-  clause: The applicant must belong to a household living below the poverty line according
-    to the criteria prescribed by the Government of India.
+  clause: The applicant should belong to a Below Poverty Line (BPL) household.
   source_url: https://www.myscheme.gov.in/schemes/nsap-ignoaps
   ask: Is your household on the Below Poverty Line (BPL) list?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.

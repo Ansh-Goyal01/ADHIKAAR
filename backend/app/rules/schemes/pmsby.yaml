@@ -1,5 +1,5 @@
 scheme_id: pmsby
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: age-at-least-18
   kind: require
@@ -7,22 +7,26 @@ rules:
     field: age
     op: gte
     value: 18
-  clause: Individual bank account holders aged between 18 years (completed) and 70 years are
-    eligible to be enrolled into the scheme.
+  clause: Individual bank account holders of participating banks aged between 18 years (completed)
+    and 70 years (age nearer birthday)
   source_url: https://www.myscheme.gov.in/schemes/pmsby
   ask: What is your age?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: age-at-most-70
   kind: require
   when:
     field: age
     op: lte
     value: 70
-  clause: Individual bank account holders aged between 18 years (completed) and 70 years (age
-    nearer birthday) are eligible.
+  clause: Individual bank account holders of participating banks aged between 18 years (completed)
+    and 70 years (age nearer birthday)
   source_url: https://www.myscheme.gov.in/schemes/pmsby
   ask: What is your age?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: bank-account
   kind: require
   when:

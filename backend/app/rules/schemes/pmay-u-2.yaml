@@ -1,0 +1,45 @@
+scheme_id: pmay-u-2
+version: '2026-12-23'
+rules:
+- id: urban-residence
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: urban
+  clause: Families belonging to EWS/LIG/MIG category, living in urban areas
+  source_url: https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf
+  ask: Do you live in a village or a city?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: annual-family-income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 900000
+  clause: Households having an annual income from ₹6 lakh up to ₹9 lakh.
+  source_url: https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf
+  ask: What is your family's yearly income?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: no-pucca-house-in-india
+  kind: exclude
+  when:
+    field: family_owns_pucca_house
+    op: eq
+    value: true
+  clause: having no pucca house anywhere in the country
+  source_url: https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf
+  ask: Does anyone in your family own a pucca (brick or cement) house anywhere in India?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+checks:
+- id: no-government-house-in-20-years
+  text: Your family has not been given a house under any government scheme in the last 20 years.
+  clause: shall not be eligible to seek benefit under PMAY-U 2.0.
+  source_url: https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf
+  review_status: encoded

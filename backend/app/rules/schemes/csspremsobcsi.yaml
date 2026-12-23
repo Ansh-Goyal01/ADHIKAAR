@@ -1,5 +1,5 @@
 scheme_id: csspremsobcsi
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: annual-family-income-at-most-250000
   kind: require
@@ -48,10 +48,40 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: pre-matric-course
+  kind: exclude
+  when:
+    field: is_post_matric_student
+    op: eq
+    value: true
+  clause: The scholarship will be tenable only in such institutions and for such pre-matriculation
+    courses
+  source_url: https://www.myscheme.gov.in/schemes/csspremsobcsi
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+checks:
+- id: recognised-school-and-attendance
+  text: Your school is recognised by the state, and you attended at least 60% of classes last
+    year.
+  clause: Regular attendance records of not less than 60% in the previous year should be a
+    pre-requisite for availing scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/csspremsobcsi
+  review_status: encoded
+- id: one-scholarship-only
+  text: You do not already get another scholarship. If you do, you must choose one of the
+    two.
+  clause: The scholar obtaining benefits under this scheme shall not be allowed to avail of
+    benefits under any other pre-matric scholarship scheme.
+  source_url: https://www.myscheme.gov.in/schemes/csspremsobcsi
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
 simplifications:
 - State-specific notification and enrollment windows
 - Document formalities
-- 'Not modeled: attendance records of not less than 60% in the previous year'
-- 'Not modeled: not availing of benefits under any other pre-matric scholarship scheme'
 - 'Not modeled: 30% of the beneficiaries should be reserved for girl students.'
 - 'Not modeled: At least 5% of students with disabilities should be covered by grants or scholarships.'

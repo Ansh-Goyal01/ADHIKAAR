@@ -1,5 +1,5 @@
 scheme_id: sak-deg
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: disability-at-least-40-percent
   kind: require
@@ -26,23 +26,63 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: degree-course
+  kind: require
+  when:
+    field: study_level
+    op: eq
+    value: degree
+  clause: The candidate should be admitted to the first year of the degree-level course or
+    the second year of the degree-level course through lateral entry in any of the AICTE-approved
+    institutions
+  source_url: https://www.myscheme.gov.in/schemes/sak-deg
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: first-year-or-lateral-entry
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The candidate should be admitted to the first year of the degree-level course or
+    the second year of the degree-level course through lateral entry
+  source_url: https://www.myscheme.gov.in/schemes/sak-deg
+  ask: Are you in the first year of your course (or second year by lateral entry)?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: The grant of scholarship is subject to the condition that the student does not receive
+    any financial assistance in the shape of scholarship/any emoluments, salary, stipend,
+    etc. from any other source
+  source_url: https://www.myscheme.gov.in/schemes/sak-deg
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: aicte-college-no-long-gap
+  text: Your college is AICTE-approved, and you joined within two years of passing your last
+    exam.
+  clause: The gap period between the year of passing the qualifying examination and the session
+    of admission in the degree course should not be more than two years.
+  source_url: https://www.myscheme.gov.in/schemes/sak-deg
+  review_status: encoded
 simplifications:
 - A valid income certificate issued by the state/UT government needs to be enclosed.
 - Students failing to get promoted to the next class/ level would forfeit the scholarship.
 - If a candidate failed/drops out in a subsequent year, she/ he will not be eligible for further
   scholarship.
-- In case of receipt of any financial assistance from any other sources, the scholarship shall
-  be discontinued and the entire amount of the scholarship will have to be refunded to AICTE
-  by D/Draft drawn in favor of “Member Secretary, AICTE” payable at New Delhi.
 - After selection, the awardee will be paid a scholarship through DBT mode on annual basis.
 - The scholarship will be renewed for the next year of study on receipt of renewal through
   National Scholarship Portal by submitting a passing certificate/ mark sheet along with letter
   from the Head of the Institution on the online portal
-- 'Not modeled: The candidate should be admitted to the first year of the degree-level course
-  or the second year of the degree-level course through lateral entry in any of the AICTE-approved
-  institutions of the respective year.'
-- 'Not modeled: The gap period between the year of passing the qualifying examination and
-  the session of admission in the degree course should not be more than two years.'
-- 'Not modeled: The grant of scholarship is subject to the condition that the student does
-  not receive any financial assistance in the shape of scholarship/any emoluments, salary,
-  stipend, etc. from any other source during her/ his course of study in the Institute.'

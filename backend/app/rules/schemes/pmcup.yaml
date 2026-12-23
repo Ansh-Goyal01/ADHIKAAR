@@ -1,12 +1,11 @@
 scheme_id: pmcup
-version: '2026-09-26'
+version: '2026-12-23'
 rules:
 - id: uttar-pradesh-resident
   kind: require
   self_declared: true
   verify_hint: Keep proof of residence in Uttar Pradesh ready, with your caste certificate
-    and your family's income certificate — your school and the scholarship portal verify
-    them.
+    and your family's income certificate — your school and the scholarship portal verify them.
   when:
     field: state
     op: eq
@@ -39,9 +38,9 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pmcup
   ask: Are you currently studying in school?
   review_status: verified
-  notes_for_reviewer: Quoted from the official FAQ (educational eligibility). Encoded as
-    two rules — studying, and not yet post-matric — because the profile has no "class 9 or
-    10" fact; a student below class 9 would pass both. Confirm this proxy.
+  notes_for_reviewer: Quoted from the official FAQ (educational eligibility). Encoded as two
+    rules — studying, and not yet post-matric — because the profile has no "class 9 or 10"
+    fact; a student below class 9 would pass both. Confirm this proxy.
 - id: not-yet-post-matric
   kind: require
   when:
@@ -62,8 +61,8 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pmcup
   ask: What is your age?
   review_status: verified
-  notes_for_reviewer: The reference date (age as of 1 July) is not modelled — the stated
-    current age is used.
+  notes_for_reviewer: The reference date (age as of 1 July) is not modelled — the stated current
+    age is used.
 - id: age-at-most-20
   kind: require
   when:
@@ -80,19 +79,26 @@ rules:
     field: annual_family_income_inr
     op: lte
     value: 250000
-  clause: 'Component 1: Beneficiaries'' parents'' annual income should not be more than
-    ₹2,50,000/-.'
+  clause: 'Component 1: Beneficiaries'' parents'' annual income should not be more than ₹2,50,000/-.'
   source_url: https://www.myscheme.gov.in/schemes/pmcup
   ask: Is your parents' yearly income ₹2,50,000 or less?
   review_status: verified
   notes_for_reviewer: 'Encodes Component 1 only (also stated in the FAQ: "Applicant family''s
-    annual income must not exceed ₹2,50,000/-"). Component 2 ("No income criteria", for
-    dependents of people in occupations traditionally considered untouchable) is not
-    encoded — such a student with a higher family income gets a false not_eligible. See
-    simplifications.'
+    annual income must not exceed ₹2,50,000/-"). Component 2 ("No income criteria", for dependents
+    of people in occupations traditionally considered untouchable) is not encoded — such a
+    student with a higher family income gets a false not_eligible. See simplifications.'
+checks:
+- id: one-scholarship-only
+  text: You do not already get another scholarship. If you do, you must choose one of the
+    two.
+  clause: Students cannot receive other scholarships alongside this one (with some exceptions).
+  source_url: https://www.myscheme.gov.in/schemes/pmcup
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
 simplifications:
-- 'Not encoded: Component 2 — no income limit for dependents of people in occupations
-  traditionally considered untouchable (no profile fact for it). Such students should
-  apply through their school regardless of the income shown here.'
-- 'Not encoded: "Students cannot receive other scholarships alongside this one (with some
-  exceptions)."'
+- 'Not encoded: Component 2 — no income limit for dependents of people in occupations traditionally
+  considered untouchable (no profile fact for it). Such students should apply through their
+  school regardless of the income shown here.'

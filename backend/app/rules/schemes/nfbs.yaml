@@ -1,5 +1,5 @@
 scheme_id: nfbs
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: primary-breadwinner-deceased
   kind: require
@@ -7,12 +7,12 @@ rules:
     field: bereavement_event
     op: eq
     value: true
-  clause: The benefit is provided on the death of the primary breadwinner of a family living
-    below the poverty line — the primary breadwinner of the applicant's family must have
-    been deceased.
+  clause: The primary breadwinner of the applicant's family must have been deceased.
   source_url: https://www.myscheme.gov.in/schemes/nfbs
   ask: Has the main earner (primary breadwinner) of your family passed away?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: bpl-household
   kind: require
   self_declared: true
@@ -26,9 +26,17 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/nfbs
   ask: Is your household on the Below Poverty Line (BPL) list?
   review_status: verified
+checks:
+- id: breadwinner-18-to-60
+  text: The person who died was more than 18 and less than 60 years old.
+  clause: The age of the deceased breadwinner must have been more than 18 years and less than
+    60 years.
+  source_url: https://www.myscheme.gov.in/schemes/nfbs
+  review_status: encoded
+- id: next-breadwinner
+  text: You are now the main earner of the family.
+  clause: The applicant must be the succeeding primary breadwinner of the family.
+  source_url: https://www.myscheme.gov.in/schemes/nfbs
+  review_status: encoded
 simplifications:
-- 'Not modeled: The deceased breadwinner must have been more than 18 and less than 60 years
-    old at the time of death — this age-at-death is not checked here, confirm it at the office.'
-- 'Not modeled: The applicant must be the succeeding head of household / primary breadwinner
-    to whom the one-time benefit is paid (a recipient detail, decided at the office).'
 - 'Not modeled: Indian citizenship is assumed (this tool serves Indian residents).'

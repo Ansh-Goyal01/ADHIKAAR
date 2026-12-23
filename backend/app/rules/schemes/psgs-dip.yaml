@@ -1,5 +1,5 @@
 scheme_id: psgs-dip
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: is-girl-student
   kind: require
@@ -30,9 +30,56 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
-- id: residence-in-specified-states-uts
+- id: diploma-course
   kind: require
   when:
+    field: study_level
+    op: eq
+    value: diploma
+  clause: A scholarship scheme by AICTE, MoE for Girl Students admitted in 1st or 2nd Year
+    of the technical diploma course in an AICTE approved institution.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-dip
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: first-year-or-lateral-entry
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The applicant must be pursuing either the First year of the Diploma course OR the
+    Second year of the Diploma course through lateral entry.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-dip
+  ask: Are you in the first year of your course (or second year by lateral entry)?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: If it is found that the student is in receipt of financial assistance in the shape
+    of scholarship/any emoluments, salary, stipend, etc. from any other source during her
+    course of study in the institute, the scholarship shall be discontinued.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-dip
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: seats-outside-thirteen-regions
+  text: Outside 13 north-eastern states and union territories, the official page does not
+    promise the scholarship to every eligible girl.
+  clause: All eligible girls (who submit an online scholarship form) from the following 13
+    Union Territories and North Eastern States
+  source_url: https://www.myscheme.gov.in/schemes/psgs-dip
+  skip_when:
     any:
     - field: state
       op: eq
@@ -73,29 +120,19 @@ rules:
     - field: state
       op: eq
       value: Tripura
-  clause: All eligible girls (who submit an online scholarship form) from the following 13
-    Union Territories and North Eastern States i.e., Andaman and Nicobar Islands (UT), Jammu
-    and Kashmir (UT), Ladakh (UT), Dadra and Nagar Haveli & Daman and Diu (UT), Lakshadweep
-    (UT), Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, & Tripura
-    will be given a scholarship by AICTE.
+  review_status: encoded
+- id: aicte-college-no-long-gap
+  text: Your college is AICTE-approved, and you joined within two years of passing your last
+    exam.
+  clause: If the gap period between the year of passing the qualifying examination and the
+    admission session in a degree course is more than two years.
   source_url: https://www.myscheme.gov.in/schemes/psgs-dip
-  ask: 'Do you reside in one of the following Union Territories or North Eastern States: Andaman
-    and Nicobar Islands, Jammu and Kashmir, Ladakh, Dadra and Nagar Haveli & Daman and Diu,
-    Lakshadweep, Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim,
-    or Tripura?'
-  self_declared: false
-  verify_hint: ''
-  review_status: verified
+  review_status: encoded
+- id: at-most-two-girls
+  text: No more than two girls in your family get this scholarship.
+  clause: The scholarship is only applicable to a maximum of two girl children of a family.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-dip
+  review_status: encoded
 simplifications:
-- Applicant must be admitted to an AICTE approved institution.
 - Applicant must submit an online scholarship form.
-- 'Not modeled: Applicant must be pursuing either the First year of the Diploma course OR
-  the Second year of the Diploma course through lateral entry.'
 - 'Not modeled: Candidate failed/drops out in a subsequent year.'
-- 'Not modeled: Student is in receipt of financial assistance in the shape of scholarship/any
-  emoluments, salary, stipend, etc. from any other source during her course of study in the
-  institute.'
-- 'Not modeled: Gap period between the year of passing the qualifying examination and the
-  admission session in a degree course is more than two years.'
-- 'Not modeled: The scholarship is only applicable to a maximum of two girl children of a
-  family.'

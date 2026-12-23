@@ -1,5 +1,5 @@
 scheme_id: pm-daksh
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-at-least-18
   kind: require
@@ -40,12 +40,14 @@ rules:
     - field: social_category
       op: eq
       value: safai_mitra
-  clause: '- Applicant must belong to one of the following groups: 1. Scheduled Castes (SC);
-    1. Other Backward Classes (OBC); 1. Economically Weaker Sections (EWS); 1. Denotified
-    & Nomadic Tribes (DNT0, or 1. Safai Mitras (including Waste Pickers).'
+  clause: Applicant must belong to one of the following groups. Scheduled Castes (SC);
+    Other Backward Classes (OBC); Economically Weaker Sections (EWS); Denotified &
+    Nomadic Tribes (DNT0, or; Safai Mitras (including Waste Pickers).
   source_url: https://www.myscheme.gov.in/schemes/pm-daksh
   ask: What is your social category?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the
+    rule itself is unchanged.
 - id: annual-family-income
   kind: require
   when:
@@ -75,7 +77,8 @@ rules:
         op: eq
         value: safai_mitra
   clause: '- Applicant from OBC or EWS must have an annual family income below ₹3,00,000/-
-    . - Applicant from SC, DNT, or Safai Mitras (including Waste Pickers) has no income limit.'
+    . - Applicant from SC, DNT, or Safai Mitras (including Waste Pickers) has no income
+    limit.'
   source_url: https://www.myscheme.gov.in/schemes/pm-daksh
   ask: What is your annual family income?
   review_status: verified
@@ -86,10 +89,9 @@ simplifications:
 - 'Not modeled: Applicant must be an Indian national with valid proof of nationality
   — nationality is not tracked.'
 - 'Not modeled: Registration on the Skill India Digital Hub (SIDH), 70% biometric
-  attendance during training, and the On-the-Job-Training certificate are
-  programme-participation conditions, not pre-application eligibility — they are
-  not checked.'
-- The scheme aims to empower these groups by boosting their skills to improve their employability
-  and income prospects.
-- Training is aligned with the National Skill Qualification Framework (NSQF), and post-training
-  support is provided for employment or self-employment opportunities.
+  attendance during training, and the On-the-Job-Training certificate are programme-participation
+  conditions, not pre-application eligibility — they are not checked.'
+- The scheme aims to empower these groups by boosting their skills to improve their
+  employability and income prospects.
+- Training is aligned with the National Skill Qualification Framework (NSQF), and
+  post-training support is provided for employment or self-employment opportunities.

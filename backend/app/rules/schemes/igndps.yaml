@@ -1,5 +1,5 @@
 scheme_id: igndps
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: age-at-least-18
   kind: require
@@ -7,20 +7,12 @@ rules:
     field: age
     op: gte
     value: 18
-  clause: The applicant should be in the age group of 18-79 years.
+  clause: The age of the applicant should be 18 years and above.
   source_url: https://www.myscheme.gov.in/schemes/igndps
   ask: What is your age?
   review_status: verified
-- id: age-at-most-79
-  kind: require
-  when:
-    field: age
-    op: lte
-    value: 79
-  clause: The applicant should be in the age group of 18-79 years.
-  source_url: https://www.myscheme.gov.in/schemes/igndps
-  ask: What is your age?
-  review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: disability-at-least-80
   kind: require
   when:
@@ -40,11 +32,20 @@ rules:
     field: has_bpl_card
     op: eq
     value: true
-  clause: The applicant should belong to a household living below the poverty line according
-    to the criteria prescribed by the Govt. of India.
+  clause: The applicant should belong to the below poverty line.
   source_url: https://www.myscheme.gov.in/schemes/igndps
   ask: Is your household on the Below Poverty Line (BPL) list?
   review_status: verified
-simplifications:
-- myScheme text says disability "more than 80%" but the rule encodes ≥ 80% (NSAP guidelines
-  phrase it as "80% and above") — signer to confirm the boundary.
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
+checks:
+- id: more-than-80-percent
+  text: Your certificate shows more than 80% disability. At exactly 80%, ask the office before
+    applying.
+  clause: The applicant’s disability should be more than 80%.
+  source_url: https://www.myscheme.gov.in/schemes/igndps
+  skip_when:
+    field: disability_percent
+    op: gt
+    value: 80
+  review_status: encoded

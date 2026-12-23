@@ -153,6 +153,8 @@ def profile_for(condition: Condition, satisfy: bool) -> UserProfile:
 )
 def test_rule_three_states(scheme_id: str, rule: Rule):
     scheme = ALL_SCHEMES[scheme_id]
+    if (scheme_id, rule.id) == ("pmuy", "poor-household"):
+        pytest.skip("cannot fail by design — see test_pmuy_poor_household_routes")
 
     def status_of(profile: UserProfile) -> str:
         verdict = evaluate_scheme(scheme, profile)
@@ -206,8 +208,9 @@ def test_nfbs_needs_both_breadwinner_death_and_bpl():
 
 
 def test_vdcspds_needs_age_and_a_national_trust_act_category():
-    assert verdict("vdcspds", age=15, disability_type="autism") == "eligible"
-    assert verdict("vdcspds", age=15, disability_type="cerebral_palsy") == "eligible"
+    # Samarth / Gharaunda enrolment is not asked, so the best answer is "likely".
+    assert verdict("vdcspds", age=15, disability_type="autism") == "likely_eligible"
+    assert verdict("vdcspds", age=15, disability_type="cerebral_palsy") == "likely_eligible"
     # "other" is a certified disability outside the four NT-Act categories.
     assert verdict("vdcspds", age=15, disability_type="other") == "not_eligible"
     assert verdict("vdcspds", age=8, disability_type="autism") == "not_eligible"
@@ -301,12 +304,19 @@ def test_pm_kisan_political_post_family_is_excluded():
 
 
 def test_apy_taxpayer_excluded_despite_age_and_account():
-    assert verdict("apy", age=30, has_bank_account=True, pays_income_tax=True) == "not_eligible"
-    assert verdict("apy", age=30, has_bank_account=True, pays_income_tax=False) == "eligible"
+    facts = {"age": 30, "has_bank_account": True}
+    assert verdict("apy", **facts, applicant_pays_income_tax=True) == "not_eligible"
+    assert verdict("apy", **facts, pays_income_tax=False) == "likely_eligible"
+
+
+def test_apy_is_not_refused_because_a_relative_pays_tax():
+    facts = {"age": 30, "has_bank_account": True, "pays_income_tax": True}
+    assert verdict("apy", **facts) == "need_more_info"
+    assert verdict("apy", **facts, applicant_pays_income_tax=False) == "likely_eligible"
 
 
 def test_sukanya_samriddhi_under_ten_only():
-    assert verdict("sukanya-samriddhi", daughter_age=9) == "eligible"
+    assert verdict("sukanya-samriddhi", daughter_age=9) == "likely_eligible"
     assert verdict("sukanya-samriddhi", daughter_age=10) == "not_eligible"
 
 
@@ -314,11 +324,27 @@ def test_pmuy_male_applicant_not_eligible():
     assert verdict("pmuy", gender="male", age=30, has_bpl_card=True, has_lpg_connection=False) == "not_eligible"
 
 
+def test_pmuy_poor_household_routes():
+    """The official text has a third route: a woman outside every listed group
+    can still claim with the 14-point declaration. So "no" to the listed groups
+    is not a refusal — it adds the declaration to what she must confirm."""
+    base = {"gender": "female", "age": 30, "has_lpg_connection": False}
+    assert verdict("pmuy", **base) == "need_more_info"
+    listed = evaluate_scheme(ALL_SCHEMES["pmuy"], UserProfile(**base, has_bpl_card=True))
+    assert not any(c.id == "fourteen-point-declaration" for c in listed.open_checks)
+    other = evaluate_scheme(
+        ALL_SCHEMES["pmuy"],
+        UserProfile(**base, has_bpl_card=False, is_pmjay_priority_category=False),
+    )
+    assert other.verdict == "likely_eligible"
+    assert any(c.id == "fourteen-point-declaration" for c in other.open_checks)
+
+
 def test_pmegp_low_income_adult_is_not_denied():
     """Regression for the removed viii-standard rule: it bound the clause's
     PROJECT COST to family income and flattened its conditional into an income
     floor, denying everyone under ₹5 lakh. Low income must never deny PMEGP."""
-    assert verdict("pmegp", age=45, occupation="farmer", annual_family_income_inr=80000) == "eligible"
+    assert verdict("pmegp", age=45, occupation="farmer", annual_family_income_inr=80000) == "likely_eligible"
     assert verdict("pmegp", age=17, occupation="farmer", annual_family_income_inr=80000) == "not_eligible"
 
 

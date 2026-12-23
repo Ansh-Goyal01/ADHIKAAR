@@ -1,5 +1,5 @@
 scheme_id: tce-swd
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: disability-percent-gte-40
   kind: require
@@ -26,9 +26,39 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: graduate-level-course
+  kind: require
+  when:
+    any:
+    - field: study_level
+      op: eq
+      value: degree
+    - field: study_level
+      op: eq
+      value: postgraduate
+    - field: study_level
+      op: eq
+      value: diploma
+  clause: The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.
+  source_url: https://www.myscheme.gov.in/schemes/tce-swd
+  ask: What are you studying now?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+checks:
+- id: notified-institution
+  text: You study full time at a college on the scheme's list of notified institutions.
+  clause: The applicant should be a Student admitted in a full-time course in one of the "notified
+    institutions".
+  source_url: https://www.myscheme.gov.in/schemes/tce-swd
+  review_status: encoded
+- id: at-most-two-children
+  text: No more than two children in your family get this scholarship.
+  clause: Not more than two children with disabilities of the same parents will be entitled
+    to receive the benefits of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/tce-swd
+  review_status: encoded
 simplifications:
-- The requirement for the institution to be one of the 'notified institutions' is an operational
-  detail that cannot be modeled with available fields.
 - 'Exclusion: ''If a student is found to have obtained a scholarship by false statements,
   his/her scholarship will be cancelled forthwith and the amount of the scholarship will be
   recovered, at the discretion of DEPwD, GoI. The student concerned will be blacklisted and
@@ -37,13 +67,3 @@ simplifications:
 - 'Exclusion: ''If the scholar changes the subject of the course of study for which the scholarship
   was originally awarded unless such change in course has been approved by DEPwD.'' This is
   a condition for continued scholarship, not initial eligibility.'
-- 'Exclusion: ''If a student has to repeat a class, he/she would not get any scholarship for
-  that class for a second (or subsequent) year.'' This is a condition for continued scholarship,
-  not initial eligibility.'
-- 'Not modeled: The applicant should be a Student admitted in a full-time course in one of
-  the "notified institutions".'
-- 'Not modeled: The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.'
-- 'Not modeled: The applicant MUST NOT be the third sibling in his/her family who is availing
-  of this scholarship. Not more than two children with disabilities of the same parents will
-  be entitled to receive the benefits of the scheme. Provided in case the second child is
-  a twin, the scholarship will be admissible to both.'

@@ -1,5 +1,5 @@
 scheme_id: pms-sc
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: scheduled-caste
   kind: require
@@ -8,24 +8,27 @@ rules:
     op: eq
     value: sc
   clause: Only those candidates who belong to Scheduled Castes so specified in relation to
-    the State/Union Territory to which the applicant actually belongs will be eligible (guidelines
-    §5.2).
+    the State/Union Territory to which the applicant actually belongs /domiciled as determined
+    by the State/UT
   source_url: https://socialjustice.gov.in/schemes/25
   ask: Do you belong to a Scheduled Caste (SC)?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: post-matric-student
   kind: require
   when:
     field: is_post_matric_student
     op: eq
     value: true
-  clause: Candidates who have passed the Matriculation or Higher Secondary or any higher examination
-    of a recognized University or Board of Secondary Education will be eligible (guidelines
-    §5.2).
+  clause: who have passed the Matriculation or Higher Secondary or any higher examination
+    of a recognized University or Board of Secondary Education will be eligible.
   source_url: https://socialjustice.gov.in/schemes/25
   ask: Are you studying at a post-matric level (class 11 or above, diploma, or degree) at
     a recognized institution?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
 - id: family-income-cap-250k
   kind: require
   when:
@@ -33,13 +36,39 @@ rules:
     op: lte
     value: 250000
   clause: Scholarships will be paid to the students whose parents'/guardians' income from
-    all sources does not exceed Rs. 2,50,000/- during the last Financial Year (guidelines
-    §5.3).
+    all sources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during
+    the last Financial Year.
   source_url: https://socialjustice.gov.in/schemes/25
   ask: Was your parents'/guardians' total income last financial year ₹2,50,000 or less?
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
+checks:
+- id: listed-institution
+  text: Your college or school has an AISHE or UDISE code. Its office will know.
+  clause: Only Institutions/Colleges with the 'AISHE Code'/UDISE' Code' shall be eligible
+    for the scholarship scheme.
+  source_url: https://socialjustice.gov.in/schemes/25
+  review_status: encoded
+- id: not-same-level-again
+  text: This is not a second course at a level you have already finished, such as B.Com after
+    B.A.
+  clause: Candidates who, after passing one stage of education are studying in the same stage
+    of education in a different subject
+  source_url: https://socialjustice.gov.in/schemes/25
+  review_status: encoded
+- id: one-scholarship-only
+  text: You do not already get another scholarship. If you do, you must choose one of the
+    two.
+  clause: A scholarship holder under this scheme will not hold any other scholarship/stipend.
+  source_url: https://socialjustice.gov.in/schemes/25
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
 simplifications:
-- 'Proxy note: the guidelines require having PASSED matriculation/higher secondary
-  (§5.1); the is_post_matric_student field tests currently studying post-matric,
-  which is the wizard-checkable proxy — candidates between courses are asked to
-  confirm on the portal (2026-07-14 semantic audit, certified: kept).'
+- 'Proxy note: the guidelines require having PASSED matriculation/higher secondary (§5.1);
+  the is_post_matric_student field tests currently studying post-matric, which is the wizard-checkable
+  proxy — candidates between courses are asked to confirm on the portal (2026-07-14 semantic
+  audit, certified: kept).'

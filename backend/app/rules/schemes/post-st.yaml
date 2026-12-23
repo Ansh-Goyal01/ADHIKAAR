@@ -1,5 +1,5 @@
 scheme_id: post-st
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: social-category-st
   kind: require
@@ -48,13 +48,31 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+- id: exclude-other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: A scholarship holder under this scheme will not hold any other scholarship/stipend.
+  source_url: https://www.myscheme.gov.in/schemes/post-st
+  ask: Do you already get another government scholarship?
+  self_declared: false
+  verify_hint: ''
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: same-stream
+  text: You have not switched to a different stream after finishing a course, such as B.Com
+    after B.A.
+  clause: Candidates who complete a course in one stream will not be eligible to take diploma/degree
+    course of different stream.
+  source_url: https://www.myscheme.gov.in/schemes/post-st
+  review_status: encoded
 simplifications:
 - The scheme is for pursuing higher education starting from class XI to Post Graduation courses
   in India.
 - The student will be entitled to stipend as per rates listed in the scheme.
 - 'Not modeled: Recognized institution'
 - 'Not modeled: State/Union Territory to which the applicant actually belongs'
-- 'Not modeled: Candidates who complete a course in one stream will not be eligible to take
-  diploma/degree course of different stream. For example, student will not be eligible for
-  scholarship for pursuing B. Com after completing B.A or BSC or MBBS after doing B.Tech.'
-- 'Not modeled: A scholarship holder under this scheme will not hold any other scholarship/stipend.'

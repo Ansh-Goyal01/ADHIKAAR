@@ -1,5 +1,5 @@
 scheme_id: pmmvy
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-at-least-19
   kind: require
@@ -31,13 +31,87 @@ rules:
     field: is_pregnant
     op: eq
     value: true
-  clause: The applicant should be of at least 19 years old and a pregnant women.
+  clause: The applicant should be of at least 19 years old and a pregnant women. Eligible
+    beneficiary can apply for the benefit under PMMVY scheme within 270 days from the child
+    birth.
   source_url: https://www.myscheme.gov.in/schemes/pmmvy
-  ask: Are you currently pregnant?
+  ask: Are you pregnant, or have you had a baby in the last 9 months?
   self_declared: false
-  review_status: verified
+  verify_hint: ''
+  review_status: encoded
+  notes_for_reviewer: The question now includes births in the last 270 days, which the scheme
+    accepts.
+- id: first-or-second-child
+  kind: require
+  when:
+    field: earlier_children
+    op: lte
+    value: 1
+  clause: The scheme is applicable only for the first live birth. If a beneficiary delivers
+    twins/ triplets/ quadruplets in her second pregnancy, with one or more children being
+    girl, she will receive incentive for second girl child
+  source_url: https://www.myscheme.gov.in/schemes/pmmvy
+  ask: How many children did you already have before this baby?
+  self_declared: false
+  verify_hint: ''
+  review_status: encoded
+  notes_for_reviewer: The eligibility text says first live birth; the details section adds
+    the second child if she is a girl. Third and later children are excluded by both.
+checks:
+- id: second-child-is-a-girl
+  text: For a second child, the money is paid only if the baby is a girl.
+  clause: The maternity benefit is to be provided to a woman for the first two living children
+    provided the second child is a girl.
+  source_url: https://www.myscheme.gov.in/schemes/pmmvy
+  skip_when:
+    field: earlier_children
+    op: eq
+    value: 0
+  review_status: encoded
+- id: no-other-maternity-benefit
+  text: You do not have a regular government or public-sector job, and your job does not already
+    give you paid maternity leave.
+  clause: All pregnant women and lactating mothers in regular employment with the Central
+    Government or State Government or Public Sector Undertaking or those who are in receipt
+    of similar benefits under any law for the time being in force shall not be entitled
+  source_url: https://www.myscheme.gov.in/schemes/pmmvy
+  skip_when:
+    any:
+    - field: occupation
+      op: eq
+      value: daily wage
+    - field: occupation
+      op: eq
+      value: homemaker
+    - field: occupation
+      op: eq
+      value: unemployed
+  review_status: encoded
+- id: listed-group
+  text: Your family is in one of the listed groups, for example SC/ST, BPL or NFSA ration
+    card, e-Shram or job card, or income under ₹8 lakh a year.
+  clause: Criteria for determining socially and economically disadvantaged sections of society
+    are the following
+  source_url: https://www.myscheme.gov.in/schemes/pmmvy
+  skip_when:
+    any:
+    - field: social_category
+      op: eq
+      value: sc
+    - field: social_category
+      op: eq
+      value: st
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: disability_percent
+      op: gte
+      value: 40
+    - field: annual_family_income_inr
+      op: lt
+      value: 800000
+  review_status: encoded
 simplifications:
-- Application must be submitted within 270 days from child birth.
 - Husband's Aadhaar is not mandatory for availing the benefits under the Scheme.
 - Cases of miscarriage/still births are to be treated as fresh cases for providing maternity
   benefit under the scheme.
@@ -49,18 +123,7 @@ simplifications:
 - For the second girl child, registration of pregnancy, at least one Ante-Natal Check-up (ANC)
   within six months from LMP, girl child birth registration, and the girl child receiving
   all due vaccines till the age of fourteen weeks are required for the single instalment.
-- 'Not modeled: The applicant should be a pregnant women.'
 - 'Not modeled: The applicant should be employed.'
 - 'Not modeled: The applicant should be experiencing wage-loss due to the pregnancy.'
-- 'Not modeled: The scheme is applicable only for the first live birth.'
-- 'Not modeled: Women holding e-Shram card'
 - 'Not modeled: Women farmers who are beneficiaries under Kisan Samman Nidhi'
-- 'Not modeled: Women holding MGNREGA Job Card'
 - 'Not modeled: Pregnant and Lactating AWWs/ AWHs/ ASHAs'
-- 'Not modeled: Women holding Ration Card under NFSA Act 2013.'
-- 'Not modeled: All pregnant women and lactating mothers in regular employment with the Central
-  Government or State Government or Public Sector Undertaking'
-- 'Not modeled: those who are in receipt of similar benefits under any law for the time being
-  in force'
-- 'Not modeled: The maternity benefit is to be provided to a woman for the first two living
-  children provided the second child is a girl.'

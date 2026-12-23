@@ -1,5 +1,5 @@
 scheme_id: sukanya-samriddhi
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: girl-child-under-10
   kind: require
@@ -7,13 +7,19 @@ rules:
     field: daughter_age
     op: lt
     value: 10
-  clause: The account may be opened by one of the guardians in the name of a girl child who
-    has not attained the age of ten years as on the date of opening of the account (Sukanya
-    Samriddhi Account Scheme, 2019, clause 3(1)).
+  clause: The account may be opened by one of the guardian in the name of a girl child, who
+    has not attained the age of ten years as on the date of opening of the account.
   source_url: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf
   ask: How old is your daughter? (The account must be opened before she turns 10.)
   review_status: verified
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
+    itself is unchanged.
+checks:
+- id: one-account-two-girls
+  text: She has no Sukanya Samriddhi account yet, and the family has not already opened two.
+  clause: An account under this Scheme may be opened for a maximum of two girl children in
+    one family
+  source_url: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf
+  review_status: encoded
 simplifications:
-- The two-accounts-per-family cap (clause 3(2), with its twin/triplet affidavit exception)
-  is not modeled.
 - Guardian and residency formalities at account opening are not modeled.

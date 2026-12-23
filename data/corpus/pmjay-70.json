@@ -1,0 +1,27 @@
+{
+ "scheme_id": "pmjay-70",
+ "short_name": "Ayushman Vay Vandana",
+ "name": "Ayushman Vay Vandana (Ayushman Bharat PM-JAY for people aged 70 and above)",
+ "category": "health",
+ "level": "Central",
+ "ministry": "Ministry Of Health And Family Welfare",
+ "page_url": "https://beneficiary.nha.gov.in/",
+ "references": [
+  {
+   "title": "FAQs on benefits for senior citizens (National Health Authority)",
+   "url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+  },
+  {
+   "title": "Cabinet decision, 11 September 2024 (PIB)",
+   "url": "https://nha.gov.in/img/resources/Press_Release.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-23",
+ "sections": {
+  "details": "Since 29 October 2024, Ayushman Bharat PM-JAY has a separate card for people aged 70 and above, called the Ayushman Vay Vandana card. Family income does not matter.\n\n_Adhikaar wrote this summary from the National Health Authority's FAQ. Text in quotation marks is the official wording._",
+  "benefits": "- Free hospital treatment worth up to ₹5 lakh a year for the family's members aged 70 and above, shared between them.\n- Families already covered by PM-JAY get this ₹5 lakh on top, only for members aged 70 and above.\n- \"There is no waiting period for any disease or treatment\"",
+  "eligibility": "- \"All senior citizens aged 70 or above, regardless of economic status, are eligible\"\n- \"there is no income limit set by the government for eligibility under this scheme.\"\n- People with private health insurance or ESI cover can also enrol.\n- People covered by CGHS \"must choose either their existing scheme benefits or those under AB PM-JAY.\"",
+  "application": "### Application mode: Online\n\n1. Open https://beneficiary.nha.gov.in or the Ayushman App.\n1. Verify the person's Aadhaar by e-KYC.\n1. Download the Ayushman Vay Vandana card.",
+  "documents": "- Aadhaar card"
+ }
+}

@@ -1,5 +1,5 @@
 scheme_id: pmfby
-version: '2026-07-11'
+version: '2026-12-23'
 rules:
 - id: cultivating-farmer
   kind: require
@@ -23,7 +23,12 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pmfby
   ask: Do you have land ownership papers or a valid written tenancy agreement?
   review_status: verified
+checks:
+- id: notified-crop-and-area
+  text: Your crop and your area are both notified for crop insurance this season.
+  clause: All farmers, including tenant farmers and sharecroppers growing notified crops in
+    notified areas.
+  source_url: https://www.myscheme.gov.in/schemes/pmfby
+  review_status: encoded
 simplifications:
-- Notified-crop / notified-area requirements are not modeled (they vary by state, season,
-  and notification).
 - Seasonal enrollment cut-off dates are not modeled.
