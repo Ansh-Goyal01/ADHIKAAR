@@ -35,6 +35,7 @@ RULES_DIR = ROOT / "backend" / "app" / "rules" / "schemes"
 FRESHNESS_DIR = ROOT / "data" / "freshness"
 PLAIN_NAMES = ROOT / "data" / "scheme_names.json"
 BENEFIT_VALUES = ROOT / "data" / "benefit_values.yaml"
+APPLY_PLACES = ROOT / "data" / "apply_places.yaml"
 OUT = ROOT / "frontend" / "lib" / "data" / "schemes.json"
 FRESHNESS_OUT = ROOT / "frontend" / "lib" / "data" / "freshness.json"
 COUNTS_OUT = ROOT / "frontend" / "lib" / "data" / "counts.json"
@@ -249,6 +250,7 @@ def write_engine_data() -> None:
 def main() -> None:
     write_engine_data()
     benefit_values = load_benefit_values()
+    places = yaml.safe_load(APPLY_PLACES.read_text(encoding="utf-8"))["schemes"]
     plain_names = json.loads(PLAIN_NAMES.read_text(encoding="utf-8"))
     schemes = []
     texts = {}
@@ -290,6 +292,9 @@ def main() -> None:
                 "rule_count": len(rules),
                 "closed": is_closed(doc["scheme_id"]),
                 "benefit_value": benefit_values.get(doc["scheme_id"]),
+                # Where to apply; the quoted basis stays in apply_places.yaml.
+                "place": places.get(doc["scheme_id"], {}).get("place"),
+                "site": places.get(doc["scheme_id"], {}).get("site"),
                 "out_of_scope": doc["scheme_id"] in OUT_OF_SCOPE,
                 "out_of_scope_reason": OUT_OF_SCOPE.get(doc["scheme_id"], ""),
             }

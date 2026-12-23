@@ -3,6 +3,7 @@
  *  the browser; full official text lives in lib/scheme-texts.ts (server only). */
 
 import data from "./data/schemes.json";
+import type { Place } from "./plan";
 
 /** R6 — human-verified benefit value (benefit_values.yaml). `amount_inr` is
  * annualized for recurring periods; entries exist only once certified. */
@@ -32,6 +33,9 @@ export interface SchemeData {
   /** No longer takes new applications (closed, paused or replaced). */
   closed: boolean;
   benefit_value?: BenefitValue | null;
+  /** Where to apply, and the official website the form is on. */
+  place: Place | null;
+  site: string | null;
   /** Applicant is not an individual — the eligibility check can never apply.
    * Distinct from "coming soon" (rules pending review). */
   out_of_scope?: boolean;

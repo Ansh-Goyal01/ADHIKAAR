@@ -1,0 +1,68 @@
+# Where a person applies for each scheme, so results can be grouped by trip.
+#
+#   place  csc        a Common Service Centre, or online (a CSC fills in the
+#                     same online forms)
+#          bank       a bank branch (or post office)
+#          panchayat  the gram panchayat or block office; in a city, the
+#                     municipal office
+#          gas        an LPG distributor
+#          school     the student's own school or college
+#          welfare    the district or tehsil social welfare officer
+#          farm       the block or district agriculture office
+#          anganwadi  the nearest Anganwadi centre
+#          daycare    the day-care centre itself
+#   site   the official website the form is on, when there is one
+#   basis  words copied from the scheme's official text in data/corpus.
+#          backend/tests/test_apply_places.py fails if they are not there.
+
+schemes:
+  ab-pmjay: {place: csc, basis: "needs to visit either a hospital or a Community Service Centre (CSC) for identification"}
+  apy: {place: bank, basis: "One can visit the nearest Bank branch or Post Office"}
+  bhmnsp: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal"}
+  cmhtp-crwtp-smile: {place: csc, basis: "should visit an empanelled hospital or a [Common Service Centre"}
+  csspremsobcsi: {place: csc, site: scholarships.gov.in, basis: "Visit the [National Scholarship Portal](http://www.scholarships.gov.in/)"}
+  csss-cus: {place: csc, site: scholarships.gov.in, basis: "Visit the National Scholarships Portal (NSP) One Time Registration page"}
+  dacssiselosobcebc: {place: bank, basis: "The Nodal Bank will lay down the detailed procedure"}
+  dpyup: {place: csc, site: sspy-up.gov.in, basis: "the applicant has to visit the [official Portal.](https://sspy-up.gov.in)"}
+  igndps: {place: panchayat, basis: "submit completely filled applications to the Gram Panchayat / Block Office in the rural area and the Municipality / Municipal Council in the urban area"}
+  ignwps: {place: panchayat, basis: "submit completely filled applications to the Gram Panchayat / Block Office in the rural area and the Municipality / Municipal Council in the urban area"}
+  kcc: {place: bank, basis: "Offline applications can be done by visiting the branch of the bank of your choice"}
+  ksy: {place: csc, site: mksy.up.gov.in, basis: "the Applicants have to go to the [official website](https://mksy.up.gov.in"}
+  mpss: {place: csc, site: scholarship.up.gov.in, basis: "[website.](https://scholarship.up.gov.in)"}
+  nfbs: {place: welfare, basis: "available with the District Social Welfare Officer (DSWO) or Tehsil Social Welfare Officer (TSWO) free of cost"}
+  nmmss: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal"}
+  nsap-ignoaps: {place: csc, site: umang.gov.in, basis: "download UMANG App or visit the website [https://web.umang.gov.in"}
+  pm-daksh: {place: csc, site: skillindiadigital.gov.in, basis: "Visit the website of [Skill India Digital Hub](https://www.skillindiadigital.gov.in"}
+  pm-kisan: {place: csc, site: pmkisan.gov.in, basis: "Visit the nearest [CSC Centres]"}
+  pm-svanidhi: {place: csc, site: pmsvanidhi.mohua.gov.in, basis: "Visit [https://pmsvanidhi.mohua.gov.in"}
+  pm-sym: {place: csc, basis: "must visit the [nearest Common Services Centre]"}
+  pm-vikas: {place: csc, site: skillindiadigital.gov.in, basis: "Visit the [SIDH Portal](https://www.skillindiadigital.gov.in"}
+  # The official page describes only the officials' website. The list of
+  # families is checked by the Gram Sabha, so the panchayat is where to ask.
+  pmay-g: {place: panchayat, basis: "verified by the Gram Sabhas"}
+  pmay-u-2: {place: csc, site: pmaymis.gov.in, basis: "Go to your municipality (Urban Local Body) or a Common Service Centre."}
+  pmcup: {place: csc, site: scholarship.up.gov.in, basis: "Applicant need to visit the [official website](https://scholarship.up.gov.in)"}
+  pmegp: {place: csc, site: kviconline.gov.in, basis: "Visit the [official website](https://www.kviconline.gov.in"}
+  pmfby: {place: csc, site: pmfby.gov.in, basis: "Visit your nearest [Common Service Centre (CSC)]"}
+  pmjay-70: {place: csc, site: beneficiary.nha.gov.in, basis: "Open https://beneficiary.nha.gov.in or the Ayushman App."}
+  pmjdy: {place: bank, basis: "visit your nearest bank branch and submit it"}
+  pmjjby: {place: bank, basis: "submit the case to the authorised official of Bank / Post Office"}
+  pmmvy: {place: csc, site: pmmvy.wcd.gov.in, basis: "Citizen visit the official website of the [Ministry](https://pmmvy.wcd.gov.in"}
+  pms-sc: {place: school, basis: "the institution shall verify on the scholarship portal that the student has taken admission"}
+  pmsby: {place: bank, basis: "one can visit the bank branch where one has a savings account"}
+  pmuy: {place: gas, site: pmuy.gov.in, basis: "Choose State, District and Name of Distributor."}
+  pmv: {place: csc, site: pmvishwakarma.gov.in, basis: "get themselves enrolled through nearest CSC in their area"}
+  post-dis: {place: csc, site: scholarships.gov.in, basis: "Go to [http://www.scholarships.gov.in/]"}
+  post-st: {place: school, basis: "shall be submitted to the Head of the Institution"}
+  pre-dis: {place: csc, site: scholarships.gov.in, basis: "Go to [http://www.scholarships.gov.in/]"}
+  pre-sc: {place: school, basis: "Apply for the scholarship on the scholarship IT portal on the same day as admission."}
+  psgs-dip: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal"}
+  rkvyshfshc: {place: farm, basis: "Farmer approaches a District Agriculture Officer / Block Agriculture Officer"}
+  sag: {place: anganwadi, basis: "should approach the nearest Anganwadi Centre (AWC)"}
+  sak-deg: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal"}
+  sukanya-samriddhi: {place: bank, basis: "The application in Form-1 for opening an accoun t shall be accompanied by birth certificate"}
+  tce-sc: {place: csc, site: scholarships.gov.in, basis: "Go to [http://www.scholarships.gov.in/]"}
+  tce-swd: {place: csc, site: scholarships.gov.in, basis: "Go to [http://www.scholarships.gov.in/]"}
+  upoaps: {place: csc, site: sspy-up.gov.in, basis: "Applicants need to visit the official website."}
+  vdcspds: {place: daycare, basis: "PwD comes to the centre with the required proofs."}
+  wpup: {place: csc, site: sspy-up.gov.in, basis: "Applicant must visit the [official website](https://sspy-up.gov.in/)"}

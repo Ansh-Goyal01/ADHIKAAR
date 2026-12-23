@@ -18,6 +18,8 @@
    "amount_inr": 500000,
    "period": "cover"
   },
+  "place": "csc",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -40,6 +42,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -58,6 +62,8 @@
   "rule_count": 3,
   "closed": true,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -76,6 +82,8 @@
   "rule_count": 1,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -94,6 +102,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -112,6 +122,8 @@
   "rule_count": 5,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -130,6 +142,8 @@
   "rule_count": 3,
   "closed": true,
   "benefit_value": null,
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -152,6 +166,8 @@
    "amount_inr": 12000,
    "period": "month"
   },
+  "place": "csc",
+  "site": "sspy-up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -170,6 +186,8 @@
   "rule_count": 3,
   "closed": true,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -188,6 +206,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": true,
   "out_of_scope_reason": "This grant is applied for by a college or institution, not by an individual — so a personal eligibility check doesn't apply."
  },
@@ -210,6 +230,8 @@
    "amount_inr": 3600,
    "period": "month"
   },
+  "place": "panchayat",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -232,6 +254,8 @@
    "amount_inr": 3600,
    "period": "month"
   },
+  "place": "panchayat",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -250,6 +274,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -268,6 +294,8 @@
   "rule_count": 1,
   "closed": false,
   "benefit_value": null,
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -290,6 +318,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "csc",
+  "site": "mksy.up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -308,6 +338,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -330,6 +362,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "csc",
+  "site": "scholarship.up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -348,6 +382,8 @@
   "rule_count": 1,
   "closed": true,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -366,6 +402,8 @@
   "rule_count": 2,
   "closed": false,
   "benefit_value": null,
+  "place": "welfare",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -384,6 +422,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -406,6 +446,8 @@
    "amount_inr": 2400,
    "period": "month"
   },
+  "place": "csc",
+  "site": "umang.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -424,6 +466,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -442,6 +486,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -460,6 +506,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -478,6 +526,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "skillindiadigital.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -500,6 +550,8 @@
    "amount_inr": 6000,
    "period": "year"
   },
+  "place": "csc",
+  "site": "pmkisan.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -522,6 +574,8 @@
    "amount_inr": 15000,
    "period": "one_time"
   },
+  "place": "csc",
+  "site": "pmsvanidhi.mohua.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -540,6 +594,8 @@
   "rule_count": 7,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -558,6 +614,8 @@
   "rule_count": 3,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "skillindiadigital.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -580,6 +638,8 @@
    "amount_inr": 120000,
    "period": "one_time"
   },
+  "place": "panchayat",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -598,6 +658,8 @@
   "rule_count": 3,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "pmaymis.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -616,6 +678,8 @@
   "rule_count": 4,
   "closed": true,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -638,6 +702,8 @@
    "amount_inr": 3500,
    "period": "year"
   },
+  "place": "csc",
+  "site": "scholarship.up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -656,6 +722,8 @@
   "rule_count": 1,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "kviconline.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -678,6 +746,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "csc",
+  "site": "pmfby.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -696,6 +766,8 @@
   "rule_count": 1,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "beneficiary.nha.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -714,6 +786,8 @@
   "rule_count": 2,
   "closed": false,
   "benefit_value": null,
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -736,6 +810,8 @@
    "amount_inr": 200000,
    "period": "cover"
   },
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -754,6 +830,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "pmmvy.wcd.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -772,6 +850,8 @@
   "rule_count": 0,
   "closed": false,
   "benefit_value": null,
+  "place": null,
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -794,6 +874,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "school",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -816,6 +898,8 @@
    "amount_inr": 200000,
    "period": "cover"
   },
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -838,6 +922,8 @@
    "amount_inr": 1600,
    "period": "one_time"
   },
+  "place": "gas",
+  "site": "pmuy.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -860,6 +946,8 @@
    "amount_inr": 15000,
    "period": "one_time"
   },
+  "place": "csc",
+  "site": "pmvishwakarma.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -878,6 +966,8 @@
   "rule_count": 5,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -896,6 +986,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "school",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -914,6 +1006,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -932,6 +1026,8 @@
   "rule_count": 4,
   "closed": false,
   "benefit_value": null,
+  "place": "school",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -950,6 +1046,8 @@
   "rule_count": 5,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -968,6 +1066,8 @@
   "rule_count": 1,
   "closed": false,
   "benefit_value": null,
+  "place": "farm",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -986,6 +1086,8 @@
   "rule_count": 3,
   "closed": false,
   "benefit_value": null,
+  "place": "anganwadi",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1004,6 +1106,8 @@
   "rule_count": 5,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1026,6 +1130,8 @@
    "amount_inr": 0,
    "period": "varies"
   },
+  "place": "bank",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1044,6 +1150,8 @@
   "rule_count": 5,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1062,6 +1170,8 @@
   "rule_count": 3,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "scholarships.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1080,6 +1190,8 @@
   "rule_count": 3,
   "closed": false,
   "benefit_value": null,
+  "place": "csc",
+  "site": "sspy-up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1098,6 +1210,8 @@
   "rule_count": 2,
   "closed": false,
   "benefit_value": null,
+  "place": "daycare",
+  "site": null,
   "out_of_scope": false,
   "out_of_scope_reason": ""
  },
@@ -1120,6 +1234,8 @@
    "amount_inr": 12000,
    "period": "month"
   },
+  "place": "csc",
+  "site": "sspy-up.gov.in",
   "out_of_scope": false,
   "out_of_scope_reason": ""
  }
