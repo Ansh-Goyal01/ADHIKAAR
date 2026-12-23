@@ -58,7 +58,7 @@ export function Register({ entries, className }: { entries: RegisterEntry[]; cla
           <span
             aria-hidden="true"
             className={cn(
-              "size-2 shrink-0 border border-current",
+              "size-2 shrink-0 rounded-full border border-current",
               state === "fit" && "bg-verdict-yes text-verdict-yes",
               state === "out" && "opacity-35",
             )}

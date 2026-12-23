@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 
 import { Container } from "@/components/site/container";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { StoneMark } from "@/components/site/stone";
 import { ButtonLink } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -24,20 +25,21 @@ export function SiteNav() {
   const t = useT();
 
   return (
-    <header className="print-hidden sticky top-0 z-40 border-b-[1.5px] border-foreground bg-background">
-      <Container className="flex h-15 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="display text-[1.75rem]">Adhikaar</span>
+    <header className="print-hidden sticky top-0 z-40 bg-sky">
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+          <StoneMark className="h-8" />
+          <span className="display text-[1.8125rem] leading-none">Adhikaar</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {LINKS.map(({ href, key }) => (
             <Link
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               className={cn(
-                "px-3 py-2 text-base hover:underline hover:underline-offset-8",
+                "px-2 py-2 text-base font-medium xl:px-3 xl:text-[1.0625rem] hover:underline hover:underline-offset-8",
                 pathname === href && "underline decoration-2 underline-offset-8",
               )}
             >
@@ -50,7 +52,7 @@ export function SiteNav() {
           </ButtonLink>
         </nav>
 
-        <div className="flex min-w-0 items-center gap-2 md:hidden">
+        <div className="flex min-w-0 items-center gap-2 lg:hidden">
           <LanguageSwitcher />
           {/* Long CTA translations (ta, ml, te…) can't fit a 390px row —
               below sm the CTA lives in the menu panel instead. */}
@@ -75,11 +77,7 @@ export function SiteNav() {
       </Container>
 
       {open && (
-        <nav
-          id="mobile-menu"
-          aria-label="Main"
-          className="border-t border-border bg-background md:hidden"
-        >
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-foreground/15 lg:hidden">
           <Container className="flex flex-col gap-1 py-3">
             {LINKS.map(({ href, key }) => (
               <Link
@@ -87,7 +85,7 @@ export function SiteNav() {
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="px-3 py-2.5 text-base text-foreground transition-colors duration-150 hover:bg-muted"
+                className="px-3 py-2.5 text-base text-foreground transition-colors duration-150 hover:bg-background/60"
               >
                 {t(key)}
               </Link>

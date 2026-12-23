@@ -23,7 +23,11 @@ const ratio = (a: string, b: string) => {
 /** [text, background] pairs the pages use. */
 const TEXT = [
   ["foreground", "background"],
-  ["foreground", "ration"],
+  ["foreground", "sky"],
+  ["foreground", "dawn"],
+  ["muted-foreground", "sky"],
+  ["primary", "limewash"],
+  ["paint", "limewash"],
   ["foreground", "muted"],
   ["muted-foreground", "background"],
   ["muted-foreground", "muted"],
@@ -52,5 +56,5 @@ test("text colours reach 4.5:1", () => {
 test("edges of form controls reach 3:1", () => {
   assert.ok(ratio("input", "background") >= 3);
   assert.ok(ratio("ring", "background") >= 3);
-  assert.ok(ratio("ring", "ration") >= 3);
+  assert.ok(ratio("ring", "dawn") >= 3);
 });

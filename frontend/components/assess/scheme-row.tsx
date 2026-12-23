@@ -1,14 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { Check, ChevronDown, CircleAlert, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { NearMissNotice } from "@/components/assess/near-miss-notice";
 import { QuestionInput } from "@/components/assess/question";
-import { SchemeLevelBadge } from "@/components/schemes/scheme-level-badge";
+import { StoneMark } from "@/components/site/stone";
 import { Button } from "@/components/ui/button";
 import { ReadAloud } from "@/components/ui/read-aloud";
+import { shortAmount } from "@/lib/amount";
 import { leavesOf } from "@/lib/engine/evaluate";
 import { type FactRow, factRows } from "@/lib/engine/facts";
 import { type T, useLanguage, useRuleText, useT } from "@/lib/i18n";
@@ -43,6 +44,7 @@ export function SchemeRow({
   onAnswer,
   defaultOpen = false,
   badges,
+  note,
   packet,
 }: {
   result: SchemeResult;
@@ -52,6 +54,8 @@ export function SchemeRow({
   defaultOpen?: boolean;
   /** Extra labels beside the status (operator notes). */
   badges?: React.ReactNode;
+  /** Something to know before choosing this scheme over another. */
+  note?: string | null;
   packet?: React.ReactNode;
 }) {
   const t = useT();
@@ -65,7 +69,9 @@ export function SchemeRow({
   const scheme = getScheme(result.scheme_id);
   const amount = useBenefit()(result.scheme_id);
   // The snippet only repeats the amount when it is this short.
-  const snippet = amount && (scheme?.benefit_snippet.length ?? 0) < 60 ? "" : scheme?.benefit_snippet;
+  const snippet =
+    amount && (scheme?.benefit_snippet.length ?? 0) < 60 ? "" : scheme?.benefit_snippet;
+  const short = shortAmount(scheme?.benefit_value, t);
   const sure = result.verdict === "eligible";
   const bodyId = `scheme-${result.scheme_id}`;
 
@@ -83,47 +89,69 @@ export function SchemeRow({
           aria-expanded={open}
           aria-controls={bodyId}
           onClick={() => setOpen(!open)}
-          className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 text-left hover:bg-muted sm:px-5"
+          className="grid w-full grid-cols-[1.375rem_minmax(0,1fr)_auto] items-start gap-x-3 rounded-md py-4 text-left hover:bg-muted sm:grid-cols-[1.5rem_minmax(0,1fr)_auto_auto] sm:gap-x-4"
         >
+          <StoneMark cap={scheme?.level} className="mt-0.5 h-7" />
           <span className="flex flex-col gap-0.5">
-            <span className="display text-2xl">{nameOf(result.scheme_id)}</span>
-            <span className="leading-snug font-normal text-muted-foreground" lang="en">
+            <span className="text-xl leading-snug font-semibold">{nameOf(result.scheme_id)}</span>
+            {short && <span className="text-lg font-semibold text-primary sm:hidden">{short}</span>}
+            <span className="text-base leading-snug font-normal text-muted-foreground" lang="en">
               {officialName(result)}
             </span>
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 font-semibold",
+                  sure ? "text-verdict-yes" : "text-verdict-info",
+                )}
+              >
+                {sure ? (
+                  <Check className="size-4.5" strokeWidth={3} aria-hidden="true" />
+                ) : (
+                  <CircleAlert className="size-4.5" strokeWidth={2.2} aria-hidden="true" />
+                )}
+                {statusText(result, t)}
+              </span>
+              {badges}
+            </span>
+          </span>
+          <span className="text-right text-xl font-semibold text-primary max-sm:hidden">
+            {short}
           </span>
           <ChevronDown
             aria-hidden="true"
-            className={cn("mt-1 size-5 transition-transform duration-150", open && "rotate-180")}
-          />
-          <span className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
-            {amount && (
-              <span className="text-lg font-semibold" lang={amount.lang}>
-                {amount.text}
-              </span>
+            className={cn(
+              "print-hidden mt-1 size-5 transition-transform duration-150",
+              open && "rotate-180",
             )}
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 font-semibold",
-                sure ? "text-verdict-yes" : "text-verdict-info",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "size-2.5 border-[1.5px] border-current",
-                  sure ? "bg-current" : "bg-ration",
-                )}
-              />
-              {statusText(result, t)}
-            </span>
-            <SchemeLevelBadge schemeId={result.scheme_id} />
-            {badges}
+          />
+          <span className="sr-only">
+            {t(scheme?.level === "state" ? "places.state" : "places.central")}
           </span>
         </button>
       </h3>
+      {note && (
+        <p className="mb-4 rounded-r-md border-l-4 border-wheat bg-verdict-info-soft px-4 py-2.5 leading-snug sm:ml-10">
+          {note}
+        </p>
+      )}
 
       {open && (
-        <div id={bodyId} className="flex flex-col gap-7 px-4 pt-1 pb-7 sm:px-5">
+        <div id={bodyId} className="flex flex-col gap-7 pt-1 pb-8 sm:pl-10">
+          {(amount || scheme?.site) && (
+            <p className="leading-snug">
+              {amount && (
+                <span className="block text-lg font-semibold" lang={amount.lang}>
+                  {amount.text}
+                </span>
+              )}
+              {scheme?.site && (
+                <span className="text-muted-foreground">
+                  {t("places.formAt", { site: scheme.site })}
+                </span>
+              )}
+            </p>
+          )}
           {snippet && (
             <div className="flex items-start justify-between gap-3">
               <p className="max-w-[62ch]" lang="en">
@@ -134,11 +162,7 @@ export function SchemeRow({
           )}
 
           {result.confirmations.length > 0 && (
-            <ConfirmList
-              result={result}
-              answers={answers}
-              onAnswer={onAnswer}
-            />
+            <ConfirmList result={result} answers={answers} onAnswer={onAnswer} />
           )}
 
           <FactTable rows={rows} words={words} />
@@ -177,7 +201,7 @@ export function OutLink({ href, children }: { href: string; children: React.Reac
   );
 }
 
-/** The scheme's requirement in print, the person's answer in ballpoint. */
+/** What the scheme requires, beside what the person said. */
 export function FactTable({
   rows,
   words,
@@ -192,7 +216,9 @@ export function FactTable({
     // `display` drops the built-in table roles in some browsers, so they are
     // spelled out.
     <table role="table" className="w-full border-collapse text-left max-sm:block">
-      <caption className="pb-2 text-left text-lg font-semibold max-sm:block">{t("report.why")}</caption>
+      <caption className="pb-2 text-left text-lg font-semibold max-sm:block">
+        {t("report.why")}
+      </caption>
       <thead role="rowgroup" className="border-y-[1.5px] border-foreground max-sm:block">
         <tr role="row" className="max-sm:grid max-sm:grid-cols-2">
           <th role="columnheader" scope="col" className="max-sm:sr-only">
@@ -201,7 +227,11 @@ export function FactTable({
           <th role="columnheader" scope="col" className="py-1.5 pr-3 font-medium sm:w-[26%]">
             {t("report.needs")}
           </th>
-          <th role="columnheader" scope="col" className="py-1.5 font-medium text-primary sm:w-[24%]">
+          <th
+            role="columnheader"
+            scope="col"
+            className="py-1.5 font-medium text-primary sm:w-[24%]"
+          >
             {t("report.you")}
           </th>
         </tr>
@@ -251,7 +281,7 @@ export function Quotes({ result, rows }: { result: SchemeResult; rows: FactRow[]
       <summary className="w-fit cursor-pointer font-medium text-primary underline underline-offset-4">
         {t("report.officialWords")}
       </summary>
-      <ul lang="en" className="mt-3 flex flex-col gap-2 border-l-[1.5px] border-foreground pl-4">
+      <ul lang="en" className="mt-3 flex flex-col gap-2 border-l-4 border-border pl-4">
         {[...quotes.keys()].map((quote) => (
           <li key={quote} className="max-w-[70ch] text-base leading-snug">
             “{quote}”
@@ -282,7 +312,7 @@ function ConfirmList({
 }) {
   const t = useT();
   return (
-    <section className="border-[1.5px] border-verdict-info-border bg-verdict-info-soft px-4 py-4 sm:px-5">
+    <section className="rounded-lg border border-verdict-info-border bg-verdict-info-soft px-4 py-4 sm:px-5">
       <h4 className="text-lg font-semibold">{t("report.confirmTitle")}</h4>
       <p className="text-verdict-info">{t("report.confirmLead")}</p>
       <ul className="mt-3 flex flex-col divide-y divide-verdict-info-border">
@@ -333,7 +363,9 @@ function ConfirmItem({
         </>
       ) : (
         <span className="leading-snug" lang={lang}>
-          <ReactMarkdown components={{ p: ({ children }) => <>{children}</> }}>{text}</ReactMarkdown>
+          <ReactMarkdown components={{ p: ({ children }) => <>{children}</> }}>
+            {text}
+          </ReactMarkdown>
         </span>
       )}
     </li>

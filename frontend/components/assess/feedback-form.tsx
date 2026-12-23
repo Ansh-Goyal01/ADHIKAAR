@@ -56,7 +56,7 @@ export function FeedbackForm({ results, lang }: { results: SchemeResult[]; lang:
           maxLength={2000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="ink w-full border-[1.5px] border-foreground bg-card px-3.5 py-2.5"
+          className="ink w-full rounded-md border-[1.5px] border-input bg-card px-3.5 py-2.5"
         />
       </Field>
       <Button type="submit" variant="secondary" className="w-fit" disabled={message.trim().length < 3}>

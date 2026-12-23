@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/site/container";
+import { StoneMark } from "@/components/site/stone";
 import { useT } from "@/lib/i18n";
 import { GITHUB_URL, MYSCHEME_URL } from "@/lib/site";
 
@@ -16,13 +17,14 @@ const LINKS = [
 export function SiteFooter() {
   const t = useT();
   return (
-    <footer className="print-hidden mt-auto border-t-[1.5px] border-foreground bg-background">
+    <footer className="print-hidden mt-auto bg-foreground text-background">
       <Container className="grid gap-8 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div className="flex max-w-md flex-col gap-3">
-          <p className="display text-3xl">Adhikaar</p>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            {t("footer.disclaimer")}
+          <p className="display flex items-center gap-2.5 text-3xl">
+            <StoneMark className="h-8 text-foreground" />
+            Adhikaar
           </p>
+          <p className="text-base leading-relaxed text-background/80">{t("footer.disclaimer")}</p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-2">
@@ -31,7 +33,7 @@ export function SiteFooter() {
             <Link
               key={href}
               href={href}
-              className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
+              className="w-fit text-base text-background/80 underline-offset-4 hover:underline"
             >
               {t(key)}
             </Link>
@@ -44,7 +46,7 @@ export function SiteFooter() {
             href={MYSCHEME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
+            className="w-fit text-base text-background/80 underline-offset-4 hover:underline"
           >
             {t("footer.myscheme")}
           </a>
@@ -52,15 +54,15 @@ export function SiteFooter() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
+            className="w-fit text-base text-background/80 underline-offset-4 hover:underline"
           >
             {t("footer.sourceCode")}
           </a>
         </div>
       </Container>
-      <div className="border-t border-border">
+      <div className="border-t border-background/20">
         <Container className="py-4">
-          <p className="text-base text-muted-foreground">{t("footer.copyrightNote")}</p>
+          <p className="text-base text-background/80">{t("footer.copyrightNote")}</p>
         </Container>
       </div>
     </footer>

@@ -225,7 +225,7 @@ function Check() {
   return (
     <>
       <Progress {...register} total={register.entries.length} left={left} />
-      <Container className="grid grid-cols-1 gap-x-14 gap-y-12 pt-8 pb-32 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:pb-16">
+      <Container className="grid grid-cols-1 gap-x-14 gap-y-12 pt-8 pb-32 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:pb-16">
         <div className="flex max-w-2xl flex-col gap-12">
           {field ? (
             <div className="flex flex-col gap-6">
@@ -235,7 +235,7 @@ function Check() {
                     ref={headingRef}
                     id="question"
                     tabIndex={-1}
-                    className="display text-[1.75rem] outline-none sm:text-4xl"
+                    className="display text-[1.75rem] outline-none sm:text-[2.375rem]"
                   >
                     {field.label}
                   </h1>
@@ -330,7 +330,7 @@ function Check() {
           {answeredList.length === 0 && <OtherWays onAnswers={(a) => { setAnswers(a); setCurrent(nextOpen(a, new Set())); }} />}
         </div>
 
-        <aside className="lg:sticky lg:top-32 lg:self-start">
+        <aside className="rounded-xl bg-muted px-5 py-5 lg:sticky lg:top-22 lg:self-start">
           <h2 className="border-b-[1.5px] border-foreground pb-1.5 text-lg font-semibold">
             {t("check.register", { count: register.entries.length })}
           </h2>
@@ -342,7 +342,7 @@ function Check() {
 
       {/* On a phone the way forward stays under the thumb. */}
       {field && (
-        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t-[1.5px] border-foreground bg-background px-4 py-3 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t border-border bg-background px-4 py-3 lg:hidden">
           {nav}
         </div>
       )}
@@ -350,7 +350,7 @@ function Check() {
   );
 }
 
-/** The state of the whole register as one bar: fits, still possible, ruled out. */
+/** Where every scheme stands, as one bar: fits, still possible, ruled out. */
 function Progress({
   fit,
   open,
@@ -367,8 +367,8 @@ function Progress({
   const t = useT();
   const width = (n: number) => ({ width: `${(100 * n) / total}%` });
   return (
-    <div className="print-hidden border-b-[1.5px] border-foreground bg-ration">
-      <Container className="flex flex-col gap-2 py-3">
+    <div className="dawn dawn-low print-hidden">
+      <Container className="flex flex-col gap-2 pt-2">
         <p role="status" className="flex flex-wrap gap-x-5 text-base font-medium">
           <span className="font-bold">{t("check.fitCount", { count: fit })}</span>
           <span>{t("check.openCount", { count: open })}</span>
@@ -377,10 +377,10 @@ function Progress({
             <span className="ml-auto max-sm:hidden">{t("check.left", { count: left })}</span>
           )}
         </p>
-        <div aria-hidden="true" className="flex h-3 border-[1.5px] border-foreground bg-background">
+        <div aria-hidden="true" className="flex h-2.5 overflow-hidden rounded-full bg-background">
           <span className="bg-verdict-yes transition-[width] duration-300 ease-soft" style={width(fit)} />
           <span className="transition-[width] duration-300 ease-soft" style={width(open)} />
-          <span className="bg-foreground transition-[width] duration-300 ease-soft" style={width(out)} />
+          <span className="bg-stone-side transition-[width] duration-300 ease-soft" style={width(out)} />
         </div>
       </Container>
     </div>
@@ -393,7 +393,7 @@ function OtherWays({ onAnswers }: { onAnswers: (answers: Answers) => void }) {
   const [code, setCode] = React.useState("");
   const [error, setError] = React.useState<string>();
   return (
-    <section className="flex flex-col gap-5 border-t-[1.5px] border-foreground pt-4">
+    <section className="flex flex-col gap-5 border-t border-border pt-5">
       <h2 className="text-lg font-semibold">{t("check.otherWays")}</h2>
       <div className="flex flex-col gap-2">
         <p className="text-muted-foreground">{t("demo.lead")}</p>

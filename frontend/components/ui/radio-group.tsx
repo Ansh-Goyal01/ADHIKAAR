@@ -1,13 +1,16 @@
 "use client";
 
-// Native radios and checkboxes, drawn as the boxes on a printed form. Keyboard
+// Native radios and checkboxes, drawn as rows with a box to tick. Keyboard
 // and screen-reader behaviour comes from the platform; only the looks are ours.
 import * as React from "react";
+
+import type { LucideIcon } from "lucide-react";
 
 import { TickBox } from "@/components/ui/tick-box";
 import { cn } from "@/lib/utils";
 
 export interface Option {
+  icon?: LucideIcon;
   value: string;
   label: string;
   description?: string;
@@ -41,7 +44,10 @@ export function Choices({
 }: ChoiceProps) {
   const tapped = React.useRef(false);
   return (
-    <div className={cn(tight ? "flex flex-wrap gap-2 *:grow" : "grid gap-x-3 gap-y-2", className)} aria-describedby={describedBy}>
+    <div
+      className={cn(tight ? "flex flex-wrap gap-2 *:grow" : "grid gap-x-3 gap-y-2", className)}
+      aria-describedby={describedBy}
+    >
       {options.map((option) => (
         <label
           key={option.value}
@@ -49,9 +55,9 @@ export function Choices({
             tapped.current = true;
           }}
           className={cn(
-            "flex min-h-13 cursor-pointer items-start border-[1.5px] border-border bg-card py-3",
+            "flex min-h-14 cursor-pointer items-center rounded-lg border border-border bg-card py-3",
             tight ? "gap-2.5 px-2.5 sm:gap-3 sm:px-3.5" : "gap-3.5 px-3.5",
-            "hover:border-foreground has-checked:border-primary has-checked:bg-accent-soft",
+            "hover:border-input has-checked:border-primary has-checked:bg-accent-soft",
             "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
           )}
         >
@@ -74,9 +80,16 @@ export function Choices({
             }}
             className="peer sr-only"
           />
-          <TickBox />
-          <span className="flex flex-col peer-checked:text-primary">
-            <span className="text-lg leading-snug font-medium">{option.label}</span>
+          <TickBox className="order-3 mt-0 ml-auto" />
+          {option.icon && (
+            <option.icon
+              className="size-7 shrink-0 text-paint"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+          )}
+          <span className="flex flex-col peer-checked:font-semibold">
+            <span className="text-lg leading-snug">{option.label}</span>
             {option.description && (
               <span className="text-base leading-snug text-muted-foreground">
                 {option.description}

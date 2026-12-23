@@ -16,9 +16,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
 
   return (
     <label className={`flex items-center gap-1.5 ${className ?? ""}`}>
-      {/* Decorative only — dropped on the tightest screens so the Hindi CTA
-          plus longer native language names never overflow a 360–390px row. */}
-      <Languages className="size-4 text-muted-foreground max-sm:hidden" aria-hidden="true" />
+      {/* Decorative only: dropped where long menus need the room. */}
+      <Languages className="hidden size-4 xl:block" aria-hidden="true" />
       <span className="sr-only">{t("nav.language")}</span>
       {/* The menu names all eleven scripts. In the site's own typeface that would
           download all ten font files on every page, so it uses the device's. */}
@@ -26,7 +25,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         value={lang}
         style={{ fontFamily: "system-ui, sans-serif" }}
         onChange={(e) => setLang(e.target.value)}
-        className="h-10 border-[1.5px] border-foreground bg-background px-2 text-base max-sm:max-w-[7rem]"
+        className="h-10 rounded-md border-[1.5px] border-foreground bg-transparent px-2 text-base max-sm:max-w-[7rem]"
       >
         {languages.map((l) => (
           <option key={l.code} value={l.code}>

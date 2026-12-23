@@ -1,15 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, Link2, Printer } from "lucide-react";
 
 import { ApplicationPacket } from "@/components/assess/application-packet";
-import {
-  OperatorBadge,
-  OperatorChecks,
-  OperatorHandoff,
-} from "@/components/assess/assisted-mode";
+import { OperatorBadge, OperatorChecks, OperatorHandoff } from "@/components/assess/assisted-mode";
 import {
   CasePanel,
   WhatChanged,
@@ -18,15 +15,15 @@ import {
   readPendingImport,
 } from "@/components/assess/case-file";
 import { DocumentChecklist } from "@/components/assess/document-checklist";
-import { DocumentPriority } from "@/components/assess/document-priority";
 import { FamilyReport } from "@/components/assess/family-report";
 import { FeedbackForm } from "@/components/assess/feedback-form";
+import { OfficePlan } from "@/components/assess/office-plan";
 import { PacketSheet } from "@/components/assess/packet-sheet";
 import { PrintSchemeList } from "@/components/assess/print-scheme-list";
 import { useFactList } from "@/components/assess/profile-chips";
 import { QuestionInput } from "@/components/assess/question";
 import { OutLink, RuledOutRow, SchemeRow } from "@/components/assess/scheme-row";
-import { ValueHeadline, yearlyValue } from "@/components/assess/value-headline";
+import { ValueHeadline, Worth } from "@/components/assess/value-headline";
 import { WhatIf } from "@/components/assess/what-if";
 import { Container } from "@/components/site/container";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -48,8 +45,10 @@ import { openQuestions } from "@/lib/engine/questions";
 import { decodeFamily, saveFamilyMembers } from "@/lib/family";
 import { useLanguage, useRuleText, useT } from "@/lib/i18n";
 import type { DocumentsHave } from "@/lib/packet";
+import { pensionChoice } from "@/lib/plan";
+import { getScheme } from "@/lib/schemes";
 import type { SchemeResult } from "@/lib/types";
-import { rupees, useFields } from "@/lib/use-facts";
+import { useFields } from "@/lib/use-facts";
 import { useSchemeName } from "@/lib/use-scheme-name";
 import { useIsClient } from "@/lib/use-is-client";
 import { type VerdictLike, diffSinceLastCheck } from "@/lib/verdict-diff";
@@ -124,8 +123,7 @@ function Results() {
   return <Report key={code ?? "saved"} start={answers} />;
 }
 
-const entitled = (r: SchemeResult) =>
-  r.verdict === "eligible" || r.verdict === "likely_eligible";
+const entitled = (r: SchemeResult) => r.verdict === "eligible" || r.verdict === "likely_eligible";
 
 function Report({ start }: { start: Answers }) {
   const router = useRouter();
@@ -145,7 +143,7 @@ function Report({ start }: { start: Answers }) {
   const undecided = results.filter((r) => r.verdict === "need_more_info");
   const out = results.filter((r) => r.verdict === "not_eligible" && !r.availability);
   const closed = results.filter((r) => r.availability);
-  const { total } = yearlyValue(fits);
+  const pensions = pensionChoice(fits, (id) => getScheme(id)?.category === "pension");
   const facts = useFactList(profile);
 
   const onAnswer = (key: string, value: AnswerValue) => {
@@ -276,52 +274,33 @@ function Report({ start }: { start: Answers }) {
   return (
     <>
       <div className="report-root">
-        <header className="border-b-[1.5px] border-foreground bg-ration">
-          <Container className="flex max-w-4xl flex-col gap-4 py-9 sm:py-12 print:py-2">
-            <h1 aria-live="polite" className="display text-[2.5rem] sm:text-6xl">
-              {headline}
-            </h1>
-            {total > 0 && (
-              <p className="text-xl font-semibold">
-                {t("results.valueTitle")}: {t("results.valueTotal", { amount: rupees(total) })}
-              </p>
-            )}
-            <p className="max-w-[58ch] text-lg leading-snug">{t("report.fitLead")}</p>
-            <div className="print-hidden flex flex-wrap gap-2.5 pt-1">
+        <header className="dawn">
+          <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pt-8 sm:pt-10 print:pt-2">
+            <div className="flex max-w-[44rem] flex-col gap-2.5">
+              <h1 aria-live="polite" className="display text-[2.375rem] sm:text-[3.25rem]">
+                {headline}
+              </h1>
+              {fits.length > 0 && <p className="text-xl leading-snug">{t("report.planLead")}</p>}
+            </div>
+            <div className="print-hidden flex flex-wrap gap-2.5">
               <Button onClick={shareWhatsApp}>
                 <WhatsAppIcon className="size-5" />
                 {t("results.shareWhatsApp")}
               </Button>
-              <Button variant="secondary" onClick={copyLink}>
+              <Button variant="outline" onClick={copyLink}>
                 <Link2 className="size-5" aria-hidden="true" />
                 {t("results.copyLink")}
               </Button>
-              <Button variant="secondary" onClick={() => window.print()}>
+              <Button variant="outline" onClick={() => window.print()}>
                 <Printer className="size-5" aria-hidden="true" />
                 {t("results.print")}
               </Button>
             </div>
           </Container>
         </header>
+        {fits.length > 0 && <Worth results={fits} />}
 
-        <Container className="flex max-w-4xl flex-col gap-14 py-9 sm:py-12 print:gap-5 print:py-3">
-          <section aria-labelledby="you-said">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="you-said" className="text-lg font-semibold">
-                {t("report.youSaid")}
-              </h2>
-              <ButtonLink
-                href="/check?q=age"
-                variant="ghost"
-                size="sm"
-                className="print-hidden px-0 text-primary underline underline-offset-4 hover:bg-transparent"
-              >
-                {t("results.changeAnswers")}
-              </ButtonLink>
-            </div>
-            <p className="ink mt-1 text-xl leading-snug">{facts.join(", ")}</p>
-          </section>
-
+        <Container className="flex flex-col gap-14 pt-8 pb-14 print:gap-5 print:py-3">
           {baseline && (
             <WhatChanged
               diff={diffSinceLastCheck(baseline.snapshot, results)}
@@ -329,51 +308,76 @@ function Report({ start }: { start: Answers }) {
             />
           )}
 
-          {fits.length > 0 && (
-            <section aria-label={headline}>
-              <PrintSchemeList results={fits} profile={profile} />
-              <div className="print-hidden border-[1.5px] border-foreground">
-                {fits.map((result, i) => (
-                  <SchemeRow
-                    key={result.scheme_id}
-                    result={result}
-                    profile={profile}
-                    answers={answers}
-                    onAnswer={onAnswer}
-                    defaultOpen={i === 0}
-                    badges={<OperatorBadge result={result} annotations={annotations} />}
-                    packet={
-                      packetsReady && (
-                        <ApplicationPacket
-                          result={result}
-                          profile={profile}
-                          have={have}
-                          onToggle={toggleHave}
-                          onPrint={() => setPrintTarget(result.scheme_id)}
-                          extra={
-                            assisted && (
-                              <OperatorChecks
-                                result={result}
-                                annotations={annotations}
-                                onAnnotate={annotate}
-                              />
-                            )
-                          }
-                        />
-                      )
-                    }
-                  />
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+            <section
+              aria-labelledby="you-said"
+              className="rounded-xl bg-muted px-5 py-4 lg:sticky lg:top-22 lg:order-2 lg:self-start print:bg-transparent print:p-0"
+            >
+              <h2 id="you-said" className="text-lg font-semibold">
+                {t("report.youSaid")}
+              </h2>
+              <ul className="ink mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 leading-snug lg:flex-col lg:gap-y-1.5">
+                {facts.map((fact) => (
+                  <li key={fact}>{fact}</li>
                 ))}
-              </div>
+              </ul>
+              <Link
+                href="/check?q=age"
+                className="print-hidden mt-3 inline-block font-semibold text-primary underline underline-offset-4"
+              >
+                {t("results.changeAnswers")}
+              </Link>
             </section>
-          )}
+            {fits.length > 0 && (
+              <section aria-label={headline} className="min-w-0">
+                <OfficePlan
+                  fits={fits}
+                  papersReady={packetsReady}
+                  inCity={profile.area === "urban"}
+                  have={have}
+                  onToggle={toggleHave}
+                  renderScheme={(result) => (
+                    <SchemeRow
+                      result={result}
+                      profile={profile}
+                      answers={answers}
+                      onAnswer={onAnswer}
+                      note={
+                        pensions.exclusive.includes(result.scheme_id)
+                          ? t("places.onePension", { count: pensions.count })
+                          : null
+                      }
+                      badges={<OperatorBadge result={result} annotations={annotations} />}
+                      packet={
+                        packetsReady && (
+                          <ApplicationPacket
+                            result={result}
+                            profile={profile}
+                            have={have}
+                            onToggle={toggleHave}
+                            onPrint={() => setPrintTarget(result.scheme_id)}
+                            extra={
+                              assisted && (
+                                <OperatorChecks
+                                  result={result}
+                                  annotations={annotations}
+                                  onAnnotate={annotate}
+                                />
+                              )
+                            }
+                          />
+                        )
+                      }
+                    />
+                  )}
+                />
+                <PrintSchemeList results={fits} profile={profile} />
+              </section>
+            )}
+          </div>
 
           {undecided.length > 0 && (
             <Undecided results={undecided} answers={answers} onAnswer={onAnswer} />
-          )}
-
-          {packetsReady && fits.length > 0 && (
-            <DocumentPriority results={fits} have={have} onToggle={toggleHave} />
           )}
 
           {out.length > 0 && (
@@ -387,7 +391,11 @@ function Report({ start }: { start: Answers }) {
           )}
 
           {closed.length > 0 && (
-            <RuledOut title={t("report.closed")} lead={t("report.closedLead")} count={closed.length}>
+            <RuledOut
+              title={t("report.closed")}
+              lead={t("report.closedLead")}
+              count={closed.length}
+            >
               {closed.map((result) => (
                 <ClosedRow key={result.scheme_id} result={result} />
               ))}
@@ -452,8 +460,8 @@ function Report({ start }: { start: Answers }) {
             </Tool>
           </section>
 
-          <p className="text-base text-muted-foreground">
-            {t("footer.disclaimer")} {longDate(new Date(), lang)}
+          <p className="max-w-[80ch] text-base text-muted-foreground">
+            {t("report.fitLead")} {t("footer.disclaimer")} {longDate(new Date(), lang)}
           </p>
         </Container>
       </div>
@@ -506,7 +514,7 @@ function Undecided({
         </h2>
         <p className="text-lg text-muted-foreground">{t("report.undecidedLead")}</p>
       </div>
-      <div className="print-hidden flex flex-col divide-y divide-border border-y-[1.5px] border-foreground">
+      <div className="print-hidden flex flex-col divide-y divide-border border-y border-border">
         {asks.map(({ field, names }) => (
           <div key={field!.key} className="flex flex-col gap-3 py-5">
             <p id={`ask-${field!.key}`} className="text-lg leading-snug font-semibold">
@@ -518,7 +526,8 @@ function Undecided({
               labelledBy={`ask-${field!.key}`}
               onChange={(value) => {
                 // A number is applied when it is finished, not digit by digit.
-                if (field!.type === "number") setTyped((prev) => ({ ...prev, [field!.key]: value }));
+                if (field!.type === "number")
+                  setTyped((prev) => ({ ...prev, [field!.key]: value }));
                 else onAnswer(field!.key, value);
               }}
               onEnter={() => onAnswer(field!.key, typed[field!.key] ?? null)}
@@ -591,7 +600,9 @@ function ClosedRow({ result }: { result: SchemeResult }) {
 function Tool({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <details className="border-b border-border">
-      <summary className="cursor-pointer py-3.5 text-lg font-medium marker:text-primary">{title}</summary>
+      <summary className="cursor-pointer py-3.5 text-lg font-medium marker:text-primary hover:bg-muted">
+        {title}
+      </summary>
       <div className="pt-1 pb-7">{children}</div>
     </details>
   );

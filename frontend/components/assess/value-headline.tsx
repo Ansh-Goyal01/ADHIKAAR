@@ -1,6 +1,9 @@
 "use client";
 
+import { Container } from "@/components/site/container";
+import { StoneMark } from "@/components/site/stone";
 import { type ValueEntry, annualTotal, isRecurring } from "@/lib/benefit-total";
+import { shortAmount } from "@/lib/amount";
 import { useT } from "@/lib/i18n";
 import { getScheme } from "@/lib/schemes";
 import { useSchemeName } from "@/lib/use-scheme-name";
@@ -32,8 +35,59 @@ function entriesFor(results: SchemeResult[]): Entry[] {
   });
 }
 
-/** The yearly figure for the report's headline. */
-export const yearlyValue = (results: SchemeResult[]) => annualTotal(entriesFor(results));
+/** The three biggest things these schemes give, right under the headline. */
+export function Worth({ results }: { results: SchemeResult[] }) {
+  const t = useT();
+  const nameOf = useSchemeName();
+  const entries = entriesFor(results);
+  const { total, pensionsNotSummed } = annualTotal(entries);
+  const counted = entries.filter((e) => isRecurring(e) && !pensionsNotSummed.includes(e.schemeId));
+  const figures = [
+    ...(total > 0
+      ? [
+          {
+            amount: t("results.valuePerYear", { amount: `₹${total.toLocaleString("en-IN")}` }),
+            label: counted.length === 1 ? nameOf(counted[0].schemeId) : t("results.valueTitle"),
+          },
+        ]
+      : []),
+    ...entries
+      .filter((e) => !isRecurring(e) && e.amountInr > 0)
+      // Money for a sick or homeless family before a payout after a death.
+      .sort(
+        (a, b) =>
+          Number(a.category === "insurance") - Number(b.category === "insurance") ||
+          b.amountInr - a.amountInr,
+      )
+      .map((e) => ({
+        amount: shortAmount(getScheme(e.schemeId)?.benefit_value, t) ?? "",
+        label: nameOf(e.schemeId),
+      })),
+  ].slice(0, 3);
+  if (figures.length === 0) return null;
+  return (
+    <div className="border-b border-border">
+      <Container className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 py-4">
+        <dl className="flex flex-wrap gap-x-11 gap-y-3">
+          {figures.map(({ amount, label }) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="leading-snug text-muted-foreground">{label}</dt>
+              <dd className="display text-[1.625rem]">{amount}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="print-hidden flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground">
+          {(["central", "state"] as const).map((level) => (
+            <span key={level} className="inline-flex items-center gap-2">
+              <StoneMark cap={level} className="h-6 text-foreground" />
+              {t(`places.${level}`)}
+            </span>
+          ))}
+        </p>
+      </Container>
+    </div>
+  );
+}
 
 export function ValueHeadline({ results }: { results: SchemeResult[] }) {
   const t = useT();

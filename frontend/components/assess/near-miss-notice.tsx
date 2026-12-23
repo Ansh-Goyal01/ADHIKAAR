@@ -8,7 +8,7 @@ import type { NearMiss } from "@/lib/types";
 export function NearMissNotice({ nearMiss }: { nearMiss: NearMiss }) {
   const t = useT();
   return (
-    <p className="border-l-4 border-ration bg-verdict-info-soft px-4 py-3">
+    <p className="border-l-4 border-wheat bg-verdict-info-soft px-4 py-3">
       <strong className="font-semibold">{t("nearMiss.title")}</strong>{" "}
       {nearMiss.unlocked_verdict === "eligible"
         ? t("nearMiss.bodyEligible")

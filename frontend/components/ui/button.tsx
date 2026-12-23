@@ -7,14 +7,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-semibold transition-colors duration-150 ease-soft disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-150 ease-soft disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
           "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-hover",
         secondary:
-          "border-[1.5px] border-foreground bg-card text-foreground hover:bg-muted active:bg-muted",
+          "border border-input bg-card text-foreground hover:bg-muted active:bg-muted",
+        // On the picture, where a filled box would hide the sky.
+        outline:
+          "border-[1.5px] border-foreground text-foreground hover:bg-foreground hover:text-background active:bg-foreground active:text-background",
         ghost: "text-foreground hover:bg-muted active:bg-muted",
       },
       size: {

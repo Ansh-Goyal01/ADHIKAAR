@@ -8,7 +8,7 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
     <div className={cn("relative", className)}>
       <select
         className={cn(
-          "h-16 w-full appearance-none border-[1.5px] border-foreground bg-card px-4 pr-11 text-xl ink transition-colors duration-150",
+          "h-16 w-full appearance-none rounded-md border-[1.5px] border-input bg-card px-4 pr-11 text-xl ink transition-colors duration-150",
           "aria-invalid:border-destructive",
           "disabled:cursor-not-allowed disabled:opacity-50",
         )}

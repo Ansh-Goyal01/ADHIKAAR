@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         className="print-hidden pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
       >
         {message && (
-          <div className="border-[1.5px] border-foreground bg-ration px-4 py-3 font-medium text-foreground">
+          <div className="rounded-lg bg-foreground px-4 py-3 font-medium text-background shadow-card">
             {message}
           </div>
         )}

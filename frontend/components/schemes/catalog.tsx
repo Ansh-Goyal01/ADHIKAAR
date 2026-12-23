@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { StoneMark } from "@/components/site/stone";
 import { SchemeLevelBadge } from "@/components/schemes/scheme-level-badge";
 import { useT } from "@/lib/i18n";
 import { useSchemeName } from "@/lib/use-scheme-name";
@@ -59,7 +60,7 @@ export function SchemeCatalog() {
           aria-label={t("catalog.filterLevelLabel")}
           value={level}
           onChange={(e) => setLevel(e.target.value)}
-          className="lg:w-52"
+          className="lg:w-60"
         >
           <option value="">{t("catalog.allLevels")}</option>
           <option value="central">{t("catalog.centralSchemes")}</option>
@@ -73,7 +74,7 @@ export function SchemeCatalog() {
           aria-label={t("catalog.filterCategoryLabel")}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="lg:w-44"
+          className="lg:w-56"
         >
           <option value="">{t("catalog.allCategories")}</option>
           {CATEGORIES.map((c) => (
@@ -86,7 +87,7 @@ export function SchemeCatalog() {
           aria-label={t("catalog.filterAudienceLabel")}
           value={audience}
           onChange={(e) => setAudience(e.target.value)}
-          className="lg:w-52"
+          className="lg:w-60"
         >
           <option value="">{t("catalog.everyone")}</option>
           {AUDIENCES_ALL.map((value) => (
@@ -124,7 +125,10 @@ export function SchemeCatalog() {
         <div className="flex flex-col gap-10">
           {CATEGORIES.filter((c) => filtered.some((s) => s.category === c)).map((c) => (
             <section key={c} aria-labelledby={`category-${c}`}>
-              <h2 id={`category-${c}`} className="display border-b-[1.5px] border-foreground pb-1.5 text-2xl">
+              <h2
+                id={`category-${c}`}
+                className="display border-b-[1.5px] border-foreground pb-1.5 text-2xl"
+              >
                 {t(`catalog.categories.${c}`)}
               </h2>
               <ul>
@@ -134,8 +138,9 @@ export function SchemeCatalog() {
                     <li key={scheme.scheme_id} className="border-b border-border">
                       <Link
                         href={`/schemes/${scheme.scheme_id}`}
-                        className="grid gap-x-8 gap-y-1 py-3.5 hover:bg-muted sm:px-2 md:grid-cols-[19rem_minmax(0,1fr)]"
+                        className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-md py-3.5 hover:bg-muted sm:px-2 md:grid-cols-[1.5rem_18rem_minmax(0,1fr)]"
                       >
+                        <StoneMark cap={scheme.level} className="mt-0.5" />
                         <span>
                           <span className="block text-lg leading-snug font-semibold">
                             {nameOf(scheme.scheme_id)}
@@ -153,7 +158,7 @@ export function SchemeCatalog() {
                             )}
                           </span>
                         </span>
-                        <span className="line-clamp-3 leading-snug" lang="en">
+                        <span className="line-clamp-3 leading-snug max-md:col-start-2" lang="en">
                           {scheme.benefit_snippet}
                         </span>
                       </Link>

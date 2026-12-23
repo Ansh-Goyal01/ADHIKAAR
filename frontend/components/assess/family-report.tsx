@@ -46,7 +46,7 @@ function Member({ index, report }: { index: number; report: AssessResponse }) {
       {fits.length > 0 && (
         <>
           <PrintSchemeList results={fits} profile={report.profile} />
-          <div className="print-hidden border-[1.5px] border-foreground">
+          <div className="print-hidden border-y border-border">
             {fits.map((result) => (
               <SchemeRow key={result.scheme_id} result={result} profile={report.profile} />
             ))}
@@ -90,7 +90,7 @@ export function FamilyReport({ members }: { members: Answers[] }) {
 
   return (
     <div className="flex flex-col gap-12">
-      <header className="flex flex-col gap-4 border-[1.5px] border-foreground bg-ration px-5 py-7 sm:px-8">
+      <header className="dawn flex flex-col gap-4 overflow-hidden rounded-xl px-5 pt-7 sm:px-8">
         <h1 className="display text-4xl sm:text-5xl">
           {fits.length > 0
             ? t("family.entitledTitle", { count: fits.length })

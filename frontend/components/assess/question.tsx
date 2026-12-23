@@ -2,6 +2,23 @@
 
 import * as React from "react";
 
+import {
+  Armchair,
+  Briefcase,
+  Building2,
+  CookingPot,
+  GraduationCap,
+  Hammer,
+  Landmark,
+  type LucideIcon,
+  Search,
+  ShoppingBasket,
+  Shovel,
+  Store,
+  Trees,
+  Wheat,
+} from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Choices } from "@/components/ui/radio-group";
 import { Select } from "@/components/ui/select";
@@ -9,6 +26,23 @@ import { rupees } from "@/lib/use-facts";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { type AnswerValue, type FieldDef, selected } from "@/lib/wizard";
+
+/** Pictures for the answers people look for fastest. */
+const ICONS: Record<string, LucideIcon> = {
+  "occupation.farmer": Wheat,
+  "occupation.street_vendor": ShoppingBasket,
+  "occupation.artisan": Hammer,
+  "occupation.daily_wage": Shovel,
+  "occupation.salaried": Briefcase,
+  "occupation.govt_service": Landmark,
+  "occupation.self_employed": Store,
+  "occupation.homemaker": CookingPot,
+  "occupation.student": GraduationCap,
+  "occupation.retired": Armchair,
+  "occupation.unemployed": Search,
+  "area.rural": Trees,
+  "area.urban": Building2,
+};
 
 /** One question and its answer box. `onTap` fires when a single tap has fully
  * answered it. The question text itself is the heading, supplied by the page
@@ -47,7 +81,7 @@ export function QuestionInput({
             { value: "no", label: t("wizardChrome.no") },
             { value: "unsure", label: t("wizardChrome.notSure") },
           ]
-        : (field.options ?? []);
+        : (field.options ?? []).map((o) => ({ ...o, icon: ICONS[`${field.key}.${o.value}`] }));
     const chosen = selected(value);
     return (
       <div role={field.type === "multi" ? "group" : "radiogroup"} aria-labelledby={labelledBy}>
@@ -138,7 +172,10 @@ function NumberInput({
       <div className="flex flex-wrap items-stretch gap-3">
         <div className="relative">
           {field.money && (
-            <span aria-hidden="true" className="ink absolute top-1/2 left-4 -translate-y-1/2 text-2xl">
+            <span
+              aria-hidden="true"
+              className="ink absolute top-1/2 left-4 -translate-y-1/2 text-2xl"
+            >
               ₹
             </span>
           )}
@@ -163,7 +200,7 @@ function NumberInput({
           />
         </div>
         {field.money === "yearly" && (
-          <div role="group" className="flex border-[1.5px] border-foreground">
+          <div role="group" className="flex overflow-hidden rounded-md border-[1.5px] border-input">
             {[true, false].map((perMonth) => (
               <button
                 key={String(perMonth)}

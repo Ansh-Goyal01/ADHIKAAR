@@ -14,7 +14,7 @@ import { SCHEME_COUNT } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adhikaar — know what you're owed",
+    default: "Adhikaar — the help is there, let’s find yours",
     template: "%s · Adhikaar",
   },
   description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and Uttar Pradesh welfare schemes — instantly, on your own device, with the official wording beside every answer.`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffd12e",
+  themeColor: "#d9e6e1",
 };
 
 export default function RootLayout({

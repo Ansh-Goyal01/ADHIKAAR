@@ -178,7 +178,7 @@ export function WhatChanged({ diff, since }: { diff: CaseDiff; since: string }) 
   return (
     <section
       aria-label={t("caseFile.changedTitle", { date: since })}
-      className="print-hidden flex flex-col gap-3 border-[1.5px] border-foreground px-4 py-4 sm:px-5"
+      className="print-hidden flex flex-col gap-3 rounded-xl border border-border bg-muted px-4 py-4 sm:px-5"
     >
       <h2 className="display text-2xl">
         {t("caseFile.changedTitle", { date: since })}

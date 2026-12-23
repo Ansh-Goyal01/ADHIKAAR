@@ -17,8 +17,8 @@ export function LifeEventContent({ eventKey }: { eventKey: string }) {
   const names = event.schemeIds.filter((id) => getScheme(id)?.closed === false).map(nameOf);
 
   return (
-    <section className="border-b-[1.5px] border-foreground bg-ration">
-      <Container className="grid grid-cols-1 gap-x-14 gap-y-10 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section className="dawn">
+      <Container className="grid grid-cols-1 gap-x-14 gap-y-10 pt-12 pb-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col items-start gap-5">
           <h1 className="display max-w-[20ch] text-[2.75rem] sm:text-6xl">
             {t(`marketing.lifeEvents.${event.key}Title`)}
