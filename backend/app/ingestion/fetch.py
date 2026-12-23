@@ -91,12 +91,12 @@ def suggest_slugs(client: httpx.Client, query: str) -> list[str]:
     return slugs
 
 
-def run_fetch() -> int:
-    """Fetch all registered schemes into data/raw/. Returns count of failures."""
+def run_fetch(sources: list[SchemeSource] = SCHEME_SOURCES) -> int:
+    """Fetch schemes into data/raw/, skipping any already there. Returns failures."""
     settings.raw_dir.mkdir(parents=True, exist_ok=True)
     failures = 0
     with httpx.Client() as client:
-        for source in SCHEME_SOURCES:
+        for source in sources:
             out_path = settings.raw_dir / f"{source.slug}.json"
             if out_path.exists():
                 print(f"SKIP  {source.slug}: already fetched")
