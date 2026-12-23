@@ -6,7 +6,7 @@
 
 ![Adhikaar home page](docs/screenshots/home.png)
 
-A person answers a few plain questions. Each answer crosses out the schemes it rules out. At the end, every scheme that fits shows what the scheme asks for beside what the person said, the government's own sentence behind each condition, the papers to gather, and what still has to be confirmed at the office.
+A person answers a few plain questions. Each answer crosses out the schemes it rules out. At the end they get a plan, one office at a time: which papers to get at the tehsil, which forms to fill in at the service centre, what to ask at the bank. Every scheme in it shows what it asks for beside what the person said, the government's own sentence behind each condition, and what still has to be confirmed.
 
 ## Why it does not let an AI decide
 
@@ -53,17 +53,19 @@ flowchart LR
 
 **Closed schemes stay closed.** Five schemes in the catalogue have ended, paused or been replaced. Each carries the official source that says so and is never offered.
 
+**Results are trips, not a list.** Each scheme says where it is applied for, in [data/apply_places.yaml](data/apply_places.yaml), with the official words behind it. A test fails if those words are not on the official page. Where one pension rules out another, the plan says so.
+
 **A person signs off rules.** 138 of the 179 rules have been read by a person against the official text. The rest are listed in [docs/rule-signoff.md](docs/rule-signoff.md), with source and condition side by side.
 
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
-![A result, with what the scheme needs beside what the person said](docs/screenshots/result.png)
+![A result as a road: one milestone per office, with the papers and forms to do there](docs/screenshots/result.png)
 
 ## Built for the phones people have
 
-- The home page is about 70 KB of fonts and 320 KB of scripts in English. Each language downloads only its own typeface.
+- On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 360 KB of scripts. Each language downloads only its own typeface.
 - All eleven languages use one typeface family drawn for Indian scripts, and fit a 360-pixel screen.
-- Nothing is smaller than 15 px. Colour pairs are tested for contrast. Everything works from a keyboard.
+- Nothing people need to read is smaller than 15 px. Colour pairs are tested for contrast. Everything works from a keyboard.
 - A result can be printed, sent on WhatsApp, or saved as a file and opened on another computer. Operator mode lets a helper at a Common Service Centre note which papers they have seen; it never changes a result.
 
 ![Bengali, Tamil and Hindi](docs/screenshots/languages.png)
@@ -107,6 +109,8 @@ uv run python ../scripts/build_dataset.py              # the public dataset
 ```
 
 Tests fail if any of the first, second or fourth is forgotten.
+
+The pictures are drawn in code: `scripts/art/draw.mjs`.
 
 ### Where things are
 
