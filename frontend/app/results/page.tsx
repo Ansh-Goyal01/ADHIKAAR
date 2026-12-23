@@ -2,17 +2,7 @@
 
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  ArrowRight,
-  CheckCircle2,
-  HelpCircle,
-  Link2,
-  MinusCircle,
-  Printer,
-  RefreshCw,
-  UserCheck,
-  UserPlus,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Link2, Printer } from "lucide-react";
 
 import { ApplicationPacket } from "@/components/assess/application-packet";
 import {
@@ -27,27 +17,21 @@ import {
   downloadCase,
   readPendingImport,
 } from "@/components/assess/case-file";
-import { DocumentPriority } from "@/components/assess/document-priority";
-import { PacketSheet } from "@/components/assess/packet-sheet";
-import { ResultsSkeleton } from "@/components/assess/skeletons";
-import { DocGuides } from "@/components/assess/doc-guides";
-import { PrintSchemeList } from "@/components/assess/print-scheme-list";
 import { DocumentChecklist } from "@/components/assess/document-checklist";
+import { DocumentPriority } from "@/components/assess/document-priority";
 import { FamilyReport } from "@/components/assess/family-report";
-import { ValueHeadline } from "@/components/assess/value-headline";
 import { FeedbackForm } from "@/components/assess/feedback-form";
-import { ProfileChips } from "@/components/assess/profile-chips";
-import { ResultCard } from "@/components/assess/result-card";
+import { PacketSheet } from "@/components/assess/packet-sheet";
+import { PrintSchemeList } from "@/components/assess/print-scheme-list";
+import { useFactList } from "@/components/assess/profile-chips";
+import { QuestionInput } from "@/components/assess/question";
+import { OutLink, RuledOutRow, SchemeRow } from "@/components/assess/scheme-row";
+import { ValueHeadline, yearlyValue } from "@/components/assess/value-headline";
 import { WhatIf } from "@/components/assess/what-if";
 import { Container } from "@/components/site/container";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ErrorState } from "@/components/ui/error-state";
-import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
-import { ReadAloud } from "@/components/ui/read-aloud";
-import { VoiceInput } from "@/components/ui/voice-input";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { type Annotations, type OperatorAnnotation, withAnnotation } from "@/lib/assisted";
 import {
@@ -58,16 +42,19 @@ import {
   saveCase,
   snapshotOf,
 } from "@/lib/case";
+import { ENGINE_SCHEMES, assessProfile } from "@/lib/engine/assess";
+import { openQuestions } from "@/lib/engine/questions";
 import { decodeFamily, saveFamilyMembers } from "@/lib/family";
-import { ApiError, assess } from "@/lib/api";
-import { useLanguage, useT } from "@/lib/i18n";
-import { SCHEME_COUNT } from "@/lib/site";
-import type { AssessResponse, SchemeResult, UserProfile } from "@/lib/types";
+import { useLanguage, useRuleText, useT } from "@/lib/i18n";
 import type { DocumentsHave } from "@/lib/packet";
+import type { SchemeResult } from "@/lib/types";
+import { rupees, useFields } from "@/lib/use-facts";
+import { useSchemeName } from "@/lib/use-scheme-name";
 import { useIsClient } from "@/lib/use-is-client";
 import { type VerdictLike, diffSinceLastCheck } from "@/lib/verdict-diff";
 import {
   ANSWER_KEYS,
+  type AnswerValue,
   type Answers,
   STORAGE_KEY,
   answersToProfile,
@@ -75,37 +62,10 @@ import {
   encodeAnswers,
 } from "@/lib/wizard";
 
-type Phase =
-  | { kind: "loading" }
-  | { kind: "error"; message: string }
-  | { kind: "need-info"; question: string; profile: UserProfile }
-  | { kind: "ok"; response: AssessResponse };
+const longDate = (date: Date, lang: string) =>
+  date.toLocaleDateString(`${lang}-IN`, { day: "numeric", month: "long", year: "numeric" });
 
-async function computeAssessment(
-  message: string,
-  profile: UserProfile,
-  lang: string,
-  fallbacks: { needInfo: string; error: string },
-): Promise<Phase> {
-  try {
-    const response = await assess(message, profile, lang);
-    if (response.status === "need_info") {
-      return {
-        kind: "need-info",
-        question: response.question ?? fallbacks.needInfo,
-        profile: response.profile,
-      };
-    }
-    return { kind: "ok", response };
-  } catch (error) {
-    return {
-      kind: "error",
-      message: error instanceof ApiError ? error.message : fallbacks.error,
-    };
-  }
-}
-
-/** Answers from the share link, falling back to this browser's saved wizard. */
+/** Answers from the link, falling back to this browser's saved ones. */
 function loadAnswers(code: string | null): Answers | null {
   let answers = code ? decodeAnswers(code) : null;
   if (!answers) {
@@ -119,100 +79,111 @@ function loadAnswers(code: string | null): Answers | null {
   return answers && Object.keys(answers).length > 0 ? answers : null;
 }
 
-function groupResults(results: SchemeResult[]) {
-  const entitled = results.filter(
-    (r) => r.verdict === "eligible" || r.verdict === "likely_eligible",
-  );
-  return {
-    entitled: [
-      ...entitled.filter((r) => r.verdict === "eligible"),
-      ...entitled.filter((r) => r.verdict === "likely_eligible"),
-    ],
-    moreInfo: results.filter((r) => r.verdict === "need_more_info"),
-    notEligible: results.filter((r) => r.verdict === "not_eligible"),
-  };
-}
-
-function SectionHeading({
-  icon: Icon,
-  tone,
-  title,
-  lead,
-  count,
-}: {
-  icon: typeof CheckCircle2;
-  tone: "yes" | "info" | "no";
-  title: string;
-  lead: string;
-  count: number;
-}) {
-  const toneClass = {
-    yes: "bg-verdict-yes-soft text-verdict-yes",
-    info: "bg-verdict-info-soft text-verdict-info",
-    no: "bg-verdict-no-soft text-verdict-no",
-  }[tone];
+export default function ResultsPage() {
+  // Nothing to fetch: the fallback shows only while the page's own code loads.
   return (
-    <div className="flex items-start gap-3">
-      <span className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg ${toneClass}`}>
-        <Icon className="size-4.5" aria-hidden="true" />
-      </span>
-      <div>
-        <h2 className="font-serif text-xl font-semibold tracking-tight sm:text-2xl">
-          {title} <span className="text-muted-foreground">({count})</span>
-        </h2>
-        {/* Guidance prose earns its place on screen; on paper only facts do. */}
-        <p className="print-hidden mt-0.5 text-sm leading-relaxed text-muted-foreground">{lead}</p>
-      </div>
-    </div>
+    <React.Suspense fallback={<Container className="min-h-dvh py-14" />}>
+      <Results />
+    </React.Suspense>
   );
 }
 
-function ResultsContent() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const toast = useToast();
+function Results() {
+  const params = useSearchParams();
   const isClient = useIsClient();
   const t = useT();
+  const code = params.get("p");
+  const family = params.get("f");
+  const members = React.useMemo(() => (family ? decodeFamily(family) : null), [family]);
+  const answers = React.useMemo(() => (isClient ? loadAnswers(code) : null), [code, isClient]);
+
+  if (!isClient) return <Container className="min-h-dvh py-14" />;
+  if (members)
+    return (
+      <Container className="max-w-4xl py-10 sm:py-14">
+        <FamilyReport members={members} />
+      </Container>
+    );
+  if (!answers)
+    return (
+      <Container className="py-14">
+        <EmptyState
+          title={t("results.emptyTitle")}
+          body={t("results.emptyBody")}
+          action={
+            <ButtonLink href="/check">
+              {t("results.emptyAction")}
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </ButtonLink>
+          }
+        />
+      </Container>
+    );
+  // Remount for a different person's link; answering here keeps the page.
+  return <Report key={code ?? "saved"} start={answers} />;
+}
+
+const entitled = (r: SchemeResult) =>
+  r.verdict === "eligible" || r.verdict === "likely_eligible";
+
+function Report({ start }: { start: Answers }) {
+  const router = useRouter();
+  const toast = useToast();
+  const t = useT();
   const { lang } = useLanguage();
-  const [phase, setPhase] = React.useState<Phase>({ kind: "loading" });
-  const [followUp, setFollowUp] = React.useState("");
-  const [followUpBusy, setFollowUpBusy] = React.useState(false);
-  // Case file: a case imported on /check (handed over via sessionStorage) or
-  // the opt-in saved case restores ticks and annotations, and its last
-  // verdicts become the baseline for "what changed since last time". Read
-  // once, client-side; nothing renders from it before the report loads.
-  const [initialCase] = React.useState<CaseFile | null>(() => {
-    if (typeof window === "undefined") return null;
-    return readPendingImport() ?? loadSavedCase(window.localStorage, ANSWER_KEYS);
-  });
+  const [answers, setAnswers] = React.useState(start);
+
+  // Everything below is worked out here, in the browser, on every change.
+  const { profile, results } = React.useMemo(
+    () => assessProfile(answersToProfile(answers)),
+    [answers],
+  );
+  const fits = results.filter(entitled);
+  const undecided = results.filter((r) => r.verdict === "need_more_info");
+  const out = results.filter((r) => r.verdict === "not_eligible" && !r.availability);
+  const closed = results.filter((r) => r.availability);
+  const { total } = yearlyValue(fits);
+  const facts = useFactList(profile);
+
+  const onAnswer = (key: string, value: AnswerValue) => {
+    const next = { ...answers, [key]: value };
+    setAnswers(next);
+    const encoded = encodeAnswers(next);
+    // The address always reproduces what is on screen, so it can be shared.
+    window.history.replaceState(null, "", `/results?p=${encoded}`);
+    try {
+      localStorage.setItem(STORAGE_KEY, encoded);
+    } catch {
+      // The link still carries the answers.
+    }
+  };
+
+  // Case file: a case imported on /check, or the opt-in saved one, restores
+  // ticks and notes; its last verdicts are the baseline for "what changed".
+  const [initialCase] = React.useState<CaseFile | null>(
+    () => readPendingImport() ?? loadSavedCase(window.localStorage, ANSWER_KEYS),
+  );
   const [savedOnDevice, setSavedOnDevice] = React.useState(
-    () => typeof window !== "undefined" && loadSavedCase(window.localStorage, ANSWER_KEYS) !== null,
+    () => loadSavedCase(window.localStorage, ANSWER_KEYS) !== null,
   );
   const [baseline, setBaseline] = React.useState<{ snapshot: VerdictLike[]; since: string } | null>(
     initialCase ? { snapshot: initialCase.snapshot, since: initialCase.updated_at } : null,
   );
   const createdRef = React.useRef<CaseFile | null>(initialCase);
   React.useEffect(() => clearPendingImport(), []);
-  // Application-packet document ticks: one shared state for the tracker,
-  // the priority list, and every packet (known document types are shared).
+
+  // One set of document ticks, shared by the checklist and every packet.
   const [have, setHave] = React.useState<DocumentsHave>(initialCase?.documents_have ?? {});
-  const toggleHave = React.useCallback(
-    (key: string) => setHave((prev) => ({ ...prev, [key]: !prev[key] })),
-    [],
-  );
-  // Assisted mode: operator "document seen" annotations. They sit beside the
-  // verdicts and never feed back into the engine.
+  const toggleHave = (key: string) => setHave((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  // Assisted mode: an operator's "document seen" notes sit beside a verdict
+  // and never feed back into it.
   const [assisted, setAssisted] = React.useState(initialCase?.assisted ?? false);
-  const [annotations, setAnnotations] = React.useState<Annotations>(
-    initialCase?.annotations ?? {},
-  );
-  const annotate = React.useCallback(
-    (key: string, change: Partial<OperatorAnnotation>) =>
-      setAnnotations((prev) => withAnnotation(prev, key, change)),
-    [],
-  );
-  // "Print packet": <html data-print="packet"> swaps the printed page from the
-  // whole report to one scheme's packet sheet, then resets after printing.
+  const [annotations, setAnnotations] = React.useState<Annotations>(initialCase?.annotations ?? {});
+  const annotate = (key: string, change: Partial<OperatorAnnotation>) =>
+    setAnnotations((prev) => withAnnotation(prev, key, change));
+
+  // "Print packet" swaps the printed page from the report to one scheme.
   const [printTarget, setPrintTarget] = React.useState<string | null>(null);
   React.useEffect(() => {
     if (!printTarget) return;
@@ -231,93 +202,26 @@ function ResultsContent() {
     };
   }, [printTarget]);
 
-  const code = searchParams.get("p");
-  const answers = React.useMemo(
-    () => (isClient ? loadAnswers(code) : undefined),
-    [code, isClient],
-  );
-
-  // R2 — a ?f= link is a whole-household report and takes over the page.
-  const familyCode = searchParams.get("f");
-  const familyMembers = React.useMemo(
-    () => (familyCode ? decodeFamily(familyCode) : null),
-    [familyCode],
-  );
-
-  const fallbacks = React.useMemo(
-    () => ({ needInfo: t("results.needInfoFallback"), error: t("results.errorFallback") }),
-    [t],
-  );
-
-  // Event-handler re-runs (retry, follow-up answers) may show the loader eagerly.
-  const runAssessment = async (message: string, profile: UserProfile) => {
-    setPhase({ kind: "loading" });
-    setPhase(await computeAssessment(message, profile, lang, fallbacks));
+  const currentCase = () => {
+    const snapshot = snapshotOf(results);
+    const parts = { lang, answers, snapshot, documents_have: have, annotations, assisted };
+    return buildCase(createdRef.current, parts, new Date());
   };
 
-  // Re-runs when the language changes too: same verdicts (language-invariant
-  // by construction), freshly translated prose.
+  // Autosave is opt-in, and never in assisted mode: that computer is shared.
   React.useEffect(() => {
-    if (familyMembers || !answers) return;
-    let cancelled = false;
-    void computeAssessment("", answersToProfile(answers), lang, fallbacks).then((next) => {
-      if (!cancelled) setPhase(next);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [answers, lang, fallbacks, familyMembers]);
-
-  // Derive the code from loaded answers when the URL doesn't carry one, so
-  // a shared link always reproduces this report for its recipient.
-  const shareUrl = () => {
-    const shareCode = code ?? (answers ? encodeAnswers(answers) : null);
-    return shareCode ? `${window.location.origin}/results?p=${shareCode}` : null;
-  };
-
-  // Opt-in autosave on this device — never in assisted mode, where the
-  // computer is shared and the case leaves by export instead.
-  const reportResults = phase.kind === "ok" ? phase.response.results : null;
-  React.useEffect(() => {
-    if (!savedOnDevice || assisted || !reportResults || !answers) return;
-    const value = buildCase(
-      createdRef.current,
-      {
-        lang,
-        answers,
-        snapshot: snapshotOf(reportResults),
-        documents_have: have,
-        annotations,
-        assisted,
-      },
-      new Date(),
-    );
+    if (!savedOnDevice || assisted) return;
+    const snapshot = snapshotOf(results);
+    const parts = { lang, answers, snapshot, documents_have: have, annotations, assisted };
+    const value = buildCase(createdRef.current, parts, new Date());
     createdRef.current = value;
     saveCase(window.localStorage, value);
-  }, [savedOnDevice, assisted, reportResults, answers, lang, have, annotations]);
+  }, [savedOnDevice, assisted, results, answers, lang, have, annotations]);
 
   const handleSaveChange = (save: boolean) => {
     setSavedOnDevice(save);
     if (!save) clearSavedCase(window.localStorage);
     toast(t(save ? "caseFile.savedToast" : "caseFile.unsavedToast"));
-  };
-
-  const handleExport = () => {
-    if (!reportResults || !answers) return;
-    downloadCase(
-      buildCase(
-        createdRef.current,
-        {
-          lang,
-          answers,
-          snapshot: snapshotOf(reportResults),
-          documents_have: have,
-          annotations,
-          assisted,
-        },
-        new Date(),
-      ),
-    );
   };
 
   const handleClear = () => {
@@ -341,363 +245,216 @@ function ResultsContent() {
     setAnnotations(value.annotations);
     setAssisted(value.assisted);
     setBaseline({ snapshot: value.snapshot, since: value.updated_at });
-    router.push(`/results?p=${encodeAnswers(value.answers)}`);
+    setAnswers(value.answers);
+    window.history.replaceState(null, "", `/results?p=${encodeAnswers(value.answers)}`);
   };
 
-  const handleCopyLink = async () => {
-    const url = shareUrl();
-    if (!url) return;
+  const shareUrl = () => `${window.location.origin}/results?p=${encodeAnswers(answers)}`;
+  const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl());
       toast(t("results.linkCopied"));
     } catch {
       toast(t("results.linkCopyFailed"));
     }
   };
-
-  const handleWhatsAppShare = () => {
-    const url = shareUrl();
-    if (!url) return;
-    // wa.me works logged-out and app-less (falls back to WhatsApp Web),
-    // and carries the report as a link — the report itself stays unstored.
-    const text = `${t("results.whatsappMessage")}\n${url}`;
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+  const shareWhatsApp = () => {
+    const text = `${t("results.whatsappMessage")}\n${shareUrl()}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
-  if (isClient && familyMembers) {
-    return <FamilyReport members={familyMembers} />;
-  }
-
-  if (isClient && answers === null) {
-    return (
-      <EmptyState
-        title={t("results.emptyTitle")}
-        body={t("results.emptyBody")}
-        action={
-          <ButtonLink href="/check">
-            {t("results.emptyAction")}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </ButtonLink>
-        }
-      />
-    );
-  }
-
-  if (phase.kind === "loading") {
-    return (
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t("results.preparing")}
-          </h1>
-          <p className="leading-relaxed text-muted-foreground" role="status">
-            {t("results.preparingBody", { count: SCHEME_COUNT })}
-          </p>
-        </div>
-        <ResultsSkeleton />
-      </div>
-    );
-  }
-
-  if (phase.kind === "error") {
-    return (
-      <ErrorState
-        title={t("results.errorTitle")}
-        body={phase.message}
-        action={
-          <div className="flex flex-wrap justify-center gap-2">
-            <Button
-              variant="secondary"
-              onClick={() => {
-                if (answers) void runAssessment("", answersToProfile(answers));
-              }}
-            >
-              <RefreshCw className="size-4" aria-hidden="true" />
-              {t("common.tryAgain")}
-            </Button>
-            <ButtonLink variant="ghost" href="/check">
-              {t("results.useGuidedQuestions")}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        }
-      />
-    );
-  }
-
-  if (phase.kind === "need-info") {
-    return (
-      <div className="mx-auto flex max-w-xl flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t("results.needInfoTitle")}
-          </h1>
-          <p className="leading-relaxed text-muted-foreground">{phase.question}</p>
-        </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!followUp.trim() || followUpBusy) return;
-            setFollowUpBusy(true);
-            void runAssessment(followUp.trim(), phase.profile).finally(() =>
-              setFollowUpBusy(false),
-            );
-          }}
-          className="flex flex-col gap-4"
-        >
-          <Field
-            id="follow-up"
-            label={t("results.yourAnswer")}
-            help={t("results.plainWords")}
-          >
-            <div className="flex items-center gap-2">
-              <Input
-                value={followUp}
-                onChange={(e) => setFollowUp(e.target.value)}
-                placeholder={t("results.typeAnswer")}
-              />
-              <VoiceInput
-                onResult={(transcript) =>
-                  setFollowUp((prev) => (prev.trim() ? `${prev.trim()} ${transcript}` : transcript))
-                }
-              />
-            </div>
-          </Field>
-          <Button type="submit" disabled={!followUp.trim() || followUpBusy} className="w-fit">
-            {t("results.continueToReport")}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Button>
-        </form>
-      </div>
-    );
-  }
-
-  const { response } = phase;
-  const groups = groupResults(response.results);
-  // Presentation-only date formatting; the date itself is canonical.
-  const reportDate = new Date().toLocaleDateString(lang === "en" ? "en-IN" : `${lang}-IN`, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
   const headline =
-    groups.entitled.length > 0
-      ? groups.entitled.length === 1
-        ? t("results.entitledTitleOne")
-        : t("results.entitledTitleMany", { count: groups.entitled.length })
-      : t("results.noEntitlementTitle");
-  const headlineLead =
-    groups.entitled.length > 0
-      ? t("results.entitledLead")
-      : groups.moreInfo.length > 0
-        ? t("results.moreInfoLead")
-        : t("results.noneLead", { count: SCHEME_COUNT });
+    fits.length === 0
+      ? t("report.fitNone")
+      : fits.length === 1
+        ? t("report.fitOne")
+        : t("report.fitMany", { count: fits.length });
 
   return (
     <>
-      <div className="report-root flex flex-col gap-10 print:gap-4">
-        {/* Report header */}
-        <header className="flex flex-col gap-4 print:gap-2">
-          <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
-            {t("results.reportLabel")} · {reportDate}
-          </p>
-          <div className="flex items-start justify-between gap-2">
-            <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <div className="report-root">
+        <header className="border-b-[1.5px] border-foreground bg-ration">
+          <Container className="flex max-w-4xl flex-col gap-4 py-9 sm:py-12 print:py-2">
+            <h1 aria-live="polite" className="display text-[2.5rem] sm:text-6xl">
               {headline}
             </h1>
-            <ReadAloud text={`${headline}. ${headlineLead}`} />
-          </div>
-          <p className="max-w-2xl leading-relaxed text-muted-foreground">{headlineLead}</p>
-
-          <ProfileChips profile={response.profile} />
-
-          <div className="print-hidden flex flex-wrap gap-2 pt-1">
-            <Button variant="secondary" onClick={() => window.print()}>
-              <Printer className="size-4" aria-hidden="true" />
-              {t("results.print")}
-            </Button>
-            <Button variant="secondary" onClick={handleCopyLink}>
-              <Link2 className="size-4" aria-hidden="true" />
-              {t("results.copyLink")}
-            </Button>
-            <Button variant="secondary" onClick={handleWhatsAppShare}>
-              <WhatsAppIcon className="size-4" />
-              {t("results.shareWhatsApp")}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                // R2 — this report's answers become household member 1; the
-                // wizard reopens with only the shared household facts kept.
-                if (!answers) return;
-                saveFamilyMembers([answers]);
-                router.push("/check?member=new");
-              }}
-            >
-              <UserPlus className="size-4" aria-hidden="true" />
-              {t("family.addMember")}
-            </Button>
-            <Button
-              variant={assisted ? "default" : "secondary"}
-              aria-pressed={assisted}
-              onClick={() => setAssisted((on) => !on)}
-            >
-              <UserCheck className="size-4" aria-hidden="true" />
-              {t(assisted ? "assisted.on" : "assisted.toggle")}
-            </Button>
-            <ButtonLink variant="ghost" href="/check">
-              <RefreshCw className="size-4" aria-hidden="true" />
-              {t("results.changeAnswers")}
-            </ButtonLink>
-          </div>
-          <p className="print-hidden text-sm leading-relaxed text-muted-foreground">
-            {t("family.addMemberHelp")}
-          </p>
-          {assisted && (
-            <p className="print-hidden rounded-lg bg-accent-soft p-3 text-sm leading-relaxed text-accent-soft-foreground">
-              {t("assisted.lead")}
-            </p>
-          )}
+            {total > 0 && (
+              <p className="text-xl font-semibold">
+                {t("results.valueTitle")}: {t("results.valueTotal", { amount: rupees(total) })}
+              </p>
+            )}
+            <p className="max-w-[58ch] text-lg leading-snug">{t("report.fitLead")}</p>
+            <div className="print-hidden flex flex-wrap gap-2.5 pt-1">
+              <Button onClick={shareWhatsApp}>
+                <WhatsAppIcon className="size-5" />
+                {t("results.shareWhatsApp")}
+              </Button>
+              <Button variant="secondary" onClick={copyLink}>
+                <Link2 className="size-5" aria-hidden="true" />
+                {t("results.copyLink")}
+              </Button>
+              <Button variant="secondary" onClick={() => window.print()}>
+                <Printer className="size-5" aria-hidden="true" />
+                {t("results.print")}
+              </Button>
+            </div>
+          </Container>
         </header>
 
-        {response.explanations_simplified && (
-          <p
-            role="status"
-            className="print-hidden rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info"
-          >
-            {t("results.explanationsSimplified")}
-          </p>
-        )}
+        <Container className="flex max-w-4xl flex-col gap-14 py-9 sm:py-12 print:gap-5 print:py-3">
+          <section aria-labelledby="you-said">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 id="you-said" className="text-lg font-semibold">
+                {t("report.youSaid")}
+              </h2>
+              <ButtonLink
+                href="/check?q=age"
+                variant="ghost"
+                size="sm"
+                className="print-hidden px-0 text-primary underline underline-offset-4 hover:bg-transparent"
+              >
+                {t("results.changeAnswers")}
+              </ButtonLink>
+            </div>
+            <p className="ink mt-1 text-xl leading-snug">{facts.join(", ")}</p>
+          </section>
 
-        {baseline && (
-          <WhatChanged
-            diff={diffSinceLastCheck(baseline.snapshot, response.results)}
-            since={new Date(baseline.since).toLocaleDateString(
-              lang === "en" ? "en-IN" : `${lang}-IN`,
-              { day: "numeric", month: "long", year: "numeric" },
+          {baseline && (
+            <WhatChanged
+              diff={diffSinceLastCheck(baseline.snapshot, results)}
+              since={longDate(new Date(baseline.since), lang)}
+            />
+          )}
+
+          {fits.length > 0 && (
+            <section aria-label={headline}>
+              <PrintSchemeList results={fits} profile={profile} />
+              <div className="print-hidden border-[1.5px] border-foreground">
+                {fits.map((result, i) => (
+                  <SchemeRow
+                    key={result.scheme_id}
+                    result={result}
+                    profile={profile}
+                    answers={answers}
+                    onAnswer={onAnswer}
+                    defaultOpen={i === 0}
+                    badges={<OperatorBadge result={result} annotations={annotations} />}
+                    packet={
+                      <ApplicationPacket
+                        result={result}
+                        profile={profile}
+                        have={have}
+                        onToggle={toggleHave}
+                        onPrint={() => setPrintTarget(result.scheme_id)}
+                        extra={
+                          assisted && (
+                            <OperatorChecks
+                              result={result}
+                              annotations={annotations}
+                              onAnnotate={annotate}
+                            />
+                          )
+                        }
+                      />
+                    }
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {undecided.length > 0 && (
+            <Undecided results={undecided} answers={answers} onAnswer={onAnswer} />
+          )}
+
+          {fits.length > 0 && (
+            <DocumentPriority results={fits} have={have} onToggle={toggleHave} />
+          )}
+
+          {out.length > 0 && (
+            <RuledOut title={t("report.notFit")} lead={t("report.notFitLead")} count={out.length}>
+              {[...out]
+                .sort((a, b) => Number(!!b.near_miss) - Number(!!a.near_miss))
+                .map((result) => (
+                  <RuledOutRow key={result.scheme_id} result={result} profile={profile} />
+                ))}
+            </RuledOut>
+          )}
+
+          {closed.length > 0 && (
+            <RuledOut title={t("report.closed")} lead={t("report.closedLead")} count={closed.length}>
+              {closed.map((result) => (
+                <ClosedRow key={result.scheme_id} result={result} />
+              ))}
+            </RuledOut>
+          )}
+
+          <section aria-labelledby="more" className="print-hidden flex flex-col">
+            <h2 id="more" className="display border-b-[1.5px] border-foreground pb-2 text-2xl">
+              {t("report.moreTools")}
+            </h2>
+            <Tool title={t("results.checklistTitle")}>
+              <DocumentChecklist results={fits} have={have} onToggle={toggleHave} />
+            </Tool>
+            <Tool title={t("whatIf.title")}>
+              <WhatIf profile={profile} baseline={results} />
+            </Tool>
+            {fits.length > 0 && (
+              <Tool title={t("results.valueTitle")}>
+                <ValueHeadline results={fits} />
+              </Tool>
             )}
-          />
-        )}
-
-        {groups.entitled.length > 0 && (
-          <section aria-label={t("results.entitledSection")} className="flex flex-col gap-5">
-            <SectionHeading
-              icon={CheckCircle2}
-              tone="yes"
-              title={t("results.entitledSection")}
-              lead={t("results.entitledSectionLead")}
-              count={groups.entitled.length}
-            />
-            <PrintSchemeList results={groups.entitled} />
-            <div className="print-hidden flex flex-col gap-4">
-              {groups.entitled.map((result) => (
-                <ResultCard
-                  key={result.scheme_id}
-                  result={result}
-                  badges={<OperatorBadge result={result} annotations={annotations} />}
-                  packet={
-                    <ApplicationPacket
-                      result={result}
-                      profile={response.profile}
-                      have={have}
-                      onToggle={toggleHave}
-                      onPrint={() => setPrintTarget(result.scheme_id)}
-                      extra={
-                        assisted && (
-                          <OperatorChecks
-                            result={result}
-                            annotations={annotations}
-                            onAnnotate={annotate}
-                          />
-                        )
-                      }
-                    />
-                  }
-                />
-              ))}
-            </div>
+            <Tool title={t("family.addMember")}>
+              <p className="max-w-[60ch] text-muted-foreground">{t("family.addMemberHelp")}</p>
+              <Button
+                variant="secondary"
+                className="mt-3"
+                onClick={() => {
+                  // This report becomes household member 1; the next check
+                  // starts with only the shared household facts kept.
+                  saveFamilyMembers([answers]);
+                  router.push("/check?member=new");
+                }}
+              >
+                {t("family.addMember")}
+              </Button>
+            </Tool>
+            <Tool title={t("caseFile.title")}>
+              <CasePanel
+                saved={savedOnDevice}
+                assisted={assisted}
+                onSaveChange={handleSaveChange}
+                onExport={() => downloadCase(currentCase())}
+                onClear={handleClear}
+                onImported={handleImported}
+              />
+            </Tool>
+            <Tool title={t("assisted.toggle")}>
+              <p className="max-w-[60ch] text-muted-foreground">{t("assisted.lead")}</p>
+              <Button
+                variant={assisted ? "default" : "secondary"}
+                className="mt-3"
+                aria-pressed={assisted}
+                onClick={() => setAssisted((on) => !on)}
+              >
+                {t(assisted ? "assisted.on" : "assisted.toggle")}
+              </Button>
+            </Tool>
+            <Tool title={t("feedback.title")}>
+              <FeedbackForm results={results} lang={lang} />
+            </Tool>
           </section>
-        )}
 
-        {groups.entitled.length > 0 && <ValueHeadline results={groups.entitled} />}
-
-        {groups.entitled.length > 0 && (
-          <DocumentPriority results={groups.entitled} have={have} onToggle={toggleHave} />
-        )}
-
-        {groups.entitled.length > 0 && (
-          <DocumentChecklist results={groups.entitled} have={have} onToggle={toggleHave} />
-        )}
-
-        {groups.entitled.length > 0 && <DocGuides results={groups.entitled} />}
-
-        {groups.moreInfo.length > 0 && (
-          <section aria-label={t("results.moreInfoSection")} className="flex flex-col gap-5">
-            <SectionHeading
-              icon={HelpCircle}
-              tone="info"
-              title={t("results.moreInfoSection")}
-              lead={t("results.moreInfoSectionLead")}
-              count={groups.moreInfo.length}
-            />
-            <PrintSchemeList results={groups.moreInfo} />
-            <div className="print-hidden flex flex-col gap-4">
-              {groups.moreInfo.map((result) => (
-                <ResultCard key={result.scheme_id} result={result} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {groups.notEligible.length > 0 && (
-          <section aria-label={t("results.notEligibleSection")} className="flex flex-col gap-5">
-            <SectionHeading
-              icon={MinusCircle}
-              tone="no"
-              title={t("results.notEligibleSection")}
-              lead={t("results.notEligibleSectionLead")}
-              count={groups.notEligible.length}
-            />
-            {/* On paper a name list carries everything these cards say — the
-                full cards would multiply the printed report several times over. */}
-            <p className="hidden print-block text-sm leading-relaxed text-muted-foreground">
-              {groups.notEligible.map((r) => r.short_name).join(" · ")}
-            </p>
-            <div className="print-hidden flex flex-col gap-4">
-              {groups.notEligible.map((result) => (
-                <ResultCard key={result.scheme_id} result={result} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        <CasePanel
-          saved={savedOnDevice}
-          assisted={assisted}
-          onSaveChange={handleSaveChange}
-          onExport={handleExport}
-          onClear={handleClear}
-          onImported={handleImported}
-        />
-
-        <WhatIf profile={response.profile} baseline={response.results} lang={lang} />
-
-        <FeedbackForm results={response.results} lang={lang} />
-
-        <footer className="rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
-          {t("footer.disclaimer")}
-        </footer>
+          <p className="text-base text-muted-foreground">
+            {t("footer.disclaimer")} {longDate(new Date(), lang)}
+          </p>
+        </Container>
       </div>
-      {groups.entitled.map((result) => (
+      {fits.map((result) => (
         <PacketSheet
           key={result.scheme_id}
           result={result}
-          profile={response.profile}
+          profile={profile}
           have={have}
           active={printTarget === result.scheme_id}
           handoff={
@@ -709,18 +466,125 @@ function ResultsContent() {
   );
 }
 
-export default function ResultsPage() {
+/** Questions left open ("not sure", or skipped), each settling some schemes. */
+function Undecided({
+  results,
+  answers,
+  onAnswer,
+}: {
+  results: SchemeResult[];
+  answers: Answers;
+  onAnswer: (key: string, value: AnswerValue) => void;
+}) {
+  const t = useT();
+  const fields = useFields();
+  const nameOf = useSchemeName();
+  const [typed, setTyped] = React.useState<Answers>({});
+  const ids = new Set(results.map((r) => r.scheme_id));
+  const schemes = ENGINE_SCHEMES.filter((s) => ids.has(s.scheme_id));
+  const open = openQuestions(schemes, answersToProfile(answers));
+  // Most schemes settled per answer first; a long list would never be read.
+  const asks = [...open]
+    .map(([key, names]) => ({ field: fields.get(key), names }))
+    .filter(({ field }) => field && (!field.condition || field.condition(answers)))
+    .sort((a, b) => b.names.length - a.names.length)
+    .slice(0, 4);
+
   return (
-    <Container className="max-w-3xl py-10 sm:py-14">
-      <React.Suspense
-        fallback={
-          <div className="flex flex-col gap-6">
-            <ResultsSkeleton />
+    <section aria-labelledby="undecided" className="flex flex-col gap-5">
+      <div>
+        <h2 id="undecided" className="display text-2xl sm:text-3xl">
+          {t("report.undecided")} ({results.length})
+        </h2>
+        <p className="text-lg text-muted-foreground">{t("report.undecidedLead")}</p>
+      </div>
+      <div className="print-hidden flex flex-col divide-y divide-border border-y-[1.5px] border-foreground">
+        {asks.map(({ field, names }) => (
+          <div key={field!.key} className="flex flex-col gap-3 py-5">
+            <p id={`ask-${field!.key}`} className="text-lg leading-snug font-semibold">
+              {field!.label}
+            </p>
+            <QuestionInput
+              field={field!}
+              value={typed[field!.key] ?? answers[field!.key]}
+              labelledBy={`ask-${field!.key}`}
+              onChange={(value) => {
+                // A number is applied when it is finished, not digit by digit.
+                if (field!.type === "number") setTyped((prev) => ({ ...prev, [field!.key]: value }));
+                else onAnswer(field!.key, value);
+              }}
+              onEnter={() => onAnswer(field!.key, typed[field!.key] ?? null)}
+            />
+            {field!.type === "number" && (typed[field!.key] ?? null) !== null && (
+              <Button className="w-fit" onClick={() => onAnswer(field!.key, typed[field!.key])}>
+                {t("common.continue")}
+              </Button>
+            )}
+            <p className="text-muted-foreground">
+              {t("check.decides", { schemes: names.map(nameOf).join(", ") })}
+            </p>
           </div>
-        }
-      >
-        <ResultsContent />
-      </React.Suspense>
-    </Container>
+        ))}
+      </div>
+      <p className="hidden print-block">{results.map((r) => nameOf(r.scheme_id)).join(", ")}</p>
+    </section>
+  );
+}
+
+function RuledOut({
+  title,
+  lead,
+  count,
+  children,
+}: {
+  title: string;
+  lead: string;
+  count: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="print-hidden group">
+      <summary className="flex cursor-pointer list-none items-center gap-4 border-b-[1.5px] border-foreground pb-2">
+        <h2 className="display inline text-2xl">
+          {title} ({count})
+        </h2>
+        <span className="ml-auto text-right text-base text-muted-foreground max-sm:hidden">
+          {lead}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className="size-5 shrink-0 transition-transform duration-150 group-open:rotate-180 max-sm:ml-auto"
+        />
+      </summary>
+      <div>{children}</div>
+    </details>
+  );
+}
+
+function ClosedRow({ result }: { result: SchemeResult }) {
+  const t = useT();
+  const nameOf = useSchemeName();
+  const { availability } = result;
+  const note = useRuleText()(availability?.note ?? "");
+  if (!availability) return null;
+  const instead = ENGINE_SCHEMES.find((s) => s.scheme_id === availability.replaced_by);
+  return (
+    <div className="grid gap-x-6 gap-y-1 border-b border-border px-4 py-3.5 last:border-b-0 sm:grid-cols-[14rem_minmax(0,1fr)] sm:px-5">
+      <p className="font-semibold">{nameOf(result.scheme_id)}</p>
+      <div className="flex flex-col items-start gap-1">
+        <p lang={note.lang}>{note.text}</p>
+        {instead && <p>{t("report.seeInstead", { scheme: nameOf(instead.scheme_id) })}</p>}
+        <OutLink href={availability.source_url}>{availability.source_title}</OutLink>
+      </div>
+    </div>
+  );
+}
+
+function Tool({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="border-b border-border">
+      <summary className="cursor-pointer py-3.5 text-lg font-medium marker:text-primary">{title}</summary>
+      <div className="pt-1 pb-7">{children}</div>
+    </details>
   );
 }

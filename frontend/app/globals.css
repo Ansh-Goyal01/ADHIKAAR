@@ -1,94 +1,167 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Adhikaar design tokens — light theme only, by design.
+   Adhikaar design tokens.
 
-   Warm ivory ground, near-black ink, one dignified terracotta
-   accent used sparingly. Verdicts: sage = eligible, warm amber =
-   needs info, neutral slate = not eligible (informative, never
-   alarming). Red is reserved for genuine system errors.
+   The page is a government form filled in with a ballpoint pen:
+     print  — black: what the government says
+     ink    — ballpoint blue: what the person said, and what they can press
+     card   — ration-card yellow: where a check starts and what it found
+   Corners are square and rules are thin, like a printed form. Blue never
+   decorates: if it is blue, it is yours or you can act on it.
 
-   Every text/surface pair below is WCAG-AA validated (≥4.5:1;
-   input borders & focus ring ≥3:1 non-text contrast).
+   Verdicts: green = fits, ochre = confirm first, grey = doesn't fit
+   (information, not alarm). Red is only for real errors.
+   Text pairs meet WCAG AA; checked in tests/contrast.test.mts.
    ============================================================ */
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  /* One family drawn for Indian scripts, so all eleven languages look like the
+     same site. The browser downloads only the scripts on the page. */
+  --font-sans:
+    "Anek Latin Variable", "Anek Devanagari Variable", "Anek Bangla Variable",
+    "Anek Tamil Variable", "Anek Telugu Variable", "Anek Gujarati Variable",
+    "Anek Kannada Variable", "Anek Malayalam Variable", "Anek Gurmukhi Variable",
+    "Anek Odia Variable", system-ui, sans-serif;
 
-  /* Ground */
-  --color-background: #faf7f1;
-  --color-foreground: #201b14;
-  --color-card: #fffdf8;
-  --color-card-foreground: #201b14;
-  --color-muted: #f1ece1;
-  --color-muted-foreground: #6b6355;
-  --color-border: #e7e0d2;
-  --color-input: #998c74;
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-card: #ffffff;
+  --color-card-foreground: #000000;
+  --color-muted: #eef1f6;
+  --color-muted-foreground: #474d5a;
+  --color-border: #c6ccd8;
+  --color-input: #5d6575;
 
-  /* Accent — dignified terracotta/clay */
-  --color-primary: #9c4a2f;
-  --color-primary-hover: #833e27;
+  /* Nothing on the site is smaller than 15px: many readers are older, and many
+     screens are cheap. */
+  --text-xs: 0.9375rem;
+  --text-sm: 1rem;
+
+  /* Ration-card yellow */
+  --color-ration: #ffd12e;
+  --color-ration-rule: #b08900;
+
+  /* Ballpoint ink */
+  --color-primary: #1a3cc8;
+  --color-primary-hover: #122c99;
   --color-primary-foreground: #ffffff;
-  --color-accent: #96431f;
-  --color-accent-soft: #f7ebe3;
-  --color-accent-soft-foreground: #7d3a20;
-  --color-ring: #9c4a2f;
+  --color-accent: #1a3cc8;
+  --color-accent-soft: #e9eefd;
+  --color-accent-soft-foreground: #122c99;
+  --color-ring: #1a3cc8;
 
-  /* Verdict semantics */
-  --color-verdict-yes: #2c5a40;
-  --color-verdict-yes-soft: #e9f1ea;
-  --color-verdict-yes-border: #c7dbcd;
-  --color-verdict-info: #7a5300;
-  --color-verdict-info-soft: #f9efd8;
-  --color-verdict-info-border: #ead9ab;
-  --color-verdict-no: #4d5866;
-  --color-verdict-no-soft: #edeff2;
-  --color-verdict-no-border: #d4dae1;
+  /* Verdicts */
+  --color-verdict-yes: #0a6236;
+  --color-verdict-yes-soft: #e2f3e8;
+  --color-verdict-yes-border: #9fd0b1;
+  --color-verdict-info: #6f4700;
+  --color-verdict-info-soft: #fff4cf;
+  --color-verdict-info-border: #e6c75a;
+  --color-verdict-no: #4a515e;
+  --color-verdict-no-soft: #eef1f6;
+  --color-verdict-no-border: #c6ccd8;
 
-  /* Genuine errors only */
-  --color-destructive: #9c3225;
-  --color-destructive-soft: #f9e8e5;
-  --color-destructive-border: #ecc8c1;
+  --color-destructive: #a8201a;
+  --color-destructive-soft: #fdeceb;
+  --color-destructive-border: #ecb4b0;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.125rem;
+  --radius-lg: 0.125rem;
+  --radius-xl: 0.1875rem;
+  --radius-2xl: 0.1875rem;
 
-  /* Soft, low elevation — never heavy */
-  --shadow-card: 0 1px 2px rgb(32 27 20 / 0.04), 0 2px 8px rgb(32 27 20 / 0.04);
-  --shadow-raised: 0 2px 4px rgb(32 27 20 / 0.05), 0 8px 24px rgb(32 27 20 / 0.07);
+  /* A printed form has no shadows. */
+  --shadow-card: 0 0 #0000;
+  --shadow-raised: 0 0 #0000;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  /* Rows of figures line up, as they would in a register. */
+  font-variant-numeric: tabular-nums;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
 
-/* Anchored targets must clear the sticky 4rem header when scrolled to */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Condensed heavy headings, like the title line of an official form. Width is
+   a Latin axis only; Indian scripts keep their natural width. */
+.display {
+  font-stretch: 82%;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+}
+html:not([lang="en"]) .display {
+  /* Vowel signs above and below the line need room. */
+  line-height: 1.28;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+/* South Indian words run long; at full size one word is wider than a phone. */
+html:is([lang="ta"], [lang="ml"], [lang="te"], [lang="kn"]) h1.display {
+  font-size: clamp(1.875rem, 8.2vw, 3.25rem);
+}
+
+/* Written by the person, in ballpoint. */
+.ink {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* Clear the sticky header when an anchor is scrolled to. */
 [id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 5rem;
 }
 
 ::selection {
-  background-color: var(--color-accent-soft);
+  background-color: var(--color-ration);
+  color: #000;
 }
 
-/* One consistent, always-visible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid var(--color-ring);
+  outline: 3px solid var(--color-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
-/* Calm motion; none at all for those who ask */
+/* A ruled-out scheme is struck through, left to right, as it happens. */
+.strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 54%;
+  background-size: 0% 1.5px;
+  transition: background-size 260ms var(--ease-soft);
+}
+.strike[data-out="true"] {
+  background-size: 100% 1.5px;
+}
+
+/* A tick is drawn in the box, not switched on. */
+.tick path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 180ms var(--ease-soft);
+}
+:checked + .tickbox .tick path,
+.tick[data-on="true"] path {
+  stroke-dashoffset: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

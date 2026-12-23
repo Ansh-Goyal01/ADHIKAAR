@@ -27,7 +27,7 @@ export function Field({ id, label, help, error, optional, className, children }:
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
+      <label htmlFor={id} className="font-semibold text-foreground">
         {label}
         {optional && (
           <span className="ml-1.5 font-normal text-muted-foreground">(optional)</span>

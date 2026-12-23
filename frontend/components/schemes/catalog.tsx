@@ -4,7 +4,7 @@
 // instant and works even when the backend is asleep.
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Search, SearchX } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -13,10 +13,12 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { SchemeLevelBadge } from "@/components/schemes/scheme-level-badge";
 import { useT } from "@/lib/i18n";
+import { useSchemeName } from "@/lib/use-scheme-name";
 import { AUDIENCES_ALL, CATEGORIES, SCHEMES, STATES, audiencesOf } from "@/lib/schemes";
 
 export function SchemeCatalog() {
   const t = useT();
+  const nameOf = useSchemeName();
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState("");
   const [audience, setAudience] = React.useState("");
@@ -30,7 +32,7 @@ export function SchemeCatalog() {
     if (level && level !== "central" && scheme.state !== level) return false;
     if (query) {
       const haystack =
-        `${scheme.short_name} ${scheme.name} ${scheme.ministry} ${scheme.benefit_snippet}`.toLowerCase();
+        `${nameOf(scheme.scheme_id)} ${scheme.short_name} ${scheme.name} ${scheme.ministry} ${scheme.benefit_snippet}`.toLowerCase();
       if (!haystack.includes(query.toLowerCase().trim())) return false;
     }
     return true;
@@ -41,7 +43,7 @@ export function SchemeCatalog() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -50,7 +52,7 @@ export function SchemeCatalog() {
             placeholder={t("catalog.searchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-10"
+            className="h-16 pl-11"
           />
         </div>
         <Select
@@ -95,7 +97,7 @@ export function SchemeCatalog() {
         </Select>
       </div>
 
-      <p className="text-sm text-muted-foreground" role="status">
+      <p className="text-muted-foreground" role="status">
         {t("catalog.showing", { shown: filtered.length, total: SCHEMES.length })}
       </p>
 
@@ -119,44 +121,48 @@ export function SchemeCatalog() {
           }
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((scheme) => (
-            <li key={scheme.scheme_id}>
-              <Link
-                href={`/schemes/${scheme.scheme_id}`}
-                className="group flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-5 shadow-card transition-all duration-150 ease-soft hover:border-input hover:shadow-raised"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-serif text-lg leading-snug font-semibold">
-                    {scheme.short_name}
-                  </span>
-                  <span className="flex flex-wrap justify-end gap-1.5">
-                    {scheme.out_of_scope ? (
-                      <Chip tone="neutral">{t("catalog.individualsOnly")}</Chip>
-                    ) : (
-                      scheme.rules.length === 0 && (
-                        <Chip tone="info">{t("catalog.comingSoon")}</Chip>
-                      )
-                    )}
-                    <SchemeLevelBadge schemeId={scheme.scheme_id} />
-                    <Chip tone="neutral">{t(`catalog.categories.${scheme.category}`)}</Chip>
-                  </span>
-                </div>
-                <p className="text-sm leading-snug text-muted-foreground">{scheme.name}</p>
-                <p className="line-clamp-3 text-sm leading-relaxed text-foreground/80">
-                  {scheme.benefit_snippet}
-                </p>
-                <span className="mt-auto flex items-center gap-1 pt-1 text-sm font-medium text-accent">
-                  {t("catalog.viewDetails")}
-                  <ArrowRight
-                    className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </li>
+        <div className="flex flex-col gap-10">
+          {CATEGORIES.filter((c) => filtered.some((s) => s.category === c)).map((c) => (
+            <section key={c} aria-labelledby={`category-${c}`}>
+              <h2 id={`category-${c}`} className="display border-b-[1.5px] border-foreground pb-1.5 text-2xl">
+                {t(`catalog.categories.${c}`)}
+              </h2>
+              <ul>
+                {filtered
+                  .filter((scheme) => scheme.category === c)
+                  .map((scheme) => (
+                    <li key={scheme.scheme_id} className="border-b border-border">
+                      <Link
+                        href={`/schemes/${scheme.scheme_id}`}
+                        className="grid gap-x-8 gap-y-1 py-3.5 hover:bg-muted sm:px-2 md:grid-cols-[19rem_minmax(0,1fr)]"
+                      >
+                        <span>
+                          <span className="block text-lg leading-snug font-semibold">
+                            {nameOf(scheme.scheme_id)}
+                          </span>
+                          <span className="text-muted-foreground" lang="en">
+                            {scheme.short_name}
+                          </span>
+                          <span className="mt-1.5 flex flex-wrap gap-1.5 empty:hidden">
+                            <SchemeLevelBadge schemeId={scheme.scheme_id} />
+                            {scheme.closed && <Chip tone="info">{t("report.closed")}</Chip>}
+                            {scheme.out_of_scope ? (
+                              <Chip>{t("catalog.individualsOnly")}</Chip>
+                            ) : (
+                              scheme.rule_count === 0 && <Chip>{t("catalog.comingSoon")}</Chip>
+                            )}
+                          </span>
+                        </span>
+                        <span className="line-clamp-3 leading-snug" lang="en">
+                          {scheme.benefit_snippet}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

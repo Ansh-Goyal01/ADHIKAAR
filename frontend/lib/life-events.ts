@@ -22,37 +22,37 @@ export const LIFE_EVENTS: LifeEvent[] = [
     key: "widowed",
     metaTitle: "Support after losing your spouse",
     answers: { marital_status: "widowed" },
-    schemeIds: ["ignwps", "pmjjby"],
+    schemeIds: ["ignwps", "wpup", "nfbs", "pmjjby"],
   },
   {
     key: "pregnant",
     metaTitle: "Support during pregnancy",
     answers: { gender: "female", is_pregnant: "yes" },
-    schemeIds: ["pmjay"],
+    schemeIds: ["pmmvy", "ab-pmjay"],
   },
   {
     key: "farmer",
     metaTitle: "Schemes for farming families",
     answers: { occupation: "farmer" },
-    schemeIds: ["pm-kisan", "pmfby"],
+    schemeIds: ["pm-kisan", "pmfby", "kcc", "rkvyshfshc"],
   },
   {
     key: "student",
     metaTitle: "Scholarships and education support",
     answers: { occupation: "student" },
-    schemeIds: ["nsp-post-matric-sc"],
+    schemeIds: ["pms-sc", "post-st", "mpss", "csss-cus", "psgs-dip"],
   },
   {
     key: "senior",
     metaTitle: "Pensions after 60",
     answers: {},
-    schemeIds: ["ignoaps", "apy"],
+    schemeIds: ["nsap-ignoaps", "upoaps", "pmjay-70"],
   },
   {
     key: "disability",
     metaTitle: "Disability entitlements",
     answers: {},
-    schemeIds: ["igndps"],
+    schemeIds: ["igndps", "dpyup", "post-dis", "sak-deg"],
   },
 ];
 

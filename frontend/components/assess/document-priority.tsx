@@ -1,14 +1,12 @@
 "use client";
 
-import { ListOrdered } from "lucide-react";
-
 import { useT } from "@/lib/i18n";
 import { type DocumentsHave, rankMissingDocuments } from "@/lib/packet";
 import type { SchemeResult } from "@/lib/types";
+import { useSchemeName } from "@/lib/use-scheme-name";
 
-/** Cross-scheme document priority: which missing document to get first,
- * ranked by how many of the person's schemes it unlocks. Built only from
- * the official documents lists (language-invariant guide keys). */
+/** Which missing document to get first, ranked by how many of the person's
+ * schemes ask for it. Built only from the official documents lists. */
 export function DocumentPriority({
   results,
   have,
@@ -19,57 +17,50 @@ export function DocumentPriority({
   onToggle: (key: string) => void;
 }) {
   const t = useT();
+  const nameOf = useSchemeName();
   const ranked = rankMissingDocuments(results, have);
   const withoutList = results.filter(
-    (r) => !(r.document_items ?? []).some((item) => item.kind === "item"),
+    (r) => !r.document_items.some((item) => item.kind === "item"),
   ).length;
   if (ranked.length === 0 && withoutList === 0) return null;
 
   return (
-    <section aria-label={t("packet.priorityTitle")} className="flex flex-col gap-4">
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-          <ListOrdered className="size-4.5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 className="font-serif text-xl font-semibold tracking-tight sm:text-2xl">
-            {t("packet.priorityTitle")}
-          </h2>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
-            {t("packet.priorityLead")}
-          </p>
-        </div>
+    <section aria-labelledby="documents-first" className="flex flex-col gap-4">
+      <div>
+        <h2 id="documents-first" className="display text-2xl sm:text-3xl">
+          {t("packet.priorityTitle")}
+        </h2>
+        <p className="text-lg text-muted-foreground">{t("packet.priorityLead")}</p>
       </div>
-
       {ranked.length === 0 ? (
-        <p className="rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
-          {t("packet.priorityAllInHand")}
-        </p>
+        <p className="border-y border-border py-3">{t("packet.priorityAllInHand")}</p>
       ) : (
-        <ol className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+        <ol className="border-t-[1.5px] border-foreground">
           {ranked.map((entry, i) => (
-            <li key={entry.key} className="flex items-start gap-3 text-sm leading-relaxed">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-primary-foreground">
-                {i + 1}
-              </span>
-              <div className="flex-1">
-                <p className="font-medium text-foreground">
+            <li
+              key={entry.key}
+              className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] gap-x-2 border-b border-border py-3"
+            >
+              <span className="text-lg font-semibold">{i + 1}.</span>
+              <div>
+                <p className="text-lg leading-snug font-semibold">
                   {t("packet.priorityItem", {
                     document: t(`docGuides.${entry.key}.name`),
                     count: entry.schemeIds.length,
                     total: results.length,
                   })}
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  {entry.shortNames.join(" · ")} — {t(`docGuides.${entry.key}.where`)}
+                <p className="leading-snug">{entry.schemeIds.map(nameOf).join(", ")}</p>
+                <p className="leading-snug text-muted-foreground">
+                  {t(`docGuides.${entry.key}.where`)}
                 </p>
               </div>
-              <label className="print-hidden flex shrink-0 cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+              <label className="print-hidden flex cursor-pointer items-start gap-2 self-start font-medium">
                 <input
                   type="checkbox"
                   checked={Boolean(have[`doc:${entry.key}`])}
                   onChange={() => onToggle(`doc:${entry.key}`)}
-                  className="size-4 accent-accent"
+                  className="mt-0.5 size-5 accent-primary"
                 />
                 {t("packet.haveIt")}
               </label>
@@ -77,11 +68,8 @@ export function DocumentPriority({
           ))}
         </ol>
       )}
-
       {withoutList > 0 && (
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t("packet.priorityUnlisted", { count: withoutList })}
-        </p>
+        <p className="text-muted-foreground">{t("packet.priorityUnlisted", { count: withoutList })}</p>
       )}
     </section>
   );

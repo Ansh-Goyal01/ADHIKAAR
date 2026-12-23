@@ -16,22 +16,22 @@ const LINKS = [
 export function SiteFooter() {
   const t = useT();
   return (
-    <footer className="print-hidden mt-auto border-t border-border bg-card">
+    <footer className="print-hidden mt-auto border-t-[1.5px] border-foreground bg-background">
       <Container className="grid gap-8 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div className="flex max-w-md flex-col gap-3">
-          <p className="font-serif text-lg font-semibold tracking-tight">Adhikaar</p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="display text-3xl">Adhikaar</p>
+          <p className="text-base leading-relaxed text-muted-foreground">
             {t("footer.disclaimer")}
           </p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-2">
-          <p className="text-sm font-semibold">{t("footer.explore")}</p>
+          <p className="text-base font-semibold">{t("footer.explore")}</p>
           {LINKS.map(({ href, key }) => (
             <Link
               key={href}
               href={href}
-              className="w-fit text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+              className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
             >
               {t(key)}
             </Link>
@@ -39,12 +39,12 @@ export function SiteFooter() {
         </nav>
 
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold">{t("footer.sources")}</p>
+          <p className="text-base font-semibold">{t("footer.sources")}</p>
           <a
             href={MYSCHEME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
           >
             {t("footer.myscheme")}
           </a>
@@ -52,7 +52,7 @@ export function SiteFooter() {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            className="w-fit text-base text-muted-foreground underline-offset-4 hover:underline"
           >
             {t("footer.sourceCode")}
           </a>
@@ -60,7 +60,7 @@ export function SiteFooter() {
       </Container>
       <div className="border-t border-border">
         <Container className="py-4">
-          <p className="text-xs text-muted-foreground">{t("footer.copyrightNote")}</p>
+          <p className="text-base text-muted-foreground">{t("footer.copyrightNote")}</p>
         </Container>
       </div>
     </footer>

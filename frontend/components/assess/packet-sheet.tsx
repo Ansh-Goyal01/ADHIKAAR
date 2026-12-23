@@ -1,8 +1,10 @@
 "use client";
 
-import { useT } from "@/lib/i18n";
+import { useRuleText, useT } from "@/lib/i18n";
 import { type DocumentsHave, documentTracker, stripMarkdown } from "@/lib/packet";
 import type { SchemeResult, UserProfile } from "@/lib/types";
+import { useSchemeName } from "@/lib/use-scheme-name";
+import { officialName, statusText } from "./scheme-row";
 import { ApplicationSteps, Worksheet } from "./application-packet";
 
 /** Print-only application packet for one scheme. Hidden on screen; when the
@@ -24,17 +26,19 @@ export function PacketSheet({
   handoff?: React.ReactNode;
 }) {
   const t = useT();
+  const nameOf = useSchemeName();
+  const ruleText = useRuleText();
   const { lines } = documentTracker(result, have);
-  const confirmations = result.confirmations ?? [];
+  const confirmations = result.confirmations;
 
   return (
     <article className="packet-sheet" data-active={active ? "true" : "false"} aria-hidden={!active}>
-      <p className="text-xs tracking-wide text-muted-foreground uppercase">
-        {t("packet.title")} · {new Date().toLocaleDateString("en-IN")}
+      <p className="text-xs text-muted-foreground">
+        {t("packet.title")}, {new Date().toLocaleDateString("en-IN")}
       </p>
-      <h1 className="mt-1 font-serif text-2xl font-semibold">{result.scheme_name}</h1>
+      <h1 className="display mt-1 text-2xl">{nameOf(result.scheme_id)}</h1>
       <p className="text-sm">
-        {result.short_name} · {t(`verdicts.${result.verdict}`)}
+        {officialName(result)}. {statusText(result, t)}
       </p>
 
       <div className="mt-4">
@@ -46,8 +50,8 @@ export function PacketSheet({
         <p className="text-sm">{t("packet.noDocumentsListed")}</p>
       ) : (
         <ul className="mt-1 text-sm leading-snug">
-          {lines.map((line) => (
-            <li key={line.key}>
+          {lines.map((line, i) => (
+            <li key={`${line.key}-${i}`}>
               {have[line.key] ? "☑" : "☐"} {stripMarkdown(line.item.text)}
             </li>
           ))}
@@ -55,14 +59,14 @@ export function PacketSheet({
       )}
 
       <h2 className="mt-4 mb-1 text-sm font-semibold">{t("packet.stepsTitle")}</h2>
-      <ApplicationSteps modes={result.application_modes ?? []} pageUrl={result.page_url} />
+      <ApplicationSteps modes={result.application_modes} pageUrl={result.page_url} />
 
       {confirmations.length > 0 && (
         <>
           <h2 className="mt-4 text-sm font-semibold">{t("packet.beforeYouGo")}</h2>
           <ul className="list-disc pl-5 text-sm leading-snug">
             {confirmations.map((step) => (
-              <li key={step.rule_id}>{step.text}</li>
+              <li key={step.rule_id}>{ruleText(step.text).text}</li>
             ))}
           </ul>
         </>
@@ -71,7 +75,7 @@ export function PacketSheet({
       {handoff}
 
       <p className="mt-4 text-xs text-muted-foreground">
-        {result.page_url} · {t("footer.disclaimer")}
+        {result.page_url} {t("footer.disclaimer")}
       </p>
     </article>
   );

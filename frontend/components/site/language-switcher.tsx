@@ -23,7 +23,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       <select
         value={lang}
         onChange={(e) => setLang(e.target.value)}
-        className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:max-w-[5.5rem]"
+        className="h-10 border-[1.5px] border-foreground bg-background px-2 text-base max-sm:max-w-[7rem]"
       >
         {languages.map((l) => (
           <option key={l.code} value={l.code}>

@@ -1,7 +1,6 @@
 /** Case file — the whole state of one person's check, kept on THEIR device
  * (opt-in localStorage) or carried as a JSON file between a phone and a CSC
- * computer. Nothing is ever sent to the server except the answers, which the
- * report already sends.
+ * computer. Nothing is ever sent anywhere.
  *
  * Deliberately holds no name, phone or ID number: the answers are the same
  * facts the wizard asks, plus document ticks and operator annotations.

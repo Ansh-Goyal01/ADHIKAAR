@@ -4,7 +4,7 @@
 // phone and a CSC computer, and "what changed since last time".
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Download, FolderOpen, History, Trash2, Upload } from "lucide-react";
+import { ArrowRight, Download, Trash2, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
@@ -12,6 +12,7 @@ import { type CaseFile, caseFileName, parseCaseFile } from "@/lib/case";
 import { useT } from "@/lib/i18n";
 import type { CaseDiff, VerdictChange } from "@/lib/verdict-diff";
 import { isEmptyDiff } from "@/lib/verdict-diff";
+import { useSchemeName } from "@/lib/use-scheme-name";
 import { ANSWER_KEYS, encodeAnswers } from "@/lib/wizard";
 import { VerdictBadge } from "./verdict-badge";
 
@@ -121,17 +122,8 @@ export function CasePanel({
 }) {
   const t = useT();
   return (
-    <section
-      aria-label={t("caseFile.title")}
-      className="print-hidden flex flex-col gap-3 rounded-xl border border-border bg-card p-4"
-    >
-      <div className="flex items-start gap-2.5">
-        <FolderOpen className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
-        <div>
-          <h2 className="font-serif text-lg font-semibold">{t("caseFile.title")}</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t("caseFile.lead")}</p>
-        </div>
-      </div>
+    <div className="flex max-w-2xl flex-col gap-4">
+      <p className="text-muted-foreground">{t("caseFile.lead")}</p>
       {assisted ? (
         <p className="rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info">
           {t("caseFile.sharedComputer")}
@@ -142,7 +134,7 @@ export function CasePanel({
             type="checkbox"
             checked={saved}
             onChange={(e) => onSaveChange(e.target.checked)}
-            className="mt-1 size-4 shrink-0 accent-accent"
+            className="mt-1 size-5 shrink-0 accent-primary"
           />
           <span>
             <span className="font-medium">{t("caseFile.saveOnDevice")}</span>{" "}
@@ -161,11 +153,12 @@ export function CasePanel({
           {t("caseFile.clear")}
         </Button>
       </div>
-    </section>
+    </div>
   );
 }
 
 function ChangeList({ title, changes }: { title: string; changes: VerdictChange[] }) {
+  const nameOf = useSchemeName();
   if (changes.length === 0) return null;
   return (
     <div>
@@ -173,7 +166,7 @@ function ChangeList({ title, changes }: { title: string; changes: VerdictChange[
       <ul className="mt-1.5 flex flex-col gap-2">
         {changes.map((change) => (
           <li key={change.scheme_id} className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-medium">{change.short_name}</span>
+            <span className="font-medium">{nameOf(change.scheme_id)}</span>
             <VerdictBadge verdict={change.before} />
             <ArrowRight className="size-4 text-muted-foreground" aria-hidden="true" />
             <VerdictBadge verdict={change.after} />
@@ -188,13 +181,13 @@ function ChangeList({ title, changes }: { title: string; changes: VerdictChange[
  * between the saved case's last check and this one. */
 export function WhatChanged({ diff, since }: { diff: CaseDiff; since: string }) {
   const t = useT();
+  const nameOf = useSchemeName();
   return (
     <section
       aria-label={t("caseFile.changedTitle", { date: since })}
-      className="print-hidden flex flex-col gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4"
+      className="print-hidden flex flex-col gap-3 border-[1.5px] border-foreground px-4 py-4 sm:px-5"
     >
-      <h2 className="flex items-center gap-2 font-serif text-lg font-semibold">
-        <History className="size-5 text-accent" aria-hidden="true" />
+      <h2 className="display text-2xl">
         {t("caseFile.changedTitle", { date: since })}
       </h2>
       {isEmptyDiff(diff) ? (
@@ -205,7 +198,7 @@ export function WhatChanged({ diff, since }: { diff: CaseDiff; since: string }) 
           {diff.added.length > 0 && (
             <div>
               <h3 className="text-sm font-semibold">{t("caseFile.added")}</h3>
-              <p className="mt-1 text-sm">{diff.added.map((r) => r.short_name).join(" · ")}</p>
+              <p className="mt-1 text-sm">{diff.added.map((r) => nameOf(r.scheme_id)).join(", ")}</p>
             </div>
           )}
           <ChangeList title={t("caseFile.lost")} changes={diff.lost} />

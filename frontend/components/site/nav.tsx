@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ScrollText, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { Container } from "@/components/site/container";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
@@ -24,15 +24,10 @@ export function SiteNav() {
   const t = useT();
 
   return (
-    <header className="print-hidden sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-16 items-center justify-between gap-4">
+    <header className="print-hidden sticky top-0 z-40 border-b-[1.5px] border-foreground bg-background">
+      <Container className="flex h-15 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <ScrollText className="size-4.5" aria-hidden="true" />
-          </span>
-          <span className="font-serif text-lg font-semibold tracking-tight">
-            Adhikaar
-          </span>
+          <span className="display text-[1.75rem]">Adhikaar</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -42,8 +37,8 @@ export function SiteNav() {
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground",
-                pathname === href && "text-foreground",
+                "px-3 py-2 text-base hover:underline hover:underline-offset-8",
+                pathname === href && "underline decoration-2 underline-offset-8",
               )}
             >
               {t(key)}
@@ -68,7 +63,7 @@ export function SiteNav() {
             aria-controls="mobile-menu"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-lg text-foreground transition-colors duration-150 hover:bg-muted"
+            className="flex size-11 items-center justify-center"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />

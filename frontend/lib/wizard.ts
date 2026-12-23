@@ -1,10 +1,15 @@
-/** Wizard step definitions + profile encoding for save/resume and share links.
+/** The questions, and how answers become the engine's profile.
+ *
+ * Which questions a person actually sees is decided in lib/engine/questions.ts:
+ * past the few core ones, a question is asked only while its answer can still
+ * change a result.
  *
  * Answers are a flat record keyed by UserProfile field name. Three-valued
  * booleans ("yes" | "no" | "unsure") mirror the rules engine's met/failed/
  * unknown logic — "not sure" is always an honest, allowed answer.
  */
 
+import { settleFacts } from "./engine/evaluate.ts";
 import type { UserProfile } from "./types";
 
 export type AnswerValue = string | number | null;
@@ -25,12 +30,20 @@ export const INDIAN_STATES = [
 
 export interface FieldDef {
   key: string;
-  type: "number" | "select" | "radio" | "yesno";
+  /** "multi": any number of options, stored comma-joined. */
+  type: "number" | "select" | "radio" | "yesno" | "multi";
   label: string;
   help?: string;
   whyWeAsk?: string;
   optional?: boolean;
+  /** For a number field, options are one-tap answers ("I have no disability"). */
   options?: { value: string; label: string; description?: string }[];
+  /** Always asked: nearly every scheme needs it. */
+  core?: boolean;
+  /** A rare case. Not asked up front; offered beside the result it affects. */
+  inlineOnly?: boolean;
+  /** Rupee amount: shown with a month/year switch, stored per year. */
+  money?: "yearly" | "monthly";
   placeholder?: string;
   min?: number;
   max?: number;
@@ -54,11 +67,13 @@ const YES_NO_UNSURE = [
   { value: "unsure", label: "Not sure" },
 ];
 
-const isFarmer = (a: Answers) => a.occupation === "farmer";
-const isVendor = (a: Answers) => a.occupation === "street_vendor";
-const isArtisan = (a: Answers) => a.occupation === "artisan";
-const isStudent = (a: Answers) => a.occupation === "student";
-const livesInUP = (a: Answers) => a.state === "Uttar Pradesh";
+export const selected = (value: AnswerValue | undefined): string[] =>
+  typeof value === "string" && value !== "" ? value.split(",") : [];
+const does = (work: string) => (a: Answers) => selected(a.occupation).includes(work);
+const isFarmer = does("farmer");
+const isVendor = does("street_vendor");
+const isArtisan = does("artisan");
+const isStudent = does("student");
 
 export const STEPS: StepDef[] = [
   {
@@ -73,12 +88,14 @@ export const STEPS: StepDef[] = [
         help: "In years. Most schemes have an age window, so this matters a lot.",
         min: 1,
         max: 120,
+        core: true,
         errorText: "Please enter your age — most schemes depend on it.",
         placeholder: "e.g. 45",
       },
       {
         key: "gender",
         type: "radio",
+        core: true,
         label: "Gender",
         options: [
           { value: "female", label: "Female" },
@@ -87,7 +104,7 @@ export const STEPS: StepDef[] = [
           { value: "unsure", label: "Prefer not to say" },
         ],
         whyWeAsk:
-          "Some schemes are only for women — like the widow pension and the daughters' savings scheme. We never store this.",
+          "Some schemes are only for women, such as the widow pension. Your answer never leaves this device.",
       },
       {
         key: "marital_status",
@@ -101,7 +118,7 @@ export const STEPS: StepDef[] = [
           { value: "unsure", label: "Prefer not to say" },
         ],
         whyWeAsk:
-          "The Indira Gandhi Widow Pension depends on marital status. We only use this to check that one rule.",
+          "Widow pensions depend on this. Your answer never leaves this device.",
       },
     ],
   },
@@ -115,6 +132,7 @@ export const STEPS: StepDef[] = [
         type: "select",
         label: "State or union territory",
         help: "Central schemes apply across India. If you live in Uttar Pradesh, we also check its state schemes.",
+        core: true,
         optional: true,
         options: INDIAN_STATES.map((s) => ({ value: s, label: s })),
         placeholder: "Choose your state",
@@ -122,12 +140,13 @@ export const STEPS: StepDef[] = [
       {
         key: "area",
         type: "radio",
+        core: true,
         label: "Do you live in a village or a city?",
         options: [
           { value: "rural", label: "Village (rural)" },
           { value: "urban", label: "City or town (urban)" },
         ],
-        help: "Housing support, for example, is currently for rural areas.",
+        help: "Housing help is different in villages and cities.",
       },
     ],
   },
@@ -138,9 +157,10 @@ export const STEPS: StepDef[] = [
     fields: [
       {
         key: "occupation",
-        type: "select",
-        label: "What best describes your main work?",
-        placeholder: "Choose one",
+        type: "multi",
+        core: true,
+        label: "What work do you do?",
+        help: "Choose all that fit. Include farming if your family farms.",
         options: [
           { value: "farmer", label: "Farmer" },
           { value: "street_vendor", label: "Street vendor or hawker" },
@@ -159,10 +179,10 @@ export const STEPS: StepDef[] = [
       {
         key: "annual_family_income_inr",
         type: "number",
-        label: "Your family's yearly income (₹)",
+        label: "How much does your whole family earn?",
         help: "Everyone in the household together, before tax. A rough estimate is fine.",
-        whyWeAsk:
-          "Several schemes have an income ceiling — for example ₹2.5 lakh a year for the SC scholarship. Your answer is only compared against those limits and never stored.",
+        core: true,
+        money: "yearly",
         optional: true,
         min: 0,
         max: 100000000,
@@ -174,6 +194,39 @@ export const STEPS: StepDef[] = [
         label: "Did anyone in your family pay income tax last year?",
         options: YES_NO_UNSURE,
         help: "Some schemes exclude income-tax payers. “Not sure” is a fine answer.",
+      },
+      {
+        key: "applicant_pays_income_tax",
+        type: "yesno",
+        label: "Are you the one who pays income tax?",
+        options: YES_NO_UNSURE,
+        condition: (a) => a.pays_income_tax === "yes",
+        help: "Some pensions refuse only the person who pays tax, not their family.",
+      },
+      {
+        key: "applicant_monthly_income_inr",
+        type: "number",
+        label: "How much do you yourself earn in a month?",
+        help: "Only your own earnings. Put 0 if you don't earn.",
+        optional: true,
+        money: "monthly",
+        min: 0,
+        max: 10000000,
+        placeholder: "e.g. 9000",
+      },
+      {
+        key: "member_earns_over_10k",
+        type: "yesno",
+        label: "Does anyone in your household earn more than ₹10,000 a month?",
+        options: YES_NO_UNSURE,
+        help: "One person's earnings, not everyone's added together.",
+      },
+      {
+        key: "has_pf_esi_or_nps",
+        type: "yesno",
+        label: "Do you have a PF, ESI or National Pension System account through a job?",
+        options: YES_NO_UNSURE,
+        help: "Your salary slip shows a cut for PF or ESI if you do.",
       },
     ],
   },
@@ -212,6 +265,7 @@ export const STEPS: StepDef[] = [
           "Has anyone in your family held a constitutional post or elected office — minister, MP, MLA, mayor, or district panchayat chairperson?",
         options: YES_NO_UNSURE,
         condition: isFarmer,
+        inlineOnly: true,
         help: "PM-KISAN excludes families of such office-holders.",
       },
       {
@@ -221,6 +275,7 @@ export const STEPS: StepDef[] = [
           "Is anyone in your family a practicing registered professional — doctor, engineer, lawyer, chartered accountant, or architect?",
         options: YES_NO_UNSURE,
         condition: isFarmer,
+        inlineOnly: true,
         help: "PM-KISAN excludes families of practicing registered professionals.",
       },
       {
@@ -240,12 +295,34 @@ export const STEPS: StepDef[] = [
         help: "PM Vishwakarma supports these listed family trades.",
       },
       {
-        key: "is_post_matric_student",
+        key: "study_level",
+        type: "radio",
+        label: "What are you studying now?",
+        condition: isStudent,
+        options: [
+          { value: "school_1_8", label: "Class 1 to 8" },
+          { value: "school_9_10", label: "Class 9 or 10" },
+          { value: "school_11_12", label: "Class 11 or 12" },
+          { value: "diploma", label: "Diploma, polytechnic or ITI" },
+          { value: "degree", label: "Degree (BA, BSc, BTech, MBBS…)" },
+          { value: "postgraduate", label: "Master's or higher" },
+          { value: "other", label: "Something else" },
+        ],
+      },
+      {
+        key: "is_first_year_student",
         type: "yesno",
-        label: "Are you studying after Class 10 (post-matric)?",
+        label: "Are you in the first year of your course?",
         options: YES_NO_UNSURE,
         condition: isStudent,
-        help: "The SC scholarship covers courses after Class 10.",
+        help: "Say yes if you joined directly in the second year (lateral entry).",
+      },
+      {
+        key: "receives_other_scholarship",
+        type: "yesno",
+        label: "Do you already get another government scholarship?",
+        options: YES_NO_UNSURE,
+        condition: isStudent,
       },
     ],
   },
@@ -276,7 +353,7 @@ export const STEPS: StepDef[] = [
           { value: "unsure", label: "Prefer not to say" },
         ],
         whyWeAsk:
-          "The Post-Matric Scholarship is specifically for SC students, so we can only check it with this answer. It is never stored or shared.",
+          "Some scholarships are only for SC, ST, OBC or minority students. Your answer never leaves this device.",
       },
       {
         key: "has_bpl_card",
@@ -293,9 +370,16 @@ export const STEPS: StepDef[] = [
         options: [
           { value: "kutcha", label: "Kutcha", description: "Mud, thatch, or other temporary materials" },
           { value: "pucca", label: "Pucca", description: "Brick, cement, or concrete" },
+          { value: "none", label: "No house", description: "Homeless, or in a temporary shelter" },
           { value: "unsure", label: "Not sure" },
         ],
-        help: "Rural housing support goes to families in kutcha houses.",
+      },
+      {
+        key: "family_owns_pucca_house",
+        type: "yesno",
+        label: "Does anyone in your family own a pucca house anywhere in India?",
+        options: YES_NO_UNSURE,
+        help: "A rented house does not count.",
       },
       {
         key: "has_lpg_connection",
@@ -309,6 +393,13 @@ export const STEPS: StepDef[] = [
         label: "Does anyone in the family own a motorised vehicle — a car, tractor, or two-wheeler?",
         options: YES_NO_UNSURE,
         help: "A few schemes use this to identify better-off households.",
+      },
+      {
+        key: "household_has_listed_assets",
+        type: "yesno",
+        label: "Does your household have a fridge, a landline phone, farm machinery, or a Kisan Credit Card with a limit of ₹50,000 or more?",
+        options: YES_NO_UNSURE,
+        help: "Say yes if you have any one of these.",
       },
     ],
   },
@@ -338,57 +429,72 @@ export const STEPS: StepDef[] = [
         options: YES_NO_UNSURE,
       },
       {
+        key: "govt_job_is_group_d",
+        type: "yesno",
+        label: "Is that job, or was it, Multi Tasking Staff, Class IV or Group D?",
+        options: YES_NO_UNSURE,
+        condition: (a) =>
+          a.family_member_in_govt_service === "yes" || a.receives_govt_pension_over_10k === "yes",
+        help: "For example peon, sweeper, guard or helper. PM-KISAN still accepts these families.",
+      },
+      {
         key: "receives_other_govt_pension",
         type: "yesno",
         label: "Do you already receive a pension under another state or central government scheme — old-age, widow, disability or similar?",
         options: YES_NO_UNSURE,
-        condition: livesInUP,
         help: "Uttar Pradesh's widow and divyang pensions are not paid alongside another government pension.",
+      },
+      {
+        key: "has_daughter",
+        type: "yesno",
+        label: "Do you have a daughter?",
+        options: YES_NO_UNSURE,
       },
       {
         key: "daughter_age",
         type: "number",
-        label: "If you have a daughter under 10, how old is she?",
-        help: "The Sukanya Samriddhi savings account can be opened until she turns 10. Skip this if it doesn't apply.",
-        optional: true,
+        label: "How old is your youngest daughter?",
+        help: "In completed years. Put 0 for a baby.",
+        condition: (a) => a.has_daughter === "yes",
         min: 0,
-        max: 25,
-        placeholder: "Age in years",
+        max: 60,
+        placeholder: "e.g. 4",
       },
       {
         key: "number_of_children",
         type: "number",
         label: "How many children are in your family?",
-        condition: livesInUP,
         optional: true,
         min: 0,
         max: 20,
         placeholder: "e.g. 2",
-        help: "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children. Skip this if it doesn't apply.",
+        condition: (a) => a.has_daughter === "yes",
+        help: "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children.",
       },
       {
         key: "is_pregnant",
         type: "yesno",
-        label: "Are you currently pregnant?",
+        label: "Are you pregnant, or have you had a baby in the last 9 months?",
         options: YES_NO_UNSURE,
-        condition: (a) => a.gender === "female",
-        help: "Maternity benefit schemes need this to check eligibility.",
+        condition: (a) => a.gender === "female" && !(Number(a.age) > 55),
       },
       {
-        key: "single_girl_child",
-        type: "yesno",
-        label: "Are you the only girl child in your family (no brother)?",
-        options: YES_NO_UNSURE,
-        condition: (a) => a.gender === "female",
-        whyWeAsk:
-          "A few scholarships are reserved for a family's single girl child. We only use this to check those, and nothing is stored.",
+        key: "earlier_children",
+        type: "number",
+        label: "How many children did you already have before this baby?",
+        help: "Put 0 if this is your first child.",
+        condition: (a) => a.is_pregnant === "yes",
+        min: 0,
+        max: 20,
+        placeholder: "e.g. 0",
       },
       {
         key: "disability_percent",
         type: "number",
         label: "If you live with a disability, what percentage is on your certificate?",
-        whyWeAsk:
-          "The Indira Gandhi Disability Pension needs 80% or more. We ask for the number only to check that rule, and it is never stored.",
+        help: "Different schemes start at 40% and at 80%.",
+        core: true,
+        options: [{ value: "0", label: "I have no disability" }],
         optional: true,
         min: 0,
         max: 100,
@@ -432,9 +538,14 @@ export const STEPS: StepDef[] = [
 
 /** Every answer key the wizard can produce — the allow-list for imported
  * case files. */
-export const ANSWER_KEYS: ReadonlySet<string> = new Set(
-  STEPS.flatMap((step) => step.fields.map((field) => field.key)),
-);
+export const ANSWER_KEYS: ReadonlySet<string> = new Set([
+  ...STEPS.flatMap((step) => step.fields.map((field) => field.key)),
+  // Asked by earlier versions; old links and case files still carry them.
+  "is_post_matric_student",
+  "single_girl_child",
+]);
+
+export const FIELDS: FieldDef[] = STEPS.flatMap((step) => step.fields);
 
 /** Steps that apply for the current answers (conditions evaluated live). */
 export function visibleSteps(answers: Answers): StepDef[] {
@@ -448,7 +559,14 @@ export function visibleFields(step: StepDef, answers: Answers): FieldDef[] {
 const toBool = (v: AnswerValue): boolean | null =>
   v === "yes" ? true : v === "no" ? false : null;
 
-/** Map wizard answers onto the API's UserProfile shape. */
+/** The one work label a few rules compare with. Farming, vending, crafts and
+ * study have their own facts, so an employment status wins over them. */
+const WORK_PRIORITY = [
+  "govt_service", "salaried", "daily_wage", "self_employed", "homemaker",
+  "retired", "unemployed", "farmer", "street_vendor", "artisan", "student", "other",
+];
+
+/** Map answers onto the engine's profile. An unanswered question stays null. */
 export function answersToProfile(answers: Answers): UserProfile {
   const num = (key: string): number | null => {
     const v = answers[key];
@@ -458,65 +576,71 @@ export function answersToProfile(answers: Answers): UserProfile {
     const v = answers[key];
     return typeof v === "string" && v && v !== "unsure" ? v : null;
   };
+  const bool = (key: string): boolean | null => toBool(answers[key] ?? null);
 
-  const occupation = str("occupation");
-  const maritalMap: Record<string, string> = {
-    single: "single",
-    married: "married",
-    widowed: "widowed",
-    divorced_separated: "divorced",
-  };
+  const work = selected(answers.occupation);
+  /** Not choosing "street vendor" once work is answered is a real "no". */
+  const works = (kind: string): boolean | null =>
+    work.length === 0 ? null : work.includes(kind);
+  /** A follow-up about one kind of work: "no" when they don't do that work. */
+  const ofWork = (kind: string, key: string): boolean | null =>
+    works(kind) === false ? (bool(key) ?? false) : bool(key);
 
-  return {
+  const marital = str("marital_status");
+  const occupation = WORK_PRIORITY.find((w) => work.includes(w)) ?? null;
+  const daughterAge = num("daughter_age");
+
+  return settleFacts({
     age: num("age"),
     gender: str("gender"),
-    marital_status: answers.marital_status
-      ? (maritalMap[String(answers.marital_status)] ?? null)
-      : null,
+    marital_status: marital === "divorced_separated" ? "divorced" : marital,
     state: str("state"),
     area: str("area"),
     occupation: occupation ? occupation.replace(/_/g, " ") : null,
-    is_farmer_with_land: toBool(answers.is_farmer_with_land),
+    is_farmer_with_land: ofWork("farmer", "is_farmer_with_land"),
     annual_family_income_inr: num("annual_family_income_inr"),
+    applicant_monthly_income_inr: num("applicant_monthly_income_inr"),
+    member_earns_over_10k: bool("member_earns_over_10k"),
     social_category: str("social_category"),
-    has_bpl_card: toBool(answers.has_bpl_card),
+    has_bpl_card: bool("has_bpl_card"),
     disability_percent: num("disability_percent"),
-    has_bank_account: toBool(answers.has_bank_account),
-    pays_income_tax: toBool(answers.pays_income_tax),
-    is_student: occupation === "student" ? true : null,
-    daughter_age: num("daughter_age"),
-    family_member_in_govt_service: toBool(answers.family_member_in_govt_service),
-    receives_govt_pension_over_10k: toBool(answers.receives_govt_pension_over_10k),
-    holds_constitutional_or_political_post: toBool(
-      answers.holds_constitutional_or_political_post,
-    ),
-    is_practicing_registered_professional: toBool(
-      answers.is_practicing_registered_professional,
-    ),
-    cultivates_crops: toBool(answers.cultivates_crops),
-    has_land_ownership_or_tenure_docs: toBool(answers.has_land_ownership_or_tenure_docs),
-    house_type:
-      answers.house_type === "kutcha" || answers.house_type === "pucca"
-        ? (answers.house_type as "kutcha" | "pucca")
-        : null,
-    owns_motorized_vehicle: toBool(answers.owns_motorized_vehicle),
-    is_pmjay_priority_category: toBool(answers.is_pmjay_priority_category),
-    has_lpg_connection: toBool(answers.has_lpg_connection),
-    is_street_vendor: occupation === "street_vendor" ? true : null,
-    has_vending_certificate_or_lor: toBool(answers.has_vending_certificate_or_lor),
-    is_vishwakarma_trade_artisan: toBool(answers.is_vishwakarma_trade_artisan),
-    is_post_matric_student: toBool(answers.is_post_matric_student),
-    is_pregnant: toBool(answers.is_pregnant),
-    single_girl_child: toBool(answers.single_girl_child),
-    // Free-form category string; the backend normalizes/validates it, mapping
-    // any unrecognized value to null ("not stated").
-    disability_type: answers.disability_type
-      ? (String(answers.disability_type) as UserProfile["disability_type"])
-      : null,
-    bereavement_event: toBool(answers.bereavement_event),
-    receives_other_govt_pension: toBool(answers.receives_other_govt_pension),
+    has_bank_account: bool("has_bank_account"),
+    pays_income_tax: bool("pays_income_tax"),
+    applicant_pays_income_tax: bool("applicant_pays_income_tax"),
+    has_pf_esi_or_nps: bool("has_pf_esi_or_nps"),
+    is_student: works("student"),
+    study_level: str("study_level") as UserProfile["study_level"],
+    is_first_year_student: bool("is_first_year_student"),
+    receives_other_scholarship: bool("receives_other_scholarship"),
+    is_post_matric_student: bool("is_post_matric_student"),
+    has_daughter: bool("has_daughter"),
+    daughter_age: bool("has_daughter") === false ? null : daughterAge,
     number_of_children: num("number_of_children"),
-  };
+    is_pregnant:
+      str("gender") === "male" || (num("age") ?? 0) > 55 ? false : bool("is_pregnant"),
+    earlier_children: num("earlier_children"),
+    family_member_in_govt_service:
+      works("govt_service") === true ? true : bool("family_member_in_govt_service"),
+    receives_govt_pension_over_10k: bool("receives_govt_pension_over_10k"),
+    govt_job_is_group_d: bool("govt_job_is_group_d"),
+    holds_constitutional_or_political_post: bool("holds_constitutional_or_political_post"),
+    is_practicing_registered_professional: bool("is_practicing_registered_professional"),
+    cultivates_crops: ofWork("farmer", "cultivates_crops"),
+    has_land_ownership_or_tenure_docs: bool("has_land_ownership_or_tenure_docs"),
+    house_type: str("house_type") as UserProfile["house_type"],
+    family_owns_pucca_house: bool("family_owns_pucca_house"),
+    owns_motorized_vehicle: bool("owns_motorized_vehicle"),
+    household_has_listed_assets: bool("household_has_listed_assets"),
+    is_pmjay_priority_category: bool("is_pmjay_priority_category"),
+    has_lpg_connection: bool("has_lpg_connection"),
+    is_street_vendor: works("street_vendor"),
+    has_vending_certificate_or_lor: bool("has_vending_certificate_or_lor"),
+    is_vishwakarma_trade_artisan: ofWork("artisan", "is_vishwakarma_trade_artisan"),
+    single_girl_child: bool("single_girl_child"),
+    disability_type: str("disability_type") as UserProfile["disability_type"],
+    bereavement_event: bool("bereavement_event"),
+    receives_other_govt_pension: bool("receives_other_govt_pension"),
+  });
 }
 
 /** URL-safe answer encoding for save/resume codes and shareable report links. */

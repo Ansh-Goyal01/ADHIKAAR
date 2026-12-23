@@ -34,7 +34,7 @@ export function VerdictBadge({ verdict }: { verdict: Verdict }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 border px-2 py-0.5 text-sm font-medium whitespace-nowrap",
         className,
       )}
     >

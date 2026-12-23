@@ -1,50 +1,54 @@
 "use client";
 
-// Print-only compact rendering of a result group. On screen the full
-// ResultCards do the explaining; on paper this list states the same facts —
-// verdict, summary, cited reasons, what to confirm — in document form,
-// without card chrome, expanded quotes, or apply-instructions prose.
-import { useT } from "@/lib/i18n";
-import type { SchemeResult } from "@/lib/types";
+// Print-only: the same facts as the on-screen rows, as a plain document.
+import { factRows } from "@/lib/engine/facts";
+import { useRuleText, useT } from "@/lib/i18n";
+import type { SchemeResult, UserProfile } from "@/lib/types";
+import { useFactWords } from "@/lib/use-facts";
+import { useBenefit, useSchemeName } from "@/lib/use-scheme-name";
+import { officialName, statusText } from "./scheme-row";
 
-export function PrintSchemeList({ results }: { results: SchemeResult[] }) {
+export function PrintSchemeList({
+  results,
+  profile,
+}: {
+  results: SchemeResult[];
+  profile: UserProfile;
+}) {
   const t = useT();
-
+  const words = useFactWords(profile);
+  const ruleText = useRuleText();
+  const nameOf = useSchemeName();
+  const benefitOf = useBenefit();
   return (
     <ol className="hidden print-block">
       {results.map((result) => (
         <li key={result.scheme_id} className="print-avoid-break mb-4 border-b border-border pb-3">
-          <p className="text-sm font-semibold">
-            {result.short_name}
-            <span className="font-normal text-muted-foreground"> — {result.scheme_name}</span>
-            {" · "}
-            {t(`verdicts.${result.verdict}`)}
+          <p className="font-semibold">
+            {nameOf(result.scheme_id)}, <span className="font-normal">{officialName(result)}</span>
           </p>
-          <p className="mt-1 text-sm leading-snug">{result.summary}</p>
-          {result.reasons.length > 0 && (
-            <ul className="mt-1 list-disc pl-5 text-sm leading-snug">
-              {result.reasons.map((reason, i) => (
-                <li key={i}>
-                  {reason.text}
-                  {reason.citations[0] && (
-                    <span className="text-muted-foreground"> ({reason.citations[0].section})</span>
-                  )}
+          <p>{[benefitOf(result.scheme_id)?.text, statusText(result, t)].filter(Boolean).join(". ")}</p>
+          <ul className="mt-1 columns-2 text-[0.9em] leading-snug">
+            {factRows(result.findings, profile).map((row) => {
+              const { label, needs, you } = words(row);
+              return (
+                <li key={row.field} className="break-inside-avoid pb-0.5">
+                  {label} {needs} / <span className="ink">{you}</span>
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
+          {result.confirmations.length > 0 && (
+            <>
+              <p className="mt-1.5 font-medium">{t("report.confirmTitle")}</p>
+              <ul className="leading-snug">
+                {result.confirmations.map((c) => (
+                  <li key={c.rule_id}>☐ {ruleText(c.text).text}</li>
+                ))}
+              </ul>
+            </>
           )}
-          {(result.confirm_before_applying?.length ?? 0) > 0 && (
-            <p className="mt-1 text-sm leading-snug">
-              {t("results.beforeApply")} {result.confirm_before_applying?.join("; ")}
-            </p>
-          )}
-          {result.missing_info.length > 0 && (
-            <p className="mt-1 text-sm leading-snug">
-              {t("results.confirm")}
-              {result.missing_info.join("; ")}
-            </p>
-          )}
-          <p className="mt-1 text-xs text-muted-foreground">{result.page_url}</p>
+          <p className="mt-1 text-[0.85em] text-muted-foreground">{result.page_url}</p>
         </li>
       ))}
     </ol>

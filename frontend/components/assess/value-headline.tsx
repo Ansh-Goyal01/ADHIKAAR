@@ -1,10 +1,9 @@
 "use client";
 
-import { IndianRupee } from "lucide-react";
-
 import { type ValueEntry, annualTotal, isRecurring } from "@/lib/benefit-total";
 import { useT } from "@/lib/i18n";
 import { getScheme } from "@/lib/schemes";
+import { useSchemeName } from "@/lib/use-scheme-name";
 import type { SchemeResult } from "@/lib/types";
 
 /** R6 — estimated benefit value on the report headline. Values come from the
@@ -15,7 +14,7 @@ import type { SchemeResult } from "@/lib/types";
  * into the headline figure (only the largest pension — see annualTotal),
  * cover/one-time entries list below it. */
 
-type Entry = ValueEntry & { shortName: string };
+type Entry = ValueEntry;
 
 function entriesFor(results: SchemeResult[]): Entry[] {
   return results.flatMap((r) => {
@@ -26,7 +25,6 @@ function entriesFor(results: SchemeResult[]): Entry[] {
       {
         schemeId: r.scheme_id,
         category: scheme.category,
-        shortName: scheme.short_name,
         amountInr: value.amount_inr,
         period: value.period,
       },
@@ -34,9 +32,12 @@ function entriesFor(results: SchemeResult[]): Entry[] {
   });
 }
 
+/** The yearly figure for the report's headline. */
+export const yearlyValue = (results: SchemeResult[]) => annualTotal(entriesFor(results));
+
 export function ValueHeadline({ results }: { results: SchemeResult[] }) {
   const t = useT();
-
+  const nameOf = useSchemeName();
   const entries = entriesFor(results);
   if (entries.length === 0) return null;
 
@@ -51,34 +52,24 @@ export function ValueHeadline({ results }: { results: SchemeResult[] }) {
   };
 
   return (
-    <section
-      aria-label={t("results.valueTitle")}
-      className="print-avoid-break rounded-xl border border-border bg-card p-5 shadow-card"
-    >
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-verdict-yes-soft text-verdict-yes">
-          <IndianRupee className="size-4.5" aria-hidden="true" />
-        </span>
-        <div className="flex flex-col gap-1.5">
-          <h2 className="font-semibold">{t("results.valueTitle")}</h2>
-          {total > 0 && (
-            <p className="font-serif text-2xl font-semibold tracking-tight">
-              {t("results.valueTotal", { amount: rupees(total) })}
-            </p>
-          )}
-          <ul className="flex flex-col gap-0.5 text-sm leading-relaxed text-muted-foreground">
-            {entries.map((e) => (
-              <li key={e.schemeId}>
-                {e.shortName} — {entryLine(e)}
-                {pensionsNotSummed.includes(e.schemeId) && ` (${t("results.valueNotSummed")})`}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            {t("results.valueNote")}
-          </p>
-        </div>
-      </div>
-    </section>
+    <div className="max-w-2xl">
+      {total > 0 && (
+        <p className="display text-3xl">{t("results.valueTotal", { amount: rupees(total) })}</p>
+      )}
+      <ul className="mt-3 divide-y divide-border border-y border-border">
+        {entries.map((e) => (
+          <li key={e.schemeId} className="flex flex-wrap justify-between gap-x-5 py-2">
+            <span className="font-medium">{nameOf(e.schemeId)}</span>
+            <span>
+              {entryLine(e)}
+              {pensionsNotSummed.includes(e.schemeId) && (
+                <span className="text-muted-foreground"> ({t("results.valueNotSummed")})</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-base text-muted-foreground">{t("results.valueNote")}</p>
+    </div>
   );
 }

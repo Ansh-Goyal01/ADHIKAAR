@@ -2,19 +2,20 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bookmark, FileText, Pencil, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Container } from "@/components/site/container";
 import { CaseImportButton } from "@/components/assess/case-file";
+import { QuestionInput } from "@/components/assess/question";
+import { Register, useRegister } from "@/components/assess/register";
+import { Container } from "@/components/site/container";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { RadioGroup } from "@/components/ui/radio-group";
-import { Select } from "@/components/ui/select";
 import { ReadAloud } from "@/components/ui/read-aloud";
-import { Stepper } from "@/components/ui/stepper";
 import { useToast } from "@/components/ui/toast";
 import { DEMO_PROFILES } from "@/lib/demo-profiles";
+import { ENGINE_SCHEMES } from "@/lib/engine/assess";
+import { openQuestions, questionsFor } from "@/lib/engine/questions";
 import {
   clearFamilyMembers,
   encodeFamily,
@@ -22,294 +23,152 @@ import {
   loadFamilyMembers,
   saveFamilyMembers,
 } from "@/lib/family";
-import { localizeStep, useT, useWizardOverlay } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { lifeEventByKey } from "@/lib/life-events";
+import { answerText, useFields } from "@/lib/use-facts";
+import { useSchemeName } from "@/lib/use-scheme-name";
 import { useIsClient } from "@/lib/use-is-client";
 import {
+  type AnswerValue,
   type Answers,
   type FieldDef,
-  type StepDef,
   STORAGE_KEY,
+  answersToProfile,
   decodeAnswers,
   encodeAnswers,
-  visibleFields,
-  visibleSteps,
 } from "@/lib/wizard";
 
-function WhyWeAsk({ children }: { children: React.ReactNode }) {
-  const t = useT();
-  return (
-    <details className="group mt-1">
-      <summary className="w-fit cursor-pointer list-none text-sm font-medium text-accent underline-offset-2 hover:underline">
-        {t("wizardChrome.whyWeAsk")}
-      </summary>
-      <p className="mt-1.5 rounded-lg bg-accent-soft p-3 text-sm leading-relaxed text-accent-soft-foreground">
-        {children}
-      </p>
-    </details>
-  );
-}
+const isAnswered = (value: AnswerValue | undefined) =>
+  value !== null && value !== undefined && value !== "";
 
-function WizardField({
-  field,
-  value,
-  error,
-  onChange,
-}: {
-  field: FieldDef;
-  value: Answers[string];
-  error?: string;
-  onChange: (value: Answers[string]) => void;
-}) {
-  const t = useT();
-  const chooseLabel = t("common.choose");
-  if (field.type === "radio" || field.type === "yesno") {
-    return (
-      <div>
-        <RadioGroup
-          legend={field.label}
-          name={field.key}
-          options={field.options ?? []}
-          value={typeof value === "string" ? value : null}
-          onChange={onChange}
-          help={field.help}
-          error={error}
-          columns={field.type === "yesno"}
-        />
-        {field.whyWeAsk && <WhyWeAsk>{field.whyWeAsk}</WhyWeAsk>}
-      </div>
-    );
+/** Saved answers, plus whatever the entry link implies. */
+function startingAnswers(): Answers {
+  if (typeof window === "undefined") return {};
+  let saved: Answers = {};
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    saved = (stored ? decodeAnswers(stored) : null) ?? {};
+  } catch {
+    // Private mode or blocked storage — start fresh.
   }
-
-  if (field.type === "select") {
-    return (
-      <div>
-        <Field
-          id={field.key}
-          label={field.label}
-          help={field.help}
-          error={error}
-          optional={field.optional}
-        >
-          <Select
-            value={typeof value === "string" ? value : ""}
-            onChange={(e) => onChange(e.target.value || null)}
-          >
-            <option value="">{field.placeholder ?? chooseLabel}</option>
-            {(field.options ?? []).map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        {field.whyWeAsk && <WhyWeAsk>{field.whyWeAsk}</WhyWeAsk>}
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <Field
-        id={field.key}
-        label={field.label}
-        help={field.help}
-        error={error}
-        optional={field.optional}
-      >
-        <Input
-          type="number"
-          inputMode="numeric"
-          placeholder={field.placeholder}
-          min={field.min}
-          max={field.max}
-          value={typeof value === "number" ? value : ""}
-          onChange={(e) => {
-            const raw = e.target.value;
-            onChange(raw === "" ? null : Number(raw));
-          }}
-          className="max-w-52"
-        />
-      </Field>
-      {field.whyWeAsk && <WhyWeAsk>{field.whyWeAsk}</WhyWeAsk>}
-    </div>
-  );
-}
-
-function validateStep(
-  step: StepDef,
-  answers: Answers,
-  t: (key: string, params?: Record<string, string | number>) => string,
-): Record<string, string> {
-  const errors: Record<string, string> = {};
-  for (const field of visibleFields(step, answers)) {
-    const value = answers[field.key];
-    if (field.type === "number") {
-      if (typeof value === "number") {
-        if (
-          (field.min !== undefined && value < field.min) ||
-          (field.max !== undefined && value > field.max)
-        ) {
-          errors[field.key] = t("wizardChrome.numberRange", {
-            min: field.min ?? 0,
-            max: field.max ?? 0,
-          });
-        }
-      } else if (!field.optional) {
-        errors[field.key] = field.errorText ?? t("wizardChrome.fillRequired");
-      }
-    } else if (!field.optional && (value === null || value === undefined || value === "")) {
-      errors[field.key] = field.errorText ?? t("wizardChrome.chooseAnswer");
-    }
-  }
-  return errors;
-}
-
-function ReviewStep({
-  steps,
-  answers,
-  onEdit,
-}: {
-  steps: StepDef[];
-  answers: Answers;
-  onEdit: (index: number) => void;
-}) {
-  const t = useT();
-  const ANSWER_LABEL: Record<string, string> = {
-    yes: t("wizardChrome.yes"),
-    no: t("wizardChrome.no"),
-    unsure: t("wizardChrome.notSure"),
-  };
-  return (
-    <div className="flex flex-col gap-4">
-      {steps.map((step, index) => {
-        const fields = visibleFields(step, answers).filter(
-          (f) => answers[f.key] !== null && answers[f.key] !== undefined && answers[f.key] !== "",
-        );
-        if (fields.length === 0) return null;
-        return (
-          <section
-            key={step.id}
-            aria-label={step.title}
-            className="rounded-xl border border-border bg-card p-5 shadow-card"
-          >
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <h3 className="font-semibold">{step.title}</h3>
-              <Button variant="ghost" size="sm" onClick={() => onEdit(index)}>
-                <Pencil className="size-3.5" aria-hidden="true" />
-                {t("common.edit")}
-              </Button>
-            </div>
-            <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-              {fields.map((field) => {
-                const raw = answers[field.key];
-                const display =
-                  typeof raw === "number"
-                    ? field.key === "annual_family_income_inr"
-                      ? `₹${raw.toLocaleString("en-IN")}`
-                      : String(raw)
-                    : (field.options?.find((o) => o.value === raw)?.label ??
-                      ANSWER_LABEL[String(raw)] ??
-                      String(raw));
-                return (
-                  <div key={field.key} className="flex flex-col">
-                    <dt className="text-xs text-muted-foreground">{field.label}</dt>
-                    <dd className="text-sm font-medium">{display}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </section>
-        );
-      })}
-    </div>
-  );
+  const params = new URLSearchParams(window.location.search);
+  // A new family member starts from the household's shared answers only.
+  if (params.get("member") === "new") return householdAnswers(saved);
+  const life = params.get("life");
+  const preset = life ? lifeEventByKey(life)?.answers : undefined;
+  return preset ? { ...saved, ...preset } : saved;
 }
 
 export default function CheckPage() {
-  const router = useRouter();
-  const toast = useToast();
-  const t = useT();
-  const overlay = useWizardOverlay();
-  const headingRef = React.useRef<HTMLHeadingElement>(null);
-
   const isClient = useIsClient();
-  // Lazy-initialised from this browser's saved answers; during SSR the
-  // initialiser runs without localStorage and yields a fresh start.
-  // A ?life= entry point (R5) seeds the answers the event implies on top.
-  const [answers, setAnswers] = React.useState<Answers>(() => {
-    if (typeof window === "undefined") return {};
-    let saved: Answers = {};
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      saved = (stored ? decodeAnswers(stored) : null) ?? {};
-    } catch {
-      // Private mode or blocked storage — start fresh.
-    }
-    const params = new URLSearchParams(window.location.search);
-    // Family mode (R2): a new member starts from the household's shared
-    // answers only — personal questions are asked fresh.
-    if (params.get("member") === "new") return householdAnswers(saved);
-    const lifeKey = params.get("life");
-    const preset = lifeKey ? lifeEventByKey(lifeKey)?.answers : undefined;
-    return preset ? { ...saved, ...preset } : saved;
-  });
-  const [stepIndex, setStepIndex] = React.useState(0);
-  const [errors, setErrors] = React.useState<Record<string, string>>({});
-  const [resumeOpen, setResumeOpen] = React.useState(false);
-  const [resumeCode, setResumeCode] = React.useState("");
-  const [resumeError, setResumeError] = React.useState<string | undefined>();
+  const t = useT();
+  if (!isClient)
+    return (
+      <Container className="py-12">
+        <p role="status" className="text-muted-foreground">
+          {t("wizardChrome.loading")}
+        </p>
+      </Container>
+    );
+  return <Check />;
+}
 
-  // Autosave as the person types — losing answers is the one unforgivable bug.
+function Check() {
+  const router = useRouter();
+  const t = useT();
+  const fields = useFields();
+  const nameOf = useSchemeName();
+  const headingRef = React.useRef<HTMLHeadingElement>(null);
+  const [answers, setAnswers] = React.useState<Answers>(startingAnswers);
+  const [skipped, setSkipped] = React.useState<ReadonlySet<string>>(new Set());
+  const [error, setError] = React.useState<string>();
+  const register = useRegister(answers);
+
+  const questions = React.useMemo(() => questionsFor(ENGINE_SCHEMES, answers), [answers]);
+  const nextOpen = (from: Answers, passed: ReadonlySet<string>) =>
+    questionsFor(ENGINE_SCHEMES, from).find((q) => !isAnswered(from[q.key]) && !passed.has(q.key))
+      ?.key ?? null;
+
+  // null: every useful question is answered or skipped.
+  const [current, setCurrent] = React.useState<string | null>(() => {
+    const wanted = new URLSearchParams(window.location.search).get("q");
+    if (wanted && questionsFor(ENGINE_SCHEMES, answers).some((q) => q.key === wanted)) return wanted;
+    return nextOpen(answers, new Set());
+  });
+  const field = current ? (fields.get(current) ?? null) : null;
+  const index = questions.findIndex((q) => q.key === current);
+  const left = questions.filter((q) => !isAnswered(answers[q.key]) && !skipped.has(q.key)).length;
+
+  // Autosave as the person answers: losing answers is the one unforgivable bug.
   React.useEffect(() => {
-    if (!isClient) return;
     try {
       localStorage.setItem(STORAGE_KEY, encodeAnswers(answers));
     } catch {
       // Storage unavailable; save-and-resume codes still work.
     }
-  }, [answers, isClient]);
+  }, [answers]);
 
-  // Wizard logic stays canonical (wizard.ts); the active locale only
-  // overlays strings, so conditions and answer VALUES are language-invariant.
-  const steps = visibleSteps(answers).map((s) => localizeStep(s, overlay));
-  const totalSteps = steps.length + 1; // + review
-  const isReview = stepIndex >= steps.length;
-  const step = isReview ? null : steps[stepIndex];
+  // Starting an ordinary check ends an abandoned family run.
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("member") !== "new") clearFamilyMembers();
+  }, []);
 
-  const focusHeading = () => {
-    // Move focus to the step heading so screen readers announce the change.
-    requestAnimationFrame(() => headingRef.current?.focus());
-  };
-
-  const goTo = (index: number) => {
-    setErrors({});
-    setStepIndex(index);
+  const show = (key: string | null) => {
+    setError(undefined);
+    setCurrent(key);
     window.scrollTo({ top: 0 });
-    focusHeading();
+    // So screen readers announce the new question.
+    requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
   };
 
-  const handleContinue = () => {
-    if (step) {
-      const stepErrors = validateStep(step, answers, t);
-      if (Object.keys(stepErrors).length > 0) {
-        setErrors(stepErrors);
+  /** The question after this one that still needs an answer. */
+  const advance = (from: Answers, passed: ReadonlySet<string>) => {
+    const list = questionsFor(ENGINE_SCHEMES, from);
+    const at = list.findIndex((q) => q.key === current);
+    const waiting = (q: FieldDef) => !isAnswered(from[q.key]) && !passed.has(q.key);
+    show((list.slice(at + 1).find(waiting) ?? list.find(waiting))?.key ?? null);
+  };
+
+  const answer = (value: AnswerValue) => {
+    if (!field) return;
+    setError(undefined);
+    setAnswers((prev) => ({ ...prev, [field.key]: value }));
+  };
+
+  const goOn = () => {
+    if (!field) return;
+    const value = answers[field.key];
+    if (typeof value === "number") {
+      const tooLow = field.min !== undefined && value < field.min;
+      const tooHigh = field.max !== undefined && value > field.max;
+      if (tooLow || tooHigh) {
+        setError(t("wizardChrome.numberRange", { min: field.min ?? 0, max: field.max ?? 0 }));
         return;
       }
+    } else if (!isAnswered(value)) {
+      setError(field.type === "number" ? t("wizardChrome.fillRequired") : t("wizardChrome.chooseAnswer"));
+      return;
     }
-    goTo(stepIndex + 1);
+    advance(answers, skipped);
   };
 
-  // An organic /check visit (no ?member=new) starts a fresh check — any
-  // abandoned family run would otherwise resurface as a surprise family report.
+  // A single tap moves on, after a beat so the tick is seen being made.
+  const latest = React.useRef(answers);
   React.useEffect(() => {
-    if (!isClient) return;
-    if (new URLSearchParams(window.location.search).get("member") !== "new") {
-      clearFamilyMembers();
-    }
-  }, [isClient]);
+    latest.current = answers;
+  }, [answers]);
+  const onTap = () => window.setTimeout(() => advance(latest.current, skipped), 260);
 
-  const handleSubmit = () => {
+  const skip = () => {
+    if (!field) return;
+    const passed = new Set(skipped).add(field.key);
+    const cleared = { ...answers, [field.key]: null };
+    setSkipped(passed);
+    setAnswers(cleared);
+    advance(cleared, passed);
+  };
+
+  const finish = () => {
     const members = loadFamilyMembers();
     if (members.length > 0) {
       const all = [...members, answers];
@@ -320,196 +179,281 @@ export default function CheckPage() {
     router.push(`/results?p=${encodeAnswers(answers)}`);
   };
 
-  const handleSaveCode = async () => {
-    const code = encodeAnswers(answers);
-    try {
-      await navigator.clipboard.writeText(code);
-      toast(t("wizardChrome.codeCopied"));
-    } catch {
-      toast(t("wizardChrome.codeIs", { code }));
-    }
+  const startOver = () => {
+    setAnswers({});
+    setSkipped(new Set());
+    show("age");
   };
 
-  const handleResume = () => {
-    const parsed = decodeAnswers(resumeCode.trim());
-    if (!parsed) {
-      setResumeError(t("wizardChrome.resumeInvalid"));
-      return;
-    }
-    setAnswers(parsed);
-    setResumeError(undefined);
-    setResumeOpen(false);
-    setResumeCode("");
-    toast(t("wizardChrome.resumeWelcome"));
-  };
+  const decides = React.useMemo(
+    () => openQuestions(ENGINE_SCHEMES, answersToProfile({ ...answers, [current ?? ""]: null })),
+    [answers, current],
+  );
+  const names = (current ? (decides.get(current) ?? []) : []).map(nameOf);
+  const answeredList = questions.filter((q) => isAnswered(answers[q.key]));
+  const canSkip = field && field.type !== "yesno" && field.type !== "radio" && field.key !== "age";
 
-  // Until the client takes over, mirror the server-rendered shell exactly —
-  // saved answers may differ from the fresh-start HTML.
-  if (!isClient) {
-    return (
-      <Container className="max-w-2xl py-10 sm:py-14">
-        <p className="text-muted-foreground" role="status">
-          {t("wizardChrome.loading")}
-        </p>
-      </Container>
-    );
-  }
-
-  const stepTitle = isReview ? t("wizardChrome.review") : (step?.title ?? "");
-  const stepLead = isReview
-    ? t("wizardChrome.reviewLead")
-    : (step?.lead ?? t("wizardChrome.defaultLead"));
-  // Read-aloud covers this step's full question set for low-literacy users.
-  const spokenStep = [
-    stepTitle,
-    stepLead,
-    ...(step
-      ? visibleFields(step, answers).flatMap((f) => [f.label, f.help ?? ""])
-      : []),
-  ]
-    .filter(Boolean)
-    .join(". ");
+  const nav = (
+    <>
+      {index > 0 && (
+        <Button
+          variant="secondary"
+          size="icon"
+          aria-label={t("common.back")}
+          onClick={() => show(questions[index - 1].key)}
+        >
+          <ArrowLeft className="size-5" aria-hidden="true" />
+        </Button>
+      )}
+      <Button onClick={goOn} className="max-lg:flex-1">
+        {t("common.continue")}
+        <ArrowRight className="size-5" aria-hidden="true" />
+      </Button>
+      {canSkip && (
+        <Button variant="ghost" onClick={skip}>
+          {t("check.skip")}
+        </Button>
+      )}
+      {left > 0 && register.fit > 0 && (
+        <Button variant="ghost" onClick={finish} className="text-primary underline underline-offset-4 max-lg:hidden lg:ml-auto">
+          {t("check.seeNow")}
+        </Button>
+      )}
+    </>
+  );
 
   return (
-    <Container className="max-w-2xl py-10 sm:py-14">
-      <div className="flex flex-col gap-8">
-        <Stepper
-          current={Math.min(stepIndex + 1, totalSteps)}
-          total={totalSteps}
-          label={stepTitle}
-        />
+    <>
+      <Progress {...register} total={register.entries.length} left={left} />
+      <Container className="grid grid-cols-1 gap-x-14 gap-y-12 pt-8 pb-32 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:pb-16">
+        <div className="flex max-w-2xl flex-col gap-12">
+          {field ? (
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-3">
+                  <h1
+                    ref={headingRef}
+                    id="question"
+                    tabIndex={-1}
+                    className="display text-[1.75rem] outline-none sm:text-4xl"
+                  >
+                    {field.label}
+                  </h1>
+                  <ReadAloud
+                    text={[field.label, field.help, ...(field.options ?? []).map((o) => o.label)]
+                      .filter(Boolean)
+                      .join(". ")}
+                  />
+                </div>
+                {(field.help || field.whyWeAsk) && (
+                  <p className="max-w-[60ch] text-lg leading-snug text-muted-foreground">
+                    {field.help ?? field.whyWeAsk}
+                  </p>
+                )}
+              </div>
 
-        <div className="flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-2">
-            <h1
-              ref={headingRef}
-              tabIndex={-1}
-              className="font-serif text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
-            >
-              {stepTitle}
-            </h1>
-            <ReadAloud text={spokenStep} />
-          </div>
-          <p className="leading-relaxed text-muted-foreground">{stepLead}</p>
-        </div>
+              <QuestionInput
+                field={field}
+                value={answers[field.key]}
+                onChange={answer}
+                onTap={onTap}
+                onEnter={goOn}
+                labelledBy="question"
+                error={error}
+              />
 
-        {isReview ? (
-          <ReviewStep steps={steps} answers={answers} onEdit={goTo} />
-        ) : (
-          <div className="flex flex-col gap-7">
-            {step &&
-              visibleFields(step, answers).map((field) => (
-                <WizardField
-                  key={field.key}
-                  field={field}
-                  value={answers[field.key] ?? null}
-                  error={errors[field.key]}
-                  onChange={(value) => {
-                    setAnswers((prev) => ({ ...prev, [field.key]: value }));
-                    setErrors((prev) => {
-                      if (!prev[field.key]) return prev;
-                      const next = { ...prev };
-                      delete next[field.key];
-                      return next;
-                    });
-                  }}
-                />
-              ))}
-          </div>
-        )}
+              {names.length > 0 && !field.core && (
+                <p className="text-base text-muted-foreground">
+                  {names.length > 4
+                    ? t("check.decidesMore", {
+                        schemes: names.slice(0, 3).join(", "),
+                        count: names.length - 3,
+                      })
+                    : t("check.decides", { schemes: names.join(", ") })}
+                </p>
+              )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-          <div>
-            {stepIndex > 0 && (
-              <Button variant="secondary" onClick={() => goTo(stepIndex - 1)}>
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                {t("common.back")}
-              </Button>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="ghost" onClick={handleSaveCode}>
-              <Bookmark className="size-4" aria-hidden="true" />
-              {t("wizardChrome.saveResume")}
-            </Button>
-            {isReview ? (
-              <Button onClick={handleSubmit}>
-                <FileText className="size-4" aria-hidden="true" />
-                {t("wizardChrome.getReport")}
-              </Button>
-            ) : (
-              <Button onClick={handleContinue}>
-                {t("common.continue")}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Button>
-            )}
-          </div>
-        </div>
-
-        <div className="text-sm text-muted-foreground">
-          {resumeOpen ? (
-            <div className="flex flex-col gap-2">
-              <Field
-                id="resume-code"
-                label={t("wizardChrome.resumeCode")}
-                error={resumeError}
-                help={t("wizardChrome.resumeHelp")}
-              >
-                <Input
-                  value={resumeCode}
-                  onChange={(e) => setResumeCode(e.target.value)}
-                  placeholder={t("wizardChrome.resumePlaceholder")}
-                />
-              </Field>
-              <div className="flex gap-2">
-                <Button size="sm" variant="secondary" onClick={handleResume}>
-                  {t("wizardChrome.restore")}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={() => setResumeOpen(false)}>
-                  {t("wizardChrome.neverMind")}
-                </Button>
+              <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5 max-lg:hidden">
+                {nav}
               </div>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="text-accent underline-offset-2 hover:underline"
-            >
-              {t("wizardChrome.haveCode")}
-            </button>
+            <div className="flex flex-col items-start gap-5">
+              <h1 ref={headingRef} tabIndex={-1} className="display text-4xl outline-none sm:text-5xl">
+                {t("check.done")}
+              </h1>
+              <p className="text-lg text-muted-foreground">{t("check.doneLead")}</p>
+              <Button size="lg" onClick={finish}>
+                {t("check.seeResults")}
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Button>
+            </div>
           )}
+
+          {answeredList.length > 0 && (
+            <section aria-labelledby="answers-heading">
+              <div className="flex items-baseline justify-between gap-4 border-b-[1.5px] border-foreground pb-1.5">
+                <h2 id="answers-heading" className="text-lg font-semibold">
+                  {t("check.yourAnswers")}
+                </h2>
+                <button
+                  type="button"
+                  onClick={startOver}
+                  className="text-base font-medium text-primary underline underline-offset-4"
+                >
+                  {t("check.startOver")}
+                </button>
+              </div>
+              <ul>
+                {answeredList.map((q) => {
+                  const f = fields.get(q.key) ?? q;
+                  return (
+                    <li key={q.key} className="border-b border-border">
+                      <button
+                        type="button"
+                        onClick={() => show(q.key)}
+                        aria-current={q.key === current ? "step" : undefined}
+                        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-5 py-2.5 text-left hover:bg-muted aria-[current=step]:bg-accent-soft"
+                      >
+                        <span className="leading-snug text-muted-foreground">{f.label}</span>
+                        <span className="ink max-w-[16rem] text-right text-lg leading-snug">
+                          {answerText(f, answers[q.key], t)}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {answeredList.length === 0 && <OtherWays onAnswers={(a) => { setAnswers(a); setCurrent(nextOpen(a, new Set())); }} />}
         </div>
 
-        {stepIndex === 0 && (
-          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <span>{t("caseFile.haveFile")}</span>
-            <CaseImportButton variant="ghost" />
-          </div>
-        )}
+        <aside className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className="border-b-[1.5px] border-foreground pb-1.5 text-lg font-semibold">
+            {t("check.register", { count: register.entries.length })}
+          </h2>
+          <Register entries={register.entries} className="pt-3" />
+          <p className="mt-4 text-base text-muted-foreground">{t("check.private")}</p>
+          <SaveCode answers={answers} />
+        </aside>
+      </Container>
 
-        {stepIndex === 0 && (
-          <div className="flex flex-col gap-2 rounded-xl border border-dashed border-border p-4">
-            <p className="flex items-center gap-1.5 text-sm font-medium">
-              <Sparkles className="size-4 text-accent" aria-hidden="true" />
-              {t("demo.heading")}
-            </p>
-            <p className="text-sm text-muted-foreground">{t("demo.lead")}</p>
-            <div className="flex flex-wrap gap-2">
-              {DEMO_PROFILES.map((demo) => (
-                <ButtonLink
-                  key={demo.id}
-                  size="sm"
-                  variant="secondary"
-                  href={`/results?p=${encodeAnswers(demo.answers)}`}
-                >
-                  {t(`demo.${demo.id}`)}
-                </ButtonLink>
-              ))}
-            </div>
-          </div>
-        )}
+      {/* On a phone the way forward stays under the thumb. */}
+      {field && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t-[1.5px] border-foreground bg-background px-4 py-3 lg:hidden">
+          {nav}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The state of the whole register as one bar: fits, still possible, ruled out. */
+function Progress({
+  fit,
+  open,
+  out,
+  total,
+  left,
+}: {
+  fit: number;
+  open: number;
+  out: number;
+  total: number;
+  left: number;
+}) {
+  const t = useT();
+  const width = (n: number) => ({ width: `${(100 * n) / total}%` });
+  return (
+    <div className="print-hidden border-b-[1.5px] border-foreground bg-ration">
+      <Container className="flex flex-col gap-2 py-3">
+        <p role="status" className="flex flex-wrap gap-x-5 text-base font-medium">
+          <span className="font-bold">{t("check.fitCount", { count: fit })}</span>
+          <span>{t("check.openCount", { count: open })}</span>
+          <span className="max-sm:hidden">{t("check.outCount", { count: out })}</span>
+          {left > 0 && (
+            <span className="ml-auto max-sm:hidden">{t("check.left", { count: left })}</span>
+          )}
+        </p>
+        <div aria-hidden="true" className="flex h-3 border-[1.5px] border-foreground bg-background">
+          <span className="bg-verdict-yes transition-[width] duration-300 ease-soft" style={width(fit)} />
+          <span className="transition-[width] duration-300 ease-soft" style={width(open)} />
+          <span className="bg-foreground transition-[width] duration-300 ease-soft" style={width(out)} />
+        </div>
+      </Container>
+    </div>
+  );
+}
+
+function OtherWays({ onAnswers }: { onAnswers: (answers: Answers) => void }) {
+  const t = useT();
+  const toast = useToast();
+  const [code, setCode] = React.useState("");
+  const [error, setError] = React.useState<string>();
+  return (
+    <section className="flex flex-col gap-5 border-t-[1.5px] border-foreground pt-4">
+      <h2 className="text-lg font-semibold">{t("check.otherWays")}</h2>
+      <div className="flex flex-col gap-2">
+        <p className="text-muted-foreground">{t("demo.lead")}</p>
+        <div className="flex flex-wrap gap-2">
+          {DEMO_PROFILES.map((demo) => (
+            <ButtonLink
+              key={demo.id}
+              size="sm"
+              variant="secondary"
+              href={`/results?p=${encodeAnswers(demo.answers)}`}
+            >
+              {t(`demo.${demo.id}`)}
+            </ButtonLink>
+          ))}
+        </div>
       </div>
-    </Container>
+      <form
+        className="flex flex-wrap items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const parsed = decodeAnswers(code.trim());
+          if (!parsed) return setError(t("wizardChrome.resumeInvalid"));
+          onAnswers(parsed);
+          toast(t("wizardChrome.resumeWelcome"));
+        }}
+      >
+        <Field id="resume-code" label={t("wizardChrome.resumeCode")} error={error} className="max-w-xs flex-1">
+          <Input value={code} onChange={(e) => setCode(e.target.value)} className="text-base" />
+        </Field>
+        <Button type="submit" variant="secondary" disabled={!code.trim()}>
+          {t("wizardChrome.restore")}
+        </Button>
+      </form>
+      <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+        <span>{t("caseFile.haveFile")}</span>
+        <CaseImportButton variant="ghost" />
+      </div>
+    </section>
+  );
+}
+
+function SaveCode({ answers }: { answers: Answers }) {
+  const t = useT();
+  const toast = useToast();
+  if (Object.keys(answers).length === 0) return null;
+  return (
+    <button
+      type="button"
+      className="mt-2 text-base font-medium text-primary underline underline-offset-4"
+      onClick={async () => {
+        const code = encodeAnswers(answers);
+        try {
+          await navigator.clipboard.writeText(code);
+          toast(t("wizardChrome.codeCopied"));
+        } catch {
+          toast(t("wizardChrome.codeIs", { code }));
+        }
+      }}
+    >
+      {t("wizardChrome.saveResume")}
+    </button>
   );
 }

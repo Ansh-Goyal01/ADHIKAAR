@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCheck, ExternalLink, FileWarning, Printer } from "lucide-react";
+import { ExternalLink, FileWarning, Printer } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { Button } from "@/components/ui/button";
@@ -72,7 +72,7 @@ export function Worksheet({ profile }: { profile: UserProfile }) {
         {rows.map((row) => (
           <div key={row.field} className="flex items-baseline justify-between gap-3 border-b border-dashed border-border pb-1">
             <dt className="text-muted-foreground">{t(`packet.fields.${row.field}`)}</dt>
-            <dd className={row.filled ? "font-medium text-foreground" : "text-xs text-verdict-info"}>
+            <dd className={row.filled ? "ink text-lg" : "text-muted-foreground"}>
               {row.filled ? worksheetValue(t, row) : t("packet.toFill")}
             </dd>
           </div>
@@ -103,7 +103,7 @@ export function ApplicationSteps({ modes, pageUrl }: { modes: ApplicationMode[];
         let n = 0;
         return (
           <div key={i}>
-            <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+            <p className="font-semibold">
               {t(`packet.modes.${mode.mode}`)}
             </p>
             <ol className="mt-1.5 flex flex-col gap-1.5 text-sm leading-relaxed">
@@ -125,8 +125,8 @@ export function ApplicationSteps({ modes, pageUrl }: { modes: ApplicationMode[];
                 n += 1;
                 return (
                   <li key={j} className="flex list-none gap-2.5">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-xs font-semibold text-accent">
-                      {n}
+                    <span className="w-6 shrink-0 text-right font-semibold">
+                      {n}.
                     </span>
                     <span className="text-foreground">
                       <Inline text={step.text} />
@@ -158,7 +158,7 @@ export function DocumentTrackerList({
   showGuides?: boolean;
 }) {
   const t = useT();
-  const items = result.document_items ?? [];
+  const items = result.document_items;
   if (!items.some((item) => item.kind === "item")) {
     return (
       <div className="flex flex-col gap-1.5">
@@ -241,7 +241,6 @@ export function ApplicationPacket({
 }) {
   const t = useT();
   const { lines, haveCount } = documentTracker(result, have);
-  const confirmations = result.confirmations ?? [];
 
   const share = () => {
     const text = `${t("packet.shareHeading")}\n${packetShareText(result, have, t)}`;
@@ -251,14 +250,11 @@ export function ApplicationPacket({
   return (
     <section
       aria-label={t("packet.title")}
-      className="flex flex-col gap-5 rounded-xl border border-accent/30 bg-accent/5 p-4 sm:p-5"
+      className="flex flex-col gap-7 border-t-[1.5px] border-foreground pt-5"
     >
-      <div className="flex items-start gap-2.5">
-        <ClipboardCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
-        <div>
-          <h4 className="font-serif text-lg font-semibold">{t("packet.title")}</h4>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t("packet.lead")}</p>
-        </div>
+      <div>
+        <h4 className="display text-2xl">{t("packet.title")}</h4>
+        <p className="text-muted-foreground">{t("packet.lead")}</p>
       </div>
 
       <Worksheet profile={profile} />
@@ -279,19 +275,8 @@ export function ApplicationPacket({
 
       <div>
         <h4 className="mb-2 text-sm font-semibold text-foreground">{t("packet.stepsTitle")}</h4>
-        <ApplicationSteps modes={result.application_modes ?? []} pageUrl={result.page_url} />
+        <ApplicationSteps modes={result.application_modes} pageUrl={result.page_url} />
       </div>
-
-      {confirmations.length > 0 && (
-        <div className="rounded-lg bg-verdict-info-soft p-3 text-sm leading-relaxed text-verdict-info">
-          <p className="font-medium">{t("packet.beforeYouGo")}</p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5">
-            {confirmations.map((step) => (
-              <li key={step.rule_id}>{step.text}</li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       {extra}
 

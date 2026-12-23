@@ -1,192 +1,220 @@
 "use client";
 
-import {
-  ArrowRight,
-  BadgeCheck,
-  BookOpenCheck,
-  CodeXml,
-  FileText,
-  ListChecks,
-  MessageCircleQuestion,
-  ScrollText,
-  Scale,
-} from "lucide-react";
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
+import { QuestionInput } from "@/components/assess/question";
+import { Register, useRegister } from "@/components/assess/register";
+import { SchemeRow } from "@/components/assess/scheme-row";
+import { yearlyValue } from "@/components/assess/value-headline";
 import { Container } from "@/components/site/container";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { DEMO_PROFILES } from "@/lib/demo-profiles";
+import { assessProfile } from "@/lib/engine/assess";
 import { useT } from "@/lib/i18n";
 import { SCHEME_COUNT } from "@/lib/site";
+import { rupees, useFields } from "@/lib/use-facts";
+import { type AnswerValue, type Answers, STORAGE_KEY, answersToProfile, encodeAnswers } from "@/lib/wizard";
+
+/** The three answers that rule out the most, asked on the front page. */
+const FIRST_QUESTIONS = ["age", "gender", "area"] as const;
+
+const DEMOS = DEMO_PROFILES.map((demo) => {
+  const report = assessProfile(answersToProfile(demo.answers));
+  const fits = report.results.filter(
+    (r) => r.verdict === "eligible" || r.verdict === "likely_eligible",
+  );
+  return { ...demo, ...report, fits, value: yearlyValue(fits).total };
+});
 
 export default function LandingPage() {
   const t = useT();
-
-  const trustItems = [
-    { icon: BookOpenCheck, label: t("marketing.home.trustGrounded") },
-    { icon: BadgeCheck, label: t("marketing.home.trustCited") },
-    { icon: ListChecks, label: t("marketing.home.trustCovered", { schemeCount: SCHEME_COUNT }) },
-    { icon: CodeXml, label: t("marketing.home.trustOpenSource") },
-  ];
-
-  const steps = [
-    {
-      icon: MessageCircleQuestion,
-      title: t("marketing.home.step1Title"),
-      body: t("marketing.home.step1Body"),
-    },
-    {
-      icon: Scale,
-      title: t("marketing.home.step2Title"),
-      body: t("marketing.home.step2Body"),
-    },
-    {
-      icon: FileText,
-      title: t("marketing.home.step3Title"),
-      body: t("marketing.home.step3Body"),
-    },
-  ];
-
-  const flow = [
-    { label: t("marketing.home.flowSituation"), tone: "plain" },
-    { label: t("marketing.home.flowRetrieved"), tone: "plain" },
-    { label: t("marketing.home.flowDecides"), tone: "accent" },
-    { label: t("marketing.home.flowVerifier"), tone: "plain" },
-    { label: t("marketing.home.flowCited"), tone: "plain" },
-  ];
-
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border">
-        <Container className="flex flex-col items-center py-20 text-center sm:py-24">
-          <h1 className="max-w-3xl font-serif text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">
-            {t("marketing.home.heroTitle")}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground text-balance">
-            {t("marketing.home.heroLead", { schemeCount: SCHEME_COUNT })}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink href="/check" size="lg">
-              {t("marketing.home.ctaCheck")}
-              <ArrowRight className="size-4.5" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href="/how-it-works" size="lg" variant="secondary">
-              {t("marketing.home.ctaHow")}
-            </ButtonLink>
+      <Hero />
+
+      <section aria-labelledby="sample-heading">
+        <Container className="grid grid-cols-1 gap-x-14 gap-y-7 py-16 sm:py-20 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <div className="flex flex-col gap-3">
+            <h2 id="sample-heading" className="display text-3xl sm:text-4xl">
+              {t("marketing.home.sampleTitle")}
+            </h2>
+            <p className="text-lg text-muted-foreground">{t("marketing.home.sampleLead")}</p>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">{t("marketing.home.heroNote")}</p>
+          <Sample />
         </Container>
       </section>
 
-      {/* Trust strip */}
-      <section aria-label={t("marketing.home.trustGrounded")} className="border-b border-border bg-card">
-        <Container>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 py-6 md:grid-cols-4">
-            {trustItems.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center justify-center gap-2.5 text-center">
-                <Icon className="size-4.5 shrink-0 text-accent" aria-hidden="true" />
-                <span className="text-sm font-medium text-foreground">{label}</span>
+      <section aria-labelledby="demo-heading" className="border-y-[1.5px] border-foreground">
+        <Container className="grid grid-cols-1 gap-x-14 gap-y-7 py-16 sm:py-20 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <div className="flex flex-col gap-3">
+            <h2 id="demo-heading" className="display text-3xl sm:text-4xl">
+              {t("demo.heading")}
+            </h2>
+            <p className="text-lg text-muted-foreground">{t("demo.lead")}</p>
+          </div>
+          <ul className="border-t border-border">
+            {DEMOS.map((demo) => (
+              <li key={demo.id} className="border-b border-border">
+                <Link
+                  href={`/results?p=${encodeAnswers(demo.answers)}`}
+                  className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-5 hover:bg-muted sm:px-3"
+                >
+                  <span className="ink text-2xl leading-snug">{t(`demo.${demo.id}`)}</span>
+                  <span className="text-lg">
+                    <span className="font-semibold">
+                      {t("marketing.home.demoFits", { count: demo.fits.length })}
+                    </span>
+                    {demo.value > 0 && (
+                      <span className="text-muted-foreground">
+                        , {t("results.valueTotal", { amount: rupees(demo.value) })}
+                      </span>
+                    )}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* How it works */}
       <section aria-labelledby="how-heading">
-        <Container className="flex flex-col gap-12 py-20 sm:py-24">
-          <div className="flex flex-col items-center gap-3 text-center">
-            <h2
-              id="how-heading"
-              className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl"
-            >
-              {t("marketing.home.howTitle")}
-            </h2>
-            <p className="max-w-xl text-muted-foreground">{t("marketing.home.howLead")}</p>
-          </div>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {steps.map(({ icon: Icon, title, body }, index) => (
-              <li
-                key={title}
-                className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 shadow-card"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent-soft-foreground">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm font-medium text-muted-foreground tabular-nums">
-                    {t("marketing.home.stepLabel", { number: index + 1 })}
-                  </span>
-                </div>
-                <h3 className="text-lg leading-snug font-semibold">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+        <Container className="flex flex-col gap-9 py-16 sm:py-20">
+          <h2 id="how-heading" className="display text-3xl sm:text-4xl">
+            {t("marketing.home.howTitle")}
+          </h2>
+          <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="flex flex-col gap-1.5 border-t-[1.5px] border-foreground pt-3">
+                <h3 className="text-xl font-semibold">
+                  {n}. {t(`marketing.home.step${n}Title`)}
+                </h3>
+                <p className="text-muted-foreground">{t(`marketing.home.step${n}Body`)}</p>
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      {/* Why this is different */}
-      <section aria-labelledby="different-heading" className="border-y border-border bg-card">
-        <Container className="grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <h2
-              id="different-heading"
-              className="font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
-            >
-              {t("marketing.home.differentTitle")}
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">
-              {t("marketing.home.differentBody1")}
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              {t("marketing.home.differentBody2")}{" "}
-              <strong className="font-semibold text-foreground">
-                {t("marketing.home.differentBody2Strong")}
-              </strong>{" "}
-              {t("marketing.home.differentBody2End")}
-            </p>
-            <ButtonLink href="/how-it-works" variant="secondary" className="w-fit">
-              {t("marketing.home.readFull")}
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/check" size="lg">
+              {t("marketing.home.ctaCheck")}
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="/how-it-works" size="lg" variant="secondary">
+              {t("marketing.home.ctaHow")}
             </ButtonLink>
           </div>
-
-          <div className="flex flex-col gap-3" aria-hidden="true">
-            {flow.map(({ label, tone }, index, list) => (
-              <div key={label} className="flex flex-col items-center gap-3">
-                <div
-                  className={
-                    tone === "accent"
-                      ? "w-full rounded-lg border border-primary bg-accent-soft px-5 py-3.5 text-center text-sm font-semibold text-accent-soft-foreground"
-                      : "w-full rounded-lg border border-border bg-background px-5 py-3.5 text-center text-sm font-medium text-foreground"
-                  }
-                >
-                  {label}
-                </div>
-                {index < list.length - 1 && <span className="h-4 w-px bg-border" />}
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Closing CTA */}
-      <section aria-labelledby="cta-heading">
-        <Container className="flex flex-col items-center gap-6 py-20 text-center sm:py-24">
-          <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <ScrollText className="size-6" aria-hidden="true" />
-          </span>
-          <h2
-            id="cta-heading"
-            className="max-w-2xl font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
-          >
-            {t("marketing.home.closingTitle")}
-          </h2>
-          <ButtonLink href="/check" size="lg">
-            {t("marketing.home.ctaCheck")}
-            <ArrowRight className="size-4.5" aria-hidden="true" />
-          </ButtonLink>
         </Container>
       </section>
     </>
+  );
+}
+
+/** The check itself, already started: answer here and watch the list shrink. */
+function Hero() {
+  const t = useT();
+  const router = useRouter();
+  const fields = useFields();
+  const [answers, setAnswers] = React.useState<Answers>({});
+  const register = useRegister(answers);
+  const touched = Object.values(answers).some((v) => v !== null);
+
+  const start = () => {
+    try {
+      if (touched) localStorage.setItem(STORAGE_KEY, encodeAnswers(answers));
+    } catch {
+      // Without storage the check simply starts from the first question.
+    }
+    router.push("/check");
+  };
+
+  return (
+    <section className="border-b-[1.5px] border-foreground bg-ration">
+      <Container className="grid grid-cols-1 gap-x-14 gap-y-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_25rem]">
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-4">
+            <h1 className="display max-w-[20ch] text-[2.75rem] sm:text-6xl">
+              {t("marketing.home.heroTitle")}
+            </h1>
+            <p className="max-w-[56ch] text-lg leading-snug sm:text-xl">
+              {t("marketing.home.heroLead", { schemeCount: SCHEME_COUNT })}
+            </p>
+          </div>
+
+          <form
+            className="flex max-w-2xl flex-col gap-5 border-[1.5px] border-foreground bg-background p-5 sm:p-6"
+            onSubmit={(e) => {
+              e.preventDefault();
+              start();
+            }}
+          >
+            {FIRST_QUESTIONS.map((key) => {
+              const field = fields.get(key)!;
+              return (
+                <div key={key} className="flex flex-col gap-2.5">
+                  <p id={`first-${key}`} className="text-xl font-semibold">
+                    {field.label}
+                  </p>
+                  <QuestionInput
+                    field={
+                      // Three boxes are enough here; the rest wait in the full check.
+                      key === "gender" ? { ...field, options: field.options?.slice(0, 3) } : field
+                    }
+                    value={answers[key]}
+                    labelledBy={`first-${key}`}
+                    onChange={(value: AnswerValue) =>
+                      setAnswers((prev) => ({ ...prev, [key]: value }))
+                    }
+                    inline
+                  />
+                </div>
+              );
+            })}
+            {touched && (
+              <p role="status" className="border-t border-border pt-4 text-lg">
+                <strong className="font-bold">
+                  {t("check.openCount", { count: register.open + register.fit })}
+                </strong>
+                , {t("check.outCount", { count: register.out })}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Button type="submit" size="lg">
+                {touched ? t("common.continue") : t("marketing.home.ctaCheck")}
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Button>
+              <ul className="flex flex-wrap gap-x-4 text-muted-foreground">
+                {t("marketing.home.heroNote")
+                  .split(" · ")
+                  .map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+              </ul>
+            </div>
+          </form>
+        </div>
+
+        <div className="lg:pt-3">
+          <h2 className="border-b-[1.5px] border-foreground pb-2 text-xl font-semibold">
+            {t("check.register", { count: register.entries.length })}
+          </h2>
+          <Register entries={register.entries} className="pt-3" />
+          <p className="mt-4 border-t-[1.5px] border-foreground pt-3 text-lg">
+            {t("check.registerLead")}
+          </p>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** A real result for the first sample person, open to read. */
+function Sample() {
+  const widow = DEMOS[0];
+  const result = widow.fits.find((r) => r.scheme_id === "wpup") ?? widow.fits[0];
+  return (
+    <div className="border-[1.5px] border-foreground">
+      <SchemeRow result={result} profile={widow.profile} defaultOpen />
+    </div>
   );
 }

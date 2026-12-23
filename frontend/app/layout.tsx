@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+
+// Self-hosted: no request to a font server, and builds work offline.
+import "@fontsource-variable/anek-latin/standard.css";
+import "@fontsource-variable/anek-devanagari/wght.css";
+import "@fontsource-variable/anek-bangla/wght.css";
+import "@fontsource-variable/anek-tamil/wght.css";
+import "@fontsource-variable/anek-telugu/wght.css";
+import "@fontsource-variable/anek-gujarati/wght.css";
+import "@fontsource-variable/anek-kannada/wght.css";
+import "@fontsource-variable/anek-malayalam/wght.css";
+import "@fontsource-variable/anek-gurmukhi/wght.css";
+import "@fontsource-variable/anek-odia/wght.css";
 
 import "./globals.css";
 
@@ -10,23 +21,12 @@ import { LanguageProvider } from "@/lib/i18n";
 import { SkipLink } from "@/components/site/skip-link";
 import { SCHEME_COUNT } from "@/lib/site";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Adhikaar — know what you're owed",
     template: "%s · Adhikaar",
   },
-  description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and Uttar Pradesh welfare schemes — explaining exactly why you qualify, with every claim cited to the official scheme text, and preparing each application.`,
+  description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and Uttar Pradesh welfare schemes — instantly, on your own device, with the official wording beside every answer.`,
   applicationName: "Adhikaar",
   appleWebApp: {
     capable: true,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#96431f",
+  themeColor: "#ffd12e",
 };
 
 export default function RootLayout({
@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} h-full`}>
+    <html lang="en" className="h-full">
       <body className="flex min-h-full flex-col">
         <LanguageProvider>
           <SkipLink />
