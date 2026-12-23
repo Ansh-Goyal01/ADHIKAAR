@@ -1,418 +1,134 @@
-<div align="center">
-
 # अधिकार · Adhikaar
 
-**A verifiable public-benefit navigator for Indian welfare schemes.**
+**Find out which Indian government schemes you can get, and why.**
 
-*Describe your situation in plain language. Get back every scheme you're entitled to, the government's own words as proof, and a packet to take to the office.*
+[Open the site](https://adhikaar-frontend.vercel.app) · 46 schemes checked · 11 languages · no login
 
-[![Schemes](https://img.shields.io/badge/schemes-49_live_%2F_56_documented-8B3A1D)](#coverage)
-[![Rules](https://img.shields.io/badge/encoded_rules-155-8B3A1D)](#rules-as-code)
-[![Tests](https://img.shields.io/badge/tests-462_passing-2E7D32)](#quickstart)
-[![False entitlements](https://img.shields.io/badge/false_entitlements-0-2E7D32)](#results)
-[![Languages](https://img.shields.io/badge/languages-11-8B3A1D)](#multilingual-by-construction)
-[![Python](https://img.shields.io/badge/python-3.11-3776AB)](#stack)
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000)](#stack)
+![Adhikaar home page](docs/screenshots/home.png)
 
-</div>
+A person answers a few plain questions. Each answer crosses out the schemes it rules out. At the end, every scheme that fits shows what the scheme asks for beside what the person said, the government's own sentence behind each condition, the papers to gather, and what still has to be confirmed at the office.
 
-![Adhikaar home](docs/screenshots/home.png)
+## Why it does not let an AI decide
 
----
+The obvious build is a chatbot over scheme documents. I built that first and measured it. Given the right official text, the LLM still told a 62-year-old they could join PMJJBY, whose limit is 50. Over 92 checks it promised money people could not get 14 times.
 
-## The problem
+For this job a wrong "yes" is the worst mistake: someone loses a day's wage travelling to an office to be refused. So eligibility is decided by rules. Each rule is one condition from the official page, stored next to the exact sentence and its link.
 
-India runs hundreds of welfare schemes. Most people who qualify never claim them — not because the information is secret, but because it is scattered across PDFs, portals, and legalese, and because eligibility hinges on age, income, occupation, location, education, family composition and existing benefits all at once. A widow in a village in Uttar Pradesh has no realistic way to know she qualifies for a central pension *and* a state one — or which documents each office will ask for.
+| | Rules, facts typed by hand | LLM reads the facts, rules decide | LLM decides |
+| --- | ---: | ---: | ---: |
+| Measured | Dec 2026 | Jul 2026 | Jul 2026 |
+| Checks | 126 | 92 | 92 |
+| Wrong "yes" | **0** | **0** | 14 |
+| Wrong "no" | **0** | **0** | 14 |
+| Left undecided | 4 | 8 | 14 |
 
-The obvious fix is an LLM chatbot over scheme documents. **That fix is dangerous.**
+I wrote the test people and their correct answers myself, so this shows the rules do what I read in the official text. It does not show how often a real office would agree. The middle and right columns are older than the current rules. On a separate set of 15 checks in July, the middle version gave 1 wrong "yes".
 
-Retrieval-augmented LLMs cite real documents and still reason wrongly about eligibility — thresholds, age windows, exclusion clauses. During this project's own baseline run, the LLM judged a **62-year-old eligible for PMJJBY** — a scheme with an explicit **18–50 enrollment window that was sitting in its context.**
-
-For a civic tool, a hallucinated entitlement is the worst possible failure: it promises money the law does not grant, and sends someone on a bus to a government office to be turned away.
-
-> ### Core principle
-> **Adhikaar never invents an entitlement.** Eligibility is decided by a deterministic, unit-tested rules engine in which every rule links to its source clause in an official government document. The LLM only (a) turns messy prose into structured facts and (b) phrases the verdict kindly. **It never decides** — not a verdict, not a document, not an application step. When a needed fact is missing, the system asks instead of guessing.
-
-Adhikaar then goes past the verdict: for every scheme a person qualifies for, it prepares the application — the documents the official page lists, which ones they already hold, the official steps, and what to confirm at the office.
-
----
-
-## Architecture
-
-### 1 · System overview
-
-The LLM sits at the *edges* of the system — parsing input and phrasing output. The decision core is deterministic, and everything personal stays in the browser.
+## How it works
 
 ```mermaid
 flowchart LR
-    subgraph client["Browser — nothing personal leaves it except the answers"]
-        UI["Next.js 16 · React 19<br/>Guided wizard · Cited report<br/>11 languages"]
-        PK["Application packet<br/>document tracker · official steps<br/>print · WhatsApp"]
-        AM["Assisted mode<br/>operator 'document seen' notes<br/>hand-off sheet"]
-        CF["Case file<br/>opt-in local save · JSON export/import<br/>what changed since last check"]
+    subgraph build["On my machine, when a rule changes"]
+        SRC["Official page or PDF"] --> COR["data/corpus<br/>the text, with link and date"]
+        COR --> YAML["app/rules/schemes<br/>rules in YAML, each with its sentence"]
+        YAML --> PY["Python engine<br/>tests, evaluation"]
+        YAML --> JSON["engine.json"]
     end
-
-    subgraph api["FastAPI"]
-        EP["POST /api/assess"]
-        IN["Inbound edge<br/>user language to English"]
-        OUT["Outbound edge<br/>English to user language"]
+    subgraph phone["In the visitor's browser"]
+        Q["One question at a time"] --> TS["TypeScript engine"]
+        TS --> R["Result: scheme needs / you said"]
+        TS -->|"what could still change?"| Q
     end
-
-    subgraph pipeline["LangGraph pipeline"]
-        EX["1 · Extract<br/><i>LLM</i>"]
-        RT["2 · Retrieve<br/><i>BGE-small + Chroma + reranker</i>"]
-        DE["3 · Decide<br/><b>RULES ENGINE</b>"]
-        XP["4 · Explain<br/><i>LLM · template fallback</i>"]
-        AP["Packet parser<br/><i>official application + documents text</i>"]
-    end
-
-    subgraph data["Versioned data"]
-        CP["Official corpus<br/>56 schemes · 43 central + 6 Uttar Pradesh live"]
-        RL["Rule repository<br/>155 YAML rules"]
-    end
-
-    UI --> EP --> IN --> EX --> RT --> DE --> XP --> OUT --> UI
-    DE --> AP --> OUT
-    UI --- PK
-    PK --- AM
-    UI --- CF
-    RT -.reads.-> CP
-    AP -.reads.-> CP
-    DE -.reads.-> RL
-    RL -.every rule cites.-> CP
-
-    style DE fill:#2E7D32,stroke:#1B5E20,color:#fff
-    style EX fill:#FFF3E0,stroke:#8B3A1D
-    style XP fill:#FFF3E0,stroke:#8B3A1D
+    JSON --> TS
+    PY -.->|"15,657 verdicts must be identical"| TS
 ```
 
-### 2 · The decision boundary
+**There is no server.** The site is static files. The rules run in the browser, so a result appears as you answer and nothing you type is sent anywhere. The first version ran an LLM, an embedding model and a vector index on a 512 MB server, and ran out of memory before it could answer.
 
-This is the whole thesis. Note what the LLM — and the human operator — are **structurally incapable** of doing.
+**Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 51 schemes in both and fails on the first difference in verdict, reason or missing fact.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as Citizen
-    actor O as CSC operator
-    participant W as Wizard
-    participant X as Extractor · LLM
-    participant E as Rules Engine
-    participant G as Generator · LLM
+**Three answers, not two.** A condition is met, not met or unknown. Unknown becomes a question. A question is asked only while some scheme still depends on it, so people see 18 to 27 of the 43.
 
-    U->>W: "62, widow, village in UP, BPL card"
-    W->>X: free text plus structured answers
-    X-->>E: typed profile {age 62, widowed, state "Uttar Pradesh", bpl true}
-    Note over X: may parse facts —<br/>may NOT judge eligibility
+**It says what it did not check.** Some official conditions have no sensible question ("your crop is notified this season"). While one is open, the best result is "likely", with that condition listed to confirm. A test fails if a scheme can ever say "all conditions met" with one open.
 
-    loop for each of 49 live schemes
-        E->>E: evaluate every clause against typed facts
-    end
+**Closed schemes stay closed.** Five schemes in the catalogue have ended, paused or been replaced. Each carries the official source that says so and is never offered.
 
-    alt a required fact is missing
-        E-->>U: ask a targeted question
-        Note over E: never assumes a value
-    else all facts present
-        E-->>G: verdict plus rule IDs plus source clauses
-    end
+**A person signs off rules.** 138 of the 179 rules have been read by a person against the official text. The rest are listed in [docs/rule-signoff.md](docs/rule-signoff.md), with source and condition side by side.
 
-    G-->>U: friendly prose plus verbatim citations plus application packet
-    Note over G: may rephrase —<br/>may NOT alter a verdict
-    O->>U: marks "BPL card seen" in assisted mode
-    Note over O: an annotation beside the verdict —<br/>never an input to the engine
-```
+![Questions with the live list of schemes](docs/screenshots/check.png)
 
-### 3 · Provenance chain
+![A result, with what the scheme needs beside what the person said](docs/screenshots/result.png)
 
-Every sentence in a report — and every line of an application packet — traces back to a government document. Grounding holds **by construction**, not by post-hoc checking.
+## Built for the phones people have
 
-```mermaid
-flowchart TD
-    A["Official source<br/>myScheme.gov.in · ministry PDFs"] -->|"fetch and clean<br/>URL and date preserved"| B["data/corpus/scheme.json<br/><i>sectioned official text</i>"]
-    B -->|"human encodes clause into rule"| C["app/rules/schemes/scheme.yaml<br/><i>rule + verbatim quote + source_url</i>"]
-    C -->|"3-state unit tests<br/>pass · fail · unknown"| D["Rules engine"]
-    D -->|"verdict carries its rule"| E["Report reason<br/><i>Requirement met — widowed</i>"]
-    E -->|"expandable in the UI"| F["“The applicant's husband has died.”<br/>View the official source"]
-    B -->|"split into lines, never rewritten"| P["Application packet<br/><i>documents · numbered steps · links</i>"]
+- The home page is about 70 KB of fonts and 320 KB of scripts in English. Each language downloads only its own typeface.
+- All eleven languages use one typeface family drawn for Indian scripts, and fit a 360-pixel screen.
+- Nothing is smaller than 15 px. Colour pairs are tested for contrast. Everything works from a keyboard.
+- A result can be printed, sent on WhatsApp, or saved as a file and opened on another computer. Operator mode lets a helper at a Common Service Centre note which papers they have seen; it never changes a result.
 
-    G["Freshness monitor"] -.->|"re-fetches and diffs<br/>flags drift"| B
+![Bengali, Tamil and Hindi](docs/screenshots/languages.png)
 
-    style A fill:#FFF8F0,stroke:#8B3A1D
-    style F fill:#E8F5E9,stroke:#2E7D32
-    style P fill:#E8F5E9,stroke:#2E7D32
-```
+## Limits
 
----
+- 46 schemes: central ones and Uttar Pradesh. India has thousands more. "Does not fit" here never means no help exists.
+- It believes what people type. Offices check papers.
+- 41 rules changed or added in December 2026 are waiting for a second reading.
+- Every language except English was translated by machine and needs a native speaker.
+- The official pages were last compared with the stored text in July 2026.
+- This is information, not legal advice.
 
-## Evaluation
+## Run it
 
-The system is built as a controlled experiment with **exactly one variable**: who decides eligibility.
-
-|  | LLM-only baseline | Rules-as-code *(shipped)* |
-| --- | --- | --- |
-| Facts from user text | LLM | LLM |
-| Retrieval over official text | BGE-small + Chroma | BGE-small + Chroma |
-| **Eligibility decision** | **LLM judgment** | **Deterministic rules engine** |
-| Verification | claim/quote containment | grounded by construction |
-| Explanation | LLM | LLM *(cannot alter verdicts)* |
-
-### Results
-
-**2026-09-27 · rules engine · 52 labeled cases · 111 judged (profile, scheme) pairs**
-
-| Metric | Central schemes *(41 cases)* | Uttar Pradesh schemes *(11 cases)* | All |
-| --- | ---: | ---: | ---: |
-| Judged pairs | 92 | 19 | **111** |
-| Eligibility accuracy | 96.7% | 100% | **97.3%** |
-| **False positives** *(entitlement promised that is not owed)* | 0 | 0 | **0** |
-| **False negatives** *(entitlement missed)* | 0 | 0 | **0** |
-| Declined to judge *(asked for a missing fact)* | 3 | 0 | 3 |
-| Faithfulness *(claims supported by the cited official text)* | 72.6% | 73.3% | 72.8% |
-| Retrieval precision / recall | 0.110 / 0.477 | 0.163 / 0.803 | — |
-
-The Uttar Pradesh cases were labeled from the official clauses before the engine was run on them: eligible, not-eligible and need-more-information outcomes for each of the six state schemes, plus a Bihar resident as an out-of-state control (the UP schemes must not appear). Facts were extracted from free text by `openai/gpt-oss-20b` for the central cases and `qwen/qwen3.8-27b` for the Uttar Pradesh cases (the first model's daily free-tier limit ran out mid-run); faithfulness was judged by `qwen/qwen3.8-27b`. Summaries were fixed templates — they are not scored and cannot affect a verdict.
-
-Retrieval only decides which *need-more-information* schemes are worth showing; verdicts never depend on it. Its recall on the central cases is lower than in earlier runs, whose facts were extracted by a different model family — the query is built from the extracted profile — and is under investigation rather than tuned against this set.
-
-**The controlled comparison** (2026-07-13, 41 cases, 92 pairs, same retriever and generator for both phases): the LLM-only baseline scored 56.5% with **16 false entitlements** and 15 missed ones; the rules engine scored 91.3% with **0 and 0**. The rules engine has asserted zero false entitlements in every run since.
-
-Reproduce (all LLM calls are disk-cached):
+The site (Node 22.18 or newer):
 
 ```bash
-cd backend
-PRIMARY_LLM=groq GROQ_MODEL=openai/gpt-oss-120b GROQ_JUDGE_MODEL=qwen/qwen3.8-27b \
-  uv run python -m evals.run_eval --phase rules
-```
-
-Raw run artifacts live in `backend/evals/results/`.
-
----
-
-## What it looks like
-
-### Guided wizard — six steps, no login
-
-Questions appear only when they matter: a person in Uttar Pradesh is also asked about other government pensions and the number of children, because the state's pensions and Kanya Sumangala Yojana depend on them. Three one-click demo profiles open a full report without answering anything.
-
-![Guided eligibility wizard](docs/screenshots/wizard.png)
-
-### The report — verdict, reasoning, and an application packet for every scheme you qualify for
-
-Each eligible or likely-eligible scheme opens an **application packet**:
-
-- a generic applicant worksheet, filled from the check where the answer is known and left blank where it isn't — clearly labelled as a worksheet, not the scheme's form;
-- the documents **the official page lists**, to tick off as you gather them — with where to get each missing one, how long it takes and what it costs; if the page lists none, the packet says so instead of guessing;
-- the official application steps, numbered, split by online portal and offline office, with the official links — the source text is rendered as written, never paraphrased;
-- a "before you go" list for conditional verdicts: exactly which self-declared facts the office will verify, and with what proof;
-- print-ready packet and a one-tap WhatsApp summary.
-
-Across all your schemes, missing documents are **ranked by how many schemes each one unlocks** — "income certificate: needed for 3 of your schemes".
-
-![Eligibility report](docs/screenshots/results.png)
-
-### Every claim expands into the government's own words
-
-This is the feature the whole architecture exists to make possible.
-
-![Citation expanded to the official clause](docs/screenshots/citation.png)
-
-### Assisted mode — a person in the loop
-
-At a CSC or Jan Seva Kendra, an operator switches on assisted mode. For each self-declared fact behind a *likely eligible* verdict they can mark **document seen** (with a short note). That appears as a separate "Verified by operator" badge and on a printed **hand-off sheet** — facts confirmed, documents still missing, and the scheme's own offline steps. **The verdict never changes**: it is the rules engine's alone, and a test pins that.
-
-### Case file — pick up where you left off
-
-A check can be kept as a case: answers, document ticks and operator notes. Saving on the device is opt-in and never automatic in assisted mode; a case moves between a phone and a CSC computer as a JSON file, validated strictly on import. Re-checking a saved case shows **what changed since last time** — schemes newly within reach, verdicts that flipped. A case holds no name or ID number, and nothing about it is stored on the server.
-
-### Multilingual by construction
-
-Prose is translated at the API edges. **Verdicts, amounts, scheme names, and official quotes are language-invariant** — notice the citation stays in its original official English while everything around it is Hindi.
-
-![Hindi report](docs/screenshots/hindi.png)
-
-### Scheme explorer — the rules are public, not a black box
-
-Every scheme page publishes the exact rules the check applies, each with its quoted clause. The catalog filters by central or state scheme; Uttar Pradesh schemes carry a "State scheme — Uttar Pradesh" badge.
-
-![Scheme detail showing the encoded rules](docs/screenshots/scheme-detail.png)
-
-![Scheme catalog](docs/screenshots/catalog.png)
-
----
-
-## Key design decisions
-
-### Rules as code
-
-Eligibility lives in versioned YAML — not in prompts, and not in Python branches:
-
-```yaml
-# app/rules/schemes/wpup.yaml (excerpt)
-- id: family-income-cap-200k
-  kind: require
-  when: { field: annual_family_income_inr, op: lte, value: 200000 }
-  clause: The annual income of the applicant and her family from all sources should not exceed ₹ 2,00,000/-
-  source_url: https://www.myscheme.gov.in/schemes/wpup
-  ask: Is your family's total yearly income ₹2,00,000 or less?
-  review_status: verified
-```
-
-Because rules are **data**, the system gets several properties for free: every verdict carries its citation, rules are unit-testable in isolation, the frontend publishes the exact logic it applies, and adding a scheme becomes an encoding task rather than an engineering one.
-
-### Three-valued logic
-
-Rules evaluate to **pass / fail / unknown** — never a guessed boolean. An `unknown` propagates into a targeted follow-up question instead of a silent assumption. This is why the report distinguishes *"you appear eligible"* from *"likely eligible — the office will verify your BPL status."*
-
-### State schemes without a second engine
-
-Uttar Pradesh schemes are ordinary rule files whose first rule is `state eq "Uttar Pradesh"` — a self-declared fact with a residence-proof hint. State names are canonicalised at the schema boundary ("UP", "U.P." → "Uttar Pradesh"; anything unrecognised → *not stated*), and a test keeps the backend's state list identical to the wizard's. A scheme for a state the person doesn't live in is left out of the report rather than shown as "not eligible", so the near-miss detector can never suggest moving state.
-
-### Human sign-off gate
-
-56 schemes are documented; **49** are decided by the check. Six have machine-drafted rules held behind a review gate and are visibly marked *"check coming soon"*; one is listed for reference only (its applicant is an institution). Every rule carries a `review_status`: machine-drafted rules live in `rules/proposed/`, which the engine never loads, and a person certifies each rule against its official clause — the sign-off checklist is generated from the YAML itself.
-
-### Graceful failure
-
-If both LLM providers are down, the rules-only path still returns every verdict, reason and application packet; the one-line summaries fall back to fixed templates and the report says *"explanations simplified"*. The guided wizard never needs an LLM to reach a verdict.
-
-### Freshness monitoring
-
-A scheduled job re-fetches every myScheme-sourced page and diffs it against the audited corpus text, surfacing a "last verified" date in the UI and flagging drift for re-review. Government pages change silently; a civic tool that does not notice is worse than no tool.
-
----
-
-## Coverage
-
-|  | Count |
-| --- | ---: |
-| Schemes documented in the catalog | **56** |
-| Schemes the eligibility check decides | **49** — 43 central, 6 Uttar Pradesh |
-| Rules encoded from official text | **155** |
-| Rules certified by a person against their clause | **155** |
-| Languages | **11** |
-| Backend tests | **440** |
-| Frontend unit tests | **22** |
-
-Uttar Pradesh schemes: Old Age Pension, Widow Pension, Divyang Pension, Mukhyamantri Kanya Sumangala Yojana, Post-Matric Scholarship (OBC), and SC/ST Pre-Matric Scholarship.
-
-Languages: English, हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ.
-
----
-
-## Stack
-
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Frontend | Next.js 16 · React 19 · Tailwind v4 | Static prerendering; works on low-end phones |
-| API | FastAPI · Pydantic v2 | Typed contracts, OpenAPI for free |
-| Orchestration | LangGraph | Explicit node graph — the pipeline is inspectable, not implicit |
-| Embeddings | BGE-small (ONNX) | CPU-only, no GPU bill |
-| Vector store | Chroma | Built from the committed corpus; instant cold start |
-| Reranker | MiniLM cross-encoder (ONNX) | Local, free, measurably better than BM25 fusion here |
-| LLMs | Gemini 2.5 Flash, with Groq-hosted gpt-oss-120b as fallback and eval judge | Free tiers with automatic fallback routing; all calls disk-cached |
-| Persistence | Browser only (localStorage, JSON case file) | No accounts, no database of people |
-
----
-
-## Repository layout
-
-```
-backend/
-  app/ingestion/    fetch -> clean -> chunk -> embed -> index (provenance preserved)
-  app/retrieval/    dense sweep + cross-encoder rerank over the corpus
-  app/rules/        rules engine, YAML rule repository, application-packet parser, document guides
-  app/agent/        LangGraph pipeline: profile -> retrieve -> decide -> explain
-  app/extraction/   LLM-assisted rule drafting + semantic audit (human-gated)
-  app/i18n/         translation at the API edges
-  app/llm/          disk-cached Gemini/Groq clients + fallback router
-  app/api/          FastAPI (OpenAPI-documented)
-  evals/            labeled dataset, metrics, faithfulness judge, runner
-  tests/            every rule in 3 logic states + boundaries + pipeline
-frontend/
-  app/              wizard, report, scheme explorer, trust and explainer pages
-  components/assess application packet, document priority, assisted mode, case file
-  lib/              packet, assisted, case and verdict-diff logic (pure, node-tested)
-data/corpus/        cleaned official text (committed, with fetch dates)
-data/raw/           raw API responses and source PDFs (provenance)
-dataset/            published eligibility-rules dataset bundle
-```
-
----
-
-## Quickstart
-
-**Prerequisites:** Python 3.11+, Node 23.6+ (the frontend unit tests use Node's native TypeScript support), [uv](https://docs.astral.sh/uv/)
-
-```bash
-git clone https://github.com/Ansh-Goyal01/ADHIKAAR.git && cd ADHIKAAR
-
-# 1 - Keys (both free tiers)
-#     https://aistudio.google.com/apikey  |  https://console.groq.com/keys
-cp .env.example .env        # add GEMINI_API_KEY and GROQ_API_KEY
-                            # optional: GROQ_MODEL (fallback, default openai/gpt-oss-120b), PRIMARY_LLM=groq
-
-# 2 - Backend
-cd backend
-uv sync
-uv run python -m app.ingestion index      # builds the vector index from the committed corpus
-uv run uvicorn app.api.main:app --port 8000
-
-# 3 - Frontend (new terminal)
 cd frontend
 npm install
-cp .env.example .env.local                # points at http://localhost:8000
-npm run dev
+npm run dev        # http://localhost:3000
+npm test
 ```
 
-Open <http://localhost:3000>, or pick a demo profile on the first wizard step.
+The rules and the evaluation (Python 3.11, [uv](https://docs.astral.sh/uv/)):
 
-Tests: `cd backend && uv run python -m pytest` and `cd frontend && npm test`.
+```bash
+cd backend
+uv sync
+uv run python -m pytest -m "not slow"
+uv run python -m evals.run_rules_only        # the first column of the table; no API key needed
+```
 
-Every rule is tested in all three logic states (pass / fail / unknown) plus boundary values — a 17-year-old and an 18-year-old must land on opposite sides of an 18-year threshold, and the suite says so explicitly.
+After changing a rule in `backend/app/rules/schemes/`, from `backend/`:
 
----
+```bash
+uv run python ../scripts/generate_scheme_data.py       # what the site runs on
+uv run python ../scripts/generate_parity_fixtures.py   # the two-engine test
+uv run python ../scripts/generate_rule_signoff.py      # the review list
+uv run python ../scripts/build_dataset.py              # the public dataset
+```
 
-## Deployment
+Tests fail if any of the first, second or fourth is forgotten.
 
-**Backend.** The FastAPI app runs as a container or a Python serverless function; set `GEMINI_API_KEY` and `GROQ_API_KEY` as secrets. The Chroma index is built from the committed corpus at build time.
+### Where things are
 
-**Frontend to Vercel.** Set root directory to `frontend/` and `NEXT_PUBLIC_API_URL` to the backend URL. `NEXT_PUBLIC_*` values are baked at build time, so redeploy after changing them.
+```
+backend/app/rules/       the engine and one YAML file per scheme
+backend/app/extraction/  LLM drafts of new rules, never loaded until a person approves them
+backend/app/agent/       the free-text pipeline behind the July numbers; the site does not use it
+backend/evals/           labelled people, metrics, past runs
+frontend/lib/engine/     the TypeScript engine, question picker, side-by-side facts
+frontend/app/            pages
+data/corpus/             official text as fetched, with links and dates
+dataset/                 the rules and people as an open dataset (CC BY 4.0)
+```
 
-The API is rate-limited per client IP (10 req/min) and CORS-restricted.
+To deploy, point Vercel at `frontend/`. It needs no environment variables.
 
----
+## Next
 
-## Limitations (honest ones)
+1. An MCP server, so other assistants can ask this engine instead of guessing.
+2. Agents that draft rules for new states from official pages. Drafts still go through the sign-off list.
+3. A larger test set written by someone else.
 
-- **One state so far.** Six Uttar Pradesh schemes are covered; no other state's schemes are. For anyone outside Uttar Pradesh, *"not eligible here" is not "not eligible anywhere."*
-- **Self-reported facts.** BPL/SECC membership and state residence cannot be verified from a conversation, so such verdicts are explicitly conditional (*likely eligible*) and the packet lists the proof to carry. Operator annotations record what was seen; they do not change verdicts.
-- **Simplified rules.** Some rarely-triggered criteria are not encoded — e.g. notified-crop areas (PMFBY), Kanya Sumangala's twins exception, the age-as-of-1-July reference date for the UP pre-matric scholarship. Every simplification is listed in its rule file, beside the rule it affects.
-- **PMS-SC provenance.** The official guidelines PDF is a scan; its corpus text is a model transcription cross-checked against the department's pages.
-- **Document lists depend on the official page.** 19 of the 56 corpus entries have no documents section upstream; their packets say so and point to the office instead of guessing.
-- **Small eval set.** 52 cases / 111 pairs — these are counts, not significance claims.
-- **Multilingual parity in progress.** Hindi is hand-reviewed; the other nine Indic languages are machine-translated and awaiting native-speaker review.
-- **Not legal advice.** Final decisions always rest with the implementing authorities.
+## Sources
 
----
-
-## Roadmap
-
-- More states, starting with the largest by population, through the same ingestion and sign-off pipeline
-- Formal verification of the rule base (SMT) — prove no scheme has contradictory or unreachable clauses
-- Offline-first PWA: compile rules to a client-side evaluator, verified for parity against the Python engine
-- Public eligibility API and MCP server, so other assistants can call a verified engine instead of hallucinating entitlements
-- Change detection that opens a pull request when an official clause changes
-
----
-
-## License and data
-
-Scheme text belongs to the **Government of India** and the **Government of Uttar Pradesh**, reproduced from public official sources with URLs and fetch dates preserved. No personal data is collected or stored server-side; the eligibility check requires no login, and anything kept — a resume code, a saved case, an exported case file — stays on the person's own device.
-
-<div align="center">
-
-**Sources:** [myScheme](https://www.myscheme.gov.in/) · ministry guidelines and gazette PDFs *(linked per scheme)*
-
-*Built to be checkable. If a verdict looks wrong, every claim links to the text it came from — go read it.*
-
-</div>
+Scheme text belongs to the Government of India and the Government of Uttar Pradesh and comes from public official pages, mostly [myScheme](https://www.myscheme.gov.in/), with links and dates kept. Anek typeface: SIL Open Font License.
