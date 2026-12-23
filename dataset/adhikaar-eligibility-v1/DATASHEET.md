@@ -36,7 +36,7 @@ hash-pinned `manifest.json`):
 | `personas.jsonl` | 56 | One hand-written household description with **gold** verdicts (`eligible` / `not_eligible` / `need_info`) per scheme. |
 
 **Instances.** Rules are executable encodings of scheme text. Personas are
-free-text household descriptions phrased as a user would, each with expert labels.
+free-text household descriptions phrased as a user would, each labelled by hand by the project's author.
 
 **Labels.** Persona `gold` was assigned by reading each scheme's official
 eligibility and exclusion text against the household facts. `need_info` marks
@@ -45,7 +45,8 @@ a *correct* label, not a failure.
 
 **Splits.** `personas.jsonl` carries a `split` field: `train` (41) and `heldout`
 (15). The held-out set was written once and **withheld during rule development** to
-guard against overfitting the rules to known cases.
+guard against overfitting the rules to known cases. It stopped being held out in December
+2026, when its facts were typed in by hand and used to check the rule review.
 
 **Is anything missing?** Yes, and it is recorded, not hidden. Each scheme's
 `simplifications` list names criteria present in the official text that the rules do
@@ -72,7 +73,7 @@ a fixed household-fact schema, then unit-tested. Rules carry a `review_status`:
 `encoded` (machine-encoded + unit-tested) or `verified` (a human read the rule beside
 its source clause and certified it).
 
-**Build.** This bundle is a deterministic projection produced by
+**Build.** The bundle is a deterministic projection produced by
 [`scripts/build_dataset.py`](../../scripts/build_dataset.py) from the repository's
 rule files and eval sets — it invents nothing. `manifest.json` records the source
 git commit and a SHA-256 of every file.
@@ -81,21 +82,21 @@ git commit and a SHA-256 of every file.
 
 ## Evaluation & Recommended Uses
 
-`eval_report.json` carries the headline numbers. On the labeled pairs:
+`eval_report.json` carries the headline numbers.
 
-| | Deterministic rules engine | LLM baseline |
-|---|---|---|
-| Accuracy | **91.3%** | 54.35% |
-| **False positives (overclaimed entitlements)** | **0** | 14 |
-| False negatives | 0 | 14 |
-| Determinism | same input → same output | none |
+| | Rules, facts typed by hand (Dec 2026) | LLM reads facts, rules decide (Jul 2026) | LLM decides (Jul 2026) |
+|---|---|---|---|
+| Checks | 126 | 92 | 92 |
+| Wrong "yes" (a promise the scheme won't keep) | **0** | **0** | 14 |
+| Wrong "no" | **0** | **0** | 14 |
+| Left undecided | 4 | 8 | 14 |
 
-**The claim this dataset supports** is not "100% accurate" — it is **zero false
-positives with full determinism, every verdict backed by verbatim official clause
-text.** Remaining gaps show up as *abstentions* (`need_info`), never as invented
-eligibility. The `rules`-phase eligibility numbers are **reproducible offline** (no
-LLM in the verdict path); faithfulness and the LLM baseline require an LLM judge and
-are reported as measured. See `eval_report.json` for the reproduction command.
+The first column is reproducible offline with `python -m evals.run_rules_only`. The other two
+need an LLM and predate the December rule review, which changed the rules of 22 schemes.
+
+**What this does not show.** The people and labels were written by the project's author, so
+these are regression tests. They say the rules do what the author read in the official text;
+they do not say how often a real applicant would be accepted.
 
 **Intended uses.** Benchmarking eligibility/verdict systems; training or evaluating
 rule-extraction and clause-grounding models; research on abstention and

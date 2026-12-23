@@ -31,18 +31,24 @@ people  = [json.loads(l) for l in open("personas.jsonl", encoding="utf-8")]
 r = rules[0]
 print(r["clause"], "->", r["source_url"])
 
-# Personas carry expert gold labels; 'need_info' means "correctly abstain":
+# Personas carry hand-written gold labels; 'need_info' means "correctly abstain":
 p = people[0]
 print(p["message"], p["gold"])
 ```
 
 ## The headline
 
-On 92 labeled (persona, scheme) pairs, the deterministic rules engine scores
-**91.3% accuracy with 0 false positives**, versus **54.35% with 14 false positives**
-for an LLM baseline. It never invents an entitlement — gaps surface as abstentions.
-Full numbers and the reproduction command are in [`eval_report.json`](eval_report.json);
-the methodology is in [`DATASHEET.md`](DATASHEET.md).
+Two measurements, and they are not the same thing:
+
+- **Rules alone, facts typed in by hand** (`rules_engine_on_typed_facts`, December 2026):
+  67 people, 126 checks, 0 wrong "yes", 0 wrong "no", 4 left undecided. No LLM anywhere.
+  Reproduce with `python -m evals.run_rules_only` from `backend/`.
+- **An LLM reads free text, then the rules decide** (`labeled_pairs`, July 2026, before the
+  December rule review): 91.3% on 92 pairs with 0 wrong "yes", against 54.35% and 14 wrong
+  "yes" for an LLM deciding by itself. On the 15 held-out pairs it was 86.7% with 1 wrong "yes".
+
+The people and their answers were written by the project's own author, so treat these as
+regression tests, not as proof of accuracy in the field. Method: [`DATASHEET.md`](DATASHEET.md).
 
 ## Rebuild / verify
 

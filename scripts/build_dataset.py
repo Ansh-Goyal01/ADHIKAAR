@@ -28,6 +28,7 @@ RULES_DIR = ROOT / "backend" / "app" / "rules" / "schemes"
 EVALS_DIR = ROOT / "backend" / "evals"
 CORPUS_DIR = ROOT / "data" / "corpus"
 RESULTS_DIR = EVALS_DIR / "results"
+RULES_EVAL = ROOT / "frontend" / "lib" / "data" / "rules-eval.json"
 
 DATASET_VERSION = "v1"
 OUT_DIR = ROOT / "dataset" / f"adhikaar-eligibility-{DATASET_VERSION}"
@@ -96,6 +97,7 @@ def build_rules_and_schemes() -> tuple[list[dict], list[dict]]:
                     "source_url": rule["source_url"],           # exact government source
                     "ask": rule["ask"],                         # plain-language question
                     "self_declared": rule.get("self_declared", False),
+                    "if_unknown": rule.get("if_unknown", "ask"),  # ask | confirm
                     "review_status": rule.get("review_status", "encoded"),
                 }
             )
@@ -110,6 +112,8 @@ def build_rules_and_schemes() -> tuple[list[dict], list[dict]]:
                 "n_require": sum(1 for r in rules if r["kind"] == "require"),
                 "n_exclude": sum(1 for r in rules if r["kind"] == "exclude"),
                 "simplifications": scheme.get("simplifications", []),
+                "checks": scheme.get("checks", []),
+                "availability": scheme.get("availability"),
             }
         )
 
@@ -157,14 +161,16 @@ def build_eval_report() -> dict:
         "note": (
             "The rules engine is deterministic (no LLM in the verdict path): same input, "
             "same output. Reproduce the rules rows offline with "
-            "`python -m evals.run_eval --phase rules`. Faithfulness (post_verifier) and the "
-            "llm baseline require an LLM judge/runner and are reported as measured."
+            "`python -m evals.run_rules_only` (facts typed by hand, no LLM anywhere). The "
+            "labeled_pairs rows are older: they were measured in July 2026 with an LLM reading "
+            "the facts out of free text, before the December 2026 rule review."
         ),
         "labeled_pairs": {
             "main_set": _latest_result("rules"),
             "main_set_llm_baseline": _latest_result("llm"),
             "heldout_set": _latest_result("heldout-rules"),
         },
+        "rules_engine_on_typed_facts": json.loads(RULES_EVAL.read_text(encoding="utf-8")),
     }
 
 
@@ -183,6 +189,8 @@ def build_schema() -> dict:
             "ask": "plain-language question that resolves the fact when unknown",
             "self_declared": "true if the state verifies this fact "
             "(softens 'eligible' to 'likely_eligible')",
+            "if_unknown": "'ask' (the fact must be known) or 'confirm' (an unanswered fact is "
+            "listed for the person to confirm)",
             "review_status": "'encoded' (machine-encoded + unit-tested) or "
             "'verified' (human-certified against source)",
         },
@@ -193,6 +201,9 @@ def build_schema() -> dict:
             "version": "date-versioned rule file",
             "n_rules / n_require / n_exclude": "rule counts",
             "simplifications": "honest omissions — criteria in the official text not yet encoded",
+            "checks": "official conditions no profile field covers; while one is open the best "
+            "verdict is 'likely_eligible'",
+            "availability": "set when the scheme is closed, paused or replaced, with its source",
         },
         "personas.jsonl": {
             "case_id": "unique persona id",

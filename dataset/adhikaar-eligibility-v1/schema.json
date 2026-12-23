@@ -9,6 +9,7 @@
     "source_url": "exact government source the clause was read from",
     "ask": "plain-language question that resolves the fact when unknown",
     "self_declared": "true if the state verifies this fact (softens 'eligible' to 'likely_eligible')",
+    "if_unknown": "'ask' (the fact must be known) or 'confirm' (an unanswered fact is listed for the person to confirm)",
     "review_status": "'encoded' (machine-encoded + unit-tested) or 'verified' (human-certified against source)"
   },
   "schemes.jsonl": {
@@ -17,7 +18,9 @@
     "name": "full scheme name",
     "version": "date-versioned rule file",
     "n_rules / n_require / n_exclude": "rule counts",
-    "simplifications": "honest omissions — criteria in the official text not yet encoded"
+    "simplifications": "honest omissions — criteria in the official text not yet encoded",
+    "checks": "official conditions no profile field covers; while one is open the best verdict is 'likely_eligible'",
+    "availability": "set when the scheme is closed, paused or replaced, with its source"
   },
   "personas.jsonl": {
     "case_id": "unique persona id",

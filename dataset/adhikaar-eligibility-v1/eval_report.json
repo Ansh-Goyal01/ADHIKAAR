@@ -1,5 +1,5 @@
 {
-  "note": "The rules engine is deterministic (no LLM in the verdict path): same input, same output. Reproduce the rules rows offline with `python -m evals.run_eval --phase rules`. Faithfulness (post_verifier) and the llm baseline require an LLM judge/runner and are reported as measured.",
+  "note": "The rules engine is deterministic (no LLM in the verdict path): same input, same output. Reproduce the rules rows offline with `python -m evals.run_rules_only` (facts typed by hand, no LLM anywhere). The labeled_pairs rows are older: they were measured in July 2026 with an LLM reading the facts out of free text, before the December 2026 rule review.",
   "labeled_pairs": {
     "main_set": {
       "source_file": "rules-20260713-0602.json",
@@ -52,5 +52,12 @@
         "post_claims": 99
       }
     }
+  },
+  "rules_engine_on_typed_facts": {
+    "people": 67,
+    "checks": 126,
+    "wrong_yes": 0,
+    "wrong_no": 0,
+    "undecided": 4
   }
 }
