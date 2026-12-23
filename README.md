@@ -43,7 +43,7 @@ flowchart LR
     PY -.->|"15,657 verdicts must be identical"| TS
 ```
 
-**There is no server.** The site is static files. The rules run in the browser, so a result appears as you answer and nothing you type is sent anywhere. The first version ran an LLM, an embedding model and a vector index on a 512 MB server, and ran out of memory before it could answer.
+**The website has no server.** It is static files. The rules run in the browser, so a result appears as you answer and nothing you type is sent anywhere. The first version ran an LLM, an embedding model and a vector index on a 512 MB server, and ran out of memory before it could answer.
 
 **Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 51 schemes in both and fails on the first difference in verdict, reason or missing fact.
 
@@ -60,6 +60,28 @@ flowchart LR
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
 ![A result as a road: one milestone per office, with the papers and forms to do there](docs/screenshots/result.png)
+
+## Ask it from an AI assistant
+
+`https://adhikaar-frontend.vercel.app/api/mcp` is an [MCP](https://modelcontextprotocol.io) server. Add that address to an assistant that takes remote MCP servers (in Claude it is called a custom connector). It needs no login.
+
+The assistant does the talking, in any language. The rules still do the deciding.
+
+| Tool | What it returns |
+| --- | --- |
+| `check_schemes` | Matches, what to confirm first, and the three most useful questions to ask next |
+| `explain_scheme` | Each rule for one scheme, whether it is met, and the official sentence |
+| `scheme_details` | Papers and steps |
+| `list_schemes` | Finds a scheme by name, and says if it is open, closed or not checked |
+
+An assistant can still get things wrong, so the server is strict about what it accepts:
+
+- Its inputs are built from the website's own questions. A test fails if the two differ.
+- It refuses facts it does not know, and gives no verdict on facts that contradict each other.
+- A missing fact becomes a question, never a guess. "Not sure" is not counted as "no".
+- A test plays an assistant that knows nothing and follows `next_questions`. It must end with the same schemes as the website.
+
+Unlike the website, this does send answers over the internet: to the assistant, and from it to this server. The server stores and logs none of them, and has no field for a name, phone or ID number.
 
 ## Built for the phones people have
 
@@ -120,6 +142,7 @@ backend/app/extraction/  LLM drafts of new rules, never loaded until a person ap
 backend/app/agent/       the free-text pipeline behind the July numbers; the site does not use it
 backend/evals/           labelled people, metrics, past runs
 frontend/lib/engine/     the TypeScript engine, question picker, side-by-side facts
+frontend/lib/mcp/        the MCP server: inputs, tools, rules for assistants
 frontend/app/            pages
 data/corpus/             official text as fetched, with links and dates
 dataset/                 the rules and people as an open dataset (CC BY 4.0)
@@ -129,7 +152,7 @@ To deploy, point Vercel at `frontend/`. It needs no environment variables.
 
 ## Next
 
-1. An MCP server, so other assistants can ask this engine instead of guessing.
+1. More central schemes, in batches a person can check.
 2. Agents that draft rules for new states from official pages. Drafts still go through the sign-off list.
 3. A larger test set written by someone else.
 

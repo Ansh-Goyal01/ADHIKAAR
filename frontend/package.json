@@ -10,14 +10,17 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/**/*.test.mts\""
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.24.0",
+    "mcp-handler": "^2.6.0",
     "next": "^16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@fontsource-variable/anek-bangla": "5.3.1",
@@ -30,6 +33,7 @@
     "@fontsource-variable/anek-odia": "5.3.1",
     "@fontsource-variable/anek-tamil": "5.3.1",
     "@fontsource-variable/anek-telugu": "5.3.1",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

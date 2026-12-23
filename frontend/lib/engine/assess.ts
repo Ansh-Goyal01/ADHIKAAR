@@ -1,6 +1,6 @@
 /** Everything the results page shows about each scheme, worked out locally. */
 
-import engineData from "../data/engine.json";
+import engineData from "../data/engine.json" with { type: "json" };
 import type { AssessResponse, ConfirmationStep, SchemeResult, UserProfile, Verdict } from "../types";
 import {
   type EngineScheme,
@@ -9,7 +9,7 @@ import {
   isOutOfState,
   leavesOf,
   settleFacts,
-} from "./evaluate";
+} from "./evaluate.ts";
 
 export const ENGINE_SCHEMES = engineData as unknown as EngineScheme[];
 
