@@ -19,7 +19,8 @@ from math import exp
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 from app.config import settings
-from app.retrieval.search import RetrievedChunk, search
+from app.retrieval.models import RetrievedChunk
+from app.retrieval.search import search
 
 DENSE_POOL_K = 40  # breadth of the dense candidate sweep fed to the cross-encoder
 TOP_SCHEMES = 8  # schemes kept, ranked by their single best chunk

@@ -53,7 +53,7 @@ holds_constitutional_or_political_post: bool — self/family holds(-held) consti
 is_practicing_registered_professional: bool — self/family is a registered practicing professional
 cultivates_crops: bool — actively cultivates crops (owner, tenant, or sharecropper)
 has_land_ownership_or_tenure_docs: bool — has land papers or a valid written tenancy agreement
-house_type: "kutcha" | "pucca"
+house_type: "kutcha" | "pucca" | "none" (no house at all)
 owns_motorized_vehicle: bool — household owns a motorised 2/3/4-wheeler or fishing boat
 is_pmjay_priority_category: bool — household matches an SECC deprivation/occupational category
 has_lpg_connection: bool — household already has an LPG connection
@@ -61,12 +61,23 @@ is_street_vendor: bool — sells goods/services from a cart/stall/public space
 has_vending_certificate_or_lor: bool — holds a Certificate of Vending or vendor ID, is listed in the ULB vending survey, or holds a LoR
 is_vishwakarma_trade_artisan: bool — self-employed artisan in one of the 18 Vishwakarma trades
 is_post_matric_student: bool — studying beyond class 10 at a recognized institution
-is_pregnant: bool — the person is currently pregnant
+is_pregnant: bool — the person is pregnant, or had a baby in the last 9 months
 single_girl_child: bool — the applicant is the only girl child in the family (no brother)
 disability_type: one of autism|cerebral_palsy|intellectual_disability|multiple_disabilities|other
 bereavement_event: bool — the family's primary breadwinner has died
 receives_other_govt_pension: bool — already draws a pension under another state/central scheme
 number_of_children: int — number of children in the family
+earlier_children: int — for a pregnant woman or new mother, children she had before this baby
+applicant_pays_income_tax: bool — the applicant personally pays income tax
+applicant_monthly_income_inr: int — what the applicant alone earns in a month
+member_earns_over_10k: bool — someone in the household earns more than Rs 10,000/month
+has_pf_esi_or_nps: bool — member of EPFO (PF), ESIC or the National Pension System
+govt_job_is_group_d: bool — the family's government job/pension is MTS, Class IV or Group D
+household_has_listed_assets: bool — fridge, landline, farm machinery, or KCC limit of Rs 50,000+
+family_owns_pucca_house: bool — someone in the family owns a pucca house anywhere in India
+study_level: "school_1_8" | "school_9_10" | "school_11_12" | "diploma" | "degree" | "postgraduate" | "other"
+is_first_year_student: bool — first year of the course, or second year by lateral entry
+receives_other_scholarship: bool — already gets another government scholarship
 """
 
 # `notes` is free text the engine never tests; excluded from the vocabulary.

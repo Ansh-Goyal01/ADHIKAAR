@@ -6,13 +6,26 @@ Every rule is one clause of official scheme text made executable:
   surface as questions, and a scheme with unknowns yields `need_more_info`.
 - `self_declared` marks facts the state ultimately verifies (e.g. BPL lists):
   if such a rule is decisive, `eligible` is softened to `likely_eligible`.
+- `checks` are official conditions the questionnaire does NOT evaluate. They are
+  never silently dropped: while one is open the best possible verdict is
+  `likely_eligible`, and the condition is handed to the person to confirm.
+- `availability` records a scheme that has closed, paused or been replaced. No
+  profile can qualify for it, whatever the eligibility text still says.
 """
 
 from typing import Literal
 
 from pydantic import BaseModel, model_validator
 
-from app.agent.state import NearMiss, NearMissCondition, Op, UserProfile, Verdict
+from app.agent.state import (
+    Availability,
+    ConfirmationStep,
+    NearMiss,
+    NearMissCondition,
+    Op,
+    UserProfile,
+    Verdict,
+)
 
 RuleStatus = Literal["met", "failed", "excluded", "unknown"]
 
@@ -92,15 +105,44 @@ class Rule(BaseModel):
     # read the rule beside its source clause and certified it. Only the signer
     # moves a rule forward.
     review_status: Literal["proposed", "encoded", "verified"] = "encoded"
+    # What an unanswered fact means for this rule. `ask`: the verdict waits for
+    # the answer (need_more_info). `confirm`: the rule is a rarer exclusion, so
+    # it doesn't hold the verdict back — it is listed for the person to confirm,
+    # and a real answer still settles it either way.
+    if_unknown: Literal["ask", "confirm"] = "ask"
+    # Plain sentence shown while a `confirm` rule is unanswered; phrased so that
+    # "yes, that's right" means the rule is satisfied.
+    confirm_text: str = ""
     # Free-text flag for the human reviewer (e.g. auto-composed OR groups the
     # signer should confirm). Review metadata only; the engine ignores it.
     notes_for_reviewer: str = ""
+
+    @model_validator(mode="after")
+    def _confirm_rules_say_what_to_confirm(self) -> "Rule":
+        if self.if_unknown == "confirm" and not self.confirm_text.strip():
+            raise ValueError(f"rule {self.id!r} is if_unknown=confirm but has no confirm_text")
+        return self
+
+
+class OfficialCheck(BaseModel):
+    """An official condition the questions do not cover, shown to the person
+    as something to confirm. `skip_when` drops it once the profile already
+    settles it (or shows it can't apply)."""
+
+    id: str
+    text: str  # plain-language statement that should be true of the person
+    clause: str  # the official text, quoted
+    source_url: str
+    skip_when: Condition | None = None
+    review_status: Literal["encoded", "verified"] = "encoded"
 
 
 class SchemeRules(BaseModel):
     scheme_id: str
     version: str
     rules: list[Rule]
+    checks: list[OfficialCheck] = []
+    availability: Availability | None = None
     # Honest omissions: criteria in the official text that the rules do not yet
     # encode. Surfaced on the sign-off checklist and the site's limitations page.
     simplifications: list[str] = []
@@ -115,26 +157,62 @@ class RuleFinding(BaseModel):
     ask: str
     self_declared: bool
     verify_hint: str = ""
+    if_unknown: Literal["ask", "confirm"] = "ask"
+    confirm_text: str = ""
+
+    @property
+    def blocks_as_unknown(self) -> bool:
+        return self.status == "unknown" and self.if_unknown == "ask"
 
 
 class RuleVerdict(BaseModel):
     scheme_id: str
     verdict: Verdict
     findings: list[RuleFinding]
+    open_checks: list[OfficialCheck] = []
+    availability: Availability | None = None
 
     @property
     def unknown_asks(self) -> list[str]:
-        return [f.ask for f in self.findings if f.status == "unknown"]
+        return [f.ask for f in self.findings if f.blocks_as_unknown]
+
+    @property
+    def confirmation_items(self) -> list[ConfirmationStep]:
+        """Everything a conditional verdict rests on, in rule order, then the
+        official conditions no question covers."""
+        items: list[ConfirmationStep] = []
+        for f in self.findings:
+            if f.self_declared and f.status == "met" and f.verify_hint:
+                kind, text = "self_declared", f.verify_hint
+            elif f.status == "unknown" and f.if_unknown == "confirm":
+                kind, text = "unanswered", f.confirm_text
+            else:
+                continue
+            items.append(
+                ConfirmationStep(
+                    rule_id=f.rule_id,
+                    kind=kind,
+                    text=text,
+                    clause=f.clause,
+                    source_url=f.source_url,
+                )
+            )
+        items.extend(
+            ConfirmationStep(
+                rule_id=c.id,
+                kind="unchecked",
+                text=c.text,
+                clause=c.clause,
+                source_url=c.source_url,
+            )
+            for c in self.open_checks
+        )
+        return items
 
     @property
     def confirmations(self) -> list[str]:
-        """For conditional verdicts: the self-declared facts this verdict rests
-        on, phrased as concrete verification steps (where / how to confirm)."""
-        return [
-            finding.verify_hint
-            for finding in self.findings
-            if finding.self_declared and finding.status == "met" and finding.verify_hint
-        ]
+        """The same, as plain sentences."""
+        return [item.text for item in self.confirmation_items]
 
 
 def _blocking_leaves(
@@ -163,7 +241,7 @@ def find_near_miss(
     """A near miss is a not_eligible verdict with exactly one failed/excluded
     rule where re-evaluating WITHOUT that rule yields eligible or
     likely_eligible — i.e. one blocker away, nothing else missing."""
-    if verdict.verdict != "not_eligible":
+    if verdict.verdict != "not_eligible" or scheme.availability is not None:
         return None
     blockers = [f for f in verdict.findings if f.status in ("failed", "excluded")]
     if len(blockers) != 1:
@@ -174,6 +252,7 @@ def find_near_miss(
         scheme_id=scheme.scheme_id,
         version=scheme.version,
         rules=[r for r in scheme.rules if r.id != blocker.rule_id],
+        checks=scheme.checks,
     )
     unlocked = evaluate_scheme(remaining, profile).verdict
     if unlocked not in ("eligible", "likely_eligible"):
@@ -211,16 +290,32 @@ def evaluate_scheme(scheme: SchemeRules, profile: UserProfile) -> RuleVerdict:
             ask=rule.ask,
             self_declared=rule.self_declared,
             verify_hint=rule.verify_hint,
+            if_unknown=rule.if_unknown,
+            confirm_text=rule.confirm_text,
         )
         for rule in scheme.rules
     ]
+    # A check stays open unless the profile positively settles it.
+    open_checks = [
+        check
+        for check in scheme.checks
+        if check.skip_when is None or evaluate_condition(check.skip_when, profile) is not True
+    ]
 
-    if any(f.status in ("failed", "excluded") for f in findings):
+    if scheme.availability is not None:
         verdict: Verdict = "not_eligible"
-    elif any(f.status == "unknown" for f in findings):
+    elif any(f.status in ("failed", "excluded") for f in findings):
+        verdict = "not_eligible"
+    elif any(f.blocks_as_unknown for f in findings):
         verdict = "need_more_info"
-    elif any(f.self_declared for f in findings):
+    elif open_checks or any(f.self_declared or f.status == "unknown" for f in findings):
         verdict = "likely_eligible"
     else:
         verdict = "eligible"
-    return RuleVerdict(scheme_id=scheme.scheme_id, verdict=verdict, findings=findings)
+    return RuleVerdict(
+        scheme_id=scheme.scheme_id,
+        verdict=verdict,
+        findings=findings,
+        open_checks=open_checks,
+        availability=scheme.availability,
+    )

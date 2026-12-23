@@ -47,8 +47,8 @@ VERDICT_ORDER: dict[Verdict, int] = {
 TEMPLATE_SUMMARIES: dict[Verdict, str] = {
     "eligible": "Based on the official rules, you appear to qualify for this scheme.",
     "likely_eligible": (
-        "You appear to qualify based on the official rules — one condition rests on a "
-        "fact the authorities will verify."
+        "You appear to qualify on everything we could check. Confirm the conditions "
+        "listed below before you apply."
     ),
     "need_more_info": "We need one or two more details to check this scheme for you.",
     "not_eligible": (
@@ -81,15 +81,7 @@ def _is_out_of_state(scheme: SchemeRules, verdict: RuleVerdict) -> bool:
 
 
 def _confirmation_steps(verdict: RuleVerdict) -> list[ConfirmationStep]:
-    """Same facts as RuleVerdict.confirmations, keyed by rule id so an
-    operator annotation can point at one without touching the verdict."""
-    if verdict.verdict != "likely_eligible":
-        return []
-    return [
-        ConfirmationStep(rule_id=f.rule_id, text=f.verify_hint)
-        for f in verdict.findings
-        if f.self_declared and f.status == "met" and f.verify_hint
-    ]
+    return verdict.confirmation_items if verdict.verdict == "likely_eligible" else []
 
 
 def _reason_text(finding: RuleFinding) -> str:
@@ -196,19 +188,13 @@ def _llm_summaries(state: AgentState, verdicts: list[RuleVerdict]) -> dict[str, 
 def rules_assess_and_compose(state: AgentState) -> AgentState:
     profile = state["profile"]
     corpus = corpus_by_id()
-    retrieved_schemes = {c.scheme_id for c in state.get("retrieved", [])}
-
     all_rules = load_all_rules()
     verdicts = [
         evaluate_scheme(scheme_rules, profile) for scheme_rules in all_rules.values()
     ]
-    # need_more_info is shown only for schemes retrieval found on-topic — otherwise a
-    # sparse profile would bury the user in questions about irrelevant schemes.
-    verdicts = [
-        v
-        for v in verdicts
-        if v.verdict != "need_more_info" or v.scheme_id in retrieved_schemes
-    ]
+    # Every undecided scheme is listed, fewest missing answers first. A search
+    # index used to pick which ones to show, which hid schemes the person might
+    # qualify for without telling them.
     # State schemes for a state the person doesn't live in are not "not eligible"
     # news worth showing — and must never surface a "move state" near-miss.
     verdicts = [v for v in verdicts if not _is_out_of_state(all_rules[v.scheme_id], v)]
@@ -251,9 +237,10 @@ def rules_assess_and_compose(state: AgentState) -> AgentState:
                 ),
                 **_packet_sections(doc, verdict.verdict),
                 confirmations=_confirmation_steps(verdict),
+                availability=verdict.availability,
             )
         )
-    results.sort(key=lambda r: VERDICT_ORDER[r.verdict])
+    results.sort(key=lambda r: (VERDICT_ORDER[r.verdict], len(r.missing_info)))
     return {
         "results": results,
         "assessments": [],

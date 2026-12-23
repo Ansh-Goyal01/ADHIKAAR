@@ -16,21 +16,25 @@ from app.config import settings
 
 
 def _route_after_profile(state: AgentState) -> str:
-    return "retrieve" if state["status"] == "ok" else END
+    return "continue" if state["status"] == "ok" else "stop"
 
 
 def build_graph(engine: str):
     graph = StateGraph(AgentState)
     graph.add_node("build_profile", build_profile)
-    graph.add_node("retrieve", retrieve)
     graph.add_edge(START, "build_profile")
-    graph.add_conditional_edges("build_profile", _route_after_profile)
+    # The rules engine checks every scheme, so it has nothing to retrieve: the
+    # embedding model and vector index load only for the LLM baseline.
+    first = "rules_assess" if engine == "rules" else "retrieve"
+    graph.add_conditional_edges(
+        "build_profile", _route_after_profile, {"continue": first, "stop": END}
+    )
 
     if engine == "rules":
         graph.add_node("rules_assess", rules_assess_and_compose)
-        graph.add_edge("retrieve", "rules_assess")
         graph.add_edge("rules_assess", END)
     else:
+        graph.add_node("retrieve", retrieve)
         graph.add_node("assess", assess)
         graph.add_node("verify_and_compose", verify_and_compose)
         graph.add_edge("retrieve", "assess")

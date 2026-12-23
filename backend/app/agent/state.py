@@ -2,10 +2,10 @@
 
 from typing import Literal, TypedDict, get_args
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.agent.states import canonical_state
-from app.retrieval.search import RetrievedChunk
+from app.retrieval.models import RetrievedChunk
 
 Verdict = Literal["eligible", "likely_eligible", "not_eligible", "need_more_info"]
 
@@ -42,7 +42,8 @@ class UserProfile(BaseModel):
     is_practicing_registered_professional: bool | None = None
     cultivates_crops: bool | None = None
     has_land_ownership_or_tenure_docs: bool | None = None
-    house_type: Literal["kutcha", "pucca"] | None = None
+    # "none": the family has no house at all.
+    house_type: Literal["kutcha", "pucca", "none"] | None = None
     owns_motorized_vehicle: bool | None = None
     is_pmjay_priority_category: bool | None = None
     has_lpg_connection: bool | None = None
@@ -74,6 +75,42 @@ class UserProfile(BaseModel):
     receives_other_govt_pension: bool | None = None
     # Number of children in the family (Kanya Sumangala Yojana's two-child rule).
     number_of_children: int | None = None
+    # Children a pregnant woman or new mother already had before this baby.
+    earlier_children: int | None = None
+    # `pays_income_tax` is about the whole family; some schemes only exclude the
+    # person who pays it.
+    applicant_pays_income_tax: bool | None = None
+    # What the applicant alone earns in a month (PM-SYM's ₹15,000 ceiling is
+    # personal, not a family ceiling).
+    applicant_monthly_income_inr: int | None = None
+    # Any household member earning more than ₹10,000 a month.
+    member_earns_over_10k: bool | None = None
+    # Member of EPFO (PF), ESIC or the National Pension System.
+    has_pf_esi_or_nps: bool | None = None
+    # The government job or pension in the family is Multi Tasking Staff /
+    # Class IV / Group D — a category PM-KISAN does not exclude.
+    govt_job_is_group_d: bool | None = None
+    # A fridge, a landline phone, mechanised farm equipment, or a Kisan Credit
+    # Card with a limit of ₹50,000 or more.
+    household_has_listed_assets: bool | None = None
+    # Anyone in the family owns a pucca house anywhere in India. Different from
+    # `house_type`, which is where they live now (it may be rented).
+    family_owns_pucca_house: bool | None = None
+    study_level: (
+        Literal[
+            "school_1_8",
+            "school_9_10",
+            "school_11_12",
+            "diploma",
+            "degree",
+            "postgraduate",
+            "other",
+        ]
+        | None
+    ) = None
+    # First year of the course, or second year by lateral entry.
+    is_first_year_student: bool | None = None
+    receives_other_scholarship: bool | None = None
     notes: str = ""
 
     @field_validator("state", mode="before")
@@ -93,6 +130,7 @@ class UserProfile(BaseModel):
         "social_category",
         "house_type",
         "disability_type",
+        "study_level",
         mode="before",
     )
     @classmethod
@@ -107,6 +145,18 @@ class UserProfile(BaseModel):
         lowered = value.strip().lower()
         allowed = get_args(get_args(cls.model_fields[info.field_name].annotation)[0])
         return lowered if lowered in allowed else None
+
+    @model_validator(mode="after")
+    def _facts_that_settle_each_other(self) -> "UserProfile":
+        """Fill a missing fact only where another answer leaves no doubt.
+        A stated fact is never overwritten."""
+        if self.applicant_pays_income_tax and self.pays_income_tax is None:
+            self.pays_income_tax = True
+        if self.is_post_matric_student is None and self.study_level not in (None, "other"):
+            self.is_post_matric_student = self.study_level not in ("school_1_8", "school_9_10")
+        if self.is_student is None and self.study_level is not None:
+            self.is_student = True
+        return self
 
 
 class ProfileExtraction(BaseModel):
@@ -211,11 +261,32 @@ class DocumentItem(BaseModel):
 
 
 class ConfirmationStep(BaseModel):
-    """A self-declared fact a conditional verdict rests on, with the rule it
-    comes from — lets an operator annotate it without touching the verdict."""
+    """One thing a `likely_eligible` verdict still rests on, keyed by the rule
+    or check it comes from so an operator can annotate it without touching the
+    verdict.
+
+    self_declared: the person said so; an office will verify it.
+    unanswered:    a question that hasn't been answered yet settles it.
+    unchecked:     official text the questions don't cover.
+    """
 
     rule_id: str
     text: str
+    kind: Literal["self_declared", "unanswered", "unchecked"] = "self_declared"
+    clause: str = ""
+    source_url: str = ""
+
+
+class Availability(BaseModel):
+    """Set only when a scheme no longer takes new applications."""
+
+    status: Literal["closed", "paused", "replaced"]
+    note: str
+    source_title: str
+    source_url: str
+    checked_on: str  # ISO date the source was read
+    replaced_by: str | None = None  # scheme_id to send the person to instead
+    review_status: Literal["encoded", "verified"] = "encoded"
 
 
 class SchemeResult(BaseModel):
@@ -249,6 +320,7 @@ class SchemeResult(BaseModel):
     document_items: list[DocumentItem] = []
     # Structured twin of confirm_before_applying (same texts, with rule ids).
     confirmations: list[ConfirmationStep] = []
+    availability: Availability | None = None
 
 
 class AgentState(TypedDict, total=False):

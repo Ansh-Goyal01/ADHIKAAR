@@ -20,8 +20,7 @@ from app.agent.state import (
 from app.ingestion.corpus import load_corpus
 from app.ingestion.models import CorpusDoc
 from app.llm.router import generate_structured_resilient
-from app.retrieval.rerank import search_reranked
-from app.retrieval.search import RetrievedChunk, get_sections
+from app.retrieval.models import RetrievedChunk
 from app.rules.application import parse_application_modes, parse_document_items
 from app.rules.doc_guides import guide_keys_for
 from app.rules.engine import evaluate_scheme
@@ -67,7 +66,8 @@ Rules:
   - is_practicing_registered_professional: the person or a family member is a
     professional registered with a professional body (doctor, engineer, lawyer,
     chartered accountant, architect) AND practices that profession.
-  - house_type: "kutcha" (mud/thatch/temporary, 0-2 rooms) or "pucca" (brick/concrete).
+  - house_type: "kutcha" (mud/thatch/temporary, 0-2 rooms) "pucca" (brick/concrete),
+    or "none" (the family has no house or shelter at all).
   - owns_motorized_vehicle: household owns a motorised 2/3/4-wheeler or fishing boat.
   - is_pmjay_priority_category: household clearly matches an SECC deprivation or listed
     occupational category (landless households on manual casual labour, destitute,
@@ -85,7 +85,7 @@ Rules:
     (e.g. powerloom) and traders/vendors are NOT.
   - is_post_matric_student: studying beyond class 10 (class 11/12, diploma, UG, PG) at a
     recognized institution.
-  - is_pregnant: the person is currently pregnant.
+  - is_pregnant: the person is pregnant, or had a baby in the last 9 months.
   - single_girl_child: the applicant is the only girl child in the family (no brother).
   - disability_type: the certified disability CATEGORY, if stated — one of "autism",
     "cerebral_palsy", "intellectual_disability", "multiple_disabilities", or "other".
@@ -96,6 +96,26 @@ Rules:
   - receives_other_govt_pension: the person already receives a pension under another
     state or central government scheme (old-age, widow, disability or similar).
   - number_of_children: how many children are in the person's family, if stated.
+  - earlier_children: for a pregnant woman or new mother, how many children she already
+    had before this baby (0 for a first child).
+  - applicant_pays_income_tax: the PERSON THEMSELVES pays income tax (pays_income_tax
+    covers anyone in the family).
+  - applicant_monthly_income_inr: what the person alone earns in a month, in rupees.
+  - member_earns_over_10k: someone in the household earns more than Rs 10,000 a month.
+  - has_pf_esi_or_nps: the person has a PF (EPFO), ESI or National Pension System
+    account through a job.
+  - govt_job_is_group_d: the government job or pension in the family is Multi Tasking
+    Staff, Class IV or Group D. false when another kind of government job is stated
+    (clerk, teacher, officer).
+  - household_has_listed_assets: the household has a refrigerator, a landline phone,
+    mechanised farm equipment, or a Kisan Credit Card with a limit of Rs 50,000 or more.
+  - family_owns_pucca_house: someone in the family OWNS a brick/concrete house anywhere
+    in India (living in a rented one does not count).
+  - study_level: what the person is studying now — "school_1_8", "school_9_10",
+    "school_11_12", "diploma" (polytechnic, ITI), "degree", "postgraduate" or "other".
+  - is_first_year_student: in the first year of the course (or second year by lateral
+    entry into a diploma or degree).
+  - receives_other_scholarship: already gets another government scholarship.
 - is_enough_to_assess: true if the description gives at least a broad picture
   (some of: age, occupation, income, family situation). false only if it is too
   thin to say anything useful.
@@ -125,7 +145,7 @@ def build_profile(state: AgentState) -> AgentState:
     # Merge: keep prior values unless the new extraction states them.
     merged = UserProfile.model_validate(prior) if prior else UserProfile()
     update = extraction.profile.model_dump(exclude_none=True, exclude={"notes"})
-    merged = merged.model_copy(update=update)
+    merged = UserProfile.model_validate({**merged.model_dump(), **update})
     if extraction.profile.notes:
         merged.notes = extraction.profile.notes
 
@@ -197,6 +217,10 @@ def _profile_query(profile: UserProfile) -> str:
 
 
 def retrieve(state: AgentState) -> AgentState:
+    # Imported here so the rules path never loads the embedding model.
+    from app.retrieval.rerank import search_reranked
+    from app.retrieval.search import get_sections
+
     hits = search_reranked(_profile_query(state["profile"]), k=TOP_K)
 
     # Guarantee the LLM sees the decisive sections of every candidate scheme.

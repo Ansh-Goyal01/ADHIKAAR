@@ -4,21 +4,9 @@ from functools import lru_cache
 
 import chromadb
 from fastembed import TextEmbedding
-from pydantic import BaseModel
-
 from app.config import settings
 from app.ingestion.index import COLLECTION_NAME
-
-
-class RetrievedChunk(BaseModel):
-    chunk_id: str
-    scheme_id: str
-    scheme_name: str
-    short_name: str
-    section: str
-    text: str
-    source_url: str
-    score: float
+from app.retrieval.models import RetrievedChunk
 
 
 @lru_cache(maxsize=1)
