@@ -2,7 +2,7 @@
  *  scripts/generate_scheme_data.py from the committed corpus. Light enough for
  *  the browser; full official text lives in lib/scheme-texts.ts (server only). */
 
-import data from "./data/schemes.json";
+import data from "./data/schemes.json" with { type: "json" };
 import type { Place } from "./plan";
 
 /** R6 — human-verified benefit value (benefit_values.yaml). `amount_inr` is
