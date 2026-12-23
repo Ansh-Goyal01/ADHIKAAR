@@ -46,6 +46,7 @@ disability_percent: int — certified disability percentage
 has_bank_account: bool — holds an individual bank/post-office account
 pays_income_tax: bool — person or family member paid income tax
 is_student: bool — currently studying
+has_daughter: bool — the person has a daughter
 daughter_age: int — age of the (youngest relevant) daughter
 family_member_in_govt_service: bool — the applicant or any family member holds a government job
 receives_govt_pension_over_10k: bool — family member draws govt pension above Rs 10,000/month
@@ -63,7 +64,7 @@ is_vishwakarma_trade_artisan: bool — self-employed artisan in one of the 18 Vi
 is_post_matric_student: bool — studying beyond class 10 at a recognized institution
 is_pregnant: bool — the person is pregnant, or had a baby in the last 9 months
 single_girl_child: bool — the applicant is the only girl child in the family (no brother)
-disability_type: one of autism|cerebral_palsy|intellectual_disability|multiple_disabilities|other
+disability_type: one of autism|cerebral_palsy|intellectual_disability|multiple_disabilities|other|none
 bereavement_event: bool — the family's primary breadwinner has died
 receives_other_govt_pension: bool — already draws a pension under another state/central scheme
 number_of_children: int — number of children in the family

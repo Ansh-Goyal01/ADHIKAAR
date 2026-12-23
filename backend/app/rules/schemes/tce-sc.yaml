@@ -28,16 +28,20 @@ rules:
 - id: beyond-class-12
   kind: require
   when:
-    any:
-    - field: study_level
+    all:
+    - field: is_student
       op: eq
-      value: degree
-    - field: study_level
-      op: eq
-      value: postgraduate
-    - field: study_level
-      op: eq
-      value: diploma
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: diploma
   clause: The applicant should be pursuing a course beyond Class 12 in a notified institution.
   source_url: https://www.myscheme.gov.in/schemes/tce-sc
   ask: What are you studying now?

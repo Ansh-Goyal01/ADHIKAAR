@@ -17,6 +17,8 @@ from app.rules.loader import load_all_rules
 from evals.metrics import PairOutcome, score_case, summarize
 
 HERE = Path(__file__).parent
+# Shown on the site's "How it works" page, so the claim there is the measurement.
+SITE_OUT = HERE.parents[1] / "frontend" / "lib" / "data" / "rules-eval.json"
 
 
 def _rows(name: str) -> list[dict]:
@@ -35,9 +37,24 @@ def run(datasets: tuple[str, ...] = ("dataset.jsonl", "heldout.jsonl")) -> list[
     return outcomes
 
 
+def site_summary(outcomes: list[PairOutcome]) -> dict[str, int]:
+    summary = summarize(outcomes)
+    return {
+        "people": len(_rows("profiles.jsonl")),
+        "checks": summary["pairs"],
+        "wrong_yes": summary["false_positives"],
+        "wrong_no": summary["false_negatives"],
+        "undecided": summary["abstained"],
+    }
+
+
 def main() -> None:
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="update the figures on the site")
+    args = parser.parse_args()
     outcomes = run()
+    if args.write:
+        SITE_OUT.write_text(json.dumps(site_summary(outcomes), indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summarize(outcomes), indent=2))
     for o in outcomes:
         if o.outcome != "correct":

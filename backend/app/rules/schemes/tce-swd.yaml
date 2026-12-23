@@ -29,16 +29,20 @@ rules:
 - id: graduate-level-course
   kind: require
   when:
-    any:
-    - field: study_level
+    all:
+    - field: is_student
       op: eq
-      value: degree
-    - field: study_level
-      op: eq
-      value: postgraduate
-    - field: study_level
-      op: eq
-      value: diploma
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: diploma
   clause: The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.
   source_url: https://www.myscheme.gov.in/schemes/tce-swd
   ask: What are you studying now?

@@ -21,18 +21,15 @@ rules:
 - id: has-a-daughter
   kind: require
   when:
-    field: daughter_age
-    op: gte
-    value: 0
+    field: has_daughter
+    op: eq
+    value: true
   clause: At the birth of a girl child.
   source_url: https://www.myscheme.gov.in/schemes/ksy
-  ask: Do you have a daughter? How old is she?
-  review_status: verified
-  notes_for_reviewer: 'Judgement call: the check models a parent or guardian applying for
-    a daughter, so "has a daughter" is encoded as daughter_age being known (≥ 0). Which of
-    the six phases applies depends on her stage (birth, vaccination, class 1, 6 or 9, graduation
-    admission) — not encoded; see simplifications. Quote replaced with the exact official
-    wording (Dec 2026); the rule itself is unchanged.'
+  ask: Do you have a daughter?
+  review_status: encoded
+  notes_for_reviewer: Same meaning as before, now asked as a yes/no so "no daughter" is a
+    real answer.
 - id: family-income-cap-300k
   kind: require
   when:

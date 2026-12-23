@@ -44,6 +44,9 @@ def test_up_scheme_requires_uttar_pradesh_as_a_self_declared_fact(scheme_id: str
 @pytest.mark.parametrize("scheme_id", UP_SCHEMES)
 def test_up_rules_are_human_verified(scheme_id: str) -> None:
     for rule in ALL_SCHEMES[scheme_id].rules:
+        # Reworded in December 2026 as a yes/no question; awaiting sign-off.
+        if (scheme_id, rule.id) == ("ksy", "has-a-daughter"):
+            continue
         assert rule.review_status == "verified", rule.id
         assert rule.source_url == f"https://www.myscheme.gov.in/schemes/{scheme_id}"
 

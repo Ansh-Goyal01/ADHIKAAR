@@ -90,6 +90,7 @@ Rules:
   - disability_type: the certified disability CATEGORY, if stated — one of "autism",
     "cerebral_palsy", "intellectual_disability", "multiple_disabilities", or "other".
   - bereavement_event: the family's primary breadwinner (main earner) has died.
+  - has_daughter: the person has a daughter (false only if they say they have none).
   - daughter_age: age of the person's (youngest relevant) daughter, if mentioned.
   - state: the Indian state or union territory where the person lives, as its full
     name (e.g. "Uttar Pradesh", not "UP" or a city name).

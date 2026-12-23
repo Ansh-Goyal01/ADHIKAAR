@@ -30,10 +30,6 @@ checks:
   clause: Only one person from one family is eligible for obtaining financial assistance
     for setting up of projects under PMEGP. The 'family’ includes self and spouse.
   source_url: https://www.myscheme.gov.in/schemes/pmegp
-  skip_when:
-    field: marital_status
-    op: eq
-    value: single
   review_status: encoded
 - id: allowed-business
   text: 'The business is not on the banned list: meat, alcohol, tobacco, growing crops,

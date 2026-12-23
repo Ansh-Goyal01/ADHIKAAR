@@ -4,16 +4,19 @@ rules:
 - id: girl-child-under-10
   kind: require
   when:
-    field: daughter_age
-    op: lt
-    value: 10
+    all:
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: daughter_age
+      op: lt
+      value: 10
   clause: The account may be opened by one of the guardian in the name of a girl child, who
     has not attained the age of ten years as on the date of opening of the account.
   source_url: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf
-  ask: How old is your daughter? (The account must be opened before she turns 10.)
-  review_status: verified
-  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
-    itself is unchanged.
+  ask: Do you have a daughter under 10, and how old is she?
+  review_status: encoded
+  notes_for_reviewer: Same meaning as before; "no daughter" now settles it.
 checks:
 - id: one-account-two-girls
   text: She has no Sukanya Samriddhi account yet, and the family has not already opened two.

@@ -29,9 +29,13 @@ rules:
 - id: degree-course
   kind: require
   when:
-    field: study_level
-    op: eq
-    value: degree
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
   clause: The candidate should be admitted to the first year of the degree-level course or
     the second year of the degree-level course through lateral entry in any of the AICTE-approved
     institutions

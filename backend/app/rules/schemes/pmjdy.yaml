@@ -1,5 +1,5 @@
 scheme_id: pmjdy
-version: '2026-07-13'
+version: '2026-12-23'
 rules:
 - id: age-at-least-10
   kind: require
@@ -16,6 +16,16 @@ rules:
   self_declared: false
   verify_hint: ''
   review_status: verified
+checks:
+- id: no-account-yet
+  text: You do not have a bank account yet. This scheme opens a first, zero-balance account.
+  clause: PMJDY provides universal banking services for every unbanked household
+  source_url: https://www.myscheme.gov.in/schemes/pmjdy
+  skip_when:
+    field: has_bank_account
+    op: eq
+    value: false
+  review_status: encoded
 simplifications:
 - The scheme has been made more attractive with upward revision in (i) OD limit from Rs. 5,000/-
   to Rs. 10,000/- and (ii) Accidental insurance cover on RuPay card holders from Rs.1 lakh

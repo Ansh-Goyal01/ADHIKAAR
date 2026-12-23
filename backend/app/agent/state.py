@@ -34,6 +34,7 @@ class UserProfile(BaseModel):
     has_bank_account: bool | None = None
     pays_income_tax: bool | None = None
     is_student: bool | None = None
+    has_daughter: bool | None = None
     daughter_age: int | None = None
     # Facts that make occupation/household rules deterministic (Phase 2 engine).
     family_member_in_govt_service: bool | None = None
@@ -57,7 +58,8 @@ class UserProfile(BaseModel):
     single_girl_child: bool | None = None
     # Disability category as enumerated in the National Trust Act 1999 / RPwD Act
     # scheme text (Autism, Cerebral Palsy, Intellectual Disability, Multiple
-    # Disabilities); "other" for a certified disability outside those four.
+    # Disabilities); "other" for a certified disability outside those four,
+    # "none" when the person has no disability.
     disability_type: (
         Literal[
             "autism",
@@ -65,6 +67,7 @@ class UserProfile(BaseModel):
             "intellectual_disability",
             "multiple_disabilities",
             "other",
+            "none",
         ]
         | None
     ) = None
@@ -154,8 +157,14 @@ class UserProfile(BaseModel):
             self.pays_income_tax = True
         if self.is_post_matric_student is None and self.study_level not in (None, "other"):
             self.is_post_matric_student = self.study_level not in ("school_1_8", "school_9_10")
+        if self.has_daughter is None and self.daughter_age is not None:
+            self.has_daughter = True
         if self.is_student is None and self.study_level is not None:
             self.is_student = True
+        if self.is_student is False and self.is_post_matric_student is None:
+            self.is_post_matric_student = False
+        if self.disability_percent == 0 and self.disability_type is None:
+            self.disability_type = "none"
         return self
 
 
