@@ -35,6 +35,9 @@ export const DEMO_PROFILES: DemoProfile[] = [
       family_member_in_govt_service: "no",
       receives_govt_pension_over_10k: "no",
       receives_other_govt_pension: "no",
+      family_situation: "no_toilet",
+      family_service: "none",
+      help_wanted: "none",
     },
   },
   {
@@ -60,6 +63,9 @@ export const DEMO_PROFILES: DemoProfile[] = [
       has_bank_account: "yes",
       family_member_in_govt_service: "no",
       receives_govt_pension_over_10k: "no",
+      family_situation: "none",
+      family_service: "none",
+      help_wanted: "none",
     },
   },
   {
@@ -81,6 +87,9 @@ export const DEMO_PROFILES: DemoProfile[] = [
       has_bpl_card: "no",
       has_bank_account: "yes",
       family_member_in_govt_service: "no",
+      family_situation: "none",
+      family_service: "none",
+      help_wanted: "none",
     },
   },
   {
@@ -103,6 +112,9 @@ export const DEMO_PROFILES: DemoProfile[] = [
       has_daughter: "yes",
       daughter_age: 5,
       number_of_children: 2,
+      family_situation: "none",
+      family_service: "none",
+      help_wanted: "business",
     },
   },
 ];

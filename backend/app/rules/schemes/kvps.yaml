@@ -1,0 +1,30 @@
+scheme_id: kvps
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: is a certificate savings scheme that was launched by the Government of India
+  source_url: https://www.myscheme.gov.in/schemes/kvps
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 10
+  clause: The minimum age of minors should be 10 years.
+  source_url: https://www.myscheme.gov.in/schemes/kvps
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: lump-sum
+  text: You have at least ₹1,000 to put in and can leave it for more than 9 years.
+  clause: A minimum of ₹1000/- and any sum in multiples of ₹100/-, may be deposited in an account.
+    Amount Invested doubles in 115 months (9 years & 7 months)
+  source_url: https://www.myscheme.gov.in/schemes/kvps
+  review_status: encoded

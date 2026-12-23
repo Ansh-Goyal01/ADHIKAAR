@@ -1,0 +1,48 @@
+scheme_id: pmvbry
+version: '2026-12-24'
+rules:
+- id: job
+  kind: require
+  when:
+    any:
+    - field: occupation
+      op: eq
+      value: salaried
+    - field: has_pf_esi_or_nps
+      op: eq
+      value: true
+  clause: The scheme provides a one-time incentive of up to ₹15,000/- to assist first-time employees.
+  source_url: https://www.myscheme.gov.in/schemes/pmvbry
+  ask: Do you have a salaried job?
+  review_status: encoded
+checks:
+- id: first-job
+  text: This is your first job with PF.
+  clause: The applicant must not have been a contributing member of the Employees' Provident Fund
+    Organisation or an Exempted Trust prior to the commencement of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmvbry
+  review_status: encoded
+- id: joined-after
+  text: You joined between 1 August 2025 and 31 July 2027. The first half is paid after six months
+    of PF in the same job.
+  clause: The applicant must join an establishment during the scheme registration period from 01.08.2025
+    to 31.07.2027. The applicant must have Electronic Challan-cum-Returns along with contributions
+    filed for six continuous months.
+  source_url: https://www.myscheme.gov.in/schemes/pmvbry
+  review_status: encoded
+- id: face-check
+  text: You have confirmed your PF number (UAN) with a face check in the UMANG app.
+  clause: The applicant must have their Universal Account Number authenticated by Face Authentication
+    Technology on the UMANG Application.
+  source_url: https://www.myscheme.gov.in/schemes/pmvbry
+  review_status: encoded
+- id: wage
+  text: Your pay was ₹1,00,000 a month or less when you joined.
+  clause: The applicant must have gross wages up to ₹1,00,000/- per month at the time of joining the
+    establishment.
+  source_url: https://www.myscheme.gov.in/schemes/pmvbry
+  skip_when:
+    field: applicant_monthly_income_inr
+    op: lte
+    value: 100000
+  review_status: encoded

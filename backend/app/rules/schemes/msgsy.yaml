@@ -1,0 +1,54 @@
+scheme_id: msgsy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The applicant should be a resident of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The age of the applicant should be 18 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  ask: How old are you?
+  review_status: encoded
+- id: animals
+  kind: require
+  when:
+    field: keeps_animals
+    op: eq
+    value: true
+  clause: The milk producer/animal rearer should have adequate space/shed available for keeping the
+    animals.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  ask: Do you keep cows, goats, pigs or poultry?
+  review_status: encoded
+checks:
+- id: few-cows
+  text: You have at most two improved cows now, and space for more.
+  clause: The milk producer/animal husbandry should not already have more than 02 cows of indigenous
+    advanced breed like Gir, Sahiwal, Haryana, Tharparkar and F-1 cow of hybrid breed.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  review_status: encoded
+- id: buy-outside
+  text: You will buy the cows from outside Uttar Pradesh and insure them for 3 years.
+  clause: The applicant should purchase an indigenous improved breed of cows from outside the state.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  review_status: encoded
+- id: next-round
+  text: A round is open. The 2026-27 one ran from 11 June to 10 July 2026.
+  clause: The applicant should purchase an indigenous improved breed of cows from outside the state.
+  source_url: https://www.myscheme.gov.in/schemes/msgsy
+  review_status: encoded

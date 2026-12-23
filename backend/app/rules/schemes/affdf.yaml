@@ -1,0 +1,40 @@
+scheme_id: affdf
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: The applicant should be an Ex-Serviceman.
+  source_url: https://www.myscheme.gov.in/schemes/affdf
+  ask: Are you an ex-serviceman?
+  review_status: encoded
+- id: disability-50
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 50
+  clause: The percentage of the disability should be 50% or more.
+  source_url: https://www.myscheme.gov.in/schemes/affdf
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+checks:
+- id: after-service
+  text: You are the ex-serviceman, and the disability came after you left the service.
+  clause: The applicant should be an Ex-Serviceman. The applicant should be disabled after retirement
+    from the service.
+  source_url: https://www.myscheme.gov.in/schemes/affdf
+  review_status: encoded
+- id: no-similar
+  text: You have no similar help from the Army, Navy or Air Force.
+  clause: The applicant should not be covered under a similar scheme of the Army/Navy/Air Force.
+  source_url: https://www.myscheme.gov.in/schemes/affdf
+  review_status: encoded
+- id: can-use
+  text: You can use the scooter or wheelchair yourself.
+  clause: The applicant should be capable of personally utilizing the mobility equipment provided.
+  source_url: https://www.myscheme.gov.in/schemes/affdf
+  review_status: encoded

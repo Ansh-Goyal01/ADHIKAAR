@@ -1,0 +1,63 @@
+scheme_id: icare
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    field: cultivates_crops
+    op: eq
+    value: true
+  clause: The applicant must be a small and marginal jute grower.
+  source_url: https://www.myscheme.gov.in/schemes/icare
+  ask: Does your family grow crops?
+  review_status: encoded
+- id: jute-state
+  kind: require
+  when:
+    any:
+    - field: state
+      op: eq
+      value: West Bengal
+    - field: state
+      op: eq
+      value: Assam
+    - field: state
+      op: eq
+      value: Bihar
+    - field: state
+      op: eq
+      value: Odisha
+    - field: state
+      op: eq
+      value: Andhra Pradesh
+    - field: state
+      op: eq
+      value: Meghalaya
+    - field: state
+      op: eq
+      value: Tripura
+    - field: state
+      op: eq
+      value: Nagaland
+  clause: The applicant must be registered in the scheme by the Jute Corporation Of India
+  source_url: https://www.myscheme.gov.in/schemes/icare
+  ask: Which state do you live in?
+  review_status: encoded
+checks:
+- id: jute
+  text: You grow jute on a small farm.
+  clause: The applicant must be a small and marginal jute grower.
+  source_url: https://www.myscheme.gov.in/schemes/icare
+  review_status: encoded
+- id: new-ways
+  text: You are willing to use the scheme's new growing and retting methods.
+  clause: The applicant should be willing to transition from traditional stem retting to scientific
+    methods of cultivation and microbial retting.
+  source_url: https://www.myscheme.gov.in/schemes/icare
+  review_status: encoded
+- id: pond
+  text: You agree in writing to a small retting pond being dug on your land.
+  clause: The applicant must provide formal consent for their land to be used by the State Government
+    Department for the construction of the retting pond.
+  source_url: https://www.myscheme.gov.in/schemes/icare
+  review_status: encoded

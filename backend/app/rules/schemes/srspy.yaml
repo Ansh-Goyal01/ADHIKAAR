@@ -1,0 +1,60 @@
+scheme_id: srspy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Building and Other Construction Workers Welfare Board
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  clause: The construction worker must be registered with the Board and be actively updated.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  ask: Is anyone in your family registered with the construction workers' board?
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    field: is_student
+    op: eq
+    value: true
+  clause: The child must be enrolled in an educational institution that is recognized by a government-established
+    education board/university.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  ask: Are you a student?
+  review_status: encoded
+checks:
+- id: one-year
+  text: The worker has been registered for at least a year and the card is up to date.
+  clause: The construction worker must have completed at least one year (365 days) of membership with
+    the Board after registration.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  review_status: encoded
+- id: age-for-class
+  text: The student is within the age limit for the class, for example 14 to 18 in Classes 9 to 12.
+  clause: 'The age of the child should be as follows according to the class on July 1 of each year:'
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  review_status: encoded
+- id: two-children
+  text: No more than two children of the worker get this money.
+  clause: The benefits will be payable to a maximum of two children of registered construction workers.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  review_status: encoded
+- id: recognised
+  text: The school or college is recognised by the government.
+  clause: The child must be enrolled in an educational institution that is recognized by a government-established
+    education board/university.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  review_status: encoded

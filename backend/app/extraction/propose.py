@@ -63,6 +63,37 @@ has_vending_certificate_or_lor: bool — holds a Certificate of Vending or vendo
 is_vishwakarma_trade_artisan: bool — self-employed artisan in one of the 18 Vishwakarma trades
 is_post_matric_student: bool — studying beyond class 10 at a recognized institution
 is_pregnant: bool — the person is pregnant, or had a baby in the last 9 months
+caste_group: "general" | "sc" | "st" | "obc" | "ews" | "dnt" — caste, also for someone whose social_category is "minority" or "safai_mitra"
+is_farmer: bool — the family farms
+is_artisan: bool — the person or family does craft work by hand
+is_daily_wage: bool — the person works for daily wages
+is_self_employed: bool — the person runs a business of their own
+is_unemployed: bool — the person has no work
+is_handloom_weaver: bool — the person or family weaves on a handloom
+is_fisher: bool — the person or family catches or farms fish
+keeps_animals: bool — the family keeps cattle, goats, pigs or poultry
+is_sanitation_worker: bool — someone in the family does sanitation work, waste picking or hide tanning
+is_plantation_worker: bool — the person or family works with coffee, tea, rubber, coconut, coir, jute or salt
+is_performing_artist: bool — the person or family works in music, dance, painting, writing or another art
+wants_business: bool — wants a loan or subsidy to start or grow a business
+wants_training: bool — wants a skill course, apprenticeship or new job
+wants_savings: bool — wants a savings account
+wants_study_abroad: bool — wants to study abroad
+wants_research: bool — is doing, or wants to do, a PhD or research
+has_tb_patient: bool — someone in the family is being treated for tuberculosis
+has_cancer_patient: bool — someone in the family is being treated for cancer
+has_serious_illness: bool — someone in the family has another life-threatening illness
+has_leprosy_disability: bool — someone in the family is disabled from leprosy
+child_lost_parent: bool — a child in the family has lost one or both parents
+has_no_toilet: bool — the home has no toilet of its own
+has_construction_worker_card: bool — someone in the family is registered with the state construction workers' board
+has_factory_worker_under_15k: bool — someone in the family works in a registered factory or shop for Rs 15,000 a month or less
+played_for_state_or_country: bool — someone in the family was picked to play for a district, state or India
+is_ex_serviceman_family: bool — someone in the family served in the Army, Navy or Air Force
+is_capf_family: bool — someone in the family served in a central armed police force or Assam Rifles
+is_state_police_family: bool — someone in the family served in the state police
+is_rpf_family: bool — someone in the family served in the Railway Protection Force
+is_freedom_fighter_family: bool — someone in the family was a freedom fighter
 single_girl_child: bool — the applicant is the only girl child in the family (no brother)
 disability_type: one of autism|cerebral_palsy|intellectual_disability|multiple_disabilities|other|none
 bereavement_event: bool — the family's primary breadwinner has died

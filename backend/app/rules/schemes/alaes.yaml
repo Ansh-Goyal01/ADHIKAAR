@@ -1,0 +1,76 @@
+scheme_id: alaes
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Any person with a disability of any age who is the resident of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Such person with disability, whose minimum disability is 40% and should be certified by
+    Competent Authority of State Government.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: annual_family_income_inr
+        op: lte
+        value: 56460
+    - field: annual_family_income_inr
+      op: lte
+      value: 46080
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 3840
+  clause: The annual income of the applicant or his family is within the definition of the poverty
+    line (currently fixed at Rs. 46,080/- in rural areas and Rs. 56,460/- per family per year in urban
+    areas) will be eligible for the grant.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  ask: Is your yearly income ₹46,080 or less (₹56,460 in a town)?
+  review_status: encoded
+checks:
+- id: doctor
+  text: A government doctor has advised the limb or aid.
+  clause: Medical Officer has recommended for the artificial limbs / accessories required for Person
+    with Disabilities.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  review_status: encoded
+- id: not-in-3-years
+  text: You have not had government help for such equipment in the last 3 years (1 year for students).
+  clause: Such person with disabilities who are not benefited by the Indian Government/State Government/Local
+    Bodies in last three years for equipment. However, for the regular students of any educational
+    institution this limit will be for one year.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  review_status: encoded
+- id: own-income
+  text: You earn for yourself and your own income is within the limit. If you depend on your family,
+    theirs has to be.
+  clause: The annual income of the applicant or his family is within the definition of the poverty
+    line (currently fixed at Rs. 46,080/- in rural areas and Rs. 56,460/- per family per year in urban
+    areas) will be eligible for the grant.
+  source_url: https://www.myscheme.gov.in/schemes/alaes
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 46080
+  review_status: encoded

@@ -1,0 +1,63 @@
+scheme_id: dtlfas
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: is a scheme launched by the Government of Uttar Pradesh
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: Workers should be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  ask: Did the person who died work in a registered factory on ₹15,000 a month or less?
+  review_status: encoded
+- id: death
+  kind: require
+  when:
+    any:
+    - field: bereavement_event
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: marital_status
+      op: eq
+      value: widowed
+  clause: provide financial assistance to the families of registered workers who die while in service.
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  ask: Has a worker in your family died?
+  review_status: encoded
+checks:
+- id: one-year
+  text: The worker died less than a year ago, while still in the job.
+  clause: It is mandatory to apply within one year from the date of death of the worker.
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  review_status: encoded
+- id: in-factory
+  text: The worker’s job is in a registered factory in Uttar Pradesh. A shop does not count.
+  clause: Workers should be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  review_status: encoded
+- id: kin
+  text: You are the worker’s husband or wife, dependent son or unmarried daughter, or a parent if
+    the worker was unmarried.
+  clause: Financial assistance will be payable to the worker’s spouse or dependent (son/unmarried
+    daughter), mother/father in case the worker is unmarried.
+  source_url: https://www.myscheme.gov.in/schemes/dtlfas
+  review_status: encoded

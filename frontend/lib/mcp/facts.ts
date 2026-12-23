@@ -10,6 +10,9 @@ const choices = (field: FieldDef) =>
   (field.options ?? []).map((o) => o.value).filter((v) => v !== "" && v !== "unsure");
 
 const EXTRA: Record<string, string> = {
+  help_wanted: 'Use ["none"] only if the person says they want none of these.',
+  family_situation: 'Use ["none"] only if the person says none of these fits.',
+  family_service: 'Use ["none"] only if the person says nobody served.',
   occupation:
     "List every kind of work the person does. Work you leave out counts as work they do not do.",
   disability_percent: "0 means no disability.",
@@ -80,6 +83,11 @@ export function contradictions(answers: Answers): string[] {
   for (const [key, kind] of needs)
     if (work && !work.includes(kind) && answers[key] != null && answers[key] !== "no")
       out.push(`${key} was given, but occupation does not include "${kind}". Ask which is right.`);
+  for (const key of ["help_wanted", "family_situation", "family_service"]) {
+    const chosen = String(answers[key] ?? "").split(",");
+    if (chosen.length > 1 && chosen.includes("none"))
+      out.push(`${key} has "none" together with other choices. Ask which is right.`);
+  }
   if (answers.gender === "male" && answers.is_pregnant === "yes")
     out.push("is_pregnant is true, but gender is male. Ask who the check is for.");
   if (work?.includes("govt_service") && answers.family_member_in_govt_service === "no")

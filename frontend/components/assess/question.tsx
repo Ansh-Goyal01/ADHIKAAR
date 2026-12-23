@@ -96,9 +96,11 @@ export function QuestionInput({
           onChange={(v) => {
             if (field.type !== "multi") return onChange(v);
             // Kept in form order so the same choices always encode the same way.
+            // "None of these" and a real choice can't both be true.
             const next = options
               .map((o) => o.value)
-              .filter((o) => (o === v ? !chosen.includes(o) : chosen.includes(o)));
+              .filter((o) => (o === v ? !chosen.includes(o) : chosen.includes(o)))
+              .filter((o) => o === v || (o === "none") === (v === "none"));
             onChange(next.length ? next.join(",") : null);
           }}
           className={cn(

@@ -1,0 +1,45 @@
+scheme_id: nfos
+version: '2026-12-24'
+rules:
+- id: obc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: obc
+  clause: The other Backward Class (OBC) candidates qualifying for the award of NFOBC will be eligible
+    to receive a fellowship subject to finding placement in the University/IITs/Institutions.
+  source_url: https://www.myscheme.gov.in/schemes/nfos
+  ask: Are you OBC?
+  review_status: encoded
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: The other Backward Class (OBC) candidates qualifying for the award of NFOBC will be eligible
+    to receive a fellowship subject to finding placement in the University/IITs/Institutions.
+  source_url: https://www.myscheme.gov.in/schemes/nfos
+  ask: Are you doing, or planning, a PhD?
+  review_status: encoded
+checks:
+- id: net
+  text: You have qualified through NET-JRF (UGC or CSIR). A PhD place helps, but you can also get
+    it after the offer.
+  clause: The eligibility conditions are as per notification for UGC-NET and CSIR-UGC-NET examinations.
+  source_url: https://www.myscheme.gov.in/schemes/nfos
+  review_status: encoded
+- id: no-job
+  text: You are not employed by a college, university or government, even on leave.
+  clause: Employees of any University/College/Educational institution/Central/State/UT Government
+    shall be excluded from availing the fellowship, even if they are on study leave or Extra Ordinary
+    Leave (EOL) to pursue M.Phil./Ph.D.
+  source_url: https://www.myscheme.gov.in/schemes/nfos
+  review_status: encoded
+- id: full-time
+  text: Your PhD is, or will be, regular and full-time, and you have no other fellowship.
+  clause: Only those, doing regular and full-time M./Phil. /Ph.D. course of a University/Research
+    Institution shall be eligible for the fellowship.
+  source_url: https://www.myscheme.gov.in/schemes/nfos
+  review_status: encoded

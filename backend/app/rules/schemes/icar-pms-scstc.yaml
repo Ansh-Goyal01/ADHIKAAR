@@ -1,0 +1,59 @@
+scheme_id: icar-pms-scstc
+version: '2026-12-24'
+rules:
+- id: sc-st
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: st
+  clause: The applicant must belong to Scheduled Castes / Scheduled Tribes communities as defined
+    by the Government of India.
+  source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
+  ask: Are you SC or ST?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
+  clause: Only those students who have been admitted in Agricultural Universities in any of the undergraduate
+    degree programmes of Agriculture & Allied Sciences will be eligible for this scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
+  ask: Are you studying for a degree?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: The student who accepts this scholarship will not be permitted to avail any other scholarship
+    / concession provided by any other agencies nor permitted to accept any part-time employment.
+  source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
+  ask: Do you already get another scholarship?
+  if_unknown: confirm
+  confirm_text: You get no other scholarship and have no part-time job.
+  review_status: encoded
+checks:
+- id: agriculture
+  text: You study agriculture or a related subject at an agricultural university.
+  clause: Only those students who have been admitted in Agricultural Universities in any of the undergraduate
+    degree programmes of Agriculture & Allied Sciences will be eligible for this scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
+  review_status: encoded
+- id: no-job
+  text: You have no part-time job, and no scholarship or fee discount from anyone else.
+  clause: The student who accepts this scholarship will not be permitted to avail any other scholarship
+    / concession provided by any other agencies nor permitted to accept any part-time employment.
+  source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
+  review_status: encoded

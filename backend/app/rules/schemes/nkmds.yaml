@@ -1,0 +1,61 @@
+scheme_id: nkmds
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: scheme launched by the Uttar Pradesh government for the welfare of registered construction
+    workers in the state.
+  source_url: https://www.myscheme.gov.in/schemes/nkmds
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  clause: Applicant/Beneficiary must be registered with labor department.
+  source_url: https://www.myscheme.gov.in/schemes/nkmds
+  ask: Is anyone in your family registered with the construction workers' board?
+  review_status: encoded
+- id: loss
+  kind: require
+  when:
+    any:
+    - field: bereavement_event
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gte
+      value: 26
+  clause: It provides financial assistance to the families of construction workers in case of death
+    or disability due to accident or illness. Disability Benefits for registered construction workers
+    with permanent disabilities between 26% and 49% due to accidents or illness.
+  source_url: https://www.myscheme.gov.in/schemes/nkmds
+  ask: Has a worker in your family died, or been left 26% or more disabled?
+  review_status: encoded
+checks:
+- id: worker-hurt
+  text: The person who died or was hurt is the registered worker.
+  clause: 'Only family member will able to get the death benefits:'
+  source_url: https://www.myscheme.gov.in/schemes/nkmds
+  review_status: encoded
+- id: kin
+  text: 'For a death: you are the worker’s husband or wife, dependent parent, daughter, or son under
+    21. The board does not pay for every cause of death, so ask the labour office.'
+  clause: 'Only family member will able to get the death benefits:'
+  source_url: https://www.myscheme.gov.in/schemes/nkmds
+  review_status: encoded

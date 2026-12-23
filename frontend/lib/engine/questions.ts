@@ -6,7 +6,13 @@
  * house is not asked about their fridge. */
 
 import type { UserProfile } from "../types";
-import { type FieldDef, type Answers, FIELDS, answersToProfile } from "../wizard.ts";
+import {
+  type FieldDef,
+  type Answers,
+  CHOICE_FACTS,
+  FIELDS,
+  answersToProfile,
+} from "../wizard.ts";
 import {
   type EngineScheme,
   evaluateCondition,
@@ -19,6 +25,12 @@ const ASKED_THROUGH: Record<string, string> = {
   is_student: "occupation",
   is_street_vendor: "occupation",
   is_post_matric_student: "study_level",
+  caste_group: "caste_certificate",
+  ...Object.fromEntries(
+    Object.entries(CHOICE_FACTS).flatMap(([question, choices]) =>
+      Object.values(choices).map((fact) => [fact, question]),
+    ),
+  ),
 };
 
 /** question key -> ids of the undecided schemes it can still move. */
@@ -54,6 +66,7 @@ export function questionsFor(schemes: EngineScheme[], answers: Answers): FieldDe
     has_daughter: ["daughter_age", "number_of_children"],
     is_pregnant: ["earlier_children"],
     pays_income_tax: ["applicant_pays_income_tax"],
+    social_category: ["caste_certificate"],
   };
   return FIELDS.filter((field) => {
     if (field.condition && !field.condition(answers)) return false;

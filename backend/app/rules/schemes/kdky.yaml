@@ -1,0 +1,88 @@
+scheme_id: kdky
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: the Uttar Pradesh government will provide the following amount
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: is_farmer
+      op: eq
+      value: true
+  clause: Those farmers of the state who do not have their own agricultural land and do the work of
+    farming on share or rent. along with the Khatauni registered account holder / co-account holder
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  ask: Does your family farm its own, shared or rented land?
+  review_status: encoded
+- id: loss
+  kind: require
+  when:
+    any:
+    - field: bereavement_event
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gt
+      value: 25
+  clause: After the death of the applicant farmer in the accident, the parents, wife, daughter-in-law,
+    son, daughter, grandson and granddaughter of his family will be provided financial assistance
+    by the government. The benefit of UP Chief Minister Farmer Accident Welfare Scheme will be given
+    to the farmer suffering from 60 percent or more disability.
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  ask: Has a family member died, or been left more than 25% disabled?
+  review_status: encoded
+checks:
+- id: accident
+  text: It was caused by an accident, after 14 September 2019.
+  clause: After September 14, 2019, the families of the farmers who were victims of the accident can
+    also get the benefit of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  review_status: encoded
+- id: age
+  text: The farmer was 18 to 70 years old.
+  clause: The age of the applicant farmer should be between 18 to 70 years.
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  review_status: encoded
+- id: how-disabled
+  text: 'For a disability: it is more than 25%. The page also mentions 60%, so ask the tehsil.'
+  clause: After the death of the applicant farmer in the accident, the parents, wife, daughter-in-law,
+    son, daughter, grandson and granddaughter of his family will be provided financial assistance
+    by the government. The benefit of UP Chief Minister Farmer Accident Welfare Scheme will be given
+    to the farmer suffering from 60 percent or more disability.
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  skip_when:
+    field: disability_percent
+    op: gte
+    value: 60
+  review_status: encoded
+- id: in-time
+  text: The accident was in the last 45 days. If it was later, ask the tehsil at once if the District
+    Magistrate can allow it.
+  clause: After September 14, 2019, the families of the farmers who were victims of the accident can
+    also get the benefit of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/kdky
+  review_status: encoded

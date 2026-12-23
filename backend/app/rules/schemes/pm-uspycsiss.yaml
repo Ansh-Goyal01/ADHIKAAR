@@ -1,0 +1,65 @@
+scheme_id: pm-uspycsiss
+version: '2026-12-24'
+rules:
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: Admissible only once either for Undergraduate or Post Graduate degree courses.
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  ask: Are you studying for a diploma or a degree?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 450000
+  clause: The benefit of the Scheme is applicable to students belonging to economically weaker sections
+    having gross parental/ family income up to ₹4.5 lakhs per annum from all sources.
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  ask: Is your parents' yearly income ₹4,50,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: Students availing any other Central /State Government Scholarship or Fee reimbursement shall
+    not be eligible for availing benefits under the CSIS Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  ask: Do you already get another government scholarship or fee refund?
+  review_status: encoded
+checks:
+- id: loan
+  text: You have, or are taking, a bank education loan under the standard (IBA) scheme.
+  clause: Education Loans taken under the IBA Model Education Loan Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  review_status: encoded
+- id: course-approved
+  text: It is a professional or technical course at an accredited college, or a listed diploma such
+    as GNM, ANM or D.Pharm.
+  clause: Students enrolled in professional/technical courses only from NAAC accredited Institutions
+    or professional/technical programmes accredited by NBA or Institutions of National Importance
+    or Central Funded Technical Institutions (CFTIs).
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  review_status: encoded
+- id: once
+  text: You have not had this interest help for an earlier course.
+  clause: Admissible only once either for Undergraduate or Post Graduate degree courses.
+  source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
+  review_status: encoded

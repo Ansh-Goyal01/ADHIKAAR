@@ -1,0 +1,61 @@
+scheme_id: jpsky
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: stands as a beacon of support for registered workers in Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: Workers should be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  ask: Does anyone in your family work in a registered factory on ₹15,000 a month or less?
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: gender
+      op: eq
+      value: female
+  clause: The benefit of the said scheme will be payable only for the marriage of a worker or two
+    daughters.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  ask: Do you have a daughter?
+  review_status: encoded
+checks:
+- id: wedding
+  text: The bride is 18 or older, and the wedding is within the next 3 months or was in the last year.
+  clause: Application can be made 3 months before or after 1 year from the scheduled date of marriage
+    of the girl. The age of the girl should not be less than 18 years on the date of her marriage.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  review_status: encoded
+- id: in-factory
+  text: The worker’s job is in a registered factory in Uttar Pradesh. A shop does not count.
+  clause: Workers should be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  review_status: encoded
+- id: bride
+  text: The bride is the worker or the worker’s daughter. Two daughters at most.
+  clause: The benefit of the said scheme will be payable only for the marriage of a worker or two
+    daughters.
+  source_url: https://www.myscheme.gov.in/schemes/jpsky
+  review_status: encoded

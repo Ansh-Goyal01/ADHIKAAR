@@ -1,0 +1,73 @@
+scheme_id: dapjsss
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Dr. APJ Abdul Kalam Shramik Pravidhik Shiksha Sahayata Yojana (DAKSPSSY) is a scheme launched
+    by the Government of Uttar Pradesh
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: The worker must be working in an establishment registered under the Shops and Commercial
+    Establishments Act, 1962 or the Factories Act, 1948 in Uttar Pradesh. The monthly salary (basic
+    salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  ask: Does anyone in your family work in a registered factory or shop on ₹15,000 a month or less?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: 'Benefits will be provided for below courses:'
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: technical
+  text: The course is technical, such as BTech, BCA, MBBS, polytechnic, a PG diploma or a certificate
+    course.
+  clause: 'Degree Courses: B.Tech. , M.Tech. , BCA, MCA, BBA, MBA, MBBS, Other technical degree courses.'
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  review_status: encoded
+- id: in-up
+  text: The factory or shop is in Uttar Pradesh and is registered.
+  clause: The worker must be working in an establishment registered under the Shops and Commercial
+    Establishments Act, 1962 or the Factories Act, 1948 in Uttar Pradesh. The monthly salary (basic
+    salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  review_status: encoded
+- id: child
+  text: You are the worker’s son or daughter.
+  clause: provide financial assistance to the children of registered workers for pursuing technical
+    education.
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  review_status: encoded

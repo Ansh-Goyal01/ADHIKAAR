@@ -1,0 +1,25 @@
+scheme_id: sl
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: aims to support youth who wish to undergo skill training programmes in the country
+  source_url: https://www.myscheme.gov.in/schemes/sl
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+checks:
+- id: admission
+  text: You have a place on a skill course at an ITI, polytechnic, college or NSDC training centre.
+  clause: The applicant should have secured admission to a skill training course.
+  source_url: https://www.myscheme.gov.in/schemes/sl
+  review_status: encoded
+- id: listed-course
+  text: The course is NSQF-approved or listed on the Skill India Digital Hub. Ask the training centre.
+  clause: The applicant should be enrolled in National Skill Qualification Framework (NSQF) aligned
+    courses
+  source_url: https://www.myscheme.gov.in/schemes/sl
+  review_status: encoded

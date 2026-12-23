@@ -1,0 +1,80 @@
+scheme_id: mirs
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The couple should be a permanent resident of Uttar Pradesh or its domicile for at least
+    five years.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Certificate of minimum 40% disability.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: married
+  kind: require
+  when:
+    field: marital_status
+    op: eq
+    value: married
+  clause: The marriage has been registered.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  ask: Are you married?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    field: applicant_pays_income_tax
+    op: eq
+    value: true
+  clause: No one from the couple is an income taxpayer.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  ask: Do you pay income tax?
+  review_status: encoded
+checks:
+- id: age-at-wedding
+  text: At the wedding the bride was 18 to 45 and the groom 21 to 45.
+  clause: The age of the girl child in the couple should not be less than 18 years and not more than
+    45 years at the time of marriage. The age of the man should not be less than 21 years and not
+    more than 45 years at the time of marriage
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  review_status: encoded
+- id: registered
+  text: The marriage is registered.
+  clause: The marriage has been registered.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  review_status: encoded
+- id: spouse-tax
+  text: Your husband or wife does not pay income tax.
+  clause: No one from the couple is an income taxpayer.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  skip_when:
+    field: pays_income_tax
+    op: eq
+    value: false
+  review_status: encoded
+- id: no-conviction
+  text: Neither of you has a criminal conviction.
+  clause: None of the members of the couple has been convicted in any criminal case.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  review_status: encoded
+- id: five-years
+  text: You are a permanent resident of Uttar Pradesh, or have lived there for at least 5 years.
+  clause: The couple should be a permanent resident of Uttar Pradesh or its domicile for at least
+    five years.
+  source_url: https://www.myscheme.gov.in/schemes/mirs
+  review_status: encoded

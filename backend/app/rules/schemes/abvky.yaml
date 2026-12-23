@@ -1,0 +1,34 @@
+scheme_id: abvky
+version: '2026-12-24'
+rules:
+- id: jobless
+  kind: require
+  when:
+    field: is_unemployed
+    op: eq
+    value: true
+  clause: The Insured Person (IP) should have been rendered unemployed during the period the relief
+    is claimed.
+  source_url: https://www.myscheme.gov.in/schemes/abvky
+  ask: Are you out of work at the moment?
+  review_status: encoded
+checks:
+- id: two-years
+  text: You had ESI (not only PF) for at least two years before losing the job, and it was paid for
+    at least 78 days in each of the last three six-month periods.
+  clause: The Insured Person should have been in insurable employment for a minimum period of two
+    years. The Insured Person should have contributed not less than 78 days during each of the preceding
+    three contribution periods.
+  source_url: https://www.myscheme.gov.in/schemes/abvky
+  review_status: encoded
+- id: not-dismissed
+  text: You did not leave the job yourself, retire, or lose it for misconduct.
+  clause: The unemployment contingency should not have resulted from any punishment for misconduct,
+    superannuation, or voluntary retirement.
+  source_url: https://www.myscheme.gov.in/schemes/abvky
+  review_status: encoded
+- id: first-claim
+  text: You have never taken this money before.
+  clause: The relief amount to be paid up to a maximum of 90 days of unemployment (once in a lifetime)
+  source_url: https://www.myscheme.gov.in/schemes/abvky
+  review_status: encoded

@@ -1,0 +1,56 @@
+scheme_id: pmssrpf
+version: '2026-12-24'
+rules:
+- id: rpf
+  kind: require
+  when:
+    field: is_rpf_family
+    op: eq
+    value: true
+  clause: The dependent wards of Ex/Serving RPF/RPSF personnel and widows (below the Rank of Gazetted
+    officer) are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  ask: Is someone in your family in the Railway Protection Force?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: Professional Degree Courses like BE, B.Tech, BDS, MBBS, BEd, BBS, BCA, MCA B. Pharma, etc.
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: marks
+  text: You got 60% marks or more in Class 12, a diploma or a degree.
+  clause: Students should have secured 60% and above in Minimum Entry Qualification (MEQ) i.e. 12th
+    Std., Diploma/Graduation.
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  review_status: encoded
+- id: professional
+  text: It is a regular professional degree in India. Among master’s courses, only MBA and MCA count.
+  clause: Professional Degree Courses like BE, B.Tech, BDS, MBBS, BEd, BBS, BCA, MCA B. Pharma, etc.
+    No distance learning course is permitted under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  review_status: encoded
+- id: two-children
+  text: No more than two children in your family use this.
+  clause: The scholarship is admissible for only two wards per family
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  review_status: encoded
+- id: rank
+  text: The RPF or RPSF member is, or was, below gazetted officer rank.
+  clause: The dependent wards of Ex/Serving RPF/RPSF personnel and widows (below the Rank of Gazetted
+    officer) are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmssrpf
+  review_status: encoded

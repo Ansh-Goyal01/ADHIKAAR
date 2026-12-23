@@ -1,0 +1,50 @@
+scheme_id: sasjfopfc
+version: '2026-12-24'
+rules:
+- id: artist
+  kind: require
+  when:
+    any:
+    - field: is_performing_artist
+      op: eq
+      value: true
+    - field: is_artisan
+      op: eq
+      value: true
+    - field: wants_research
+      op: eq
+      value: true
+  clause: to support artists in creative fields.
+  source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
+  ask: Are you an artist or performer?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 25
+  clause: The age of the applicant should be between 25-40 years for applying under junior fellowships.
+    The age of the applicant should be above 40 years for applying under senior fellowships.
+  source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: graduate
+  text: You plan a research project in the arts, literature or culture. You need a degree for new
+    areas such as indology or conservation.
+  clause: Graduation is the minimum educational qualification for applicants in the fields/areas mentioned
+    in the scheme guideline.
+  source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
+  review_status: encoded
+- id: no-pension
+  text: You do not get an artist's pension from the Ministry of Culture.
+  clause: Applicants for senior fellowship should not be the recipient of pension from the Ministry
+    of Culture
+  source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
+  review_status: encoded
+- id: not-before
+  text: You have not had this fellowship before.
+  clause: An applicant should not have availed of the same fellowship earlier.
+  source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
+  review_status: encoded

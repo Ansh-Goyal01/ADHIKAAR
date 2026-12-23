@@ -1,0 +1,19 @@
+scheme_id: jssk
+version: '2026-12-24'
+rules:
+- id: pregnant
+  kind: require
+  when:
+    field: is_pregnant
+    op: eq
+    value: true
+  clause: The applicant must be a pregnant woman.
+  source_url: https://www.myscheme.gov.in/schemes/jssk
+  ask: Are you pregnant, or have you had a baby in the last 9 months?
+  review_status: encoded
+checks:
+- id: admitted
+  text: The delivery or the baby's treatment is in a government hospital.
+  clause: The applicant must be admitted to a government health facility.
+  source_url: https://www.myscheme.gov.in/schemes/jssk
+  review_status: encoded

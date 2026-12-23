@@ -273,7 +273,7 @@ export function Quotes({ result, rows }: { result: SchemeResult; rows: FactRow[]
   const t = useT();
   const quotes = new Map<string, string>();
   for (const { quote, source_url } of rows.flatMap((r) => r.quotes)) quotes.set(quote, source_url);
-  for (const c of result.confirmations) quotes.set(c.clause, c.source_url);
+  for (const c of result.confirmations) if (c.clause) quotes.set(c.clause, c.source_url);
   if (quotes.size === 0) return null;
   const sources = [...new Set(quotes.values())];
   return (

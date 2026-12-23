@@ -1,0 +1,72 @@
+scheme_id: pstsrp
+version: '2026-12-24'
+rules:
+- id: plantation-worker
+  kind: require
+  when:
+    field: is_plantation_worker
+    op: eq
+    value: true
+  clause: Engaged in tapping jobs throughout the year in small rubber plantations for wages or engaged
+    in self-tapping in own small rubber plantation up to 1 ha.
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  ask: Do you work with rubber, coconut, coir or jute?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 55
+  clause: A tapper aged between 18 to 55 years and having an experience of 90 days in the preceding
+    12 months.
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  ask: How old are you?
+  review_status: encoded
+- id: kerala
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: This scheme is implemented as per Kerala Small Plantation Worker Fund Act 2008
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  ask: Which state do you live in?
+  review_status: encoded
+checks:
+- id: tapper
+  text: You tapped rubber on at least 90 days in the last year.
+  clause: A tapper aged between 18 to 55 years and having an experience of 90 days in the preceding
+    12 months.
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  review_status: encoded
+- id: trained
+  text: You have a tapping certificate from PMKVY or the Rubber Board, or are in a tappers' bank.
+  clause: The tappers should be certified under Recognition of Prior Learning (RPL) of PMKVY of the
+    Government of India or any training conducted by the Rubber Board for skill up-gradation (TSS,
+    TISP).
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  review_status: encoded
+- id: no-other-pension
+  text: You are in no other government pension scheme.
+  clause: A tapper who is a member of any pension scheme implemented by the Central/State Government
+    or tapping in rubber plantation measuring an area above 5 ha. are not eligible under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  skip_when:
+    all:
+    - field: receives_other_govt_pension
+      op: eq
+      value: false
+    - field: has_pf_esi_or_nps
+      op: eq
+      value: false
+  review_status: encoded
+- id: small-plantation
+  text: The plantation is 5 hectares or smaller, or 1 hectare or smaller if it is your own.
+  clause: tapping in rubber plantation measuring an area above 5 ha. are not eligible under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  review_status: encoded

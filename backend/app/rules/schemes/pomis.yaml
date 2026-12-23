@@ -1,0 +1,28 @@
+scheme_id: pomis
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: is a government-backed small savings scheme administered by the Ministry of Finance.
+  source_url: https://www.myscheme.gov.in/schemes/pomis
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+checks:
+- id: lump-sum
+  text: You have at least ₹1,000 to put in at once.
+  clause: 'Minimum Deposit: ₹1,000 and thereafter in multiples of ₹1,000.'
+  source_url: https://www.myscheme.gov.in/schemes/pomis
+  review_status: encoded
+- id: guardian
+  text: A parent or guardian will open the account.
+  clause: A guardian may open the account on behalf of a minor or a person of unsound mind.
+  source_url: https://www.myscheme.gov.in/schemes/pomis
+  skip_when:
+    field: age
+    op: gte
+    value: 10
+  review_status: encoded

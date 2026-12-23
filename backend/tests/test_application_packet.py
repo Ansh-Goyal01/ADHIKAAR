@@ -125,7 +125,9 @@ def _compose(profile: UserProfile, rules: list[Rule]) -> SchemeResult:
     return result
 
 
-def _rule(rule_id: str, when: Condition, self_declared: bool = False) -> Rule:
+def _rule(
+    rule_id: str, when: Condition, self_declared: bool = False, read: bool = True
+) -> Rule:
     return Rule(
         id=rule_id,
         kind="require",
@@ -133,6 +135,7 @@ def _rule(rule_id: str, when: Condition, self_declared: bool = False) -> Rule:
         clause="clause",
         source_url="https://example.gov.in",
         ask="ask?",
+        review_status="verified" if read else "encoded",
         self_declared=self_declared,
         verify_hint="Confirm at the Gram Panchayat office." if self_declared else "",
     )
@@ -144,6 +147,14 @@ def test_eligible_verdict_carries_packet_fields() -> None:
     assert result.application_modes[0].mode == "offline"
     assert [i.guide_key for i in result.document_items] == ["aadhaar", "bpl_card"]
     assert result.confirmations == []
+
+
+def test_rules_no_person_has_read_never_promise_eligible() -> None:
+    result = _compose(UserProfile(age=65), [_rule("age", AGE_60, read=False)])
+    assert result.verdict == "likely_eligible"
+    (step,) = result.confirmations
+    assert step.kind == "unread"
+    assert step.text.startswith("No person has compared")
 
 
 def test_likely_eligible_verdict_carries_rule_keyed_confirmations() -> None:

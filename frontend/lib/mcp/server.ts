@@ -16,7 +16,7 @@ import {
   schemeDetails,
 } from "./tools.ts";
 
-const INSTRUCTIONS = `Adhikaar checks which Indian government welfare schemes a person can get. The rules were written from official pages and read by a person; the verdicts come from those rules, not from you.
+const INSTRUCTIONS = `Adhikaar checks which Indian government welfare schemes a person can get. The verdicts come from rules written from official pages, not from you. rules_read_by_a_person says whether a person has compared a scheme's rules with its page; if it is false, only AI has, so ask the person to read the official page before they go.
 
 How to work:
 1. Call check_schemes with only what the person has told you.

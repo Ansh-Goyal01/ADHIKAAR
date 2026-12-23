@@ -1,0 +1,53 @@
+scheme_id: lbssk-suy
+version: '2026-12-24'
+rules:
+- id: work
+  kind: require
+  when:
+    any:
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: social_category
+      op: eq
+      value: safai_mitra
+  clause: The applicant should be a Safai Karamchari (including a Waste Picker), an identified Manual
+    Scavenger, or their dependent.
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
+  ask: Does anyone in your family do sanitation or waste work?
+  review_status: encoded
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: 'Financial Assistance to Target Group Through Channelising Agencies:'
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant should be a Safai Karamchari (including a Waste Picker), an identified Manual
+    Scavenger, or their dependent.
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: certificate
+  text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,
+    or your name is on the government’s list of manual scavengers.
+  clause: The applicant should produce a certificate issued by the local Revenue Officer/local Municipal
+    Officer/Cantonment Executive Officer/Railway Officer
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
+  review_status: encoded
+- id: plan
+  text: You have a business plan the agency finds workable.
+  clause: The project proposed by the applicant should be financially viable and capable of generating
+    income.
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
+  review_status: encoded

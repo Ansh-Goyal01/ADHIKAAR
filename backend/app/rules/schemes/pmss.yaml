@@ -1,0 +1,69 @@
+scheme_id: pmss
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Students who are Dependent Wards/ Widows of Ex-servicemen & Ex-Coast Guard personnel are
+    eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  ask: Is someone in your family an ex-serviceman?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: Master Degree Courses are not eligible for PMSS except MBA / MCA Courses.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  ask: What are you studying now?
+  review_status: encoded
+- id: first-year
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: Students who have taken admission in 1st year i.e. current financial year (except Lateral
+    Entry) are only eligible to apply for PMSS.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  ask: Are you in the first year?
+  review_status: encoded
+checks:
+- id: professional
+  text: It is a regular professional degree in India, such as BTech, MBBS or BEd. Among master’s courses,
+    only MBA and MCA count.
+  clause: Master Degree Courses are not eligible for PMSS except MBA / MCA Courses. No distance learning/vocational
+    course is permitted under PMSS.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  review_status: encoded
+- id: marks
+  text: You got 60% marks or more in Class 12, a diploma or a degree.
+  clause: Students should have scored 60% and above in Minimum Educational Qualification (MEQ) i.e.
+    10+2/ Diploma/ Graduation.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  review_status: encoded
+- id: dependent
+  text: You are the dependent child or the widow of an ex-serviceman or ex-Coast Guard member below
+    officer rank, or of one killed, disabled or decorated in service.
+  clause: Students who are Dependent Wards/ Widows of Ex-servicemen & Ex-Coast Guard personnel are
+    eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  review_status: encoded
+- id: one-course
+  text: You have not had this scholarship for another course.
+  clause: Scholarship can be availed by student for One Course only.
+  source_url: https://www.myscheme.gov.in/schemes/pmss
+  review_status: encoded

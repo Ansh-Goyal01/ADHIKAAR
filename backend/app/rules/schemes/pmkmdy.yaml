@@ -1,0 +1,126 @@
+scheme_id: pmkmdy
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    field: is_farmer_with_land
+    op: eq
+    value: true
+  clause: The applicant should be a Small or Marginal Farmer.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: Does your family own farmland in its own name?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 40
+  clause: The applicant should be between 18 and 40 years of age at the time of entry.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: How old are you?
+  review_status: encoded
+- id: bank
+  kind: require
+  when:
+    field: has_bank_account
+    op: eq
+    value: true
+  clause: The applicant should have a savings bank account or PM-KISAN account.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: Do you have a bank account?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    field: applicant_pays_income_tax
+    op: eq
+    value: true
+  clause: All Persons who paid Income Tax in the last assessment year
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: Do you pay income tax?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    all:
+    - field: occupation
+      op: eq
+      value: govt service
+    - all:
+      - field: family_member_in_govt_service
+        op: eq
+        value: true
+      - field: govt_job_is_group_d
+        op: eq
+        value: false
+  clause: All serving or retired officers and employees of Central/ State Government Ministries/ Offices/Departments
+    and their field units, Central or State PSEs and Attached offices/ Autonomous Institutions under
+    Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff / Class
+    IV/Group D employees).
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: Do you have a government job that is not Group D?
+  review_status: encoded
+- id: pf
+  kind: exclude
+  when:
+    field: has_pf_esi_or_nps
+    op: eq
+    value: true
+  clause: SMFs covered under any other statuary social security schemes such as National Pension Scheme
+    (NPS), Employees’ State Insurance Corporation scheme, Employees’ Fund Organization Scheme etc.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  ask: Do you have a PF, ESI or National Pension System account through a job?
+  if_unknown: confirm
+  confirm_text: You have no PF, ESI or National Pension System account through a job.
+  review_status: encoded
+checks:
+- id: two-hectares
+  text: The land in your name is 2 hectares or less, and was in your name on 1 August 2019.
+  clause: The applicant should have cultivable landholding up to 2 hectares as per State or Union
+    Territory land records. The applicant’s name should appear in land records as on 01.08.2019.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  review_status: encoded
+- id: other-pension
+  text: You have not joined PM Shram Yogi Maandhan or the traders' pension.
+  clause: Farmers who have opted for Pradhan Mantri Shram Yogi Maandhan Yojana and Pradhan Mantri
+    Vyapari Maandhan administered by the Ministry of Labour & Employment.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  review_status: encoded
+- id: professional
+  text: You are not a practising doctor, engineer, lawyer, chartered accountant or architect.
+  clause: All Persons who paid Income Tax in the last assessment year
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  skip_when:
+    field: is_practicing_registered_professional
+    op: eq
+    value: false
+  review_status: encoded
+- id: not-govt
+  text: You are not a serving or retired government employee. (Group D, Class IV and Multi Tasking
+    Staff are allowed.)
+  clause: All serving or retired officers and employees of Central/ State Government Ministries/ Offices/Departments
+    and their field units, Central or State PSEs and Attached offices/ Autonomous Institutions under
+    Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff / Class
+    IV/Group D employees).
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: no-post
+  text: You have never held a constitutional post or been a minister, MP, MLA, mayor or district panchayat
+    chairperson.
+  clause: Former and present holders of constitutional posts.
+  source_url: https://www.myscheme.gov.in/schemes/pmkmdy
+  skip_when:
+    field: holds_constitutional_or_political_post
+    op: eq
+    value: false
+  review_status: encoded

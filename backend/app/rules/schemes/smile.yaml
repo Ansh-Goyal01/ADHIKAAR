@@ -1,0 +1,50 @@
+scheme_id: smile
+version: '2026-12-24'
+rules:
+- id: transgender
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: other
+  clause: Transgenders certified issued through the National Portal for Transgender Persons, and preferably
+    living below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  ask: What is your gender?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 60
+  clause: Transgenders who are abandoned, aged between 18 and 60 years
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: certificate
+  text: You have a transgender certificate from the national portal, or can apply for one.
+  clause: Transgenders certified issued through the National Portal for Transgender Persons, and preferably
+    living below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  review_status: encoded
+- id: alone
+  text: You have been left without family support.
+  clause: Transgenders who are abandoned, aged between 18 and 60 years
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  review_status: encoded
+- id: unemployed
+  text: You have no job at the moment.
+  clause: Transgenders must be unemployed and not engaged in productive commercial activities
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  review_status: encoded
+- id: house-rules
+  text: The home’s rules say residents cannot be in sex work or begging.
+  clause: Transgenders should not be engaged in sex work and beggary
+  source_url: https://www.myscheme.gov.in/schemes/smile
+  review_status: encoded

@@ -1,0 +1,99 @@
+scheme_id: nos-sc
+version: '2026-12-24'
+rules:
+- id: group
+  kind: require
+  when:
+    any:
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: dnt
+    - field: is_daily_wage
+      op: eq
+      value: true
+    - field: is_vishwakarma_trade_artisan
+      op: eq
+      value: true
+  clause: The applicant must be a student belonging to a Scheduled Caste, Denotified Nomadic, Semi
+    Nomadic Tribe, Landless Agricultural Labourer, or a Traditional Artisan.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  ask: Are you SC or DNT, or from a landless labourer's or traditional artisan's family?
+  review_status: encoded
+- id: abroad
+  kind: require
+  when:
+    field: wants_study_abroad
+    op: eq
+    value: true
+  clause: The applicant must have been admitted to or received an unconditional offer of admission
+    for pursuing a master's / Ph.D. from an institute/university located abroad.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  ask: Do you want to study abroad?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The total income of the family of the applicant (from all sources) is less than or equal
+    to ₹ 8 lakh per annum.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: offer
+  text: You have an unconditional offer for a master's or PhD from a university abroad.
+  clause: The applicant must have been admitted to or received an unconditional offer of admission
+    for pursuing a master's / Ph.D. from an institute/university located abroad.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded
+- id: marks
+  text: You got 60% marks or more in your last degree.
+  clause: The applicant must have secured at least 60% marks or equivalent grade in the qualifying
+    examination
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded
+- id: not-abroad-yet
+  text: You are not already studying abroad and have not studied there before.
+  clause: candidates already staying or studying or having completed studies abroad by utilizing any
+    other scholarship from State Government, other agency, or through their own funds are not eligible
+    to apply under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded
+- id: landless
+  text: Your family lives by farm labour and owns no land, or lives by a traditional craft.
+  clause: The applicant must be a student belonging to a Scheduled Caste, Denotified Nomadic, Semi
+    Nomadic Tribe, Landless Agricultural Labourer, or a Traditional Artisan.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: dnt
+  review_status: encoded
+- id: age-35
+  text: You are 35 or younger on 1 April of the year you apply. (The 2026-27 guidelines say this.
+    The scheme page does not.)
+  clause: The applicant must have been admitted to or received an unconditional offer of admission
+    for pursuing a master's / Ph.D. from an institute/university located abroad.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded
+- id: two-children
+  text: No more than one brother or sister has had this scholarship.
+  clause: No more than two children of the same parents/guardians
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded
+- id: new-level
+  text: You do not already have a degree of the same level.
+  clause: The candidate is not eligible for a scholarship to pursue the same level (Masters/Ph.D.)
+    of course for which he/she has already acquired the qualification
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  review_status: encoded

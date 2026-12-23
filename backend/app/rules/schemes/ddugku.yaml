@@ -1,0 +1,77 @@
+scheme_id: ddugku
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: The program focuses on the rural poor youth and its emphasis on sustai
+  source_url: https://www.myscheme.gov.in/schemes/ddugku
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: rural
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: rural
+  clause: The target group for DDU-GKY is poor rural youth in the age group 15-35.
+  source_url: https://www.myscheme.gov.in/schemes/ddugku
+  ask: Do you live in a village?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 15
+    - field: age
+      op: lte
+      value: 45
+  clause: The target group for DDU-GKY is poor rural youth in the age group 15-35. The upper age limit
+    for women candidates, and candidates belonging to Particularly Vulnerable Tribal Groups (PVTGs),
+    Persons with Disabilities (PwDs), Transgender and other Special Groups like rehabilitated bonded
+    labor, victims of trafficking, manual scavengers, trans-genders, HIV-positive persons, etc shall
+    be 45 years.
+  source_url: https://www.myscheme.gov.in/schemes/ddugku
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: poor
+  text: Your family is BPL or Antyodaya, or did at least 15 days of MGNREGA work last year, or has
+    an RSBY card with your name, or someone is in an NRLM self-help group.
+  clause: apart from the existing list of Below Poverty Line (BPL) households, the applicant qualifying
+    as ANY ONE of the following shall also be eligible
+  source_url: https://www.myscheme.gov.in/schemes/ddugku
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: older-man
+  text: 'If you are a man aged 36 to 45: you are from a PVTG tribe, a freed bonded labourer, a trafficking
+    survivor, a manual scavenger, or living with HIV.'
+  clause: The target group for DDU-GKY is poor rural youth in the age group 15-35. The upper age limit
+    for women candidates, and candidates belonging to Particularly Vulnerable Tribal Groups (PVTGs),
+    Persons with Disabilities (PwDs), Transgender and other Special Groups like rehabilitated bonded
+    labor, victims of trafficking, manual scavengers, trans-genders, HIV-positive persons, etc shall
+    be 45 years.
+  source_url: https://www.myscheme.gov.in/schemes/ddugku
+  skip_when:
+    any:
+    - field: age
+      op: lte
+      value: 35
+    - field: gender
+      op: eq
+      value: female
+    - field: gender
+      op: eq
+      value: other
+    - field: disability_percent
+      op: gte
+      value: 40
+  review_status: encoded

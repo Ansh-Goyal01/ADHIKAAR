@@ -1,0 +1,24 @@
+scheme_id: midh
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+  clause: Individual Farmers
+  source_url: https://www.myscheme.gov.in/schemes/midh
+  ask: Does your family farm?
+  review_status: encoded
+checks:
+- id: component
+  text: You want to grow fruit, vegetables, root crops, flowers, spices, mushrooms, coconut, cashew,
+    cocoa, bamboo or medicinal plants, or build a polyhouse or cold store.
+  clause: The applicant must identify an eligible component under MIDH.
+  source_url: https://www.myscheme.gov.in/schemes/midh
+  review_status: encoded

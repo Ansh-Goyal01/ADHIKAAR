@@ -1,0 +1,34 @@
+scheme_id: faishl
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: The applicant must be a war widow, war bereaved family member, war disabled personnel, or
+    attributable peacetime casualty (all ranks).
+  source_url: https://www.myscheme.gov.in/schemes/faishl
+  ask: Is, or was, someone in your family a soldier?
+  review_status: encoded
+checks:
+- id: war
+  text: The death or disability was in war, or was caused by service in peacetime.
+  clause: The applicant must be a war widow, war bereaved family member, war disabled personnel, or
+    attributable peacetime casualty (all ranks).
+  source_url: https://www.myscheme.gov.in/schemes/faishl
+  review_status: encoded
+- id: loan
+  text: You have a home loan from a bank or a government lender.
+  clause: The applicant must have taken a home loan from a bank, government/public sector undertaking,
+    LIC, GIC, or HUDCO.
+  source_url: https://www.myscheme.gov.in/schemes/faishl
+  review_status: encoded
+- id: small-help
+  text: 'You know the help is small: only the interest on the first ₹1 lakh of the loan counts, for
+    up to 5 years.'
+  clause: The loan amount considered for subsidy must not exceed ₹1,00,000, regardless of the actual
+    loan amount.
+  source_url: https://www.myscheme.gov.in/schemes/faishl
+  review_status: encoded

@@ -1,0 +1,63 @@
+scheme_id: fcfswd
+version: '2026-12-24'
+rules:
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The student must have a minimum of 40% disability.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    any:
+    - field: is_student
+      op: eq
+      value: true
+    - field: wants_training
+      op: eq
+      value: true
+  clause: It provides free coaching to students with disabilities for competitive examinations.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  ask: Are you a student?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: Student family income should not be more than ₹ 6,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  ask: Is your family’s yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: exam
+  text: You are preparing for a competitive exam such as UPSC, SSC, railways or college entrance.
+  clause: The student must be preparing for competitive examinations
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  review_status: encoded
+- id: once
+  text: You have not used this before.
+  clause: Student can avail the benefits only at once.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹6,00,000. The department’s newer guidelines say ₹8,00,000, so
+    ask the coaching institute.
+  clause: Student family income should not be more than ₹ 6,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 600000
+  review_status: encoded
+- id: no-other-coaching
+  text: You get no other free coaching from the central government.
+  clause: Student should not avail any other similar scheme benefits from Central Government.
+  source_url: https://www.myscheme.gov.in/schemes/fcfswd
+  review_status: encoded

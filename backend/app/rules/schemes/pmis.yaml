@@ -1,0 +1,103 @@
+scheme_id: pmis
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: aims to provide internship opportunities to one crore youth in top 500 companies over a
+    period of five years.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 25
+  clause: The candidate’s age should be between 21 to 24 years (as on the last date for submission
+    of the application).
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  ask: How old are you?
+  review_status: encoded
+- id: job
+  kind: exclude
+  when:
+    any:
+    - field: occupation
+      op: eq
+      value: salaried
+    - field: occupation
+      op: eq
+      value: govt service
+  clause: The candidate should not be full-time employed.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  ask: Do you have a full-time job?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The candidate family income should not exceed ₹8,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: not-studying
+  text: You are not in full-time study, unless you are in the final year and your college gives a
+    no-objection certificate.
+  clause: The candidate should not be engaged in full-time education. The candidate enrolled in online/distance
+    learning programmes are eligible to apply.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  skip_when:
+    field: is_student
+    op: eq
+    value: false
+  review_status: encoded
+- id: education
+  text: You have passed Class 10 or more, and are not from an IIT, IIM, NLU, IISER, NID or IIIT. You
+    have no CA, CMA, CS, MBBS, BDS, MBA or other master’s degree.
+  clause: Graduates from IITs, IIMs, National Law Universities, IISER, NIDs, and IIITs. Those having
+    qualifications such as CA, CMA, CS, MBBS, BDS, MBA, any master's or higher degree.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  review_status: encoded
+- id: new-age
+  text: The scheme page still says 21 to 24. A government notice of April 2026 says 18 to 25, so check
+    the portal.
+  clause: The candidate’s age should be between 21 to 24 years (as on the last date for submission
+    of the application).
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  skip_when:
+    all:
+    - field: age
+      op: gte
+      value: 21
+    - field: age
+      op: lte
+      value: 24
+  review_status: encoded
+- id: family-job
+  text: You, your parents and your husband or wife do not have a permanent government job.
+  clause: If any member of the family is a permanent/regular government employee.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: never-before
+  text: You are not on another government training or internship, and have never done a NATS or NAPS
+    apprenticeship.
+  clause: Those who have completed apprenticeship, training under National Apprenticeship Training
+    Scheme (NATS) or National Apprenticeship Promotion Scheme (NAPS) at any point.
+  source_url: https://www.myscheme.gov.in/schemes/pmis
+  review_status: encoded

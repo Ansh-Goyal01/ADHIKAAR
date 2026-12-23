@@ -1,0 +1,21 @@
+scheme_id: suman
+version: '2026-12-24'
+rules:
+- id: mother
+  kind: require
+  when:
+    field: is_pregnant
+    op: eq
+    value: true
+  clause: The applicant must be a pregnant woman. After delivery, lactating mothers up to 6 months
+    from delivery are also eligible for this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/suman
+  ask: Are you pregnant, or have you had a baby in the last 9 months?
+  review_status: encoded
+checks:
+- id: six-months
+  text: If the baby is already born, it is not yet 6 months old.
+  clause: After delivery, lactating mothers up to 6 months from delivery are also eligible for this
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/suman
+  review_status: encoded

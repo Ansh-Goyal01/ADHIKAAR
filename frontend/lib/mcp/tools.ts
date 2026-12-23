@@ -39,6 +39,9 @@ const COVERAGE = `${OPEN_COUNT} open schemes are checked: central ones and Uttar
 
 const nameOf = (s: SchemeData) => s.plain_name ?? s.name;
 const benefitOf = (s: SchemeData) => s.benefit_value?.label || s.benefit_snippet || null;
+/** In a list of matches the first words are enough; scheme_details has the rest. */
+const shortly = (text: string | null) =>
+  text && text.length > 140 ? `${text.slice(0, text.lastIndexOf(" ", 140))}…` : text;
 
 function whereToApply(s: SchemeData) {
   const places = en.places as unknown as Record<string, { name: string }>;
@@ -78,7 +81,7 @@ function questionJson(field: FieldDef, decides: string[]) {
         : field.type === "number"
           ? "a number"
           : Object.fromEntries(options.map((o) => [o.value, o.label])),
-    decides: decides.map((id) => BY_ID.get(id)?.short_name ?? id),
+    decides: `${decides.length} schemes, such as ${decides.slice(0, 3).map((id) => nameOf(BY_ID.get(id)!)).join("; ")}`,
   };
 }
 
@@ -112,6 +115,9 @@ export function checkSchemes({ facts, not_sure = [] }: { facts: Facts; not_sure?
   const fits = withVerdict("eligible", "likely_eligible");
   const undecided = withVerdict("need_more_info");
   const refused = withVerdict("not_eligible");
+  // An age that has passed cannot change; an income or a paper can, so those come first.
+  const ageOnly = (r: SchemeResult) => Number(r.near_miss!.conditions.every((c) => c.field === "age"));
+  const blocked = refused.filter((r) => r.near_miss).sort((a, b) => ageOnly(a) - ageOnly(b));
   const movedBy = openQuestions(ENGINE_SCHEMES, profile);
   const { count, exclusive } = pensionChoice(fits, (id) => BY_ID.get(id)?.category === "pension");
 
@@ -123,9 +129,10 @@ export function checkSchemes({ facts, not_sure = [] }: { facts: Facts; not_sure?
         name: nameOf(scheme),
         official_name: scheme.name,
         status: STATUS[r.verdict],
-        benefit: benefitOf(scheme),
+        benefit: shortly(benefitOf(scheme)),
         ...whereToApply(scheme),
-        confirm_first: r.confirmations.map((c) => c.text),
+        confirm_first: r.confirmations.filter((c) => c.kind !== "unread").map((c) => c.text),
+        rules_read_by_a_person: !scheme.unread,
         official_page: r.page_url,
       };
     }),
@@ -141,15 +148,16 @@ export function checkSchemes({ facts, not_sure = [] }: { facts: Facts; not_sure?
       name: nameOf(BY_ID.get(r.scheme_id)!),
       needs: [...movedBy].filter(([, ids]) => ids.includes(r.scheme_id)).map(([key]) => key),
     })),
-    blocked_by_one_rule: refused
-      .filter((r) => r.near_miss)
+    blocked_count: blocked.length,
+    blocked_by_one_rule: blocked
+      .slice(0, CLOSEST)
       .map((r) => ({
         scheme_id: r.scheme_id,
         name: nameOf(BY_ID.get(r.scheme_id)!),
         official_rule: r.near_miss!.clause,
         source: r.near_miss!.source_url,
       })),
-    does_not_fit: refused.filter((r) => !r.near_miss).map((r) => r.scheme_id),
+    does_not_fit: refused.length - blocked.length,
     ...nextQuestions(answers, not_sure),
     coverage: COVERAGE,
   };
@@ -196,11 +204,12 @@ export function explainScheme({ scheme_id, facts }: { scheme_id: string; facts: 
       uses: [...new Set(leavesOf(rule.when).map((leaf) => leaf.field))],
       ...(status === "unknown" ? { ask: rule.ask } : {}),
     })),
-    confirm_first: result.confirmations.map((c) => ({
+    confirm_first: result.confirmations.filter((c) => c.kind !== "unread").map((c) => ({
       text: c.text,
       official_text: c.clause,
       source: c.source_url,
     })),
+    rules_read_by_a_person: !scheme.unread,
     official_page: scheme.page_url,
   };
 }
@@ -213,6 +222,7 @@ export function schemeDetails({ scheme_id }: { scheme_id: string }) {
     scheme_id,
     name: nameOf(scheme),
     official_name: scheme.name,
+    rules_read_by_a_person: !scheme.unread && scheme.rule_count > 0,
     ...(closed ? { closed: closed.note, source: closed.source_url } : {}),
     run_by: scheme.ministry || scheme.state,
     benefit: benefitOf(scheme),
@@ -232,9 +242,13 @@ const LIST_LIMIT = 30;
 
 function search(query: string): SchemeData[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = (s: SchemeData) =>
-    [s.scheme_id, s.short_name, s.plain_name, s.name, s.benefit_snippet].join(" ").toLowerCase();
-  return SCHEMES.map((s) => ({ s, hits: words.filter((w) => text(s).includes(w)).length }))
+  const hits = (text: string) => words.filter((w) => text.toLowerCase().includes(w)).length;
+  // A word in the name says more about a scheme than one in its description.
+  const score = (s: SchemeData) =>
+    3 * hits([s.scheme_id, s.short_name, s.plain_name, s.name].join(" ")) +
+    hits(s.benefit_snippet ?? "") +
+    (s.plain_name?.toLowerCase().includes(query.toLowerCase()) ? 1 : 0);
+  return SCHEMES.map((s) => ({ s, hits: score(s) }))
     .filter(({ hits }) => hits > 0)
     .sort((a, b) => b.hits - a.hits)
     .map(({ s }) => s);

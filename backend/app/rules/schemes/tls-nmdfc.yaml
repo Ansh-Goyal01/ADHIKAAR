@@ -1,0 +1,76 @@
+scheme_id: tls-nmdfc
+version: '2026-12-24'
+rules:
+- id: minority
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: st
+    - field: social_category
+      op: eq
+      value: minority
+  clause: 'The applicant must be Indian and belong to one of the six notified minority communities:
+    Muslim, Christian, Sikh, Buddhist, Parsi, or Jain.'
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  ask: Are you from a minority community?
+  review_status: encoded
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: The applicant must be 18 years or above and capable of undertaking self-employment activity.
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant must be 18 years or above and capable of undertaking self-employment activity.
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: Rs. 3.00 lakh per annum under Credit Line–1. Rs. 8.00 lakh per annum under Credit Line–2.
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: no-loan
+  text: You have no unpaid government loan.
+  clause: The applicant should not have any outstanding loan or default under any Central/State Government
+    financing scheme.
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  review_status: encoded
+- id: is-minority
+  text: 'You belong to a minority community: Muslim, Christian, Sikh, Buddhist, Parsi or Jain.'
+  clause: 'The applicant must be Indian and belong to one of the six notified minority communities:
+    Muslim, Christian, Sikh, Buddhist, Parsi, or Jain.'
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  skip_when:
+    field: social_category
+    op: eq
+    value: minority
+  review_status: encoded
+- id: plan
+  text: You have a business plan the agency finds workable.
+  clause: The project proposal should be economically viable and technically feasible.
+  source_url: https://www.myscheme.gov.in/schemes/tls-nmdfc
+  review_status: encoded

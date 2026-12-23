@@ -1,0 +1,80 @@
+scheme_id: jsy1
+version: '2026-12-24'
+rules:
+- id: pregnant
+  kind: require
+  when:
+    field: is_pregnant
+    op: eq
+    value: true
+  clause: The applicant must be a pregnant woman.
+  source_url: https://www.myscheme.gov.in/schemes/jsy1
+  ask: Are you pregnant, or have you had a baby in the last 9 months?
+  review_status: encoded
+- id: bpl-or-sc-st
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+    - any:
+      - field: state
+        op: eq
+        value: Uttar Pradesh
+      - field: state
+        op: eq
+        value: Uttarakhand
+      - field: state
+        op: eq
+        value: Bihar
+      - field: state
+        op: eq
+        value: Jharkhand
+      - field: state
+        op: eq
+        value: Madhya Pradesh
+      - field: state
+        op: eq
+        value: Chhattisgarh
+      - field: state
+        op: eq
+        value: Assam
+      - field: state
+        op: eq
+        value: Rajasthan
+      - field: state
+        op: eq
+        value: Odisha
+      - field: state
+        op: eq
+        value: Jammu and Kashmir
+  clause: The applicant does not need any marriage or Below Poverty Line (BPL) certification if delivering
+    in a Government or accredited private health institution. The applicant must be from a Below Poverty
+    Line (BPL) household. The applicant must be a Scheduled Caste (SC)/Scheduled Tribe (ST) woman.
+  source_url: https://www.myscheme.gov.in/schemes/jsy1
+  ask: Do you have a BPL card, or are you SC or ST?
+  review_status: encoded
+checks:
+- id: government-hospital
+  text: The delivery is in a government health centre or hospital, or a private one approved for this
+    scheme. (A BPL woman who delivers at home can ask for a smaller amount.)
+  clause: The applicant must deliver in a government health centre, such as a Sub-centre (specifically
+    approved for institutional delivery by the state), Primary Health Centre, Community Health Centre,
+    First Referral Unit, or the general wards of District and State Hospitals.
+  source_url: https://www.myscheme.gov.in/schemes/jsy1
+  review_status: encoded
+- id: private-papers
+  text: 'For a private hospital only: you have a BPL or SC/ST certificate, and a referral slip from
+    the ASHA or nurse.'
+  clause: The applicant must produce a proper Below Poverty Line or a Scheduled Caste/Scheduled Tribe
+    certificate.
+  source_url: https://www.myscheme.gov.in/schemes/jsy1
+  review_status: encoded

@@ -1,0 +1,52 @@
+scheme_id: acandabc
+version: '2026-12-24'
+rules:
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: 44% of the project cost will be as a composite subsidy for women, SC/ST & all categories
+    of candidates from NE and Hill states
+  source_url: https://www.myscheme.gov.in/schemes/acandabc
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 60
+  clause: The age of the applicant must be between 18 and 60 years.
+  source_url: https://www.myscheme.gov.in/schemes/acandabc
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: qualified
+  text: You have a degree in farming or a related subject, or a farming diploma with 50% marks. With
+    only Class 12 agriculture (55%), ask first.
+  clause: Graduates in agriculture and allied subjects from SAUs/ Central Agricultural Universities/
+    Universities recognized by ICAR/ UGC. Diploma (with at least 50% marks)/ Post Graduate Diploma
+    holders in Agriculture and allied subjects
+  source_url: https://www.myscheme.gov.in/schemes/acandabc
+  review_status: encoded
+- id: not-pensioner
+  text: For the subsidy, you are not retired on a pension. The training is still open to pensioners.
+  clause: Retired Employees Getting Pensionary Benefits Are Not Eligible For Subsidy.
+  source_url: https://www.myscheme.gov.in/schemes/acandabc
+  skip_when:
+    field: occupation
+    op: ne
+    value: retired
+  review_status: encoded
+- id: still-open
+  text: The scheme is still running this year, and takes people your age. Newer guidelines say 21
+    to 60.
+  clause: The age of the applicant must be between 18 and 60 years.
+  source_url: https://www.myscheme.gov.in/schemes/acandabc
+  review_status: encoded

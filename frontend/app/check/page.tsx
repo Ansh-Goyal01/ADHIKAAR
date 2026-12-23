@@ -331,10 +331,10 @@ function Check() {
         </div>
 
         <aside className="rounded-xl bg-muted px-5 py-5 lg:sticky lg:top-22 lg:self-start">
-          <h2 className="border-b-[1.5px] border-foreground pb-1.5 text-lg font-semibold">
+          <h2 id="register" className="border-b-[1.5px] border-foreground pb-1.5 text-lg font-semibold">
             {t("check.register", { count: register.entries.length })}
           </h2>
-          <Register entries={register.entries} className="pt-3" />
+          <Register entries={register.entries} labelledBy="register" className="mt-3" />
           <p className="mt-4 text-base text-muted-foreground">{t("check.private")}</p>
           <SaveCode answers={answers} />
         </aside>

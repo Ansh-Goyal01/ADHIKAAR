@@ -1,0 +1,20 @@
+scheme_id: pkvy
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    field: cultivates_crops
+    op: eq
+    value: true
+  clause: The applicant must be a farmer willing to adopt organic farming practices.
+  source_url: https://www.myscheme.gov.in/schemes/pkvy
+  ask: Does your family grow crops?
+  review_status: encoded
+checks:
+- id: cluster
+  text: You are willing to farm organically, in a group of farmers covering about 50 acres.
+  clause: The applicant must be part of a cluster or Local Group formed under the Participatory Guarantee
+    System (PGS)-India programme.
+  source_url: https://www.myscheme.gov.in/schemes/pkvy
+  review_status: encoded

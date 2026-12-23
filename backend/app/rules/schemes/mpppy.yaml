@@ -1,0 +1,50 @@
+scheme_id: mpppy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The applicant should be a resident of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/mpppy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The age of the applicant should be 18 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/mpppy
+  ask: How old are you?
+  review_status: encoded
+- id: animals
+  kind: require
+  when:
+    field: keeps_animals
+    op: eq
+    value: true
+  clause: Only individual cattle farmers will be eligible, but groups, firms, or organizations will
+    not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mpppy
+  ask: Do you keep cows, goats, pigs or poultry?
+  review_status: encoded
+checks:
+- id: desi-cow
+  text: 'You have a high-yielding desi cow: Gir, Sahiwal, Haryana, Gangatiri or Tharparkar.'
+  clause: Only indigenous breed of cows like Gir, Sahiwal, Haryana, Gangatiri, and Tharparkar species
+    are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mpppy
+  review_status: encoded
+- id: two-cows
+  text: You have never had this award before. It covers up to two cows, once.
+  clause: The cattle farmers of the state can avail the benefit of this incentive amount only once
+    for a maximum of 02 cows.
+  source_url: https://www.myscheme.gov.in/schemes/mpppy
+  review_status: encoded

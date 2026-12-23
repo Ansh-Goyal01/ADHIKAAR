@@ -1,0 +1,23 @@
+scheme_id: fspip
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: The incentive program is open to all Indian citizens, regardless of their age, educational
+    qualification, or income level.
+  source_url: https://www.myscheme.gov.in/schemes/fspip
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+checks:
+- id: course
+  text: You take a paid IT course on FutureSkills Prime. You pay first, pass the test, and claim within
+    60 days of the certificate.
+  clause: The incentive can be availed for all courses offered on the FutureSkills Prime platform,
+    except for free courses. The Subscriber/beneficiary must successfully complete the course and
+    assessment.
+  source_url: https://www.myscheme.gov.in/schemes/fspip
+  review_status: encoded

@@ -1,0 +1,61 @@
+scheme_id: kvsy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: All those registered construction workers will be eligible under this scheme
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  clause: All those registered construction workers will be eligible under this scheme, who are the
+    latest duly registered members of the board
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  ask: Is anyone in your family registered with the construction workers' board?
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: gender
+      op: eq
+      value: female
+  clause: financial assistance for marriageable daughters of beneficiary registered labourers
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  ask: Do you have a daughter?
+  review_status: encoded
+checks:
+- id: wedding
+  text: The bride is the worker or the worker’s daughter, 18 or older, and the groom is 21 or older.
+    The wedding was in the last 6 months. For a mass wedding, apply 15 days before.
+  clause: The benefit of the scheme will be admissible after the daughter and the proposed bridegroom
+    complete the prescribed age of 18 years and 21 years respectively. Within one year of the completion
+    of the marriage, an application will have to be made
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  review_status: encoded
+- id: one-year
+  text: The worker has been registered for at least a year.
+  clause: After the registration by the construction worker, the membership period of the board should
+    have been completed for at least 365 days.
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  review_status: encoded
+- id: two-children
+  text: The family has not already had this money for two daughters.
+  clause: The benefit is limited subject to the limit of 2 children.
+  source_url: https://www.myscheme.gov.in/schemes/kvsy
+  review_status: encoded

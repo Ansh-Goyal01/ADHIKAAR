@@ -1,0 +1,52 @@
+scheme_id: eps
+version: '2026-12-24'
+rules:
+- id: age-or-death
+  kind: require
+  when:
+    any:
+    - all:
+      - field: has_pf_esi_or_nps
+        op: eq
+        value: true
+      - any:
+        - field: age
+          op: gte
+          value: 50
+        - field: disability_percent
+          op: gt
+          value: 0
+    - field: bereavement_event
+      op: eq
+      value: true
+  clause: The applicant must be 58 years or above in age. The applicant must opt for early pension
+    between 50 and 58 years of age. The applicant must be the spouse or child of a deceased member
+    who met the eligibility criteria.
+  source_url: https://www.myscheme.gov.in/schemes/eps
+  ask: Do you have a PF account and are 50 or older or disabled, or has a PF member in the family
+    died?
+  review_status: encoded
+checks:
+- id: ten-years
+  text: It is a PF account with at least 10 years of service. One month is enough for a disability
+    that is total and permanent, or for a family pension.
+  clause: The applicant must have rendered at least 10 years of eligible service. The deceased member
+    must have contributed for at least one month.
+  source_url: https://www.myscheme.gov.in/schemes/eps
+  review_status: encoded
+- id: family
+  text: 'If you ask because someone died: you are their husband, wife or child.'
+  clause: The applicant must be the spouse or child of a deceased member who met the eligibility criteria.
+  source_url: https://www.myscheme.gov.in/schemes/eps
+  skip_when:
+    field: bereavement_event
+    op: eq
+    value: false
+  review_status: encoded
+- id: pension-part
+  text: The PF passbook shows money in the pension (EPS) column. The scheme was renewed as the Employees’
+    Pension Scheme, 2026, and old members stay covered.
+  clause: The applicant’s pay must not exceed ₹15,000/month (unless contributing additional 1.16%
+    above this limit).
+  source_url: https://www.myscheme.gov.in/schemes/eps
+  review_status: encoded

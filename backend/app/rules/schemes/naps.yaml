@@ -1,0 +1,47 @@
+scheme_id: naps
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: Apprenticeship training is primarily a transition from academia to workplace
+  source_url: https://www.myscheme.gov.in/schemes/naps
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 14
+    - field: age
+      op: lte
+      value: 35
+  clause: Minimum age for an apprentice is 14 years, and 18 years for designated trades related to
+    hazardous industries, as per Section 3(a) of the Apprentices Act, 1961. at the time of registration
+    the upper age limit should be 35 years.
+  source_url: https://www.myscheme.gov.in/schemes/naps
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: employer
+  text: A company gives you an apprenticeship contract through the portal.
+  clause: Establishments will be able to issue a contract only to those candidates who have updated
+    their Aadhaa
+  source_url: https://www.myscheme.gov.in/schemes/naps
+  review_status: encoded
+- id: hazard
+  text: If you are under 18, the trade is not a hazardous one.
+  clause: Minimum age for an apprentice is 14 years, and 18 years for designated trades related to
+    hazardous industries, as per Section 3(a) of the Apprentices Act, 1961. at the time of registration
+    the upper age limit should be 35 years.
+  source_url: https://www.myscheme.gov.in/schemes/naps
+  skip_when:
+    field: age
+    op: gte
+    value: 18
+  review_status: encoded

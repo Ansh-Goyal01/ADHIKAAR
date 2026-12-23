@@ -1,0 +1,29 @@
+scheme_id: ppfa
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: offers a secure and long-term investment option to individuals.
+  source_url: https://www.myscheme.gov.in/schemes/ppfa
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+checks:
+- id: long-term
+  text: You can put in at least ₹500 every year and leave it for the long term.
+  clause: a minimum deposit of ₹500 is required in a financial year, while the maximum limit is ₹1,50,000.
+  source_url: https://www.myscheme.gov.in/schemes/ppfa
+  review_status: encoded
+- id: guardian
+  text: A parent or guardian will open the account, and the child does not already have a PPF account.
+  clause: An individual may also open one account on behalf of each minor or a person with mental
+    illness or intellectual disability of whom he is the guardian
+  source_url: https://www.myscheme.gov.in/schemes/ppfa
+  skip_when:
+    field: age
+    op: gte
+    value: 18
+  review_status: encoded

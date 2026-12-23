@@ -1,0 +1,38 @@
+scheme_id: rmewf-vocational-training
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: The applicant should be a widow of an ex-serviceman (ESM).
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
+  ask: Was your husband an ex-serviceman?
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    all:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: gender
+      op: eq
+      value: female
+  clause: The applicant should be a widow of an ex-serviceman (ESM).
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
+  ask: Are you a widow?
+  review_status: encoded
+checks:
+- id: rank
+  text: Your husband's rank was Havildar or below.
+  clause: The applicant’s spouse should be of rank up to Havildar or equivalent.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
+  review_status: encoded
+- id: trained
+  text: You have completed a training course at a recognised institute.
+  clause: The applicant should have completed vocational training from a recognized institution.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
+  review_status: encoded

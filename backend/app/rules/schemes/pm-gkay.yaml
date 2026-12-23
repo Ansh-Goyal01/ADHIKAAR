@@ -1,0 +1,16 @@
+scheme_id: pm-gkay
+version: '2026-12-24'
+rules:
+- id: priority-card
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should be a household belonging to the Antyodaya Anna Yojana (AAY) category
+    or the Priority Households (PHH) category.
+  source_url: https://www.myscheme.gov.in/schemes/pm-gkay
+  ask: Do you hold a BPL, Antyodaya or priority ration card?
+  self_declared: true
+  verify_hint: 'Look at your ration card: it must say Antyodaya (AAY) or Priority Household (PHH).'
+  review_status: encoded

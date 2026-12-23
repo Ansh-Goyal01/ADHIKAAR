@@ -1,0 +1,40 @@
+scheme_id: deisrs
+version: '2026-12-24'
+rules:
+- id: age
+  kind: require
+  when:
+    field: age
+    op: lte
+    value: 10
+  clause: PwD should be in the age group of 0-10 years.
+  source_url: https://www.myscheme.gov.in/schemes/deisrs
+  ask: How old is the child?
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_type
+      op: eq
+      value: autism
+    - field: disability_type
+      op: eq
+      value: cerebral_palsy
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+    - field: disability_type
+      op: eq
+      value: multiple_disabilities
+  clause: PwD should have one of the disabilities covered under the National Trust Act, 1999, which
+    are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities.
+  source_url: https://www.myscheme.gov.in/schemes/deisrs
+  ask: Which disability is on the certificate?
+  review_status: encoded
+checks:
+- id: not-samarth
+  text: The child is not enrolled in a Samarth centre.
+  clause: PwD should not be registered under Samarth scheme.
+  source_url: https://www.myscheme.gov.in/schemes/deisrs
+  review_status: encoded

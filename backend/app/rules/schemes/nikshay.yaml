@@ -1,0 +1,21 @@
+scheme_id: nikshay
+version: '2026-12-24'
+rules:
+- id: tb-patient
+  kind: require
+  when:
+    field: has_tb_patient
+    op: eq
+    value: true
+  clause: All patients with tuberculosis (TB) who are notified to the government on or after April
+    1, 2018, including those who are already being treated for TB, are eligible for financial incentives.
+  source_url: https://www.myscheme.gov.in/schemes/nikshay
+  ask: Is anyone in your family being treated for TB?
+  review_status: encoded
+checks:
+- id: registered
+  text: The hospital or doctor has registered the TB case on the Nikshay portal.
+  clause: To be eligible for the incentives, patients must be registered or notified on the NIKSHAY
+    portal.
+  source_url: https://www.myscheme.gov.in/schemes/nikshay
+  review_status: encoded

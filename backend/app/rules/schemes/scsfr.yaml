@@ -1,0 +1,74 @@
+scheme_id: scsfr
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Persons with Disabilities of all categories who are citizens of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Certificate of minimum 40% disability
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lt
+      value: 60
+  clause: The age of the Applicant should not be less than 18 years and should be less than 60 years.
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 112920
+    - field: has_bpl_card
+      op: eq
+      value: true
+  clause: Persons with disabilities whose annual income does not exceed twice the income limit prescribed
+    by the government from time to time to the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  ask: Is your yearly income within twice the poverty-line limit?
+  review_status: encoded
+checks:
+- id: income-limit
+  text: Your yearly income is at most twice the poverty-line limit your office uses.
+  clause: Persons with disabilities whose annual income does not exceed twice the income limit prescribed
+    by the government from time to time to the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  review_status: encoded
+- id: land
+  text: You own, can buy, or have a 5-year lease on a place for the shop (about 110 sq. ft.).
+  clause: Persons with Disabilities should own 110 sq. ft. of land for shop construction or should
+    be able to buy/take the land of the said area from their resources.
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  review_status: encoded
+- id: no-conviction
+  text: You have no criminal or money-fraud conviction and owe the government nothing.
+  clause: Persons with Disabilities who are not convicted in any criminal or financial matters and
+    no government money/amount should be payable against them
+  source_url: https://www.myscheme.gov.in/schemes/scsfr
+  review_status: encoded

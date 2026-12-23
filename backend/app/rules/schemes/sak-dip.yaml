@@ -1,0 +1,82 @@
+scheme_id: sak-dip
+version: '2026-12-24'
+rules:
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Specially-abled students have a disability of not less than 40%.
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: diploma
+  clause: The candidate should be admitted to the first year of the diploma-level course or the second
+    year of the diploma-level course through lateral entry
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  ask: Are you studying for a diploma?
+  review_status: encoded
+- id: first-year
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The candidate should be admitted to the first year of the diploma-level course or the second
+    year of the diploma-level course through lateral entry
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  ask: Are you in the first year (or second year by lateral entry)?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: Family income from all sources should not be more than ₹ 8,00,000/- per annum during the
+    current financial year.
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: In case of receipt of any financial assistance from any other sources, the scholarship shall
+    be discontinued and the entire amount of the scholarship will have to be refunded to AICTE
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  ask: Do you already get another government scholarship?
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: aicte
+  text: Your college is approved by AICTE.
+  clause: in any of the AICTE-approved institutions of the respective year.
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  review_status: encoded
+- id: gap
+  text: You joined within two years of passing your last exam.
+  clause: The gap period between the year of passing the qualifying examination and the session of
+    admission in the diploma course should not be more than two years.
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  review_status: encoded
+- id: no-other-money
+  text: You get no other scholarship, stipend or salary from anyone. If you do, you must pay this
+    money back.
+  clause: In case of receipt of any financial assistance from any other sources, the scholarship shall
+    be discontinued and the entire amount of the scholarship will have to be refunded to AICTE
+  source_url: https://www.myscheme.gov.in/schemes/sak-dip
+  review_status: encoded

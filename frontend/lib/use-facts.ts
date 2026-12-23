@@ -7,7 +7,7 @@ import * as React from "react";
 import type { FactRow } from "@/lib/engine/facts";
 import { type T, localizeField, useT, useWizardOverlay } from "@/lib/i18n";
 import type { UserProfile } from "@/lib/types";
-import { type AnswerValue, type FieldDef, FIELDS, selected } from "@/lib/wizard";
+import { type AnswerValue, CHOICE_FACTS, type FieldDef, FIELDS, selected } from "@/lib/wizard";
 
 export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
@@ -19,6 +19,11 @@ const THROUGH: Partial<Record<keyof UserProfile, { key: string; yes: string[] }>
     key: "study_level",
     yes: ["school_11_12", "diploma", "degree", "postgraduate"],
   },
+  ...Object.fromEntries(
+    Object.entries(CHOICE_FACTS).flatMap(([key, choices]) =>
+      Object.entries(choices).map(([option, fact]) => [fact, { key, yes: [option] }]),
+    ),
+  ),
 };
 
 /** Profile wording -> question wording: "daily wage" -> "daily_wage". */

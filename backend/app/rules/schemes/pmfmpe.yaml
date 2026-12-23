@@ -1,0 +1,50 @@
+scheme_id: pmfmpe
+version: '2026-12-24'
+rules:
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: Existing micro food processing units in operations.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: Existing micro food processing units in operations.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: food
+  text: You run a small food business, or want to start one with your district's ODOP product.
+  clause: New Units, whether for individuals or groups would only be supported for One District One
+    Product (ODOP)
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  review_status: encoded
+- id: small
+  text: You own the business, it is not a company, and it has fewer than 10 workers.
+  clause: The enterprise should be unincorporated and should employ less than 10 workers.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  review_status: encoded
+- id: one-per-family
+  text: Nobody else among you, your husband or wife and your children has had this money.
+  clause: Only one person from one family would be eligible for obtaining financial assistance.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  review_status: encoded
+- id: class-8
+  text: You have passed Class 8. Some banks no longer ask for this, so check.
+  clause: should possess at least VIII standard pass educational qualification.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  review_status: encoded
+- id: own-share
+  text: You can pay 10% of the cost and take a bank loan for the rest.
+  clause: Willingness to formalize and contribute10% of project cost and obtain Bank loan.
+  source_url: https://www.myscheme.gov.in/schemes/pmfmpe
+  review_status: encoded

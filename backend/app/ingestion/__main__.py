@@ -6,17 +6,17 @@ import argparse
 def main() -> int:
     parser = argparse.ArgumentParser(prog="app.ingestion")
     parser.add_argument("step", choices=["fetch", "build", "index", "all"], help="pipeline step")
-    parser.add_argument("--batch", type=int, help="fetch this batch of data/scheme_shortlist.yaml")
+    parser.add_argument("--added", action="store_true", help="fetch data/added_schemes.yaml")
     args = parser.parse_args()
 
     failures = 0
     if args.step in ("fetch", "all"):
         from app.ingestion.fetch import run_fetch
 
-        if args.batch:
-            from app.ingestion.shortlist import load_shortlist
+        if args.added:
+            from app.ingestion.added import added_schemes
 
-            failures += run_fetch(load_shortlist()[args.batch - 1])
+            failures += run_fetch(added_schemes())
         else:
             failures += run_fetch()
     if args.step in ("build", "all"):

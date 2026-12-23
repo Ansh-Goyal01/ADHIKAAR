@@ -5,7 +5,7 @@ import { Container } from "@/components/site/container";
 import { PageHead } from "@/components/site/page-head";
 import evaluation from "@/lib/data/rules-eval.json";
 import { useT } from "@/lib/i18n";
-import { RULE_COUNT, SCHEME_COUNT } from "@/lib/site";
+import { RULE_COUNT, SCHEME_COUNT, UNREAD_COUNT } from "@/lib/site";
 
 export function HowItWorksContent() {
   const t = useT();
@@ -79,6 +79,7 @@ export function HowItWorksContent() {
           </h2>
           <ul>
             {[
+              "limitUnread",
               "limitCoverage",
               "limitStates",
               "limitSelfReported",
@@ -88,7 +89,11 @@ export function HowItWorksContent() {
                 key={key}
                 className="max-w-[68ch] border-b border-border py-3.5 text-lg leading-snug"
               >
-                {h(key, { schemeCount: SCHEME_COUNT })}
+                {h(key, {
+                  schemeCount: SCHEME_COUNT,
+                  readCount: SCHEME_COUNT - UNREAD_COUNT,
+                  unreadCount: UNREAD_COUNT,
+                })}
               </li>
             ))}
           </ul>

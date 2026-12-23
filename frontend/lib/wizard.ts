@@ -73,6 +73,9 @@ const isFarmer = does("farmer");
 const isVendor = does("street_vendor");
 const isArtisan = does("artisan");
 const isStudent = does("student");
+/** "Minority" and "Safai Mitra" say nothing about caste, and many hold both. */
+const hasNoCasteYet = (a: Answers) =>
+  a.social_category === "minority" || a.social_category === "safai_mitra";
 
 export const STEPS: StepDef[] = [
   {
@@ -128,7 +131,7 @@ export const STEPS: StepDef[] = [
         key: "state",
         type: "select",
         label: "State or union territory",
-        help: "Central schemes apply across India. If you live in Uttar Pradesh, we also check its state schemes.",
+        help: "Central schemes apply across India. For Uttar Pradesh we also check its state schemes. If you study or work away from home, choose your home state.",
         core: true,
         optional: true,
         options: INDIAN_STATES.map((s) => ({ value: s, label: s })),
@@ -156,7 +159,7 @@ export const STEPS: StepDef[] = [
         type: "multi",
         core: true,
         label: "What work do you do?",
-        help: "Choose all that fit. Include farming if your family farms.",
+        help: "Choose all that fit. Include your family's farming, weaving, fishing, animals, plantation or sanitation work.",
         options: [
           { value: "farmer", label: "Farmer" },
           { value: "street_vendor", label: "Street vendor or hawker" },
@@ -165,6 +168,12 @@ export const STEPS: StepDef[] = [
           { value: "salaried", label: "Salaried job (private)" },
           { value: "govt_service", label: "Government service" },
           { value: "self_employed", label: "Self-employed or small business" },
+          { value: "weaver", label: "Handloom weaving" },
+          { value: "fisher", label: "Fishing or fish farming" },
+          { value: "animals", label: "Keeping cows, goats, pigs or hens" },
+          { value: "plantation", label: "Coffee, tea, rubber, coconut, coir, jute or salt work" },
+          { value: "sanitation", label: "Sanitation work, waste picking or tanning hides" },
+          { value: "artist", label: "Music, dance, painting, writing or other arts" },
           { value: "homemaker", label: "Homemaker" },
           { value: "student", label: "Student" },
           { value: "retired", label: "Retired" },
@@ -351,9 +360,23 @@ export const STEPS: StepDef[] = [
           "Some scholarships are only for SC, ST, OBC or minority students. Your answer never leaves this device.",
       },
       {
+        key: "caste_certificate",
+        type: "radio",
+        label: "Do you also hold one of these certificates?",
+        condition: hasNoCasteYet,
+        options: [
+          { value: "sc", label: "SC" },
+          { value: "st", label: "ST" },
+          { value: "obc", label: "OBC" },
+          { value: "dnt", label: "DNT (Denotified or Nomadic Tribe)" },
+          { value: "none", label: "None of these" },
+          { value: "unsure", label: "Not sure" },
+        ],
+      },
+      {
         key: "has_bpl_card",
         type: "yesno",
-        label: "Is your family on the BPL list, or do you hold a BPL / priority ration card?",
+        label: "Is your family on the BPL list, or do you hold a BPL, Antyodaya or priority ration card?",
         options: YES_NO_UNSURE,
         whyWeAsk:
           "Pension and cooking-gas schemes use the BPL list. Since we can't check the list itself, a “yes” makes those verdicts “likely eligible”, to be confirmed at the office.",
@@ -520,6 +543,54 @@ export const STEPS: StepDef[] = [
           "The National Family Benefit Scheme gives a one-time payment to a poor family whose primary breadwinner has died. We ask only to check that scheme.",
       },
       {
+        key: "family_situation",
+        type: "multi",
+        label: "Does any of this fit your family?",
+        help: "Choose all that fit. Include someone who has died.",
+        options: [
+          { value: "tb", label: "Being treated for TB" },
+          { value: "cancer", label: "Being treated for cancer" },
+          { value: "serious", label: "Another life-threatening illness" },
+          { value: "leprosy", label: "Disability from leprosy" },
+          { value: "lost_parent", label: "A child who has lost a mother or father" },
+          { value: "no_toilet", label: "No proper toilet of our own at home" },
+          { value: "construction", label: "A registered construction worker (labour card)" },
+          { value: "factory", label: "A factory or shop worker on ₹15,000 a month or less" },
+          { value: "player", label: "A player picked for a district, state or India team" },
+          { value: "none", label: "None of these" },
+        ],
+        whyWeAsk:
+          "There is separate money for each of these. Your answer never leaves this device.",
+      },
+      {
+        key: "family_service",
+        type: "multi",
+        label: "Has anyone in your family served in one of these?",
+        help: "Choose all that fit. Include someone who has died.",
+        options: [
+          { value: "army", label: "Army, Navy or Air Force" },
+          { value: "capf", label: "CRPF, BSF, CISF, ITBP, SSB or Assam Rifles" },
+          { value: "police", label: "State police" },
+          { value: "rpf", label: "Railway Protection Force" },
+          { value: "freedom_fighter", label: "Freedom struggle" },
+          { value: "none", label: "None of these" },
+        ],
+      },
+      {
+        key: "help_wanted",
+        type: "multi",
+        label: "Are you looking for any of these?",
+        help: "Loans, courses and savings accounts are shown only if you want them.",
+        options: [
+          { value: "business", label: "A loan to start or grow a business" },
+          { value: "training", label: "A skill course, apprenticeship or new job" },
+          { value: "savings", label: "A safe place to save money" },
+          { value: "abroad", label: "Studying abroad" },
+          { value: "research", label: "A PhD or research" },
+          { value: "none", label: "None of these" },
+        ],
+      },
+      {
         key: "is_pmjay_priority_category",
         type: "yesno",
         label: "Is your family in a deprived or priority group — for example landless labourers, or listed in the SECC survey?",
@@ -550,6 +621,59 @@ export function visibleFields(step: StepDef, answers: Answers): FieldDef[] {
   return step.fields.filter((f) => !f.condition || f.condition(answers));
 }
 
+/** Facts settled by one choice of a question with several answers. Once the
+ * question is answered, a choice left out is a real "no". */
+export const CHOICE_FACTS: Record<string, Record<string, keyof UserProfile>> = {
+  occupation: {
+    farmer: "is_farmer",
+    artisan: "is_artisan",
+    daily_wage: "is_daily_wage",
+    self_employed: "is_self_employed",
+    unemployed: "is_unemployed",
+    weaver: "is_handloom_weaver",
+    fisher: "is_fisher",
+    animals: "keeps_animals",
+    sanitation: "is_sanitation_worker",
+    plantation: "is_plantation_worker",
+    artist: "is_performing_artist",
+  },
+  help_wanted: {
+    business: "wants_business",
+    training: "wants_training",
+    savings: "wants_savings",
+    abroad: "wants_study_abroad",
+    research: "wants_research",
+  },
+  family_situation: {
+    tb: "has_tb_patient",
+    cancer: "has_cancer_patient",
+    serious: "has_serious_illness",
+    leprosy: "has_leprosy_disability",
+    lost_parent: "child_lost_parent",
+    no_toilet: "has_no_toilet",
+    construction: "has_construction_worker_card",
+    factory: "has_factory_worker_under_15k",
+    player: "played_for_state_or_country",
+  },
+  family_service: {
+    army: "is_ex_serviceman_family",
+    capf: "is_capf_family",
+    police: "is_state_police_family",
+    rpf: "is_rpf_family",
+    freedom_fighter: "is_freedom_fighter_family",
+  },
+};
+
+function choiceFacts(answers: Answers): Partial<UserProfile> {
+  const facts: Record<string, boolean | null> = {};
+  for (const [question, choices] of Object.entries(CHOICE_FACTS)) {
+    const chosen = selected(answers[question]);
+    for (const [option, fact] of Object.entries(choices))
+      facts[fact] = chosen.length === 0 ? null : chosen.includes(option);
+  }
+  return facts;
+}
+
 const toBool = (v: AnswerValue): boolean | null =>
   v === "yes" ? true : v === "no" ? false : null;
 
@@ -557,7 +681,8 @@ const toBool = (v: AnswerValue): boolean | null =>
  * study have their own facts, so an employment status wins over them. */
 const WORK_PRIORITY = [
   "govt_service", "salaried", "daily_wage", "self_employed", "homemaker",
-  "retired", "unemployed", "farmer", "street_vendor", "artisan", "student", "other",
+  "retired", "unemployed", "farmer", "street_vendor", "artisan", "weaver", "fisher", "animals",
+  "plantation", "sanitation", "artist", "student", "other",
 ];
 
 /** Map answers onto the engine's profile. An unanswered question stays null. */
@@ -596,6 +721,9 @@ export function answersToProfile(answers: Answers): UserProfile {
     applicant_monthly_income_inr: num("applicant_monthly_income_inr"),
     member_earns_over_10k: bool("member_earns_over_10k"),
     social_category: str("social_category"),
+    caste_group: hasNoCasteYet(answers)
+      ? str("caste_certificate") === "none" ? "general" : str("caste_certificate")
+      : str("social_category"),
     has_bpl_card: bool("has_bpl_card"),
     disability_percent: num("disability_percent"),
     has_bank_account: bool("has_bank_account"),
@@ -634,6 +762,7 @@ export function answersToProfile(answers: Answers): UserProfile {
     disability_type: str("disability_type") as UserProfile["disability_type"],
     bereavement_event: bool("bereavement_event"),
     receives_other_govt_pension: bool("receives_other_govt_pension"),
+    ...choiceFacts(answers),
   });
 }
 

@@ -1,0 +1,35 @@
+scheme_id: mgnrega
+version: '2026-12-24'
+rules:
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant must be at least 18 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/mgnrega
+  ask: How old are you?
+  review_status: encoded
+- id: rural
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: rural
+  clause: The applicant must be residing in a Rural Area.
+  source_url: https://www.myscheme.gov.in/schemes/mgnrega
+  ask: Do you live in a village?
+  review_status: encoded
+checks:
+- id: unskilled-work
+  text: You are willing to do unskilled manual work.
+  clause: every rural household whose adult members volunteer to do unskilled work.
+  source_url: https://www.myscheme.gov.in/schemes/mgnrega
+  review_status: encoded
+- id: new-law
+  text: 'The law changed on 1 July 2026: it is now called VB-G RAM G and gives 125 days of work a
+    year. An old job card still works if its e-KYC is done.'
+  clause: every rural household whose adult members volunteer to do unskilled work.
+  source_url: https://www.myscheme.gov.in/schemes/mgnrega
+  review_status: encoded

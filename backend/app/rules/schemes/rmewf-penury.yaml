@@ -1,0 +1,59 @@
+scheme_id: rmewf-penury
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Must be a non-pensioner ESM or his widow.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  ask: Is someone in your family an ex-serviceman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 65
+    - all:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: gender
+        op: eq
+        value: female
+  clause: The ESM/widow should be 65 years of age on 01 Apr of the Financial Year in which applying.
+    After the demise of ESM who was already availing the Penury Grant, his widow is eligible for Penury
+    grant irrespective of her age at the time of the death of ESM.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: no-pension
+  text: You are the ex-serviceman or his widow, and get no army pension.
+  clause: Ex-Servicemen receiving Pension are not covered under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  review_status: encoded
+- id: rank
+  text: The rank was Havildar or below.
+  clause: Should be of rank Havildar/equivalent from the Navy/AF and below.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  review_status: encoded
+- id: under-65
+  text: If you are a widow under 65, your husband was already getting this grant.
+  clause: After the demise of ESM who was already availing the Penury Grant, his widow is eligible
+    for Penury grant irrespective of her age at the time of the death of ESM.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  skip_when:
+    field: age
+    op: gte
+    value: 65
+  review_status: encoded
+- id: poor
+  text: You have no regular income.
+  clause: provide a measure of relief to destitute non-pensioner Ex-Servicemen (ESM)
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
+  review_status: encoded

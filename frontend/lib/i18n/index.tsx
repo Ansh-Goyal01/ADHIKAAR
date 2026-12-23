@@ -8,6 +8,7 @@
 
 import * as React from "react";
 
+import { UNREAD_NOTE } from "../engine/evaluate";
 import { DEFAULT_LANG, LANG_STORAGE_KEY, LANGUAGES, enabledLanguages } from "./config";
 import { type UiDict, en } from "./locales/en";
 import type { WizardOverlay } from "./overlay";
@@ -224,6 +225,8 @@ export function useRuleText(): (text: string) => { text: string; lang?: "en" } {
   const { lang, locale } = useLanguage();
   return React.useCallback(
     (text) => {
+      // On most schemes, so it is one of the site's own strings in every language.
+      if (text === UNREAD_NOTE) return { text: lookup(locale.ui, "report.unreadNote") ?? text };
       const translated = locale.rules[text];
       if (translated) return { text: translated };
       return lang === DEFAULT_LANG ? { text } : { text, lang: "en" };

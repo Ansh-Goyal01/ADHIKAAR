@@ -1,0 +1,74 @@
+scheme_id: ppe
+version: '2026-12-24'
+rules:
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: The applicant should be interested in setting up a breeder farm with at least 100 sows and
+    25 boars.
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: rural-or-animals
+  kind: require
+  when:
+    any:
+    - field: keeps_animals
+      op: eq
+      value: true
+    - field: is_farmer
+      op: eq
+      value: true
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: area
+      op: eq
+      value: rural
+  clause: The applicant should be an Individual Entrepreneur
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  ask: Do you farm, keep animals or live in a village?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: A one-time capital subsidy of 50% of the total project cost, up to ₹30 lakh, will be provided
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: size
+  text: You will start a breeding farm. The scheme page says at least 100 sows and 25 boars. The 2025
+    guidelines also help smaller farms, from 50 sows and 5 boars.
+  clause: The applicant should be interested in setting up a breeder farm with at least 100 sows and
+    25 boars.
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  review_status: encoded
+- id: own-half
+  text: A bank has approved your loan, or you can give a bank guarantee for the rest.
+  clause: The applicant should arrange the remaining funds through a bank loan, financial institution
+    loan, or self-financing.
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  review_status: encoded
+- id: trained
+  text: You have training or experience in this work, or will hire someone who does. You own or lease
+    the land.
+  clause: The applicant should arrange the remaining funds through a bank loan, financial institution
+    loan, or self-financing.
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  review_status: encoded
+- id: mission-open
+  text: The National Livestock Mission is still taking applications. Ask before you spend any money.
+  clause: The applicant should arrange the remaining funds through a bank loan, financial institution
+    loan, or self-financing.
+  source_url: https://www.myscheme.gov.in/schemes/ppe
+  review_status: encoded

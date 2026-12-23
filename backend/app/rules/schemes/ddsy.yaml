@@ -1,0 +1,45 @@
+scheme_id: ddsy
+version: '2026-12-24'
+rules:
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_1_8
+      - field: study_level
+        op: eq
+        value: school_9_10
+  clause: The applicant should be a regular student of Class 6th-9th.
+  source_url: https://www.myscheme.gov.in/schemes/ddsy
+  ask: Are you in school?
+  review_status: encoded
+checks:
+- id: class-6-9
+  text: You are in Class 6, 7, 8 or 9 at a recognised school.
+  clause: The applicant should be a regular student of Class 6th-9th.
+  source_url: https://www.myscheme.gov.in/schemes/ddsy
+  review_status: encoded
+- id: stamps
+  text: 'You collect stamps: you are in your school''s stamp club or have a Philately Deposit Account.'
+  clause: The school should have a Philately Club and the candidate should be a member of that Club.
+    In case the School Philately Club hasn't been established, a student having his own Philately
+    Deposit Account may also be considered.
+  source_url: https://www.myscheme.gov.in/schemes/ddsy
+  review_status: encoded
+- id: marks
+  text: You got 60% marks or more in your last final exam (55% for SC and ST).
+  clause: The applicant should have scored at least 60% marks or equivalent grade/ grade point in
+    the recent final examination.
+  source_url: https://www.myscheme.gov.in/schemes/ddsy
+  review_status: encoded
+- id: next-round
+  text: The post office is taking forms. The 2026-27 round closed on 10 September 2026.
+  clause: The applicant should be a regular student of Class 6th-9th.
+  source_url: https://www.myscheme.gov.in/schemes/ddsy
+  review_status: encoded

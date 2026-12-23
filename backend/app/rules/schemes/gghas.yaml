@@ -1,0 +1,34 @@
+scheme_id: gghas
+version: '2026-12-24'
+rules:
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: PwD should be more than 18 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/gghas
+  ask: How old is the person?
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_type
+      op: eq
+      value: autism
+    - field: disability_type
+      op: eq
+      value: cerebral_palsy
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+    - field: disability_type
+      op: eq
+      value: multiple_disabilities
+  clause: PwD should have one of the disabilities under the National Trust Act, 1999, which are Autism,
+    Cerebral Palsy, Mental Retardation and Multiple Disabilities.
+  source_url: https://www.myscheme.gov.in/schemes/gghas
+  ask: Which disability is on the certificate?
+  review_status: encoded

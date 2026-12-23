@@ -1,0 +1,89 @@
+scheme_id: psgs-deg
+version: '2026-12-24'
+rules:
+- id: girl
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant must be a Girl Student.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  ask: Are you a girl or woman?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
+  clause: The applicant must be pursuing either the First year of the degree course OR the Second
+    year of the Degree course through lateral entry.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  ask: Are you studying for a degree?
+  review_status: encoded
+- id: first-year
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The applicant must be pursuing either the First year of the degree course OR the Second
+    year of the Degree course through lateral entry.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  ask: Are you in the first year (or second year by lateral entry)?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The annual income of the family (from all sources) must not be more than ₹ 8,00,000/- per
+    annum during the current financial year.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: If it is found that the student is in receipt of financial assistance in the shape of scholarship/any
+    emoluments, salary, stipend, etc. from any other source during her course of study in the institute,
+    the scholarship shall be discontinued.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  ask: Do you already get another government scholarship?
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: aicte
+  text: It is a technical degree, such as BTech, at an AICTE-approved college.
+  clause: Girl Students admitted in 1st or 2nd Year of the technical degree course in an AICTE approved
+    institution.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  review_status: encoded
+- id: two-girls
+  text: No more than two girls in your family use this.
+  clause: The scholarship is only applicable to a maximum of two girl children of a family.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  review_status: encoded
+- id: gap
+  text: You joined within two years of passing your last exam.
+  clause: If the gap period between the year of passing the qualifying examination and the admission
+    session in a degree course is more than two years.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  review_status: encoded
+- id: no-other-money
+  text: You get no other scholarship, stipend or salary from anyone, including a company or trust.
+  clause: If it is found that the student is in receipt of financial assistance in the shape of scholarship/any
+    emoluments, salary, stipend, etc. from any other source during her course of study in the institute,
+    the scholarship shall be discontinued.
+  source_url: https://www.myscheme.gov.in/schemes/psgs-deg
+  review_status: encoded

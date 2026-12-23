@@ -1,0 +1,50 @@
+scheme_id: ccsnfpfscsmap
+version: '2026-12-24'
+rules:
+- id: sc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: sc
+  clause: The applicant should be from a Scheduled Caste.
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  ask: Are you SC?
+  review_status: encoded
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: The applicant should be pursuing regular and full-time advanced studies/ research leading
+    to an M.Phil/PhD Degree.
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  ask: Are you doing, or planning, a PhD?
+  review_status: encoded
+checks:
+- id: net
+  text: You have passed NET-JRF (UGC or CSIR).
+  clause: 'The applicant should have qualified one of the following tests: a) National Eligibility
+    Test - Junior Research Fellowship (NET - JRF) of UGC.'
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  review_status: encoded
+- id: no-job
+  text: You are not employed by a college, university or government.
+  clause: Employees of any University/College/Educational Institution/Central/ State/ UT Government
+    shall be excluded from availing Fellowship
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  review_status: encoded
+- id: full-time
+  text: Your PhD is, or will be, regular and full-time.
+  clause: The applicant should be pursuing regular and full-time advanced studies/ research leading
+    to an M.Phil/PhD Degree.
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  review_status: encoded
+- id: no-other-fellowship
+  text: You have no other scholarship or fellowship, and have not had one of these PhD fellowships
+    before.
+  clause: Similarly, a scholar who has completely or partially availed any of these fellowships for
+    PhD earlier shall also not be eligible for fellowship under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
+  review_status: encoded

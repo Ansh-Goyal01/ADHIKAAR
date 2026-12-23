@@ -1,0 +1,89 @@
+scheme_id: pm-yasasvitcceobcebcdnts
+version: '2026-12-24'
+rules:
+- id: group
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+    - field: caste_group
+      op: eq
+      value: ews
+    - field: caste_group
+      op: eq
+      value: general
+  clause: The Scheme will cover OBC/EBC/DNT students for pursuing studies beyond Class XII.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  ask: Which category are you?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: The Scheme will cover OBC/EBC/DNT students for pursuing studies beyond Class XII.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 250000
+  clause: Those OBC/EBC/DNT students having total annual family income from all sources up to ₹2.50
+    lakhs and have secured admission in a full-time prescribed course in any of the notified institutions
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  ask: Is your family's yearly income ₹2,50,000 or less?
+  review_status: encoded
+checks:
+- id: listed-college
+  text: Your college is on the scheme’s list, and it is a full-time course after Class 12.
+  clause: have secured admission in a full-time prescribed course in any of the notified institutions
+    according to the general selection criteria prescribed by the concerned institution
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  review_status: encoded
+- id: certificate
+  text: You can get an OBC, EBC (economically backward) or DNT certificate.
+  clause: The Scheme will cover OBC/EBC/DNT students for pursuing studies beyond Class XII.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+  review_status: encoded
+- id: two-siblings
+  text: You are not the third brother or sister in the family to use this.
+  clause: The benefit of the Scheme will not be provided to more than 2 siblings in a family.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  review_status: encoded
+- id: next-round
+  text: The portal is taking applications. The 2026-27 round closed on 11 December 2026.
+  clause: have secured admission in a full-time prescribed course in any of the notified institutions
+    according to the general selection criteria prescribed by the concerned institution
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
+  review_status: encoded

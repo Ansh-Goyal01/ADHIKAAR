@@ -1,0 +1,76 @@
+scheme_id: pm-yasasvitcseobcebcdnts
+version: '2026-12-24'
+rules:
+- id: group
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+    - field: caste_group
+      op: eq
+      value: ews
+    - field: caste_group
+      op: eq
+      value: general
+  clause: All the OBC, EBC, and DNT students studying in the Top Class Schools identified as per the
+    modalities of the scheme with a household annual income of less than ₹2.5 lakhs would be eligible
+    for the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
+  ask: Which category are you?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_9_10
+      - field: study_level
+        op: eq
+        value: school_11_12
+  clause: The meritorious students studying from Class 9 onwards till they complete Class 12 can avail
+    of the benefits of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
+  ask: Are you in Class 9 to 12?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lt
+    value: 250000
+  clause: All the OBC, EBC, and DNT students studying in the Top Class Schools identified as per the
+    modalities of the scheme with a household annual income of less than ₹2.5 lakhs would be eligible
+    for the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
+  ask: Is your family's yearly income below ₹2,50,000?
+  review_status: encoded
+checks:
+- id: top-school
+  text: Your school is on the scheme's list of Top Class Schools.
+  clause: All the OBC, EBC, and DNT students studying in the Top Class Schools identified as per the
+    modalities of the scheme
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
+  review_status: encoded
+- id: certificate
+  text: You can get an OBC, EBC (economically backward) or DNT certificate.
+  clause: All the OBC, EBC, and DNT students studying in the Top Class Schools
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+  review_status: encoded

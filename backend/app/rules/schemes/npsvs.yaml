@@ -1,0 +1,46 @@
+scheme_id: npsvs
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: with the objective of nurturing a culture of savings from an early age, promoting financial
+    literacy, and building a secure financial future for children.
+  source_url: https://www.myscheme.gov.in/schemes/npsvs
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+- id: child
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lt
+      value: 18
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: number_of_children
+      op: gte
+      value: 1
+  clause: The scheme is available to all Indian citizens who are aged below 18
+  source_url: https://www.myscheme.gov.in/schemes/npsvs
+  ask: Do you have a child under 18?
+  review_status: encoded
+checks:
+- id: under-18
+  text: The child is under 18, and a parent or guardian will open the account.
+  clause: The account should be opened by parents/guardian in the minor's name, as they will operate
+    the account exclusively for the benefit of the minor.
+  source_url: https://www.myscheme.gov.in/schemes/npsvs
+  skip_when:
+    any:
+    - field: age
+      op: lt
+      value: 18
+    - field: daughter_age
+      op: lt
+      value: 18
+  review_status: encoded

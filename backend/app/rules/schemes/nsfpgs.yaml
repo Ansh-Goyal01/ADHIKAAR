@@ -1,0 +1,58 @@
+scheme_id: nsfpgs
+version: '2026-12-24'
+rules:
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: postgraduate
+  clause: Applicant must be pursuing first postgraduate degree.
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  ask: Are you studying for a master's degree?
+  review_status: encoded
+- id: first-year
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: Applicant must be enrolled in first year of postgraduate program.
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  ask: Are you in the first year?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: lte
+    value: 30
+  clause: Applicant must be under 30 years old.
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: first-pg
+  text: It is your first master's degree, and full-time.
+  clause: Applicant who have already completed a postgraduate degree are not eligible to apply. Applicant
+    must be enrolled in full-time program.
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  review_status: encoded
+- id: merit
+  text: Places are given by marks.
+  clause: The scheme was initially launched with the aim of providing financial assistance to meritorious
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  review_status: encoded
+- id: age-at-joining
+  text: You were under 30 on the day you joined the course.
+  clause: Applicant must be under 30 years old.
+  source_url: https://www.myscheme.gov.in/schemes/nsfpgs
+  skip_when:
+    field: age
+    op: lt
+    value: 30
+  review_status: encoded

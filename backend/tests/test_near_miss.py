@@ -25,6 +25,7 @@ def _require(rule_id: str, condition: Condition, **kwargs) -> Rule:
         clause=f"official clause for {rule_id}",
         source_url="https://example.gov.in/guidelines",
         ask=f"ask about {rule_id}?",
+        review_status="verified",
         **kwargs,
     )
 
@@ -37,6 +38,7 @@ def _exclude(rule_id: str, condition: Condition, **kwargs) -> Rule:
         clause=f"official exclusion for {rule_id}",
         source_url="https://example.gov.in/guidelines",
         ask=f"ask about {rule_id}?",
+        review_status="verified",
         **kwargs,
     )
 

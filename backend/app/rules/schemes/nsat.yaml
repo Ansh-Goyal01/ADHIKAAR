@@ -1,0 +1,29 @@
+scheme_id: nsat
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: The apprentices undergo a one-year Apprenticeship Training period.
+  source_url: https://www.myscheme.gov.in/schemes/nsat
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 16
+  clause: The apprentices undergo a one-year Apprenticeship Training period.
+  source_url: https://www.myscheme.gov.in/schemes/nsat
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: passed
+  text: You have finished an engineering or other degree, a diploma, or vocational Class 12.
+  clause: Graduate Engineers. Diploma Holders (Technicians). 10+2 Vocational Passouts
+  source_url: https://www.myscheme.gov.in/schemes/nsat
+  review_status: encoded

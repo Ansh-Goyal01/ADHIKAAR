@@ -1,0 +1,87 @@
+scheme_id: shrestha-m1-ssbcprs
+version: '2026-12-24'
+rules:
+- id: sc
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: dnt
+  clause: The applicant must belong to Scheduled Caste community.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  ask: Are you SC, or from a denotified tribe (DNT)?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_1_8
+      - field: study_level
+        op: eq
+        value: school_9_10
+  clause: The applicant seeking admission in Class 9th must have passed Class 8th in the academic
+    year immediately preceding the year of admission. The applicant seeking admission in Class 11th
+    must have passed Class 10th in the academic year immediately preceding the year of admission.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  ask: Are you in Class 8 or Class 10?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 250000
+  clause: The income of the parents of the applicant must not exceed ₹2,50,000/- per year.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  ask: Is your parents' yearly income ₹2,50,000 or less?
+  review_status: encoded
+checks:
+- id: class-8-or-10
+  text: You are finishing Class 8 or Class 10 this year.
+  clause: The applicant seeking admission in Class 9th must have passed Class 8th in the academic
+    year immediately preceding the year of admission. The applicant seeking admission in Class 11th
+    must have passed Class 10th in the academic year immediately preceding the year of admission.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  review_status: encoded
+- id: test
+  text: You pass the SHRESHTA entrance test.
+  clause: The applicant must qualify in National Entrance Test for SHRESHTA conducted by National
+    Testing Agency.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  review_status: encoded
+- id: dnt
+  text: 'If you are DNT: you are not also SC, ST or OBC. (Seats for DNT students are new, from the
+    2027 test.)'
+  clause: The applicant must belong to Scheduled Caste community.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  skip_when:
+    field: caste_group
+    op: eq
+    value: sc
+  review_status: encoded
+- id: no-pre-matric
+  text: You will not also take the government’s pre-matric scholarship.
+  clause: The applicant should not be covered under Pre-Matric Scholarship Scheme of the Department.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
+- id: age-window
+  text: 'You are the right age: about 12 to 16 for Class 9, or 14 to 18 for Class 11. The 2027 forms
+    closed on 10 December 2026, so ask about the next test.'
+  clause: The applicant must qualify in National Entrance Test for SHRESHTA conducted by National
+    Testing Agency.
+  source_url: https://www.myscheme.gov.in/schemes/shrestha-m1-ssbcprs
+  review_status: encoded

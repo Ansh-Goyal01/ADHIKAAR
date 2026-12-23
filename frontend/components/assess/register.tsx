@@ -11,7 +11,10 @@ import { type Answers, answersToProfile } from "@/lib/wizard";
 
 export type RegisterState = "open" | "fit" | "out";
 
-const OPEN_SCHEMES = ENGINE_SCHEMES.filter((s) => !s.availability);
+/** The schemes a person has read come first. */
+const OPEN_SCHEMES = ENGINE_SCHEMES.filter((s) => !s.availability).sort(
+  (a, b) => Number(a.unread ?? false) - Number(b.unread ?? false),
+);
 
 export interface RegisterEntry {
   id: string;
@@ -42,8 +45,17 @@ export function useRegister(answers: Answers) {
 }
 
 /** Every scheme on one sheet: struck out as answers rule it out, ticked when it
- * fits. The order never changes, so the eye can follow what an answer did. */
-export function Register({ entries, className }: { entries: RegisterEntry[]; className?: string }) {
+ * fits. The order never changes, so the eye can follow what an answer did. The
+ * sheet scrolls in place: two hundred names would push the rest of the page away. */
+export function Register({
+  entries,
+  labelledBy,
+  className,
+}: {
+  entries: RegisterEntry[];
+  labelledBy: string;
+  className?: string;
+}) {
   const t = useT();
   const nameOf = useSchemeName();
   const words = {
@@ -52,33 +64,43 @@ export function Register({ entries, className }: { entries: RegisterEntry[]; cla
     out: t("check.stateOut"),
   };
   return (
-    <ul className={cn("columns-2 gap-x-5 text-[0.9375rem] leading-[1.3]", className)}>
-      {entries.map(({ id, state }) => (
-        <li key={id} className="flex break-inside-avoid items-baseline gap-2 py-[0.21rem]">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "size-2 shrink-0 rounded-full border border-current",
-              state === "fit" && "bg-verdict-yes text-verdict-yes",
-              state === "out" && "opacity-35",
-            )}
-          />
-          {/* The inner span stays inline, so the pen line follows wrapped text. */}
-          <span>
+    <div
+      role="group"
+      tabIndex={0}
+      aria-labelledby={labelledBy}
+      className={cn(
+        "relative max-h-[min(26rem,55vh)] overflow-y-auto overscroll-contain",
+        className,
+      )}
+    >
+      <ul className="grid grid-cols-2 gap-x-5 text-[0.9375rem] leading-[1.3]">
+        {entries.map(({ id, state }) => (
+          <li key={id} className="flex items-baseline gap-2 py-[0.21rem]">
             <span
-              data-out={state === "out"}
+              aria-hidden="true"
               className={cn(
-                "strike transition-colors duration-200",
-                state === "fit" && "font-semibold text-verdict-yes",
-                state === "out" && "text-current/50",
+                "size-2 shrink-0 rounded-full border border-current",
+                state === "fit" && "bg-verdict-yes text-verdict-yes",
+                state === "out" && "opacity-35",
               )}
-            >
-              {nameOf(id)}
+            />
+            {/* The inner span stays inline, so the pen line follows wrapped text. */}
+            <span>
+              <span
+                data-out={state === "out"}
+                className={cn(
+                  "strike transition-colors duration-200",
+                  state === "fit" && "font-semibold text-verdict-yes",
+                  state === "out" && "text-current/50",
+                )}
+              >
+                {nameOf(id)}
+              </span>
             </span>
-          </span>
-          <span className="sr-only">{words[state]}</span>
-        </li>
-      ))}
-    </ul>
+            <span className="sr-only">{words[state]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

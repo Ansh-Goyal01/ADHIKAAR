@@ -124,6 +124,7 @@ export const en = {
     why: "How your answers compare",
     needs: "Scheme needs",
     you: "You said",
+    unreadNote: "No person has compared this scheme's rules with its official page yet. Read the page before you go.",
     confirmTitle: "Confirm before you apply",
     confirmLead: "If any of these is not true for you, the scheme may refuse.",
     officialWords: "Official wording",
@@ -157,6 +158,12 @@ export const en = {
     bank: { short: "Bank", name: "Your bank branch" },
     panchayat: { short: "Panchayat", name: "Gram Panchayat or block office" },
     city: { short: "City office", name: "Municipal office" },
+    hospital: { short: "Hospital", name: "Government hospital or health centre" },
+    ration: { short: "Ration shop", name: "Your ration shop" },
+    labour: { short: "Labour office", name: "District labour office" },
+    sainik: { short: "Sainik Board", name: "Zila Sainik Board (ex-servicemen’s office)" },
+    post: { short: "Post office", name: "Post office" },
+    office: { short: "Named office", name: "The office named on the scheme’s page" },
     gas: { short: "Gas agency", name: "Gas agency" },
     school: { short: "School", name: "Your school or college" },
     welfare: { short: "Welfare", name: "Social welfare office" },
@@ -197,7 +204,7 @@ export const en = {
     linkCopyFailed: "Couldn't copy automatically — you can copy the address bar instead.",
     emptyTitle: "No answers to check yet",
     emptyBody:
-      "Answer a few questions first. It takes about three minutes, and your answers stay on this device.",
+      "Answer a few questions first. It takes about five minutes, and your answers stay on this device.",
     emptyAction: "Check your eligibility",
     valueTitle: "What this could be worth",
     valueTotal: "about {amount} a year",
@@ -493,7 +500,7 @@ export const en = {
       personWidow: "Widow, 62",
       personFarmer: "Farmer",
       personStudent: "Student",
-      whatTitle: "What you get in about 3 minutes, free and without a login",
+      whatTitle: "What you get in about 5 minutes, free and without a login",
       ruleTitle: "A clear answer, with the rule",
       ruleBody: "Every answer shows the official rule beside what you told us.",
       papersTitle: "The papers to get first",
@@ -563,7 +570,7 @@ export const en = {
     },
     lifeEvents: {
       relevantTitle: "This check covers, among others:",
-      ctaNote: "About 3 minutes · No login · Answers stay on your device",
+      ctaNote: "About 5 minutes · No login · Answers stay on your device",
       startCheck: "Start the check",
       widowedTitle: "Support after losing your spouse",
       widowedLead:
@@ -614,6 +621,8 @@ export const en = {
       limitsTitle: "What this can’t do yet",
       limitCoverage:
         "It checks {schemeCount} central and Uttar Pradesh schemes. India has thousands more, so “does not fit” here never means that no help exists.",
+      limitUnread:
+        "A person has compared the rules of {readCount} schemes with their official pages. AI wrote and checked the rules of the other {unreadCount}, and no person has read them yet. Those results always ask you to read the official page.",
       limitStates: "Of the state schemes, only Uttar Pradesh’s are covered so far.",
       limitSelfReported:
         "It takes your answers as true. The office checks your papers and makes the final decision.",

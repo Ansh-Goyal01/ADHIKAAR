@@ -1,0 +1,42 @@
+scheme_id: mcms-ugsvb-aass
+version: '2026-12-24'
+rules:
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
+  clause: The applicant should pursue undergraduate studies in Agriculture, Agricultural Engineering,
+    Home Science, Dairy, or Animal Husbandry.
+  source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
+  ask: Are you studying for a degree?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  clause: The applicant should be from a family whose parents' annual income does not exceed ₹1,00,000
+    to be eligible for the scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
+  ask: Is your parents' yearly income ₹1,00,000 or less?
+  review_status: encoded
+checks:
+- id: agriculture
+  text: You study agriculture, agricultural engineering, dairy, home science or animal husbandry.
+  clause: The applicant should pursue undergraduate studies in Agriculture, Agricultural Engineering,
+    Home Science, Dairy, or Animal Husbandry.
+  source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
+  review_status: encoded
+- id: marks
+  text: You got 60% marks or more in your last qualifying exam.
+  clause: The applicant should have secured at least 60% marks or equivalent grade points in the qualifying
+    examination.
+  source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
+  review_status: encoded

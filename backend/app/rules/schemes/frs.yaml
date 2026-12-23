@@ -1,0 +1,80 @@
+scheme_id: frs
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Native and under study in Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: obc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: obc
+  clause: Students belonging to Other Backward Classes studying in all the government schools, aided
+    and recognized educational institutes of the state
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  ask: Are you OBC?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: Course group-wise maximum amount payable for fee reimbursement
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: The annual income of the parents/guardians of the student is up to Rs. 2 Lakh.
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  ask: Is your parents' yearly income ₹2,00,000 or less?
+  review_status: encoded
+checks:
+- id: merit
+  text: Places go by last year's marks while the budget lasts.
+  clause: based on the Cut-Off merit of marks percentage of last year (up to the budget availability),
+    are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  review_status: encoded
+- id: recognised
+  text: Your school or college is recognised and is in Uttar Pradesh.
+  clause: studying in all the government schools, aided and recognized educational institutes of the
+    state
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  review_status: encoded
+- id: next-round
+  text: The portal is taking new forms. The 2026-27 round closed in September or October 2026.
+  clause: based on the Cut-Off merit of marks percentage of last year (up to the budget availability),
+    are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/frs
+  review_status: encoded

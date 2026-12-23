@@ -1,0 +1,32 @@
+scheme_id: sbm-u
+version: '2026-12-24'
+rules:
+- id: urban
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: urban
+  clause: A sanitation scheme for the construction of Individual Household Latrines (IHHL) for urban
+    households.
+  source_url: https://www.myscheme.gov.in/schemes/sbm-u
+  ask: Do you live in a city or town?
+  review_status: encoded
+- id: no-toilet
+  kind: require
+  when:
+    field: has_no_toilet
+    op: eq
+    value: true
+  clause: Any household that does not have access to an individual household toilet ( 80% of urban
+    households engaging in open defecation) or has an insanitary toilet.
+  source_url: https://www.myscheme.gov.in/schemes/sbm-u
+  ask: Is your home without its own proper toilet?
+  review_status: encoded
+checks:
+- id: still-open
+  text: Your city is still approving new toilets. The mission now runs only until 31 March 2027.
+  clause: Any household that does not have access to an individual household toilet ( 80% of urban
+    households engaging in open defecation) or has an insanitary toilet.
+  source_url: https://www.myscheme.gov.in/schemes/sbm-u
+  review_status: encoded

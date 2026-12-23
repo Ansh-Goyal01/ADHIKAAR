@@ -1,0 +1,90 @@
+scheme_id: doctoral-fellowship
+version: '2026-12-24'
+rules:
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: Must be a full-time bonafide Ph.D. scholar in a social science discipline
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  ask: Are you doing, or planning, a PhD?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lt
+      value: 40
+    - all:
+      - field: age
+        op: lt
+        value: 45
+      - any:
+        - any:
+          - field: caste_group
+            op: eq
+            value: sc
+          - field: caste_group
+            op: eq
+            value: st
+          - field: caste_group
+            op: eq
+            value: obc
+        - field: disability_percent
+          op: gte
+          value: 40
+  clause: Age must be below 40 years as on the last date of application. Age relaxation of 5 years
+    allowed for SC/ST/OBC-(NCL) candidates and Persons with Benchmark Disabilities (PwD)
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: social-science
+  text: You are a full-time PhD scholar in a social science.
+  clause: Must be a full-time bonafide Ph.D. scholar in a social science discipline in a UGC-recognized
+    university
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  review_status: encoded
+- id: topic
+  text: Your university has confirmed your topic.
+  clause: The Ph.D. topic must have been confirmed by the DRC/authorised statutory body of the institution
+    on or before the last date of call for applications.
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  review_status: encoded
+- id: marks
+  text: You had at least 55% in your postgraduate degree (50% for SC, ST, OBC non-creamy layer and
+    disabled scholars).
+  clause: Must have secured a minimum of 55% marks in post-graduation, with 5% relaxation for reserved
+    categories (SC/ST/OBC-(NCL)/PwD).
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  review_status: encoded
+- id: non-creamy
+  text: You are OBC non-creamy layer.
+  clause: Age must be below 40 years as on the last date of application. Age relaxation of 5 years
+    allowed for SC/ST/OBC-(NCL) candidates and Persons with Benchmark Disabilities (PwD)
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  skip_when:
+    any:
+    - field: age
+      op: lt
+      value: 40
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+    - field: disability_percent
+      op: gte
+      value: 40
+  review_status: encoded
+- id: yearly-call
+  text: A call is open. It comes once a year.
+  clause: The Ph.D. topic must have been confirmed by the DRC/authorised statutory body of the institution
+    on or before the last date of call for applications.
+  source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
+  review_status: encoded

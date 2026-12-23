@@ -1,0 +1,62 @@
+scheme_id: ay
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: aims to recruit youth into the Armed Forces for a short-term service
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  ask: Do you want training or a new job?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 17
+    - field: age
+      op: lte
+      value: 22
+  clause: For the subsequent intakes, the age of the applicant should be between 17.5 to 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: age-exact
+  text: You are at least 17 and a half.
+  clause: For the subsequent intakes, the age of the applicant should be between 17.5 to 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  skip_when:
+    field: age
+    op: gte
+    value: 18
+  review_status: encoded
+- id: fit
+  text: You meet the schooling, height and fitness rules of the Army, Navy or Air Force.
+  clause: The applicant must fulfil the educational qualifications and physical and medical standards
+    set by the Indian Army / Indian Navy / Indian Air Force.
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  review_status: encoded
+- id: navy-age
+  text: The Army and Air Force now take people up to 22. The Navy may still stop at 21.
+  clause: For the subsequent intakes, the age of the applicant should be between 17.5 to 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  skip_when:
+    field: age
+    op: lte
+    value: 21
+  review_status: encoded
+- id: unmarried
+  text: You are not married.
+  clause: The applicant must fulfil the educational qualifications and physical and medical standards
+    set by the Indian Army / Indian Navy / Indian Air Force.
+  source_url: https://www.myscheme.gov.in/schemes/ay
+  skip_when:
+    field: marital_status
+    op: eq
+    value: single
+  review_status: encoded

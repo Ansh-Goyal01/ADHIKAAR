@@ -1,0 +1,78 @@
+scheme_id: nos-swd
+version: '2026-12-24'
+rules:
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The Disability Percentage of the applicant must be 40% & above.
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: abroad
+  kind: require
+  when:
+    field: wants_study_abroad
+    op: eq
+    value: true
+  clause: The applicant must be Admitted into (or received an unconditional offer of admission) Masters's
+    level courses and Ph.D. courses abroad
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  ask: Do you want to study abroad?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: lte
+    value: 35
+  clause: The applicant must be 35 years or lesser in age, as on the first day of the month of advertisement
+    of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The Total Family Income of the applicant (from all sources) must not exceed ₹ 6 lakh per
+    annum.
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  ask: Is your family’s yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: offer
+  text: You have an offer for a master’s or PhD from a university abroad. Newer guidelines ask for
+    one in the world’s top 500 (QS list) and 55% marks.
+  clause: The applicant must be Admitted into (or received an unconditional offer of admission) Masters's
+    level courses and Ph.D. courses abroad
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  review_status: encoded
+- id: not-abroad-yet
+  text: You are not already studying abroad and have not studied there before.
+  clause: candidates already staying or studying or having completed studies abroad by utilizing any
+    other scholarship from State Government, other agency, or through their own funds are not eligible
+    to apply under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹6,00,000. The department’s newer guidelines say ₹8,00,000, so
+    check before you apply.
+  clause: The Total Family Income of the applicant (from all sources) must not exceed ₹ 6 lakh per
+    annum.
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 600000
+  review_status: encoded
+- id: new-level
+  text: You do not already have a degree of the same level.
+  clause: The candidate is not eligible for a scholarship to pursue the same level (Masters/Ph.D.)
+    of course for which he/she has already acquired the qualification
+  source_url: https://www.myscheme.gov.in/schemes/nos-swd
+  review_status: encoded

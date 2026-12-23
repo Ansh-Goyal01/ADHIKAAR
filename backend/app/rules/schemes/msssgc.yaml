@@ -1,0 +1,63 @@
+scheme_id: msssgc
+version: '2026-12-24'
+rules:
+- id: girl
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a single girl child of her parents.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  ask: Are you a girl?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: school_11_12
+  clause: The applicant should be studying in Class 11 or 12 in a CBSE-affiliated school.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  ask: Are you in Class 11 or 12?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The applicant should have gross parental/family income not exceeding ₹8,00,000 per annum.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: only-child
+  text: You are your parents' only child (twins count as one).
+  clause: The applicant should be a single girl child of her parents.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  skip_when:
+    field: single_girl_child
+    op: eq
+    value: true
+  review_status: encoded
+- id: marks
+  text: You got 70% or more in the CBSE Class 10 exam and study in a CBSE school.
+  clause: The applicant should have secured 70% or more marks in CBSE class 10th examination.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  review_status: encoded
+- id: fee
+  text: Your tuition fee alone is ₹3,000 a month or less now, and was ₹2,500 or less in Class 10.
+  clause: The applicant should have a tuition fee not exceeding ₹3,000 per month in classes 11th and
+    12th. The applicant should have a tuition fee not exceeding ₹2,500 per month in class 10th.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  review_status: encoded
+- id: new-or-renewal
+  text: You are in Class 11 now, or you got this scholarship last year and are renewing it.
+  clause: The applicant should be studying in Class 11 or 12 in a CBSE-affiliated school.
+  source_url: https://www.myscheme.gov.in/schemes/msssgc
+  review_status: encoded

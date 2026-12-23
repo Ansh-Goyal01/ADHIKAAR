@@ -1,0 +1,35 @@
+scheme_id: rmewf-faocesm
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: The applicant must be a legitimate offspring of an Ex-Serviceman, with details recorded
+    in the Service Book.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
+  ask: Is, or was, someone in your family an ex-serviceman?
+  review_status: encoded
+- id: orphan
+  kind: require
+  when:
+    field: child_lost_parent
+    op: eq
+    value: true
+  clause: The applicant must have lost both parents (ESM and spouse).
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
+  ask: Is there a child in your family who has lost their parents?
+  review_status: encoded
+checks:
+- id: both
+  text: Both parents have died.
+  clause: The applicant must have lost both parents (ESM and spouse).
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
+  review_status: encoded
+- id: age
+  text: The child is a son under 21 or an unmarried daughter.
+  clause: The applicant must be a son below 21 years of age or an unmarried daughter.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
+  review_status: encoded

@@ -1,0 +1,44 @@
+scheme_id: sadppfaa
+version: '2026-12-24'
+rules:
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Holding a 40% Disability Certificate (Benchmark disability).
+  source_url: https://www.myscheme.gov.in/schemes/sadppfaa
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 360000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 30000
+  clause: Having monthly income from all sources not exceeding Rs.30,000/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/sadppfaa
+  ask: Do you earn ₹30,000 a month or less?
+  review_status: encoded
+checks:
+- id: parents-income
+  text: If you depend on your parents or guardian, they earn ₹30,000 a month or less.
+  clause: In the case of dependents, the income of parents/guardians not exceeding Rs. 30,000/- per
+    month.
+  source_url: https://www.myscheme.gov.in/schemes/sadppfaa
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 360000
+  review_status: encoded
+- id: not-in-3-years
+  text: You have not had the same kind of aid in the last 3 years (1 year for a child under 12).
+  clause: Not having received assistance during the last 3 years for the same purpose from any source.
+    However, for children below 12 years of age, the minimum time of assistance is one year.
+  source_url: https://www.myscheme.gov.in/schemes/sadppfaa
+  review_status: encoded

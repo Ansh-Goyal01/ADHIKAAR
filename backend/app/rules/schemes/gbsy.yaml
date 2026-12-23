@@ -1,0 +1,45 @@
+scheme_id: gbsy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The Uttar Pradesh Gambhir Bimari Sahayata Yojana is a government-funded scheme
+  source_url: https://www.myscheme.gov.in/schemes/gbsy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  clause: Applicant must be registered workers under labor department.
+  source_url: https://www.myscheme.gov.in/schemes/gbsy
+  ask: Is anyone in your family registered with the construction workers' board?
+  review_status: encoded
+checks:
+- id: no-ayushman
+  text: Your family has no Ayushman Bharat or Mukhyamantri Jan Arogya card.
+  clause: Beneficiary can not get the similar type of government scheme benefits like Pradhan Mantri
+    Jan-Arogya Yojana and Chief Minister Jan-Arogya Yojana.
+  source_url: https://www.myscheme.gov.in/schemes/gbsy
+  review_status: encoded
+- id: family-member
+  text: The patient is the worker, or their husband, wife, parent, daughter, or a son under 21.
+  clause: Only below family members are covered / - Self.
+  source_url: https://www.myscheme.gov.in/schemes/gbsy
+  review_status: encoded
+- id: listed-illness
+  text: The patient needs treatment on the board’s list, such as heart, kidney, cancer, knee, eye,
+    stone or appendix surgery, in a government hospital or one on the Ayushman list.
+  clause: Full reimbursement of an amount equivalent to the benefit payable under Ayushman Bharat
+    Scheme on treatment in government/autonomous hospitals or SACHIS empaneled hospitals.
+  source_url: https://www.myscheme.gov.in/schemes/gbsy
+  review_status: encoded

@@ -1,0 +1,53 @@
+scheme_id: pmvs
+version: '2026-12-24'
+rules:
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: aims to provide financial support to meritorious students
+  source_url: https://www.myscheme.gov.in/schemes/pmvs
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: listed-college
+  text: You have a merit seat in a college on the scheme’s list. Check the list on the Vidyalaxmi
+    portal.
+  clause: The applicant must get merit-based admission to one of the 860 designated Quality Higher
+    Educational Institutions (QHEIs) in India.
+  source_url: https://www.myscheme.gov.in/schemes/pmvs
+  review_status: encoded
+- id: not-management
+  text: It is not a management-quota seat.
+  clause: The applicant must not be admitted through the management quota or a similar quota.
+  source_url: https://www.myscheme.gov.in/schemes/pmvs
+  review_status: encoded
+- id: interest-help
+  text: The 3% cut in interest is only for families earning ₹8,00,000 a year or less, and only if
+    you get no other government scholarship or fee refund.
+  clause: The applicant must have an annual family income of up to ₹8,00,000 to qualify for 3% interest
+    subvention.
+  source_url: https://www.myscheme.gov.in/schemes/pmvs
+  review_status: encoded
+- id: once
+  text: You have not used this help for an earlier course.
+  clause: The applicant can avail interest subvention and credit guarantee benefits only once, either
+    for an undergraduate or postgraduate or integrated course.
+  source_url: https://www.myscheme.gov.in/schemes/pmvs
+  review_status: encoded

@@ -1,0 +1,40 @@
+scheme_id: nhdpccwms
+version: '2026-12-24'
+rules:
+- id: weaver
+  kind: require
+  when:
+    field: is_handloom_weaver
+    op: eq
+    value: true
+  clause: Handloom Weavers involved in weaving activity
+  source_url: https://www.myscheme.gov.in/schemes/nhdpccwms
+  ask: Do you weave on a handloom?
+  review_status: encoded
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: Margin Money assistance @20% of the loan amount
+  source_url: https://www.myscheme.gov.in/schemes/nhdpccwms
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: Handloom Weavers involved in weaving activity
+  source_url: https://www.myscheme.gov.in/schemes/nhdpccwms
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: repaid
+  text: If you had a Weaver MUDRA loan before, you repaid it at least one year ago.
+  clause: Fresh loan may be sanctioned after one year of re-payment of previous mudra loan to the
+    handloom beneficiaries who availed loan in the past and have re-paid.
+  source_url: https://www.myscheme.gov.in/schemes/nhdpccwms
+  review_status: encoded

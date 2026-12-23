@@ -1,0 +1,30 @@
+scheme_id: nstdtd
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: The National Savings Time Deposit (TD) Scheme, operated by the Department of Posts under
+    the Ministry of Communications, offers an interest rate
+  source_url: https://www.myscheme.gov.in/schemes/nstdtd
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+checks:
+- id: lump-sum
+  text: You have at least ₹1,000 to put in at once.
+  clause: The minimum deposit required to open an account is ₹1000, and deposits can be made in multiples
+    of ₹100.
+  source_url: https://www.myscheme.gov.in/schemes/nstdtd
+  review_status: encoded
+- id: guardian
+  text: A parent or guardian will open the account.
+  clause: The guardian may open an account on behalf of a minor.
+  source_url: https://www.myscheme.gov.in/schemes/nstdtd
+  skip_when:
+    field: age
+    op: gte
+    value: 10
+  review_status: encoded

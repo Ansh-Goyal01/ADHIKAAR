@@ -117,6 +117,46 @@ Rules:
   - is_first_year_student: in the first year of the course (or second year by lateral
     entry into a diploma or degree).
   - receives_other_scholarship: already gets another government scholarship.
+  - caste_group: "general" | "sc" | "st" | "obc" | "ews" | "dnt" — caste, also for
+    someone whose social_category is "minority" or "safai_mitra".
+  - is_farmer: the family farms.
+  - is_artisan: the person or family does craft work by hand.
+  - is_daily_wage: the person works for daily wages.
+  - is_self_employed: the person runs a business of their own.
+  - is_unemployed: the person has no work.
+  - is_handloom_weaver: the person or family weaves on a handloom.
+  - is_fisher: the person or family catches or farms fish.
+  - keeps_animals: the family keeps cattle, goats, pigs or poultry.
+  - is_sanitation_worker: someone in the family does sanitation work, waste picking or
+    hide tanning.
+  - is_plantation_worker: the person or family works with coffee, tea, rubber, coconut,
+    coir, jute or salt.
+  - is_performing_artist: the person or family works in music, dance, painting, writing
+    or another art.
+  - wants_business: wants a loan or subsidy to start or grow a business.
+  - wants_training: wants a skill course, apprenticeship or new job.
+  - wants_savings: wants a savings account.
+  - wants_study_abroad: wants to study abroad.
+  - wants_research: is doing, or wants to do, a PhD or research.
+  - has_tb_patient: someone in the family is being treated for tuberculosis.
+  - has_cancer_patient: someone in the family is being treated for cancer.
+  - has_serious_illness: someone in the family has another life-threatening illness.
+  - has_leprosy_disability: someone in the family is disabled from leprosy.
+  - child_lost_parent: a child in the family has lost one or both parents.
+  - has_no_toilet: the home has no toilet of its own.
+  - has_construction_worker_card: someone in the family is registered with the state
+    construction workers' board.
+  - has_factory_worker_under_15k: someone in the family works in a registered factory or
+    shop for Rs 15,000 a month or less.
+  - played_for_state_or_country: someone in the family was picked to play for a
+    district, state or India.
+  - is_ex_serviceman_family: someone in the family served in the Army, Navy or Air
+    Force.
+  - is_capf_family: someone in the family served in a central armed police force or
+    Assam Rifles.
+  - is_state_police_family: someone in the family served in the state police.
+  - is_rpf_family: someone in the family served in the Railway Protection Force.
+  - is_freedom_fighter_family: someone in the family was a freedom fighter.
 - is_enough_to_assess: true if the description gives at least a broad picture
   (some of: age, occupation, income, family situation). false only if it is too
   thin to say anything useful.

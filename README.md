@@ -2,7 +2,7 @@
 
 **Find out which Indian government schemes you can get, and why.**
 
-[Open the site](https://adhikaar-frontend.vercel.app) · 46 schemes checked · 11 languages · no login
+[Open the site](https://adhikaar-frontend.vercel.app) · 200 schemes checked · 11 languages · no login
 
 ![Adhikaar home page](docs/screenshots/home.png)
 
@@ -22,6 +22,8 @@ For this job a wrong "yes" is the worst mistake: someone loses a day's wage trav
 | Wrong "no" | **0** | **0** | 14 |
 | Left undecided | 4 | 8 | 14 |
 
+The 126 checks cover the first 46 schemes only. The 154 added in December 2026 have no labelled test people yet.
+
 I wrote the test people and their correct answers myself, so this shows the rules do what I read in the official text. It does not show how often a real office would agree. The middle and right columns are older than the current rules. On a separate set of 15 checks in July, the middle version gave 1 wrong "yes".
 
 ## How it works
@@ -40,14 +42,14 @@ flowchart LR
         TS -->|"what could still change?"| Q
     end
     JSON --> TS
-    PY -.->|"15,657 verdicts must be identical"| TS
+    PY -.->|"62,935 verdicts must be identical"| TS
 ```
 
 **The website has no server.** It is static files. The rules run in the browser, so a result appears as you answer and nothing you type is sent anywhere. The first version ran an LLM, an embedding model and a vector index on a 512 MB server, and ran out of memory before it could answer.
 
-**Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 51 schemes in both and fails on the first difference in verdict, reason or missing fact.
+**Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 205 schemes in both and fails on the first difference in verdict, reason or missing fact.
 
-**Three answers, not two.** A condition is met, not met or unknown. Unknown becomes a question. A question is asked only while some scheme still depends on it, so people see 18 to 27 of the 43.
+**Three answers, not two.** A condition is met, not met or unknown. Unknown becomes a question. A question is asked only while some scheme still depends on it, so nine sample people saw 23 to 31 of the 47.
 
 **It says what it did not check.** Some official conditions have no sensible question ("your crop is notified this season"). While one is open, the best result is "likely", with that condition listed to confirm. A test fails if a scheme can ever say "all conditions met" with one open.
 
@@ -55,7 +57,7 @@ flowchart LR
 
 **Results are trips, not a list.** Each scheme says where it is applied for, in [data/apply_places.yaml](data/apply_places.yaml), with the official words behind it. A test fails if those words are not on the official page. Where one pension rules out another, the plan says so.
 
-**A person signs off rules.** All 179 rules have been read by a person against the official text. [docs/rule-signoff.md](docs/rule-signoff.md) lists what still needs reading: the 55 conditions people are asked to confirm, and the notes on closed schemes.
+**It says who read the rules.** A person has read the rules of 46 schemes against the official text. AI wrote the rules of the other 154, and AI checked them twice against the same text; no person has read them yet. For those schemes the best result is "likely", and the result says that no person has compared the rules. [docs/rule-signoff.md](docs/rule-signoff.md) lists the 393 rules still to read, each beside its official sentence.
 
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
@@ -85,7 +87,7 @@ Unlike the website, this does send answers over the internet: to the assistant, 
 
 ## Built for the phones people have
 
-- On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 360 KB of scripts. Each language downloads only its own typeface.
+- On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 375 KB of scripts. Each language downloads only its own typeface.
 - All eleven languages use one typeface family drawn for Indian scripts, and fit a 360-pixel screen.
 - Nothing people need to read is smaller than 15 px. Colour pairs are tested for contrast. Everything works from a keyboard.
 - A result can be printed, sent on WhatsApp, or saved as a file and opened on another computer. Operator mode lets a helper at a Common Service Centre note which papers they have seen; it never changes a result.
@@ -94,11 +96,12 @@ Unlike the website, this does send answers over the internet: to the assistant, 
 
 ## Limits
 
-- 46 schemes: central ones and Uttar Pradesh. India has thousands more. "Does not fit" here never means no help exists.
+- 200 schemes: central ones and Uttar Pradesh. India has thousands more. "Does not fit" here never means no help exists.
 - It believes what people type. Offices check papers.
-- One person has read the rules. Nobody from a government office has.
+- One person has read the rules of 46 schemes. Nobody has read the other 154, and nobody from a government office has read any.
 - Every language except English was translated by machine and needs a native speaker.
-- The official pages were last compared with the stored text in July 2026.
+- The official pages of the first 46 schemes were last compared with the stored text in July 2026. The other 154 were fetched in December 2026.
+- 54 more schemes were looked at and left out, because they had closed, been replaced or could not be checked with questions. [data/added_schemes.yaml](data/added_schemes.yaml) gives the reason for each.
 - This is information, not legal advice.
 
 ## Run it
@@ -138,7 +141,7 @@ The pictures are drawn in code: `scripts/art/draw.mjs`.
 
 ```
 backend/app/rules/       the engine and one YAML file per scheme
-backend/app/extraction/  LLM drafts of new rules, never loaded until a person approves them
+backend/app/extraction/  LLM drafts of new rules, kept apart from the live rules
 backend/app/agent/       the free-text pipeline behind the July numbers; the site does not use it
 backend/evals/           labelled people, metrics, past runs
 frontend/lib/engine/     the TypeScript engine, question picker, side-by-side facts
@@ -152,9 +155,9 @@ To deploy, point Vercel at `frontend/`. It needs no environment variables.
 
 ## Next
 
-1. More central schemes, in batches a person can check.
-2. Agents that draft rules for new states from official pages. Drafts still go through the sign-off list.
-3. A larger test set written by someone else.
+1. A person reads the 393 new rules.
+2. A larger test set, written by someone else, that covers the new schemes.
+3. Agents that draft rules for more states from official pages.
 
 ## Sources
 

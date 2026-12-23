@@ -1,0 +1,21 @@
+{
+ "scheme_id": "hmdg",
+ "short_name": "HMDG",
+ "name": "Health Minister’s Discretionary Grant",
+ "category": "health",
+ "level": "Central",
+ "ministry": "Ministry Of Health & Family Welfare",
+ "page_url": "https://www.myscheme.gov.in/schemes/hmdg",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://main.mohfw.gov.in/major-programmes/poor-patients-financial-assistance/health-ministers-discretionary-grant-hmdg"
+  }
+ ],
+ "fetched_at": "2026-12-23",
+ "sections": {
+  "details": "A health scheme by Ministry of Health & Family Welfare for financially poor patients to defray a part of the expenditure on Hospitalization/treatment in Government Hospitals,for life threatening diseases covered under Rashtriya Arogya Nidhi (RAN), in cases where free medical facilities are not available. Only those having annual family income up to Rs.1.25,000/- and below are eligible for financial assistance from Health Minister’s Discretionary Grant (HMDG). Under this scheme, Financial assistance is provided towards treatment in Government hospitals including super specialty Government hospitals / institutes.",
+  "eligibility": "1. The applicant must not be an employee of either Central or State Govt.\n1. The applicant must have been Hospitalized / Undergoing Treatment in a Government Hospital (including super specialty Government hospitals / institutes).\n1. The Total Annual Family Income of the applicant must not exceed ₹1,00,000/- per annum.",
+  "faq": "**Q: I am admitted in a government hospital and the expenditure on my treatment is expected to be beyond ₹50,000/-. What is the maximum amount of financial assistance I can expect through this grant?**\n\nA: Financial Assistance of [?]50,000/- if the estimated cost of treatment is up to [?]1,00,000/- .\n\n**Q: Is the assistance provided as a lump sum or on monthly basis?**\n\nA: The assistance is provided as per the requirement of the treatment and can be monthly or lumpsum.\n\n**Q: What would be the mode of payment of the financial assistance?**\n\nA: The assistance will either be paid in cash or paid online.\n\n**Q: Are there any exclusions to the eligible beneficiaries?**\n\nA: Yes,  the following are not eligible to avail benefits under HMDG:\nProlonged treatment involving recurring expenditure is not permissible.\ndiseases of common nature where treatment is not expensive.\nT.B. cases\nCases for treatment in private hospital.\nCentral as well as State Government employees.\n\n**Q: How do I know if a field in the application form is mandatory?**\n\nA: The mandatory fields have a red asterisk (*) mark at the end.\n\n**Q: Can I submit the application form online?**\n\nA: No, the application needs to submitted offline.\n\n**Q: What do I write in “Itemwise breakup of expenditure” field. Where do I get it from?**\n\nA: The Itemwise breakup of expenditure can be requested from the hospital staff.\n\n**Q: In the application, can I request for treatment in private hospital?**\n\nA: No, cases for treatment in private hospital are not entertained under this grant."
+ }
+}

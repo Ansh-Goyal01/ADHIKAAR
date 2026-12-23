@@ -1,0 +1,48 @@
+scheme_id: gsvsps
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The applicant must be a worker employed in a registered factory, commercial establishment,
+    or shop in Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/gsvsps
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: The applicant must be a worker employed in a registered factory, commercial establishment,
+    or shop in Uttar Pradesh. The applicant worker's monthly salary (basic pay + dearness allowance)
+    should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/gsvsps
+  ask: Does anyone in your family work in a registered factory or shop on ₹15,000 a month or less?
+  review_status: encoded
+checks:
+- id: passed
+  text: You are the worker’s child and have passed Class 10, Class 12, or a degree or master’s in
+    arts, science, commerce or agriculture.
+  clause: The applicant's child must have passed 10th, 12th, undergraduate, or postgraduate exams.
+  source_url: https://www.myscheme.gov.in/schemes/gsvsps
+  review_status: encoded
+- id: marks
+  text: You got 60% marks or more.
+  clause: 60% to 74.99% - ₹5,000/-
+  source_url: https://www.myscheme.gov.in/schemes/gsvsps
+  review_status: encoded
+- id: in-up
+  text: The factory or shop is in Uttar Pradesh and is registered.
+  clause: The applicant must be a worker employed in a registered factory, commercial establishment,
+    or shop in Uttar Pradesh. The applicant worker's monthly salary (basic pay + dearness allowance)
+    should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/gsvsps
+  review_status: encoded

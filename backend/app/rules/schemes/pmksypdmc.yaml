@@ -1,0 +1,32 @@
+scheme_id: pmksypdmc
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+  clause: All the farmers of the State & Union Territory are eligible to take the benefits of this
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmksypdmc
+  ask: Does your family farm?
+  review_status: encoded
+checks:
+- id: drip
+  text: You want drip or sprinkler irrigation and have a water source.
+  clause: Financial assistance to farmers for the installation of irrigation components under Micro
+    Irrigation (all assets/ water sources for this must be
+  source_url: https://www.myscheme.gov.in/schemes/pmksypdmc
+  review_status: encoded
+- id: five-hectares
+  text: You will buy BIS-marked parts. The help covers up to 5 hectares.
+  clause: The subsidy payable to the beneficiary will be limited to an overall ceiling of 5 hectares
+    per beneficiary. The beneficiary has to purchase only BIS-marked systems/components under the
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmksypdmc
+  review_status: encoded

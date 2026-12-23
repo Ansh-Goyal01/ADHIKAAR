@@ -1,0 +1,79 @@
+scheme_id: nps-tsep
+version: '2026-12-24'
+rules:
+- id: trader
+  kind: require
+  when:
+    any:
+    - field: is_self_employed
+      op: eq
+      value: true
+    - field: is_street_vendor
+      op: eq
+      value: true
+  clause: The applicant must be a Laghu Vyapari, self-employed person, shop owner, retail trader,
+    rice mill owner, oil mill owner, workshop owner, commission agent, real estate broker, small hotel
+    owner, or restaurant owner.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  ask: Do you run a small shop or business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 40
+  clause: The applicant must be between 18 and 40 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  ask: How old are you?
+  review_status: encoded
+- id: bank
+  kind: require
+  when:
+    field: has_bank_account
+    op: eq
+    value: true
+  clause: The applicant must possess a savings bank account in their name.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  ask: Do you have a bank account?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    field: applicant_pays_income_tax
+    op: eq
+    value: true
+  clause: The applicant must not be an income-tax payer or income-tax assessee.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  ask: Do you pay income tax?
+  review_status: encoded
+- id: pf
+  kind: exclude
+  when:
+    field: has_pf_esi_or_nps
+    op: eq
+    value: true
+  clause: The applicant must not be a member of the Employees’ Provident Fund Organisation (EPFO)
+    under the Employees’ Provident Fund and Miscellaneous Provisions Act, 1952.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  ask: Do you have a PF, ESI or National Pension System account through a job?
+  if_unknown: confirm
+  confirm_text: You have no PF, ESI or National Pension System account through a job.
+  review_status: encoded
+checks:
+- id: one-pension
+  text: You have not joined PM Shram Yogi or PM Kisan Maandhan.
+  clause: The applicant must not be enrolled under the Pradhan Mantri Shram Yogi Maandhan Yojana administered
+    by the Ministry of Labour & Employment. The applicant must not be enrolled under the Pradhan Mantri
+    Kisan Maandhan Yojana administered by the Ministry of Agriculture & Farmers Welfare.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  review_status: encoded
+- id: turnover
+  text: Your shop or business sells ₹1.5 crore or less in a year.
+  clause: The applicant must have an annual turnover that does not exceed ₹1,50,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/nps-tsep
+  review_status: encoded

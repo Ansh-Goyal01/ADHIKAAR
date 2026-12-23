@@ -1,0 +1,29 @@
+scheme_id: nsrdard
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: Encourages regular savings by allowing small monthly deposits starting from ₹100.
+  source_url: https://www.myscheme.gov.in/schemes/nsrdard
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 10
+  clause: The applicant can be a minor who has attained the age of 10 years.
+  source_url: https://www.myscheme.gov.in/schemes/nsrdard
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: monthly
+  text: You can put in at least ₹100 every month.
+  clause: Encourages regular savings by allowing small monthly deposits starting from ₹100.
+  source_url: https://www.myscheme.gov.in/schemes/nsrdard
+  review_status: encoded

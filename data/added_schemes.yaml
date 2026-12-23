@@ -1,0 +1,226 @@
+# Schemes added in December 2026, by category. Their rules were written and checked by AI
+# against the official myScheme page. No person has read them yet, so the site never
+# calls them more than "likely". A person who has read one marks its rules verified.
+#   cd backend && uv run python -m app.ingestion fetch --added
+
+schemes:
+  health:
+    nikshay: {short: "NIKSHAY", name: "Nikshay Poshan Yojana"}
+    jsy1: {short: "JSY1", name: "Janani Suraksha Yojana (JSY)"}
+    jssk: {short: "JSSK", name: "Janani Shishu Suraksha Karyakram"}
+    suman: {short: "SUMAN", name: "Surakshit Matritva Aashwasan Yojana"}
+    pmsma: {short: "PMSMA", name: "Pradhan Mantri Surakshit Matritva Abhiyan"}
+    hmcpf: {short: "HMCPF", name: "Rastriya Arogya Nidhi - Health Minister’s Cancer Patient Fund"}
+    hmdg: {short: "HMDG", name: "Health Minister’s Discretionary Grant"}
+    nhis: {short: "NHIS", name: "Niramaya Health Insurance Scheme"}
+    sadppfaa: {short: "SADPPFAA", name: "Scheme Of Assistance To Disabled Persons For Purchase/Fitting Of Aids/Appliances"}
+    deisrs: {short: "DEISRS", name: "Disha - Early Intervention and School Readiness Scheme"}
+    srcs: {short: "SRCS", name: "Samarth-Respite Care Scheme"}
+    gghas: {short: "GGHAS", name: "Gharaunda-Group Home for Adults Scheme"}
+    rmewf: {short: "RMEWF", name: "RMEWF-Financial Assistance For Medical Treatment Of Ex-Servicemen"}
+    affdf: {short: "FAPMEDESMAR", name: "Financial Assistance For Procuring Mobility Equipment To Disabled Ex-Servicemen (All Ranks)"}
+    affdf-serious-disease-treatment: {short: "AFFDF - SERIOUS DISEASE TREATMENT", name: "AFFDF-Financial Assistance For Treatment Of Serious Diseases To Non Pensioner Ex-Servicemen (All Ranks)/Widows"}
+    sgpd: {short: "SGPD", name: "Surgical Grant For The Prevention Of Disability"}
+    gbsy: {short: "GBSY", name: "Gambhir Bimari Sahayata Yojana"}
+    alaes: {short: "ALAES", name: "Artificial Limbs/Assistive Equipments Scheme"}
+    fmtsfpwd: {short: "FMTSFPWD", name: "Free Motorized Tricycle Scheme for Persons with Disabilities"}
+  household:
+    pm-gkay: {short: "PM-GKAY", name: "Pradhan Mantri Garib Kalyan Anna Yojana"}
+    pm-poshan: {short: "PM POSHAN", name: "PM POSHAN - Prime Minister's Overarching Scheme For Holistic Nourishment"}
+    mvcppsacws: {short: "MVCPPSACWS", name: "Mission Vatsalya (Child Protection Services and Child Welfare Services)"}
+    sbm-u: {short: "SBM - U", name: "Swachh Bharat Mission – Urban 2.0"}
+    sbm-g-ii: {short: "SBM-GPII", name: "Swachh Bharat Mission (Grameen) Phase II"}
+    rmewf-faocesm: {short: "RMEWF-FAOCESM", name: "RMEWF- Financial Assistance to Orphan Children of ESM"}
+    mirs: {short: "MIRS", name: "Marriage Incentive Reward Scheme"}
+    mgs: {short: "MGS", name: "Marriage Grant Scheme"}
+    upmbsyg: {short: "UPMBSYG", name: "Uttar Pradesh Mukhyamantri Bal Seva Yojana (Genearal)"}
+    ssyup: {short: "SSYUP", name: "Shauchalaya Sahayata Yojana"}
+    ccskpy: {short: "CCSKPY", name: "Chetan Chauhan Labor Sports Promotion Scheme"}
+    dtlfas: {short: "DTLFAS", name: "Dattopant Thengadi Mratak Shramik Aarthik Sahayata Yojana"}
+    rhsmas: {short: "RHSMAS", name: "Raja Harishachandra Shramik Mratak Antyeshti Sahayata Yojana"}
+    nkmds: {short: "NKMDS", name: "Nirmaan Kamgar Mrtyu Va Divyangta Sahayta Yojana"}
+    kvsy: {short: "Kvsy", name: "Kanya Vivah Sahayta Yojana"}
+    jpsky: {short: "JPSKY", name: "Jyotiba Phule Shramik Kanyadan Yojana"}
+    sksptyy: {short: "SKSPTYY", name: "Shravan Kumar Shramik Parivar Tirth Yatra Yojana"}
+    msvy: {short: "MSVY", name: "Mukhyamantri Samuhik Vivah Yojana"}
+  livelihood:
+    mgnrega: {short: "MGNREGA", name: "Mahatma Gandhi National Rural Employment Guarantee Act"}
+    pmvbry: {short: "PMVBRY", name: "Pradhan Mantri Viksit Bharat Rozgar Yojana"}
+    rmewf-vocational-training: {short: "RMEWF-FAVTWESM", name: "RMEWF-Financial Assistance For Vocational Training Of Widows Of ESM"}
+    nbcfdc-gls: {short: "NBCFDC - GLS", name: "NBCFDC General Loan Scheme"}
+    nssw: {short: "NSSW", name: "New Swarnima Scheme For Women"}
+    mfs-nmdfc: {short: "MFS-NMDFC", name: "Micro Finance Scheme of NMDFC"}
+    tls-nmdfc: {short: "TLS-NMDFC", name: "Term Loan Scheme of NMDFC"}
+    vls-nmdfc: {short: "VLS-NMDFC", name: "Virasat Loan Scheme of NMDFC"}
+    mcfnsfdc: {short: "MCFNSFDC", name: "Micro Credit Finance (NSFDC)"}
+    cbssc-tl: {short: "CBSSC-TL", name: "Credit Based Schemes For SC - Term Loan (TL)"}
+    gbs: {short: "GBS", name: "Green Business Scheme"}
+    lbssf-gtl: {short: "LBSSF-GTL", name: "Loan Based Schemes For Safai Karamchari - General Term Loan (GTL)"}
+    lbssk-sms: {short: "LBSSK-SMS", name: "Loan Based Schemes For Safai Karamchari - Sanitary Marts Scheme"}
+    lbssk-suy: {short: "LBSSK-SUY", name: "Loan Based Schemes For Safai Karamchari - Swachhta Udyami Yojana – Swachhta Se Sampannta Ki Aur"}
+    nhdpccwms: {short: "NHDP:CCWMS", name: "National Handloom Development Programme: Concessional Credit/Weaver MUDRA Scheme"}
+    pmfmpe: {short: "PMFMPE", name: "Pradhan Mantri Formalisation Of Micro Food Processing Enterprises"}
+    ddugku: {short: "DDUGKU", name: "Deen Dayal Upadhyay Grameen Kaushalya Yojana"}
+    naps: {short: "NAPS-2", name: "National Apprenticeship Promotion Scheme-2"}
+    nsat: {short: "NSAT", name: "National Scheme of Apprenticeship Training"}
+    cts-msde: {short: "CTS-MSDE", name: "Craftsmen Training Scheme"}
+    fspip: {short: "FSPIP", name: "FutureSkills Prime Incentive Program"}
+    pmstgc: {short: "PMSTGC", name: "PM-Special Training of Geriatric Caregivers"}
+    pmis: {short: "PMIS", name: "Prime Minister’s Internship Scheme"}
+    ay: {short: "AY", name: "Agnipath Yojana"}
+    scsfr: {short: "SCSFR", name: "Shop Construction/Shop Operation Scheme For Rehabilitation Of PwDs"}
+    mesy: {short: "MSEBMY", name: "Matritva, Shishu Evam Baalika Madad Yojana"}
+    cts: {short: "CTS", name: "Computer Training Scheme"}
+    kvy: {short: "KVY", name: "Kaushal Vikas Yojana"}
+  savings:
+    npsvs: {short: "NPSVS", name: "NPS Vatsalya Scheme"}
+    scss: {short: "SCSS", name: "Senior Citizens Saving Scheme"}
+    pomis: {short: "NSMIAS", name: "National Savings (Monthly Income  Account) Scheme"}
+    ppfa: {short: "PPFA", name: "Public Provident Fund Account(PPF)"}
+    nscs: {short: "NSCS", name: "National Savings Certificates (VIII-Issue) Scheme"}
+    kvps: {short: "KVPS", name: "Kisan Vikas Patra Scheme"}
+    nsrdard: {short: "NSRDARD", name: "National Savings Recurring Deposit Account(RD)"}
+    nstdtd: {short: "NSTDTD", name: "National Savings Time Deposit (TD)"}
+    posa: {short: "POSA", name: "Post Office Savings Account(SB)"}
+  pension:
+    eps: {short: "EPS", name: "Employees' Pension Scheme"}
+    nps-tsep: {short: "NPS-TSEP", name: "National Pension Scheme For Traders And Self Employed Persons"}
+    pmkmdy: {short: "PMKMDY", name: "Pradhan Mantri Kisan Maandhan Yojana"}
+    sssps: {short: "SSSPS", name: "Swatantrata Sainik Samman Pension Scheme"}
+    pstsrp: {short: "PSTSRP", name: "Pension Scheme for the Tappers in Small Rubber Plantations"}
+    sfava: {short: "Sfava", name: "Scheme For Financial Assistance For Veteran Artists"}
+    nhdp-dba-saic: {short: "NHDP-DBA-SAIC", name: "National Handicrafts Development Programme: Direct Benefit to Artisans - Supports to Artisans in Indigent Circumstances"}
+    rmewf-penury: {short: "RMEWF-PENURY", name: "RMEWF-Financial Assistance For Ex-Servicemen In Penury"}
+    fafspup: {short: "FAFSPUP", name: "Financial Assistance to Former Sports Person of UP"}
+    lpsup: {short: "LPSUP", name: "Leprosy Pension Scheme"}
+  insurance:
+    abvky: {short: "ABVKY", name: "Atal Beemit Vyakti Kalyan Yojana"}
+    ksis: {short: "KSIS", name: "Kera Suraksha Insurance Scheme"}
+  education:
+    pm-yasasvipmsobcebcdnts: {short: "PM-YASASVI:PMSOBCEBCDNTS", name: "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students"}
+    pm-yasasvitcseobcebcdnts: {short: "PM-YASASVI:TCSEOBCEBCDNTS", name: "PM-YASASVI: Top Class School Education for OBC, EBC and DNT Students"}
+    pm-yasasvitcceobcebcdnts: {short: "PM-YASASVI:TCCEOBCEBCDNTS", name: "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students"}
+    pmscteoicphh: {short: "PMSCTEOICPHH", name: "Pre-Matric Scholarships to the Children of Those Engaged in Occupations Involving Cleaning and Prone to Health Hazards"}
+    sak-dip: {short: "SAK-DIP", name: "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Diploma)"}
+    psgs-deg: {short: "PSGS-DEG", name: "Pragati Scholarship Scheme For Girl Students (Technical Degree)"}
+    aicte-ssss: {short: "AICTE-SSSS", name: "AICTE-Swanath Scholarship Scheme For Students"}
+    iu-sss-ner: {short: "IUSSSNER", name: "“Ishan Uday” Special Scholarship Scheme For North Eastern Region"}
+    pm-usp-sssjkl: {short: "PM-USP SSSJKL", name: "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana - Special Scholarship Scheme for Jammu & Kashmir and Ladakh"}
+    msssgc: {short: "MSSSGC", name: "CBSE Merit Scholarship Scheme For Single Girl Child"}
+    shrestha-m1-ssbcprs: {short: "SHRESTHA-M1-SSBCPRS", name: "Scheme For Residential Education For Students in High Schools in Targeted Areas (SHRESHTA): Mode 1 - SHRESHTA Schools (Best CBSE Private Residential Schools)"}
+    pmvs: {short: "PMVS", name: "Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme"}
+    pm-uspycsiss: {short: "PM-USPY:CSISS", name: "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana: Central Sector Interest Subsidy Scheme"}
+    icar-pms-scstc: {short: "ICARPMSSCSTC", name: "ICAR - Post Matric Scholarship for Scheduled Caste / Scheduled Tribes Candidates"}
+    mcms-ugsvb-aass: {short: "MCMS-UGSVB-AASS", name: "Merit·cum·Means Scholarships For Under Graduate Studies In Various Branches Of Agriculture And Animal Science Subjects"}
+    wmcl: {short: "WMCL", name: "Welfare Measures for Children of Labourers"}
+    sgrcsl: {short: "SGRCSL", name: "Scheme For Grant Of Rewards To The Children Of Salt Labourers"}
+    nhdpsc: {short: "NHDP:SC", name: "National Handloom Development Programme (NHDP): Scholarship Component"}
+    ddsy: {short: "DDSY", name: "Deen Dayal SPARSH Yojana (Scholarship For Promotion Of Aptitude & Research In Stamps As A Hobby)"}
+    fcssos: {short: "FCSSOS", name: "Free Coaching for SCs, OBCs and beneficiaries of PM CARES Children Scheme"}
+    fcfswd: {short: "FCFSWD", name: "Free Coaching for Students with Disabilities"}
+    nos-sc: {short: "NOS-SC", name: "National Overseas Scholarship For Scheduled Caste Etc. Candidates"}
+    nos-swd: {short: "NOS-SWD", name: "National Overseas Scholarship For Students With Disabilities"}
+    css-nos-st: {short: "NOS-ST", name: "National Overseas Scholarship For Scheduled Tribes (ST) Students"}
+    nsfpgs: {short: "NSFPGS", name: "National Scholarship For Post Graduate Studies"}
+    pgssgategpatqsaicte: {short: "PGSSGATEGPATQSAICTE", name: "Post Graduate Scholarship Scheme for GATE/GPAT Qualified Students-AICTE"}
+    sjpfsgc: {short: "SJPFSGC", name: "Savitribai Jyotirao Phule Fellowship For Single Girl Child"}
+    pmss: {short: "PMSS", name: "Prime Minister's Scholarship Scheme"}
+    pmsswcapfar: {short: "PMSSWCAPFAR", name: "Prime Minister’s Scholarship Scheme for the Wards of Central Armed Police Forces & Assam Rifles"}
+    pmsswsutpp: {short: "PMSSWS/UTPP", name: "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel"}
+    pmssrpf: {short: "PMSSRPF", name: "Prime Minister's Scholarship Scheme for Railway Protection Force"}
+    fesmwpnie: {short: "FESMWPNIE", name: "Free Education For Sports Medal Winners / Participants Of National/ International Events"}
+    asyadcf: {short: "ASYADCF", name: "Award Of Scholarships To Young Artists In Different Cultural Fields"}
+    rmewf-education: {short: "RMEWF - EDUCATION", name: "RMEWF-Financial Assistance For Education Of Children & Widows Of Ex-Servicemen"}
+    els-nsfdc: {short: "ELS-NSFDC", name: "Education Loan Scheme (NSFDC)"}
+    vetls: {short: "VETLS", name: "Vocational Education and Training Loan Scheme"}
+    lbssf-els: {short: "LBSSF-EL", name: "Loan Based Schemes For Safai Karamchari - Education Loan"}
+    sl: {short: "SL", name: "Skill Loan Scheme"}
+    inspire-f: {short: "INSPIRE-F", name: "Innovation In Science Pursuit For Inspired Research (INSPIRE) - Fellowship"}
+    nfos: {short: "NFOS", name: "National Fellowship For OBC Students"}
+    ccsnfpfscsmap: {short: "CCSNFPFSCSMAP", name: "Central Sector Scheme of National Fellowship for Providing Fellowship to Scheduled Caste Students to Pursue M.Phil. & PhD"}
+    n-pdf: {short: "N-PDF", name: "National Post Doctoral Fellowship"}
+    doctoral-fellowship: {short: "ICSSR DOCTORAL FELLOWSHIP", name: "ICSSR Doctoral Fellowship"}
+    sasjfopfc: {short: "SASJFOPFC", name: "Scheme For Award Of Senior/Junior Fellowships To Outstanding Persons In The Fields Of Culture"}
+    dapjsss: {short: "DAPJSSS", name: "Dr. APJ Abdul Kalam Shramik Pravidhik Shiksha Sahaayata Yojana"}
+    gsvsps: {short: "GSVSPS", name: "Ganesh Shankar Vidyaarthi Shramik Puraskar Rashi Yojana"}
+    obcpms: {short: "OBCPMS", name: "OBC Pre Matric Scholarship-Uttar Pradesh"}
+    frs: {short: "FRS", name: "Fee Reimbursement Scheme"}
+    aavy: {short: "AAVY", name: "Atal Awasiya Vidyala Yojana"}
+    gpmsup: {short: "GPMSUP", name: "General Pre Matric Scholarship-Uttar Pradesh"}
+    srspy: {short: "SRSPY", name: "Sant Ravidaas Shiksha Protsaahan Yojana"}
+    mvspkdpy: {short: "MVSPKDPY", name: "Mahadevi Verma Shramik Pustak Kraya Dhan Yojana"}
+  housing:
+    smile: {short: "SMILE", name: "Garima Greh Shelter Homes For Transgender Persons"}
+    faishl: {short: "FAISHL", name: "Financial Assistance as Interest Subsidy on Home Loan"}
+  farmers:
+    cpis: {short: "CPIS", name: "Coconut Palm Insurance Scheme"}
+    pmksypdmc: {short: "PMKSY:PDMC", name: "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop"}
+    smam: {short: "SMAM", name: "Sub-mission On Agriculture Mechanization"}
+    pkvy: {short: "PKVY", name: "Paramparagat Krishi Vikas Yojana"}
+    nmnf: {short: "NMNF", name: "National Mission on Natural Farming"}
+    midh: {short: "MIDH", name: "Mission on Integrated Development of Horticulture- NHM and HMNEH"}
+    eebdrp: {short: "NLMEEBDRP", name: "National Livestock Mission: Establishment of Entrepreneurship for Breed Development of Rural Poultry"}
+    eebdsrs: {short: "EEBDSRS", name: "Establishment of Entrepreneur for Breed Development in Small Ruminant Sector (Sheep and Goat Farming)"}
+    ppe: {short: "NLMPPE", name: "National Livestock Mission: Promotion of Piggery Entrepreneur"}
+    acandabc: {short: "AC&ABC", name: "Agri-Clinics And Agri-Business Centres Scheme"}
+    icare: {short: "ICARE", name: "Improved Cultivation and Advanced Retting Exercise (I-CARE)"}
+    mpppy: {short: "MPPPY", name: "Mukhyamantri Pragatishil Pashupalak Protsahan Yojana"}
+    msgsy: {short: "MSGSY", name: "Mukhyamantri Svadeshi Gau Samvardhan Yojana"}
+    kdky: {short: "KDKY", name: "Krishak Durghatna Kalyan Yojana"}
+
+# Looked at and not added, with the reason.
+left_out:
+  bydbta: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  clssmig: "Home-loan subsidy that stopped taking new applications"
+  csmsu: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  csspostmsossi: "PM-YASASVI took over the OBC post-matric scholarship"
+  cssrbl: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  cuy: "Merged into pmegp in 2018"
+  cvy-sumcy: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  dacsspostmsebcs: "PM-YASASVI took over the EBC post-matric scholarship"
+  dky: "Not launched when checked"
+  e-nam: "A market platform, not a benefit"
+  els: "Same loan as els-nsfdc"
+  esdp: "No official page could be downloaded"
+  favct: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  freecoach: "Same coaching as seed-ee"
+  gpaiscw: "Cover taken out by the employer, not the worker"
+  gvyoj: "Paid to institutions"
+  gws: "For groups of loom owners building a shed"
+  iaris: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  icmr-jrf: "Replaced by a new exam, DHR-BRET, with other rules"
+  inspire-i: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  isec: "Paid to khadi institutions"
+  jiyo-parsi: "Its rules turn on medical details this site does not ask about"
+  nap-sdp: "Same training as dky"
+  nbm: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  necms: "Only renewals are open for 2026-27"
+  nfsmcss: "Run through states; nothing a person applies for"
+  nrefhrdnre: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  nsigse: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  nyc: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  onorc: "Lets a ration card work anywhere; nothing to apply for"
+  pahal-dbtl: "Only Ujjwala connections get money back now, and pmuy covers those"
+  pdfscstc: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  pdfwc: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  pgspcscstc: "Merged into nsfpgs in 2023-24"
+  pmmkssy-1b: "The page describes a loan; the government says it refunds insurance premiums"
+  pmrc: "Only for researchers returning from abroad"
+  pmsfss: "Looks like pms-sc, which is already checked"
+  pmsgmb: "New applications paused since 10 December 2026"
+  pmsssc: "Looks like pre-sc, which is already checked"
+  pmsswwcpfp: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  pmuy2: "Same benefit as pmuy, which is already checked"
+  rad: "Chosen by area, not by person"
+  rpsy: "Same benefit as nfbs, which is already checked"
+  sdatocitt: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  seed-ee: "New applications suspended while SEED 2.0 is prepared"
+  sfsmttpotc: "The page has no steps to apply"
+  shreyas: "A heading for several schemes, each listed on its own"
+  sre-randr: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  srms: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  ssfgcojmmw: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  svsgcfrss: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+  visvasi: "No official page could be downloaded"
+  wise-phd: "The last call closed in December 2024 and no new one was found"
+  wos-a: "Not for one person or family to apply for, or its rules need facts this site does not ask"

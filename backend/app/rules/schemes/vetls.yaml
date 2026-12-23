@@ -1,0 +1,53 @@
+scheme_id: vetls
+version: '2026-12-24'
+rules:
+- id: work
+  kind: require
+  when:
+    any:
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: social_category
+      op: eq
+      value: safai_mitra
+  clause: The person should be from the target group of NSKFDC.
+  source_url: https://www.myscheme.gov.in/schemes/vetls
+  ask: Does anyone in your family do sanitation or waste work?
+  review_status: encoded
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: provides financial assistance t
+  source_url: https://www.myscheme.gov.in/schemes/vetls
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: lte
+    value: 50
+  clause: The upper age limit is up to 50 years.
+  source_url: https://www.myscheme.gov.in/schemes/vetls
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: admission
+  text: You have a place on a government-supported course of 6 months to 2 years.
+  clause: The person should have secured admission in a course run or supported by a Ministry, Department,
+    or Organization of the Government
+  source_url: https://www.myscheme.gov.in/schemes/vetls
+  review_status: encoded
+- id: age-at-end
+  text: You will be 18 by the end of the course.
+  clause: The candidate should attain a minimum age of 18 years on completion of the course.
+  source_url: https://www.myscheme.gov.in/schemes/vetls
+  skip_when:
+    field: age
+    op: gte
+    value: 18
+  review_status: encoded

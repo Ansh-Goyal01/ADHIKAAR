@@ -1,0 +1,45 @@
+scheme_id: asyadcf
+version: '2026-12-24'
+rules:
+- id: artist
+  kind: require
+  when:
+    any:
+    - field: is_performing_artist
+      op: eq
+      value: true
+    - field: is_artisan
+      op: eq
+      value: true
+  clause: This scheme seeks to give assistance to young artists of outstanding promise for advanced
+    training
+  source_url: https://www.myscheme.gov.in/schemes/asyadcf
+  ask: Are you an artist or performer?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 25
+  clause: The candidate's age should not be less than 18 years and not more than 25 years as of 1st
+    April of the year in which the application is being made.
+  source_url: https://www.myscheme.gov.in/schemes/asyadcf
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: five-years
+  text: You have trained for at least 5 years with a guru or institute.
+  clause: The candidate should have undergone a minimum of 5 years of training with their Guru/Institutes.
+  source_url: https://www.myscheme.gov.in/schemes/asyadcf
+  review_status: encoded
+- id: next-round
+  text: A round is open. It comes once a year, and the last one ran from 16 June to 31 July 2026.
+  clause: The candidate's age should not be less than 18 years and not more than 25 years as of 1st
+    April of the year in which the application is being made.
+  source_url: https://www.myscheme.gov.in/schemes/asyadcf
+  review_status: encoded

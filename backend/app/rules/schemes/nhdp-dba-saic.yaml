@@ -1,0 +1,79 @@
+scheme_id: nhdp-dba-saic
+version: '2026-12-24'
+rules:
+- id: artisan
+  kind: require
+  when:
+    any:
+    - field: is_vishwakarma_trade_artisan
+      op: eq
+      value: true
+    - field: is_artisan
+      op: eq
+      value: true
+    - field: is_handloom_weaver
+      op: eq
+      value: true
+  clause: The applicant should be a master craftsperson who is the recipient of the Shilp Guru Award/
+    National Award/ Merit Certificate/ State Award/ any other bigger award.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  ask: Are you a craftsperson?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: disability_percent
+      op: gt
+      value: 0
+  clause: The artisan should not be less than 60 years of age on the date of application. Age may
+    be relaxed in the case of artisans with disabilities
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 100000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 8333
+  clause: The annual income of the artisan should not exceed ₹1,00,000/- in the preceding financial
+    year.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  ask: Do you earn ₹1,00,000 a year or less?
+  review_status: encoded
+checks:
+- id: award
+  text: You have won a Shilp Guru, National or State award, or a merit certificate, for your craft.
+  clause: The applicant should be a master craftsperson who is the recipient of the Shilp Guru Award/
+    National Award/ Merit Certificate/ State Award/ any other bigger award.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  review_status: encoded
+- id: no-similar
+  text: You get no similar money from another scheme.
+  clause: The applicant should not be a recipient of similar financial assistance from any other source.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  review_status: encoded
+- id: age-relaxed
+  text: You are under 60, so the office must agree to relax the age limit because of your disability.
+  clause: Age may be relaxed in the case of artisans with disabilities, subject to submission of the
+    Certificate issued by the appropriate authority.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  skip_when:
+    field: age
+    op: gte
+    value: 60
+  review_status: encoded
+- id: open-now
+  text: The Handicrafts Service Centre is taking applications now. It opens once a year.
+  clause: The applications from the eligible master craftsperson would be invited every year by making
+    wide publicity through advertisement.
+  source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
+  review_status: encoded

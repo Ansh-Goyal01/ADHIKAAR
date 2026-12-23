@@ -1,0 +1,57 @@
+scheme_id: aavy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: The Atal Awasiya Vidyalaya Yojana is an initiative launched by the Uttar Pradesh government
+  source_url: https://www.myscheme.gov.in/schemes/aavy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: family
+  kind: require
+  when:
+    any:
+    - field: has_construction_worker_card
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+  clause: Orphan children and offspring of duly registered construction workers, who have completed
+    at least 01 year (365 days) membership period of the board after registration. Children destitute
+    during the Corona period, identified by the Women Welfare Department, Lucknow.
+  source_url: https://www.myscheme.gov.in/schemes/aavy
+  ask: Is anyone in your family a registered construction worker, or is there a child who has lost
+    a parent?
+  review_status: encoded
+checks:
+- id: child-age
+  text: The child is passing Class 5 or Class 8 this year and will sit the entrance exam. Forms for
+    2027-28 are due by 5 January 2027.
+  clause: two children of registered workers between the ages of 6 and 16 receive free residential
+    education in dedicated schools.
+  source_url: https://www.myscheme.gov.in/schemes/aavy
+  review_status: encoded
+- id: one-year
+  text: The worker has been registered long enough (the page says 1 year, recent notices say 3), and
+    no more than two of their children use this.
+  clause: who have completed at least 01 year (365 days) membership period of the board after registration.
+    A maximum of 02 children per registered worker can avail educational benefits.
+  source_url: https://www.myscheme.gov.in/schemes/aavy
+  review_status: encoded
+- id: orphan
+  text: The child is an orphan or is enrolled in Mukhyamantri Bal Seva Yojana.
+  clause: Children for the Chief Minister Child Service Scheme (General) are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/aavy
+  skip_when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  review_status: encoded

@@ -1,0 +1,103 @@
+scheme_id: cpis
+version: '2026-12-24'
+rules:
+- id: grower
+  kind: require
+  when:
+    field: cultivates_crops
+    op: eq
+    value: true
+  clause: individual farmers/growers offering at least 5 healthy nuts-bearing palms for insurance
+  source_url: https://www.myscheme.gov.in/schemes/cpis
+  ask: Does your family grow crops?
+  review_status: encoded
+- id: coconut-state
+  kind: require
+  when:
+    any:
+    - field: state
+      op: eq
+      value: Kerala
+    - field: state
+      op: eq
+      value: Tamil Nadu
+    - field: state
+      op: eq
+      value: Karnataka
+    - field: state
+      op: eq
+      value: Andhra Pradesh
+    - field: state
+      op: eq
+      value: Goa
+    - field: state
+      op: eq
+      value: Maharashtra
+    - field: state
+      op: eq
+      value: Odisha
+    - field: state
+      op: eq
+      value: West Bengal
+    - field: state
+      op: eq
+      value: Telangana
+    - field: state
+      op: eq
+      value: Gujarat
+    - field: state
+      op: eq
+      value: Puducherry
+    - field: state
+      op: eq
+      value: Lakshadweep
+    - field: state
+      op: eq
+      value: Andaman and Nicobar Islands
+    - field: state
+      op: eq
+      value: Assam
+    - field: state
+      op: eq
+      value: Tripura
+    - field: state
+      op: eq
+      value: Bihar
+    - field: state
+      op: eq
+      value: Chhattisgarh
+    - field: state
+      op: eq
+      value: Nagaland
+    - field: state
+      op: eq
+      value: Arunachal Pradesh
+    - field: state
+      op: eq
+      value: Mizoram
+    - field: state
+      op: eq
+      value: Dadra and Nagar Haveli and Daman and Diu
+  clause: The scheme is being implemented in all coconut-growing States through Agriculture Insurance
+    Company and implementing State Governments.
+  source_url: https://www.myscheme.gov.in/schemes/cpis
+  ask: Which state do you live in?
+  review_status: encoded
+checks:
+- id: five-palms
+  text: You have at least 5 healthy coconut palms that bear nuts, all in one place. Newer rules may
+    ask for 10, so check with the Coconut Board.
+  clause: A minimum of 5 healthy nut-bearing palms is the criterion to come under the insurance scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cpis
+  review_status: encoded
+- id: district
+  text: Your district has been chosen for this insurance this year.
+  clause: The scheme will cover all healthy palms within the insurable age group in areas/districts
+    selected for implementation of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cpis
+  review_status: encoded
+- id: palm-age
+  text: The palms are 4 to 60 years old (7 to 60 for tall kinds), and you will insure all of them.
+  clause: (4-60 years for dwarf, hybrid, and 7-60 years for tall)
+  source_url: https://www.myscheme.gov.in/schemes/cpis
+  review_status: encoded

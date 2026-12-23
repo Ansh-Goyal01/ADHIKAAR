@@ -1,0 +1,39 @@
+scheme_id: pmstgc
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: 'The scheme provides training to candidates in four specific job roles:'
+  source_url: https://www.myscheme.gov.in/schemes/pmstgc
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lt
+      value: 40
+  clause: The applicant must be less than 40 years of age. The applicant must meet the minimum age
+    as specified in the respective job role.
+  source_url: https://www.myscheme.gov.in/schemes/pmstgc
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: school
+  text: You have the age and schooling the job role asks for.
+  clause: The applicant must have the minimum education qualification as per the required job roles.
+  source_url: https://www.myscheme.gov.in/schemes/pmstgc
+  review_status: encoded
+- id: no-drugs
+  text: You do not misuse alcohol or drugs.
+  clause: The applicant must not indulge in any substance abuse.
+  source_url: https://www.myscheme.gov.in/schemes/pmstgc
+  review_status: encoded

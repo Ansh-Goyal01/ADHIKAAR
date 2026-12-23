@@ -1,0 +1,45 @@
+scheme_id: mvcppsacws
+version: '2026-12-24'
+rules:
+- id: child-in-need
+  kind: require
+  when:
+    any:
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: Children living with biological parents or extended families receive financial assistance
+    to meet their education, nutrition, and healthcare needs, helping prevent separation from families.
+  source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
+  ask: Is there a child in your family who has lost one or both parents?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lt
+    value: 800000
+  clause: The applicant caregiver family shall be eligible for financial support if the annual family
+    income is below ₹8 lakh per annum or as prescribed by the Ministry of WCD from time to time.
+  source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
+  ask: Is your family's yearly income below ₹8 lakh?
+  review_status: encoded
+checks:
+- id: child-under-18
+  text: There is a child under 18, or one of 18 to 21 who has just left a children’s home.
+  clause: The applicant child must be below 18 years of age for Sponsorship, Foster Care, and Adoption.
+  source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
+  review_status: encoded
+- id: state-limit
+  text: Your family earns less than your state’s own limit. In many states this is about ₹72,000 a
+    year in villages and ₹96,000 in cities.
+  clause: The applicant caregiver family shall be eligible for financial support if the annual family
+    income is below ₹8 lakh per annum or as prescribed by the Ministry of WCD from time to time.
+  source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
+  review_status: encoded

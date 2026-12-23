@@ -1,0 +1,30 @@
+scheme_id: nscs
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: to promote a culture of long-term savings among individuals.
+  source_url: https://www.myscheme.gov.in/schemes/nscs
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 10
+  clause: The minimum age of minors should be 10 years.
+  source_url: https://www.myscheme.gov.in/schemes/nscs
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: lump-sum
+  text: You have at least ₹1,000 to put in and can leave it for 5 years.
+  clause: A minimum of ₹1000/- and any sum in multiples of ₹100/- may be deposited in an account.
+    The deposit shall mature on completion of 5 years from the date of the deposit.
+  source_url: https://www.myscheme.gov.in/schemes/nscs
+  review_status: encoded

@@ -60,7 +60,13 @@ export interface EngineScheme {
   rules: EngineRule[];
   checks?: OfficialCheck[];
   availability?: Availability;
+  /** No person has read these rules beside the official page yet. */
+  unread?: true;
 }
+
+/** The same sentence as UNREAD_NOTE in engine.py. */
+export const UNREAD_NOTE =
+  "No person has compared this scheme's rules with its official page yet. Read the page before you go.";
 
 export type RuleStatus = "met" | "failed" | "excluded" | "unknown";
 
@@ -71,7 +77,7 @@ export interface Finding {
 
 export interface Confirmation {
   rule_id: string;
-  kind: "self_declared" | "unanswered" | "unchecked";
+  kind: "self_declared" | "unanswered" | "unchecked" | "unread";
   text: string;
   clause: string;
   source_url: string;
@@ -168,6 +174,14 @@ export function evaluateScheme(scheme: EngineScheme, profile: UserProfile): Engi
   for (const { id: rule_id, text, clause, source_url } of open) {
     confirmations.push({ rule_id, kind: "unchecked", text, clause, source_url });
   }
+  if (scheme.unread)
+    confirmations.push({
+      rule_id: "unread",
+      kind: "unread",
+      text: UNREAD_NOTE,
+      clause: "",
+      source_url: scheme.page_url,
+    });
 
   let verdict: Verdict;
   if (scheme.availability) verdict = "not_eligible";
@@ -177,6 +191,7 @@ export function evaluateScheme(scheme: EngineScheme, profile: UserProfile): Engi
     verdict = "need_more_info";
   else if (
     open.length > 0 ||
+    scheme.unread ||
     findings.some((f) => f.rule.self_declared || f.status === "unknown")
   )
     verdict = "likely_eligible";
@@ -187,6 +202,21 @@ export function evaluateScheme(scheme: EngineScheme, profile: UserProfile): Engi
 
 /** The leaves that decide a blocker: for a failed requirement, what the person
  * doesn't satisfy; for a triggered exclusion, what pulls them into it. */
+/** Who someone is, what they do or want, and what has happened to them. "You
+ * would get this if you had TB" helps nobody, so these never make a near miss. */
+const SITUATION_FACTS = new Set<keyof UserProfile>([
+  "is_farmer", "is_artisan", "is_daily_wage", "is_self_employed", "is_unemployed",
+  "is_handloom_weaver", "is_fisher", "keeps_animals", "is_sanitation_worker",
+  "is_plantation_worker", "is_performing_artist", "wants_business", "wants_training",
+  "wants_savings", "wants_study_abroad", "wants_research", "has_tb_patient",
+  "has_cancer_patient", "has_serious_illness", "has_leprosy_disability", "child_lost_parent",
+  "has_no_toilet", "has_construction_worker_card", "has_factory_worker_under_15k",
+  "played_for_state_or_country", "is_ex_serviceman_family", "is_capf_family",
+  "is_state_police_family", "is_rpf_family", "is_freedom_fighter_family", "caste_group", "is_pregnant", "cultivates_crops", "is_farmer_with_land",
+  "is_street_vendor", "is_vishwakarma_trade_artisan", "is_post_matric_student",
+  "is_student", "study_level",
+]);
+
 function blockingLeaves(condition: Condition, profile: UserProfile, blocking: boolean): NearMissCondition[] {
   return leavesOf(condition)
     .filter((leaf) => evaluateCondition(leaf, profile) === blocking)
@@ -203,6 +233,8 @@ export function findNearMiss(
   const blockers = result.findings.filter((f) => f.status === "failed" || f.status === "excluded");
   if (blockers.length !== 1) return null;
   const { rule } = blockers[0];
+  const conditions = blockingLeaves(rule.when, profile, rule.kind === "exclude");
+  if (conditions.some((leaf) => SITUATION_FACTS.has(leaf.field as keyof UserProfile))) return null;
   const without = { ...scheme, rules: scheme.rules.filter((r) => r.id !== rule.id) };
   const unlocked = evaluateScheme(without, profile).verdict;
   if (unlocked !== "eligible" && unlocked !== "likely_eligible") return null;
@@ -213,7 +245,7 @@ export function findNearMiss(
     source_url: rule.source_url,
     ask: rule.ask,
     unlocked_verdict: unlocked,
-    conditions: blockingLeaves(rule.when, profile, rule.kind === "exclude"),
+    conditions,
   };
 }
 

@@ -1,0 +1,55 @@
+scheme_id: pmscteoicphh
+version: '2026-12-24'
+rules:
+- id: work
+  kind: require
+  when:
+    any:
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: social_category
+      op: eq
+      value: safai_mitra
+  clause: 'The scholarship will be admissible to the children/wards of Indian Nationals who, irrespective
+    of their religion belong to one of the following categories: Tanners & Flayers. Waste Pickers.'
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  ask: Does anyone in your family do sanitation, waste-picking or tanning work?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_1_8
+      - field: study_level
+        op: eq
+        value: school_9_10
+  clause: 'Day Scholars: Class 1st to 10th'
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  ask: Are you in Class 1 to 10?
+  review_status: encoded
+checks:
+- id: kind-of-work
+  text: Your parent is a tanner, flayer, waste picker or manual scavenger, or cleans sewers or septic
+    tanks.
+  clause: Tanners & Flayers. Waste Pickers. Persons who are Manual Scavengers as defined under section
+    2(I) (g) of the Manual Scavengers Act 2013. Persons engaged in hazardous cleaning as defined in
+    Section 2(I) (d) of the Manual Scavengers Act 2013.
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  review_status: encoded
+- id: one-scholarship
+  text: Your child gets no other school scholarship.
+  clause: The scholar obtaining benefits under this scheme is not allowed to avail of benefits under
+    any other pre-matric scholarship scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded

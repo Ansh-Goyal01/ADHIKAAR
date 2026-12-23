@@ -1,0 +1,71 @@
+scheme_id: mfs-nmdfc
+version: '2026-12-24'
+rules:
+- id: minority
+  kind: require
+  when:
+    any:
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+      - field: caste_group
+        op: eq
+        value: obc
+      - field: social_category
+        op: eq
+        value: minority
+    - field: disability_percent
+      op: gte
+      value: 40
+  clause: The scheme is implemented through Self Help Groups (SHGs) or Thrift and Credit Groups (TCGs)
+    comprising members of minority communities.
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  ask: Are you from a minority community, SC, ST, OBC or disabled?
+  review_status: encoded
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: Loans shall be used for income-generating activities such as petty trade, handicrafts
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: credit is extended to the members of the Self Help Groups (SHGs)
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: Rs. 3.00 lakh under Credit Line–1. Rs. 8.00 lakh under Credit Line–2.
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: group
+  text: You are in a self-help group that has saved together for at least six months, and at least
+    three out of four members are from minority communities.
+  clause: The SHG should have a satisfactory record of thrift and credit activity for at least six
+    months.
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  review_status: encoded
+- id: no-default
+  text: You have not failed to repay another loan.
+  clause: The beneficiaries should not be defaulters under any other loan scheme.
+  source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
+  review_status: encoded

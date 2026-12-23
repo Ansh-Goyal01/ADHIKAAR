@@ -12,13 +12,19 @@ export const PLACES = [
   "tehsil",
   "csc",
   "bank",
+  "post",
   "panchayat",
+  "hospital",
+  "ration",
   "gas",
   "welfare",
+  "labour",
+  "sainik",
   "school",
   "farm",
   "anganwadi",
   "daycare",
+  "office",
 ] as const;
 export type Place = (typeof PLACES)[number];
 

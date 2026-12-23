@@ -1,0 +1,30 @@
+scheme_id: rmewf
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Applicant must be a non-pensioner ESM or his widow.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf
+  ask: Is someone in your family an ex-serviceman?
+  review_status: encoded
+checks:
+- id: no-pension
+  text: You are an ex-serviceman without a pension, or his widow.
+  clause: Applicant must be a non-pensioner ESM or his widow.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf
+  review_status: encoded
+- id: rank
+  text: The rank was Havildar or below.
+  clause: Should be of rank Havildar/equivalent and below.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf
+  review_status: encoded
+- id: government-hospital
+  text: The treatment was in a recognised government hospital.
+  clause: Expenditure must be incurred at recognized government hospitals at rates approved under
+    CGHS/ ECHS.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf
+  review_status: encoded

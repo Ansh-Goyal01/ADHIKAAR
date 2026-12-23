@@ -1,0 +1,41 @@
+scheme_id: pgssgategpatqsaicte
+version: '2026-12-24'
+rules:
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: postgraduate
+  clause: Must be admitted as a full-time scholar.
+  source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
+  ask: Are you studying for a master's degree?
+  review_status: encoded
+checks:
+- id: gate
+  text: You had a valid GATE or CEED score when you joined.
+  clause: Having a valid GATE/CEED score at the time of admission.
+  source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
+  review_status: encoded
+- id: mtech
+  text: You are doing an ME, MTech or MDes full-time at an AICTE-approved college.
+  clause: Admitted in AICTE approved Institutions/University Departments & AICTE approved programs
+    viz. Master of Engineering, Master of Technology, and Master of Design.
+  source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
+  review_status: encoded
+- id: seat
+  text: Your seat is not a sponsored or management-quota seat.
+  clause: Foreign students, sponsored candidates, and candidates admitted in PG programs through management
+    quota are not eligible for the Scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
+  review_status: encoded
+- id: no-other-money
+  text: You get no other study funding, and have not had this scholarship before.
+  clause: the scholar will not be entitled to the scholarship for the duration in which he/ she is
+    availing such financial assistance
+  source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
+  review_status: encoded

@@ -30,6 +30,8 @@ export interface SchemeData {
   benefit_snippet: string;
   /** 0 while a scheme's rules are still being written. */
   rule_count: number;
+  /** Its rules were written and checked by AI; no person has read them yet. */
+  unread: boolean;
   /** No longer takes new applications (closed, paused or replaced). */
   closed: boolean;
   benefit_value?: BenefitValue | null;

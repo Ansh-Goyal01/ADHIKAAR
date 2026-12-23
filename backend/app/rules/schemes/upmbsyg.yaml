@@ -1,0 +1,79 @@
+scheme_id: upmbsyg
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: the Uttar Pradesh Chief Minister Bal Seva Yojana (General) steps in.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: child
+  kind: require
+  when:
+    any:
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - all:
+      - field: marital_status
+        op: eq
+        value: divorced
+      - field: gender
+        op: eq
+        value: female
+  clause: Children under 18 who have lost both parents or one parent due to non-Covid reasons. Children
+    of divorced/abandoned mothers.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  ask: Is there a child in your family who has lost one or both parents?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lt
+      value: 300000
+    - field: child_lost_parent
+      op: eq
+      value: true
+  clause: The annual income of the family of all the categories of children should be less than ₹3,00,000/-
+    but the condition of income limit will not apply to those where both mother and father have died.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  ask: Is your family's yearly income below ₹3,00,000?
+  review_status: encoded
+checks:
+- id: child-age
+  text: The child is under 18, or 18 to 23 and studying after Class 12.
+  clause: Children under 18 who have lost both parents or one parent due to non-Covid reasons. Adolescents
+    18-23 who lost both or one parent due to Covid or any reason, and are pursuing higher education
+    after completing 12th grade.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  review_status: encoded
+- id: two-children
+  text: No more than two children of the family get this money.
+  clause: An assistance will be provided to maximum two children of the family.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  review_status: encoded
+- id: no-similar
+  text: Your family does not get similar money from another scheme.
+  clause: Families already receiving benefits under similar schemes (except Uttar Pradesh Chief Minister
+    Bal Seva Yojana).
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  review_status: encoded
+- id: income-or-orphan
+  text: Both parents have died. Otherwise the family’s income must be under ₹3,00,000.
+  clause: The annual income of the family of all the categories of children should be less than ₹3,00,000/-
+    but the condition of income limit will not apply to those where both mother and father have died.
+  source_url: https://www.myscheme.gov.in/schemes/upmbsyg
+  skip_when:
+    field: annual_family_income_inr
+    op: lt
+    value: 300000
+  review_status: encoded

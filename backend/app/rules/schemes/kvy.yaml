@@ -1,0 +1,41 @@
+scheme_id: kvy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: scheme launched by the Government of Uttar Pradesh
+  source_url: https://www.myscheme.gov.in/schemes/kvy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    field: has_construction_worker_card
+    op: eq
+    value: true
+  clause: Applicant himself or his/her husband/wife/father must be a registered construction worker
+    and his/her contribution must be updated.
+  source_url: https://www.myscheme.gov.in/schemes/kvy
+  ask: Is anyone in your family registered with the construction workers' board?
+  review_status: encoded
+checks:
+- id: age
+  text: The trainee is the worker aged 18 to 35, their husband or wife, an unmarried daughter, or
+    a son up to 21.
+  clause: If the registered worker himself wants to undergo training, then his/her age should be between
+    18-35. The maximum age of dependent son is 21 years
+  source_url: https://www.myscheme.gov.in/schemes/kvy
+  review_status: encoded
+- id: paid-up
+  text: The worker’s registration is up to date.
+  clause: Applicant himself or his/her husband/wife/father must be a registered construction worker
+    and his/her contribution must be updated.
+  source_url: https://www.myscheme.gov.in/schemes/kvy
+  review_status: encoded

@@ -1,0 +1,87 @@
+scheme_id: aicte-ssss
+version: '2026-12-24'
+rules:
+- id: who
+  kind: require
+  when:
+    any:
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: bereavement_event
+      op: eq
+      value: true
+    - field: is_ex_serviceman_family
+      op: eq
+      value: true
+    - field: is_capf_family
+      op: eq
+      value: true
+    - field: has_cancer_patient
+      op: eq
+      value: true
+    - field: has_serious_illness
+      op: eq
+      value: true
+  clause: 'The candidate should be one of the following: (i) an orphan, OR (ii) whose either or both
+    parents died due to Covid 19, OR (iii) Ward of Armed Forces and Central Paramilitary Forces martyred
+    in action (Shaheed).'
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  ask: Is there a child in your family who has lost one or both parents?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+  clause: The candidate should be currently studying in the AICTE Approved institutions and courses
+    at the Degree/Diploma level in regular mode
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  ask: Are you studying for a diploma or a degree?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The family income from all sources should not be more than ₹8,00,000 per annum during the
+    financial year of the application.
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: The candidate should NOT be Recipient of any of the Central Govt. / State Govt. / AICTE
+    Sponsored scholarships.
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  ask: Do you already get another government scholarship?
+  review_status: encoded
+checks:
+- id: which
+  text: You lost both parents, or a parent died of Covid-19, in an accident, or in action in the forces,
+    or a parent has a life-threatening illness. (The newer 2025 guidelines added accidents and illness.)
+  clause: 'The candidate should be one of the following: (i) an orphan, OR (ii) whose either or both
+    parents died due to Covid 19, OR (iii) Ward of Armed Forces and Central Paramilitary Forces martyred
+    in action (Shaheed).'
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  review_status: encoded
+- id: aicte
+  text: It is a regular course at an AICTE-approved college.
+  clause: The candidate should be currently studying in the AICTE Approved institutions and courses
+    at the Degree/Diploma level in regular mode
+  source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
+  review_status: encoded

@@ -1,0 +1,70 @@
+scheme_id: pm-usp-sssjkl
+version: '2026-12-24'
+rules:
+- id: jkl
+  kind: require
+  when:
+    any:
+    - field: state
+      op: eq
+      value: Jammu and Kashmir
+    - field: state
+      op: eq
+      value: Ladakh
+  clause: Candidates should be domicile of Union Territories of J&K and Ladakh.
+  source_url: https://www.myscheme.gov.in/schemes/pm-usp-sssjkl
+  ask: Which state do you live in?
+  review_status: encoded
+- id: stage
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+  clause: Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located
+    in UTs of J&K and Ladakh.
+  source_url: https://www.myscheme.gov.in/schemes/pm-usp-sssjkl
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The family income of the Candidate should be less than or equal to ₹8,00,000 per annum.
+  source_url: https://www.myscheme.gov.in/schemes/pm-usp-sssjkl
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: Student availing benefit of any other scholarship Scheme from any Central/State/UT Government
+    Schemes or any scheme run by any autonomous body under them.
+  source_url: https://www.myscheme.gov.in/schemes/pm-usp-sssjkl
+  ask: Do you already get another government scholarship?
+  if_unknown: confirm
+  confirm_text: You do not already get another government scholarship.
+  review_status: encoded
+checks:
+- id: outside
+  text: You passed Class 12 (JKBOSE or CBSE) or an engineering diploma there, and are taking a degree
+    seat outside through AICTE’s counselling.
+  clause: Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located
+    in UTs of J&K and Ladakh. Merit list will be prepared for HSC and Lateral Entry students
+  source_url: https://www.myscheme.gov.in/schemes/pm-usp-sssjkl
+  review_status: encoded

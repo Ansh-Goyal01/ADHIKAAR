@@ -16,6 +16,8 @@ export const CLOSED_COUNT = counts.closed;
 export const CATALOG_COUNT = counts.catalog;
 export const OUT_OF_SCOPE_COUNT = counts.out_of_scope;
 export const RULE_COUNT = counts.rules;
+/** Schemes whose rules no person has read yet. */
+export const UNREAD_COUNT = counts.unread;
 
 export const DISCLAIMER =
   "Adhikaar explains eligibility using official scheme documents. It is informational only — not legal advice — and final decisions rest with the implementing authorities. Always confirm on the official portal before acting.";

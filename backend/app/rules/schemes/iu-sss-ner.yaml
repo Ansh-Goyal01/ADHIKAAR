@@ -1,0 +1,95 @@
+scheme_id: iu-sss-ner
+version: '2026-12-24'
+rules:
+- id: north-east
+  kind: require
+  when:
+    any:
+    - field: state
+      op: eq
+      value: Arunachal Pradesh
+    - field: state
+      op: eq
+      value: Assam
+    - field: state
+      op: eq
+      value: Manipur
+    - field: state
+      op: eq
+      value: Meghalaya
+    - field: state
+      op: eq
+      value: Mizoram
+    - field: state
+      op: eq
+      value: Nagaland
+    - field: state
+      op: eq
+      value: Sikkim
+    - field: state
+      op: eq
+      value: Tripura
+  clause: The applicant must be a domicile of NER.
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  ask: Which state is your permanent home?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
+  clause: The applicant should have secured admission in the first year of any degree course
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  ask: Are you studying for a degree?
+  review_status: encoded
+- id: first-year
+  kind: require
+  when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  clause: The applicant should have secured admission in the first year of any degree course
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  ask: Are you in the first year?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 450000
+  clause: The parental annual income of the applicant should not exceed ₹4,50,000/- per annum from
+    all sources.
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  ask: Is your parents' yearly income ₹4,50,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: Students already availing scholarship for pursuing the Undergraduate program under any other
+    scheme(s).
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  ask: Do you already get another government scholarship?
+  if_unknown: confirm
+  confirm_text: You do not already get another scholarship for this course.
+  review_status: encoded
+checks:
+- id: recent-12
+  text: You passed Class 12 just before starting this degree, with no gap year.
+  clause: The applicant should have passed Class 12th or equivalent in the preceding year of study
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  review_status: encoded
+- id: not-open
+  text: It is not an open university course or a management-quota seat.
+  clause: Students pursuing courses/programs through Open Universities. Students gaining admission
+    through "management quota‟.
+  source_url: https://www.myscheme.gov.in/schemes/iu-sss-ner
+  review_status: encoded

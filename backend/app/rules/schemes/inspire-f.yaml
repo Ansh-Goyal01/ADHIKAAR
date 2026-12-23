@@ -1,0 +1,42 @@
+scheme_id: inspire-f
+version: '2026-12-24'
+rules:
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: The fellowship shall be tenable for a maximum period of five years
+  source_url: https://www.myscheme.gov.in/schemes/inspire-f
+  ask: Are you doing, or planning, a PhD?
+  review_status: encoded
+checks:
+- id: first-rank
+  text: You came first in your university in a postgraduate science, engineering, pharmacy, farm or
+    veterinary degree (or a medical degree), or you are an INSPIRE Scholar with 70% in your MSc.
+  clause: 1st Rank Holders in any recognized University and academic Institutions (Excluding Autonomous
+    Colleges) in India in Post-Graduate (PG) level examination in Basic/Applied Sciences including
+    Engineering, Pharmacy, Agricultural Sciences, and Veterinary Sciences.
+  source_url: https://www.myscheme.gov.in/schemes/inspire-f
+  review_status: encoded
+- id: one-fellowship
+  text: You have no other fellowship.
+  clause: Students who are availing multiple (more than one) fellowships concurrently from different
+    sources.
+  source_url: https://www.myscheme.gov.in/schemes/inspire-f
+  review_status: encoded
+- id: rank-marks
+  text: You had at least 70% marks, in a class of 7 or more, from a university (not a college rank
+    or a distance course).
+  clause: 1st Rank should be obtained in university in basic/applied science subject course/program
+    having a batch size of a minimum of 07 students with a minimum aggregate of 70% marks (or CGPA
+    equivalent) for the entire course/ program.
+  source_url: https://www.myscheme.gov.in/schemes/inspire-f
+  review_status: encoded
+- id: yearly-call
+  text: A call is open. It comes once a year, and the last one ran in April and May 2026.
+  clause: Students who are availing multiple (more than one) fellowships concurrently from different
+    sources.
+  source_url: https://www.myscheme.gov.in/schemes/inspire-f
+  review_status: encoded

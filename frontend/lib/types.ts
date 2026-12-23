@@ -50,8 +50,9 @@ export interface DocumentItem {
 export interface ConfirmationStep {
   rule_id: string;
   /** self_declared: an office will verify it. unanswered: a question settles it.
-   * unchecked: official text no question covers. */
-  kind: "self_declared" | "unanswered" | "unchecked";
+   * unchecked: official text no question covers.
+   * unread: no person has compared this scheme's rules with its page yet. */
+  kind: "self_declared" | "unanswered" | "unchecked" | "unread";
   text: string;
   clause: string;
   source_url: string;
@@ -88,6 +89,7 @@ export interface UserProfile {
   is_farmer_with_land?: boolean | null;
   annual_family_income_inr?: number | null;
   social_category?: string | null;
+  caste_group?: string | null;
   has_bpl_card?: boolean | null;
   disability_percent?: number | null;
   has_bank_account?: boolean | null;
@@ -143,6 +145,36 @@ export interface UserProfile {
     | null;
   is_first_year_student?: boolean | null;
   receives_other_scholarship?: boolean | null;
+  is_farmer?: boolean | null;
+  is_artisan?: boolean | null;
+  is_daily_wage?: boolean | null;
+  is_self_employed?: boolean | null;
+  is_unemployed?: boolean | null;
+  is_handloom_weaver?: boolean | null;
+  is_fisher?: boolean | null;
+  keeps_animals?: boolean | null;
+  is_sanitation_worker?: boolean | null;
+  is_plantation_worker?: boolean | null;
+  is_performing_artist?: boolean | null;
+  wants_business?: boolean | null;
+  wants_training?: boolean | null;
+  wants_savings?: boolean | null;
+  wants_study_abroad?: boolean | null;
+  wants_research?: boolean | null;
+  has_tb_patient?: boolean | null;
+  has_cancer_patient?: boolean | null;
+  has_serious_illness?: boolean | null;
+  has_leprosy_disability?: boolean | null;
+  is_ex_serviceman_family?: boolean | null;
+  is_capf_family?: boolean | null;
+  is_state_police_family?: boolean | null;
+  is_rpf_family?: boolean | null;
+  is_freedom_fighter_family?: boolean | null;
+  has_no_toilet?: boolean | null;
+  has_construction_worker_card?: boolean | null;
+  has_factory_worker_under_15k?: boolean | null;
+  child_lost_parent?: boolean | null;
+  played_for_state_or_country?: boolean | null;
   notes?: string;
 }
 

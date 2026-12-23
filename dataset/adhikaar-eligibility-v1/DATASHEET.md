@@ -68,10 +68,11 @@ sources — primarily `myscheme.gov.in` and the circulars it links. Each rule st
 the exact `source_url`. A separate freshness monitor re-fetches those sources and
 diffs them against the committed corpus, so drift in the official text is detectable.
 
-**Encoding process.** Each clause was translated by hand into a typed condition over
-a fixed household-fact schema, then unit-tested. Rules carry a `review_status`:
-`encoded` (machine-encoded + unit-tested) or `verified` (a human read the rule beside
-its source clause and certified it).
+**Encoding process.** Each clause became a typed condition over a fixed household-fact
+schema. Rules carry a `review_status`: `verified` (a person read the rule beside its
+source clause) or `encoded` (AI wrote and checked it, and no person has read it yet).
+179 rules in 51 schemes are `verified`. The 393 rules of the 154 schemes added in December
+2026 are `encoded`, and the personas have no gold labels for them.
 
 **Build.** The bundle is a deterministic projection produced by
 [`scripts/build_dataset.py`](../../scripts/build_dataset.py) from the repository's

@@ -1,0 +1,46 @@
+scheme_id: cts-msde
+version: '2026-12-24'
+rules:
+- id: training
+  kind: require
+  when:
+    field: wants_training
+    op: eq
+    value: true
+  clause: The scheme aims to ensure a steady flow of skilled workers
+  source_url: https://www.myscheme.gov.in/schemes/cts-msde
+  ask: Do you want to learn a skill or trade?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 14
+  clause: The applicant must meet the age requirements as specified for different trades (generally
+    between 14 to 40 years).
+  source_url: https://www.myscheme.gov.in/schemes/cts-msde
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: passed-8
+  text: You have passed Class 8, 10 or 12, as the trade needs.
+  clause: The applicant must have completed the minimum educational qualifications as prescribed for
+    specific trades (ranging from 8th standard to 12th standard).
+  source_url: https://www.myscheme.gov.in/schemes/cts-msde
+  review_status: encoded
+- id: fit
+  text: You are medically fit for the trade.
+  clause: The applicant must be physically and medically fit to undergo the specific trade training.
+  source_url: https://www.myscheme.gov.in/schemes/cts-msde
+  review_status: encoded
+- id: upper-age
+  text: Ask the ITI if your trade has an upper age limit.
+  clause: The applicant must meet the age requirements as specified for different trades (generally
+    between 14 to 40 years).
+  source_url: https://www.myscheme.gov.in/schemes/cts-msde
+  skip_when:
+    field: age
+    op: lte
+    value: 40
+  review_status: encoded

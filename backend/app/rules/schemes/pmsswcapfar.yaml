@@ -1,0 +1,67 @@
+scheme_id: pmsswcapfar
+version: '2026-12-24'
+rules:
+- id: capf
+  kind: require
+  when:
+    field: is_capf_family
+    op: eq
+    value: true
+  clause: Wards/widows of retired and serving CAPFs & AR Personnel. (Personnel below Officer Rank)
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  ask: Is someone in your family in the CRPF, BSF, CISF, ITBP, SSB or Assam Rifles?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: Pursuing first professional degree programme in the field of Engineering, Medicine, Dental,
+    Veterinary, BBA, BCA, B. Pharma, B.SC (Nursing, Agriculture, etc.), MBA and MCA, etc.
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: marks
+  text: You got 60% marks or more in Class 12, a diploma or a degree.
+  clause: Having a minimum of 60% marks in Minimum Entry Qualification (MEQ) i.e. 10+2/Diploma/Graduation
+    or equivalent in case of a new applicant.
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  review_status: encoded
+- id: professional
+  text: It is your first professional degree, in a regular course at an approved college in India.
+    Among master’s courses, only MBA and MCA count.
+  clause: Pursuing first professional degree programme in the field of Engineering, Medicine, Dental,
+    Veterinary, BBA, BCA, B. Pharma, B.SC (Nursing, Agriculture, etc.), MBA and MCA, etc.
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  review_status: encoded
+- id: child-or-widow
+  text: You are the child or widow of someone in uniform below officer rank (not civilian staff),
+    or of someone who died or was disabled in service.
+  clause: Wards/widows of retired and serving CAPFs & AR Personnel. (Personnel below Officer Rank)
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  review_status: encoded
+- id: two-children
+  text: You have not had this before, and at most one brother or sister has.
+  clause: This scholarship is admissible for only two Children per family
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  review_status: encoded
+- id: new-student
+  text: You are in the first year (or second year by lateral entry), or are renewing this scholarship.
+  clause: Pursuing first professional degree programme in the field of Engineering, Medicine, Dental,
+    Veterinary, BBA, BCA, B. Pharma, B.SC (Nursing, Agriculture, etc.), MBA and MCA, etc.
+  source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
+  skip_when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  review_status: encoded

@@ -1,0 +1,61 @@
+scheme_id: ccskpy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: remarkable initiative launched by the Uttar Pradesh government in 2022.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: The worker must be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary (basic salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  ask: Does anyone in your family work in a registered factory on ₹15,000 a month or less?
+  review_status: encoded
+- id: played
+  kind: require
+  when:
+    field: played_for_state_or_country
+    op: eq
+    value: true
+  clause: Provide financial assistance who have been selected in district, state, national and international
+    sports.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  ask: Has anyone in your family been picked to play for the district, the state or India?
+  review_status: encoded
+checks:
+- id: six-months
+  text: The worker has been in the job for at least six months.
+  clause: The worker must have worked continuously for at least six months in the establishment/factory
+    and must be in service at the time of applying.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  review_status: encoded
+- id: in-factory
+  text: The worker’s job is in a registered factory in Uttar Pradesh. A shop does not count.
+  clause: The worker must be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary (basic salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  review_status: encoded
+- id: selected-after
+  text: The player was selected on or after 23 March 2021.
+  clause: Only those players will be eligible who have been selected on or after March 23, 2021.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  review_status: encoded
+- id: who
+  text: The player is the worker or the worker’s child. Two children at most.
+  clause: The benefit will be admissible to the worker or his two children only.
+  source_url: https://www.myscheme.gov.in/schemes/ccskpy
+  review_status: encoded

@@ -29,6 +29,12 @@ from app.agent.state import (
 
 RuleStatus = Literal["met", "failed", "excluded", "unknown"]
 
+# Shown with every result from rules only machines have read (evaluate.ts has it too).
+UNREAD_NOTE = (
+    "No person has compared this scheme's rules with its official page yet. "
+    "Read the page before you go."
+)
+
 
 class Condition(BaseModel):
     """A leaf comparison on one profile field, or an any/all combinator."""
@@ -147,6 +153,10 @@ class SchemeRules(BaseModel):
     # encode. Surfaced on the sign-off checklist and the site's limitations page.
     simplifications: list[str] = []
 
+    @property
+    def read_by_a_person(self) -> bool:
+        return all(rule.review_status == "verified" for rule in self.rules)
+
 
 class RuleFinding(BaseModel):
     rule_id: str
@@ -171,6 +181,8 @@ class RuleVerdict(BaseModel):
     findings: list[RuleFinding]
     open_checks: list[OfficialCheck] = []
     availability: Availability | None = None
+    # Set while no person has read the rules beside the official page.
+    unread_page: str = ""
 
     @property
     def unknown_asks(self) -> list[str]:
@@ -207,12 +219,37 @@ class RuleVerdict(BaseModel):
             )
             for c in self.open_checks
         )
+        if self.unread_page:
+            items.append(
+                ConfirmationStep(
+                    rule_id="unread", kind="unread", text=UNREAD_NOTE, clause="",
+                    source_url=self.unread_page,
+                )
+            )
         return items
 
     @property
     def confirmations(self) -> list[str]:
         """The same, as plain sentences."""
         return [item.text for item in self.confirmation_items]
+
+
+# Who someone is, what they do or want, and what has happened to them. "You would
+# get this if you had TB" helps nobody, so these never make a near miss.
+SITUATION_FACTS = frozenset(
+    """
+    is_farmer is_artisan is_daily_wage is_self_employed is_unemployed
+    is_handloom_weaver is_fisher keeps_animals is_sanitation_worker
+    is_plantation_worker is_performing_artist wants_business wants_training
+    wants_savings wants_study_abroad wants_research has_tb_patient
+    has_cancer_patient has_serious_illness has_leprosy_disability child_lost_parent
+    has_no_toilet has_construction_worker_card has_factory_worker_under_15k
+    played_for_state_or_country is_ex_serviceman_family is_capf_family
+    is_state_police_family is_rpf_family is_freedom_fighter_family caste_group is_pregnant cultivates_crops is_farmer_with_land
+    is_street_vendor is_vishwakarma_trade_artisan is_post_matric_student
+    is_student study_level
+    """.split()
+)
 
 
 def _blocking_leaves(
@@ -248,6 +285,11 @@ def find_near_miss(
         return None
     blocker = blockers[0]
 
+    rule = next(r for r in scheme.rules if r.id == blocker.rule_id)
+    conditions = _blocking_leaves(rule.when, profile, blocking=rule.kind == "exclude")
+    if any(leaf.field in SITUATION_FACTS for leaf in conditions):
+        return None
+
     remaining = SchemeRules(
         scheme_id=scheme.scheme_id,
         version=scheme.version,
@@ -258,7 +300,6 @@ def find_near_miss(
     if unlocked not in ("eligible", "likely_eligible"):
         return None
 
-    rule = next(r for r in scheme.rules if r.id == blocker.rule_id)
     return NearMiss(
         rule_id=rule.id,
         kind=rule.kind,
@@ -266,7 +307,7 @@ def find_near_miss(
         source_url=rule.source_url,
         ask=rule.ask,
         unlocked_verdict=unlocked,
-        conditions=_blocking_leaves(rule.when, profile, blocking=rule.kind == "exclude"),
+        conditions=conditions,
     )
 
 
@@ -308,7 +349,11 @@ def evaluate_scheme(scheme: SchemeRules, profile: UserProfile) -> RuleVerdict:
         verdict = "not_eligible"
     elif any(f.blocks_as_unknown for f in findings):
         verdict = "need_more_info"
-    elif open_checks or any(f.self_declared or f.status == "unknown" for f in findings):
+    elif (
+        open_checks
+        or not scheme.read_by_a_person
+        or any(f.self_declared or f.status == "unknown" for f in findings)
+    ):
         verdict = "likely_eligible"
     else:
         verdict = "eligible"
@@ -318,4 +363,5 @@ def evaluate_scheme(scheme: SchemeRules, profile: UserProfile) -> RuleVerdict:
         findings=findings,
         open_checks=open_checks,
         availability=scheme.availability,
+        unread_page="" if scheme.read_by_a_person else scheme.rules[0].source_url,
     )

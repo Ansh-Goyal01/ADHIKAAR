@@ -1,0 +1,75 @@
+scheme_id: fmtsfpwd
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Beneficiary should be resident of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: disability-80
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 80
+  clause: Applicants must have disability of 80% or more and certified by the Chief Medical Officer
+    of the district.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 16
+  clause: Beneficiary age should be 16 old or above.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 180000
+  clause: Family annual income must not be exceed ₹1,50,000/- from all the sources.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  ask: Is your family’s yearly income ₹1,80,000 or less?
+  review_status: encoded
+checks:
+- id: never-before
+  text: You have never had a motor tricycle from any government fund.
+  clause: Beneficiary must not be previously benefited by a motorized tricycle from the Government
+    of India/Local Bodies/Member of Legislative Assembly Fund/MPLADS or other Government or Government
+    funded sources.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹1,50,000. Other sites say ₹1,80,000 for 2026-27, so ask first.
+  clause: Family annual income must not be exceed ₹1,50,000/- from all the sources.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 150000
+  review_status: encoded
+- id: can-drive
+  text: The disability affects walking, and you can see well and use your hands and arms to drive.
+  clause: These include good eyesight, mental capacity, and sufficient upper body strength to operate
+    the tricycle while seated.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  review_status: encoded
+- id: rest
+  text: You can pay the part of the price above ₹25,000.
+  clause: will be borne by the beneficiary himself.
+  source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
+  review_status: encoded

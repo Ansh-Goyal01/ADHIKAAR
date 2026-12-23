@@ -1,0 +1,37 @@
+scheme_id: affdf-serious-disease-treatment
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Applicant must be a non-pensioner ESM or his widow.
+  source_url: https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment
+  ask: Is someone in your family an ex-serviceman?
+  review_status: encoded
+checks:
+- id: no-pension
+  text: The patient is an ex-serviceman without a pension, or his widow.
+  clause: Applicant must be a non-pensioner ESM or his widow.
+  source_url: https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment
+  review_status: encoded
+- id: no-echs
+  text: The patient has no ECHS card and does not use military hospitals.
+  clause: Should not be a member of ECHS (Ex-Servicemen Contributory Health Scheme) or availing AFMS
+    (Armed Forces Medical Services) facilities.
+  source_url: https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment
+  review_status: encoded
+- id: government-hospital
+  text: The treatment is in an approved government hospital.
+  clause: Expenditure must be incurred at a approved govt hospital at the rates applicable under CGHS
+    (Central Government Health Scheme) / ECHS.
+  source_url: https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment
+  review_status: encoded
+- id: listed-illness
+  text: The illness is on the Sainik Board’s list, such as cancer, dialysis or heart surgery.
+  clause: provide financial assistance for the treatment of approved serious diseases to non-pensioner
+    Ex-Servicemen and widows
+  source_url: https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment
+  review_status: encoded

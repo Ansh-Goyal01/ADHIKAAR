@@ -1,0 +1,127 @@
+scheme_id: pm-yasasvipmsobcebcdnts
+version: '2026-12-24'
+rules:
+- id: group
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+    - field: caste_group
+      op: eq
+      value: ews
+    - field: caste_group
+      op: eq
+      value: general
+  clause: The scholarships will be open to Indian nationals belonging to OBCs, EBCs, and DNTs, as
+    notified by the Central Govt./State Govt./ UT Admin.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  ask: Which category are you?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: These scholarships will be given for the study of all recognized post-matriculation or post-secondary
+    courses pursued in recognized institutions
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 250000
+  clause: Employed students whose income combined with the income of their parents/guardians does
+    not exceed ₹2.50 lakhs per annum shall be eligible for post-matric scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  ask: Is your family's yearly income ₹2,50,000 or less?
+  review_status: encoded
+checks:
+- id: certificate
+  text: You can get an OBC, EBC (economically backward) or DNT certificate.
+  clause: The scholarships will be open to Indian nationals belonging to OBCs, EBCs, and DNTs, as
+    notified by the Central Govt./State Govt./ UT Admin.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+  review_status: encoded
+- id: not-second-course
+  text: This is not a second degree at the same level.
+  clause: Candidates who, after passing one stage of education, are studying in the same stage of
+    education in a different subject e.g. B.Sc. after B.A or B.Com. after a B.A. or M.A. in a subject
+    after an M.A. in another subject will not be eligible.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  review_status: encoded
+- id: recognised
+  text: It is a recognised course after Class 10.
+  clause: These scholarships will be given for the study of all recognized post-matriculation or post-secondary
+    courses pursued in recognized institutions
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  review_status: encoded
+- id: one-scholarship
+  text: If you already get another scholarship, you will have to choose one of the two.
+  clause: A scholarship holder under this Scheme will not hold any other scholarship/stipend.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
+- id: two-boys
+  text: No more than two brothers in your family get this.
+  clause: Only two boys of the same parents/guardians will be entitled to receive scholarships.
+  source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
+  skip_when:
+    field: gender
+    op: eq
+    value: female
+  review_status: encoded

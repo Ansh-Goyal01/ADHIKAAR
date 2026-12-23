@@ -1,0 +1,36 @@
+scheme_id: srcs
+version: '2026-12-24'
+rules:
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_type
+      op: eq
+      value: autism
+    - field: disability_type
+      op: eq
+      value: cerebral_palsy
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+    - field: disability_type
+      op: eq
+      value: multiple_disabilities
+  clause: Applicant should have one of the disabilities under the National Trust Act, 1999, which
+    are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities.
+  source_url: https://www.myscheme.gov.in/schemes/srcs
+  ask: Which disability is on the certificate?
+  review_status: encoded
+checks:
+- id: one-centre
+  text: The person is not enrolled in a Disha, Vikaas or Gharaunda centre.
+  clause: PwD should not be enrolled under Disha, Vikaas or Gharaunda Scheme simultaneously.
+  source_url: https://www.myscheme.gov.in/schemes/srcs
+  review_status: encoded
+- id: needs-home
+  text: The person has no family to care for them, or the family is in a crisis, or is BPL or low-income.
+  clause: The objective of the scheme is to provide respite home for orphans or abandoned PwDs, families
+    in crisis and also for Persons with Disabilities (PwD) from BPL & LIG families
+  source_url: https://www.myscheme.gov.in/schemes/srcs
+  review_status: encoded

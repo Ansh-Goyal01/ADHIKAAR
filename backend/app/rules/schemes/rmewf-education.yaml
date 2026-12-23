@@ -1,0 +1,32 @@
+scheme_id: rmewf-education
+version: '2026-12-24'
+rules:
+- id: esm
+  kind: require
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Applicant must be an ESM/ widow/Orphan dependent.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-education
+  ask: Is someone in your family an ex-serviceman?
+  review_status: encoded
+checks:
+- id: class
+  text: It is for the first two children, in Class 1 to 12 or an ordinary (not professional) degree,
+    or for a widow doing a 2-year master’s degree.
+  clause: The scheme is applicable for classes 1 to 12 of school and undergraduate classes of a degree
+    college. This grant is not applicable for any of the professional or technical courses/degrees.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-education
+  review_status: encoded
+- id: rank
+  text: The ex-serviceman's rank was Havildar or below.
+  clause: Should be of rank Havildar/equivalent and below.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-education
+  review_status: encoded
+- id: no-allowance
+  text: You get no education allowance or scholarship from the state or an employer.
+  clause: The applicant must not receive education allowance, scholarship, or similar benefit from
+    the State Government or employer.
+  source_url: https://www.myscheme.gov.in/schemes/rmewf-education
+  review_status: encoded

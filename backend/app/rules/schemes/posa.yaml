@@ -1,0 +1,29 @@
+scheme_id: posa
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: Safe place to keep money with 4% interest.
+  source_url: https://www.myscheme.gov.in/schemes/posa
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+checks:
+- id: minimum
+  text: You can keep at least ₹500 in it, and have no other single post office savings account.
+  clause: Easy to open with just ₹500 minimum balance. The applicant can have only one single account
+    in their name.
+  source_url: https://www.myscheme.gov.in/schemes/posa
+  review_status: encoded
+- id: guardian
+  text: A parent or guardian will open the account.
+  clause: The applicant can be a guardian opening an account on behalf of a minor.
+  source_url: https://www.myscheme.gov.in/schemes/posa
+  skip_when:
+    field: age
+    op: gte
+    value: 10
+  review_status: encoded

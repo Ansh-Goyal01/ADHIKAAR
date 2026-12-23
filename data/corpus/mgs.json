@@ -1,0 +1,32 @@
+{
+ "scheme_id": "mgs",
+ "short_name": "MGS",
+ "name": "Marriage Grant Scheme",
+ "category": "household",
+ "level": "State",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/mgs",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://www.backwardwelfareup.gov.in/en/page/marriage-grant-scheme"
+  },
+  {
+   "title": "Official Portal",
+   "url": "https://www.shadianudan.upsdc.gov.in/"
+  },
+  {
+   "title": "Registration",
+   "url": "https://www.shadianudan.upsdc.gov.in/Avedak_KYC.aspx"
+  }
+ ],
+ "fetched_at": "2026-12-23",
+ "sections": {
+  "details": "The objective of the scheme is to provide grants for the marriage of the daughters of poor’s families of Other Backward Classes so that the economic condition of that family may improve.  Regular efforts to uplift the level of poor families are being made by the Department of Backward Classes Welfare.  There is a provision to provide marriage grants for the daughters of helpless, poor, and BPL families of Other Backward Classes.",
+  "benefits": "The assistance of ₹20,000/- is provided per marriage.",
+  "eligibility": "1. To the daughters of poor individuals of other backward classes (excluding minorities in backward classes).\n   1. The annual income of the applicant in urban areas should not exceed Rs. 56,460/- and in rural areas Rs. 46,080/-.\n   1. The age of the girl and boy must be 18 years and 21 years or more respectively.\n   1. Applicants of other backward classes will have to enter the serial number of the online Caste Certificate issued by the Tehsil in their online application form.\n   1. Priority will be provided to the destitute woman after the death of the husband or widow applicant and they will not be needing a caste certificate.\n   1. Marriage grants will be allowed up to a maximum of 02 daughters from a family.",
+  "application": "### Application mode: Online\n\n   1. Applicants must have to apply through Jan Suvidha Kendras, District Backward Classes Welfare Officer or on the [official website](https://www.shadianudan.upsdc.gov.in) of the department.   1. The applicant will compulsorily have to apply online prior to 90 days of the date of marriage or till post 90 days of marriage conducted.\n   1. Applicants will keep the hard copy of the online application along with all the self-attested uploaded documents like Aadhar Card, Income Certificate, Caste Certificate, Certificate showing the date fixed for marriage (Marriage Invitation card), documentary proof in case of widow/PwD certificate and documents related with a bank account in the form of print out.",
+  "documents": "1. Aadhar Card.\n1. Income Certificate.\n1. Caste Certificate.\n1. Certificate showing the date fixed for marriage (Marriage Invitation card).\n1. Documentary proof in case of widow/PwD certificate.\n1. Documents related to the bank account.",
+  "faq": "**Q: What is Marriage Grant Scheme ?**\n\nA: Under the scheme, financial assistance for the marriage of girls from economically weaker families of the state.\n\n**Q: Who are the beneficiaries ?**\n\nA: Females from the state,  who full fill the eligibility criteria.\n\n**Q: What is minimum eligible age of brides/Females**\n\nA: The age of the Brides/Females should be 18 years old.\n\n**Q: What Is Minimum Eligible Age Of grooms/boys?**\n\nA: The Age Of The Boys/grooms Should Be 21 Years Old.\n\n**Q: Is this scheme only applicable for rural areas ?**\n\nA: From rural and urban both women can take benefit of this scheme.\n\n**Q: What Is The financial eligibility criteria**\n\nA: The annual income of the applicant in urban areas should not exceed Rs. 56,460/- and in rural areas Rs. 46,080/-.\n\n**Q: May destitute/widow women also apply for this?**\n\nA: Yes, they can apply and Priority will be provided to them.\n\n**Q: How many girls of a family can get the benefits of the scheme ?**\n\nA: Marriage grants will be allowed up to a maximum of 02 daughters from a family.\n\n**Q: How to apply for the scheme ?**\n\nA: 1.  Applicants must have to apply through Jan Suvidha Kendras, District Backward Classes Welfare Officer or on the official website of the department..\n2. In online mode, applicants can apply using their Aadhaar number.\n\n**Q: What is the official portal to apply online ?**\n\nA: Click on the following link.\nURL : https://www.shadianudan.upsdc.gov.in/Avedak_KYC.aspx\n\n**Q: What documents are required to apply ?**\n\nA: Income Certificate. Caste Certificate. Intermediate Marks Sheet. Applicant photograph."
+ }
+}

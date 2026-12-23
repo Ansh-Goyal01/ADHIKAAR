@@ -1,0 +1,53 @@
+scheme_id: lbssf-els
+version: '2026-12-24'
+rules:
+- id: work
+  kind: require
+  when:
+    any:
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: social_category
+      op: eq
+      value: safai_mitra
+  clause: Safai Karamcharis (including Waste pickers), identified Manual Scavengers and their dependents.
+  source_url: https://www.myscheme.gov.in/schemes/lbssf-els
+  ask: Does anyone in your family do sanitation or waste work?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: postgraduate
+    - field: wants_study_abroad
+      op: eq
+      value: true
+  clause: The scheme aims to provide education loans to the students from the community of safai karamcharis
+  source_url: https://www.myscheme.gov.in/schemes/lbssf-els
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: certificate
+  text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,
+    or your name is on the government’s list of manual scavengers.
+  clause: Persons, who produce a certificate from local Revenue Officer/local Municipal Officer/Cantonment
+    Executive Officer/ Railway Officer
+  source_url: https://www.myscheme.gov.in/schemes/lbssf-els
+  review_status: encoded

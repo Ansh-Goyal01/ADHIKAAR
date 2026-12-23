@@ -1,0 +1,74 @@
+scheme_id: sgrcsl
+version: '2026-12-24'
+rules:
+- id: salt-work
+  kind: require
+  when:
+    field: is_plantation_worker
+    op: eq
+    value: true
+  clause: The children of only those salt workers who have put in a minimum of one year of continuous
+    service in any of the salt works & passing from a recognized Government School are eligible to
+    apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  ask: Does your family work in salt works?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_1_8
+      - field: study_level
+        op: eq
+        value: school_9_10
+      - field: study_level
+        op: eq
+        value: school_11_12
+  clause: A child of a salt worker should be studying in Class VI to XII.
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  ask: Are you in school?
+  review_status: encoded
+checks:
+- id: salt
+  text: Your parent has worked in a salt works for at least a year, and you study in a government-recognised
+    school.
+  clause: The children of only those salt workers who have put in a minimum of one year of continuous
+    service in any of the salt works & passing from a recognized Government School are eligible to
+    apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  review_status: encoded
+- id: class-6-12
+  text: You are in Class 6 or above.
+  clause: A child of a salt worker should be studying in Class VI to XII.
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_9_10
+      - field: study_level
+        op: eq
+        value: school_11_12
+  review_status: encoded
+- id: first-try
+  text: You passed your last exam at the first try.
+  clause: A child of a salt worker to be eligible for a reward should have passed the examination
+    in the first attempt.
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  review_status: encoded
+- id: by-july
+  text: You give the form to the salt works where your parent works, by 31 July.
+  clause: shall be sent to the Salt Commissioner, Jaipur through his/her employer, latest by the 31st
+    day of July of the academic year
+  source_url: https://www.myscheme.gov.in/schemes/sgrcsl
+  review_status: encoded

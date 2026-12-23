@@ -3,10 +3,16 @@
 #   place  csc        a Common Service Centre, or online (a CSC fills in the
 #                     same online forms)
 #          bank       a bank branch (or post office)
+#          post       a post office only
+#          office     another office, named in the official text
 #          panchayat  the gram panchayat or block office; in a city, the
 #                     municipal office
+#          hospital   a government hospital or health centre
+#          ration     the ration shop
 #          gas        an LPG distributor
 #          school     the student's own school or college
+#          labour     the district labour office
+#          sainik     the Zila Sainik Board, for ex-servicemen
 #          welfare    the district or tehsil social welfare officer
 #          farm       the block or district agriculture office
 #          anganwadi  the nearest Anganwadi centre
@@ -66,3 +72,158 @@ schemes:
   upoaps: {place: csc, site: sspy-up.gov.in, basis: "Applicants need to visit the official website."}
   vdcspds: {place: daycare, basis: "PwD comes to the centre with the required proofs."}
   wpup: {place: csc, site: sspy-up.gov.in, basis: "Applicant must visit the [official website](https://sspy-up.gov.in/)"}
+  # Added December 2026, from the schemes only AI has checked so far.
+  nikshay: {place: hospital, basis: "Patient need to submit his/her Aadhaar-linked savings bank account to TB health provider."}
+  jsy1: {place: hospital, basis: "An Accredited Social Health Activist, Auxiliary Nurse Midwife, Anganwadi Worker, or any designated link worker will identify and register the pregnant woman as a beneficiary of the scheme."}
+  jssk: {place: hospital, basis: "The pregnant woman is referred by the competent staff of the public health facility for JSSK."}
+  suman: {place: hospital, site: suman.mohfw.gov.in, basis: "Individuals have to visit civil hospitals in their respective areas to register themselves"}
+  pmsma: {place: hospital, site: pmsma.mohfw.gov.in, basis: "find their nearest PMSMA facility"}
+  hmcpf: {place: hospital, basis: "Get the form signed"}
+  hmdg: {place: hospital, basis: "The applicant must have been Hospitalized / Undergoing Treatment in a Government Hospital"}
+  nhis: {place: daycare, site: thenationaltrust.gov.in, basis: "Parents/ guardian of the PwD will visit the nearest [Registered Organization (RO)]"}
+  sadppfaa: {place: csc, basis: "The Department will enter into an MOU with the CSCs functioning all over the country at Block, Taluka, and Gram Panchayat levels for registration of beneficiaries who need aids and assistive devices under the ADIP Scheme."}
+  deisrs: {place: daycare, basis: "PwD comes to the centre with the required proof."}
+  srcs: {place: daycare, site: thenationaltrust.gov.in, basis: "PwD comes or is brought to the centre."}
+  gghas: {place: daycare, site: thenationaltrust.gov.in, basis: "PwD comes or is brought to the Centre."}
+  pm-gkay: {place: ration, basis: "visit the nearest **Fair Price Shop** with the Ration Card"}
+  pm-poshan: {place: school, basis: "PM POSHAN is equally applicable to all children who are studying in Government and Government – aided schools."}
+  mvcppsacws: {place: welfare, site: missionvatsalya.wcd.gov.in, basis: "for the selection of District Child Protection Unit (DCPU) staff."}
+  smile: {place: welfare, site: transgender.dosje.gov.in, basis: "The Transgender person can visit the Garima Greh and register by filling out the admission form and the personal affidavit."}
+  sbm-u: {place: panchayat, basis: "Applicant creates an Applicant Login ID by registering on IHHL"}
+  sbm-g-ii: {place: panchayat, site: swachhbharatmission.ddws.gov.in, basis: "click on ‘Application Form for IHHL’ under the Citizen Corner section."}
+  mgnrega: {place: panchayat, basis: "The application for registration may be given on plain paper to the local Gram Panchayat."}
+  npsvs: {place: bank, basis: "Subscriber will be directed to the page where the choice of"}
+  scss: {place: bank, basis: "Individuals over 60 years can opt for the SCSS scheme by investing by making an individual or joint investment."}
+  pomis: {place: post, basis: "The applicant visits the nearest post office."}
+  ppfa: {place: bank, basis: "Visit the nearest Post Office and collect the Account Opening Form and KYC Form."}
+  nscs: {place: bank, basis: "The applicant can visit the nearest Post Office Branch or a designated bank."}
+  kvps: {place: bank, basis: "Any person or persons, desiring to purchase a Certificate, shall present an application either in person or through an authorized agent"}
+  nsrdard: {place: post, basis: "Visit the nearest Post Office and collect the Account Opening Form and KYC Form."}
+  nstdtd: {place: post, basis: "Visit the nearest Post Office and collect the Account Opening Form and KYC Form."}
+  posa: {place: post, basis: "Visit the nearest Post Office and collect the Account Opening Form and KYC Form."}
+  eps: {place: csc, site: unifiedportal-emp.epfindia.gov.in, basis: "Activate UAN (Universal Account Number)"}
+  nps-tsep: {place: csc, basis: "must visit their nearest Common Service Centre (CSC) to initiate the registration process offline."}
+  pmkmdy: {place: csc, basis: "shall visit the nearest Common Service Centre (CSC)."}
+  sssps: {place: welfare, basis: "i.e., the State Government/UT concerned or Freedom Fighters’ Division, Ministry of Home Affairs"}
+  pstsrp: {place: office, basis: "countersigned by the employer/RPS President/Field Officer"}
+  sfava: {place: csc, basis: "The application may be made online through using the Registration/login Page"}
+  nhdp-dba-saic: {place: office, basis: "The eligible artisan should take print of the"}
+  abvky: {place: csc, site: esic.gov.in, basis: "To submit an online claim, the application can be made online at the website"}
+  ksis: {place: farm, site: coconutboard.gov.in, basis: "countersigned by Agriculture officer/Panchayath President/CPF office bearers/CPC Directors"}
+  cpis: {place: farm, basis: "may contact the nearest office of the Agriculture/Horticulture Department."}
+  pmvbry: {place: csc, basis: "The employer must access the official portal of the Employees' Provident Fund Organisation"}
+  pm-yasasvipmsobcebcdnts: {place: csc, basis: "The applicant should submit the completed application to the prescribed authority on the portal specified"}
+  pm-yasasvitcseobcebcdnts: {place: csc, basis: "can apply on the National Scholarship Portal for the scheme"}
+  pm-yasasvitcceobcebcdnts: {place: csc, site: scholarships.gov.in, basis: "The students will submit their applications on the National Scholarship Portal (NSP)."}
+  pmscteoicphh: {place: school, basis: "The student should fill the application form and submit it to the School Authority."}
+  sak-dip: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal."}
+  psgs-deg: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal"}
+  aicte-ssss: {place: csc, site: scholarships.gov.in, basis: "Guidelines for Registration will appear."}
+  iu-sss-ner: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal."}
+  pm-usp-sssjkl: {place: csc, basis: "verify their documents through nearest Facilitation Centers of UTs of J&K and Ladakh"}
+  msssgc: {place: csc, site: cbse.gov.in, basis: "The interested applicant visits the CBSE"}
+  shrestha-m1-ssbcprs: {place: csc, basis: "register for National Entrance Test for SHRESHTA."}
+  pmvs: {place: csc, basis: "In the top ribbon, click \"Login\""}
+  pm-uspycsiss: {place: bank, basis: "the eligible student has to visit the nearest Bank branch office"}
+  icar-pms-scstc: {place: school, basis: "through the Registrar / Comptroller of the University"}
+  mcms-ugsvb-aass: {place: school, basis: "request the hard copy of the prescribed format of the application form from the concerned authority."}
+  wmcl: {place: office, basis: "Submit the duly filled and signed application form along with the documents to the Coffee Board."}
+  sgrcsl: {place: office, basis: "A child of a salt worker, who desires to avail himself/herself of a reward, shall apply in the prescribed application form."}
+  nhdpsc: {place: office, basis: "submit the same to the concerned WSC."}
+  ddsy: {place: post, basis: "send it through a registered post, speed post or submit it in person to the concerned Regional Head"}
+  fcssos: {place: csc, basis: "Applications must be submitted online only through the respective empanelled Central University."}
+  fcfswd: {place: office, basis: "Submit the application form to the voluntary organization that you are interested in joining."}
+  nos-sc: {place: csc, site: nosmsje.gov.in, basis: "The new applicants need to register under the “Student Register Form” under the login tab"}
+  nos-swd: {place: csc, site: disabilityaffairs.gov.in, basis: "The candidates can download the application form from the following link"}
+  css-nos-st: {place: csc, basis: "A. Registration Process on Digilocker portal"}
+  nsfpgs: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal."}
+  pgssgategpatqsaicte: {place: school, basis: "to the students admitted in AICTE approved Institutes/Programs"}
+  sjpfsgc: {place: csc, basis: "Applications are invited through online mode once in a year"}
+  pmss: {place: csc, site: ksb.gov.in, basis: "Application to be filled ONLINE by visiting KSB website"}
+  pmsswcapfar: {place: csc, site: scholarships.gov.in, basis: "can be done through the website of the National Scholarship Portal"}
+  pmsswsutpp: {place: csc, site: scholarships.gov.in, basis: "can be done through the website of the National Scholarship Portal"}
+  pmssrpf: {place: csc, site: scholarships.gov.in, basis: "page of the National Scholarships Portal."}
+  fesmwpnie: {place: school, basis: "Attach a certificate of participation or medal-winning"}
+  asyadcf: {place: csc, basis: "Applicants are required to submit"}
+  rmewf-education: {place: sainik, site: ksb.gov.in, basis: "fill in all the mandatory fields and upload the required documents."}
+  rmewf-faocesm: {place: sainik, site: ksb.gov.in, basis: "The application must be recommended by the respective Zila Sainik Board (ZSB)."}
+  rmewf-vocational-training: {place: sainik, site: ksb.gov.in, basis: "The applicant should be recommended by the respective Zila Sainik Board (ZSB)"}
+  rmewf: {place: sainik, site: ksb.gov.in, basis: "Should be recommended by respective Zila Sainik Board (ZSB)."}
+  affdf: {place: sainik, site: ksb.gov.in, basis: "should be recommended by the respective Zila Sainik Board (ZSB)."}
+  affdf-serious-disease-treatment: {place: sainik, site: ksb.gov.in, basis: "Should be recommended by respective Zila Sainik Board (ZSB)."}
+  rmewf-penury: {place: sainik, site: ksb.gov.in, basis: "Eligible Ex-Servicemen/widows can apply online between 01 Apr to 01 Mar (every year)"}
+  faishl: {place: sainik, site: ksb.gov.in, basis: "need to apply online at the"}
+  nbcfdc-gls: {place: office, basis: "Obtain the prescribed application form from the District Office of the concerned Channel Partner."}
+  nssw: {place: office, basis: "The eligible applicant needs to visit the nearest SCA office and apply on the prescribed form"}
+  mfs-nmdfc: {place: office, basis: "NMDFC implements its schemes & programs through State Channelizing Agencies"}
+  tls-nmdfc: {place: office, basis: "NMDFC implements its schemes & programs through State Channelizing Agencies"}
+  vls-nmdfc: {place: office, basis: "NMDFC implements its schemes & programs through State Channelizing Agencies"}
+  mcfnsfdc: {place: office, basis: "The applicants should contact the District Office of State Channelizing Agencies (SCAs)"}
+  cbssc-tl: {place: office, basis: "The interested eligible person shall contact the nearest Channelling Agency"}
+  gbs: {place: office, basis: "The beneficiaries submit the loan applications to the District Offices of State Channelizing Agencies (SCAs) of NSKFDC"}
+  lbssf-gtl: {place: office, basis: "The applicant should approach the concerned State C"}
+  lbssk-sms: {place: office, basis: "The loan applications are submitted by the beneficiaries to the District Offices of State Channelizing Agencies (SCAs) of NSKFDC"}
+  lbssk-suy: {place: office, basis: "The applicant submits the loan application to the District Office of the State Channelizing Agency (SCA) of NSKFDC or to a Branch of a Regional Rural Bank (RRB) or Nationalised Bank."}
+  nhdpccwms: {place: bank, basis: "Eligible beneficiaries are required to approach the Participating Bank concerned"}
+  pmfmpe: {place: csc, basis: "The Eligible Borrowers for PMFMPE can be:"}
+  els-nsfdc: {place: office, basis: "The applicants should contact the District Office of State Channelizing Agencies (SCAs)"}
+  vetls: {place: office, site: nskfdc.nic.in, basis: "Tap on the Loan application form."}
+  lbssf-els: {place: office, basis: "Loan applications are submitted by the applicants to the district offices of SCAs of NSKFDC"}
+  sl: {place: bank, basis: "The interested candidate needs to register on the Vidya Kaushal Portal."}
+  ddugku: {place: csc, site: kaushalpanjee.nic.in, basis: "In the Left Pane, click \"Candidate Registration\"."}
+  naps: {place: csc, site: apprenticeshipindia.gov.in, basis: "Click on Login/Register"}
+  nsat: {place: csc, site: nats.education.gov.in, basis: "In the top ribbon, click \"Student\"."}
+  cts-msde: {place: school, basis: "The candidate must visit the Industrial Training Institute and obtain the prescribed application form."}
+  fspip: {place: csc, basis: "Create Account"}
+  pmstgc: {place: csc, site: skillindiadigital.gov.in, basis: "Navigate to the Skill India Digital Hub (SIDH)"}
+  pmis: {place: csc, site: pminternship.mca.gov.in, basis: "Click on “Youth Registration”"}
+  ay: {place: csc, basis: "Enrolment will be undertaken through an online centralised system for all three services"}
+  pmksypdmc: {place: farm, basis: "may contact their Block/District Agriculture Office through their respective Gram Panchayat."}
+  smam: {place: farm, basis: "The benefit of this scheme will be given by the central government to those farmers who are financially weak."}
+  pkvy: {place: farm, basis: "The eligible farmers form or join a Local Group under a cluster of approximately 20 hectares (50 acres)."}
+  nmnf: {place: farm, basis: "The State Government identifies eligible Gram Panchayats and villages having practicing natural farmers."}
+  midh: {place: farm, basis: "The applicant must submit an application through the State Horticulture Mission"}
+  eebdrp: {place: csc, basis: "The following methods of Loggin"}
+  eebdsrs: {place: csc, basis: "The following methods of Loggin"}
+  ppe: {place: csc, basis: "The following methods of Loggin"}
+  acandabc: {place: csc, site: acabcmis.gov.in, basis: "Fill in the mandatory fields correctly."}
+  icare: {place: farm, basis: "The applicant must approach the local farmers' societies, co-operative bodies, Primary Agricultural Credit Societies"}
+  inspire-f: {place: csc, basis: "Applications are sought from the eligible students through"}
+  nfos: {place: csc, basis: "Applications are invited online once a year"}
+  ccsnfpfscsmap: {place: csc, basis: "UGC will advertise/ invite online applications from NET/UGC -CSIR joint tests qualified candidates"}
+  n-pdf: {place: csc, basis: "The call for applications for SERB-N PDF will be notified through the"}
+  doctoral-fellowship: {place: csc, basis: "navigate to Fellowships section."}
+  sasjfopfc: {place: csc, basis: "Applications for the award for Fellowship will be invited every year."}
+  scsfr: {place: csc, site: divyangjandukan.upsdc.gov.in, basis: "Now applicants have to provide some details"}
+  mirs: {place: csc, site: divyangjan.upsdc.gov.in, basis: "Fill out the application form."}
+  sgpd: {place: welfare, basis: "Submit the application to the District Disabled Welfare Officer"}
+  mgs: {place: csc, site: shadianudan.upsdc.gov.in, basis: "Applicants must have to apply through Jan Suvidha Kendras, District Backward Classes Welfare Officer"}
+  mesy: {place: labour, basis: "Nearest labor office."}
+  gbsy: {place: labour, basis: "Nearest labor office."}
+  dapjsss: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  gsvsps: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  obcpms: {place: csc, site: scholarship.up.gov.in, basis: "Applicant need to visit the"}
+  frs: {place: csc, site: scholarship.up.gov.in, basis: "Start the registration by providing the Aadhaar number."}
+  cts: {place: csc, site: obccomputertraining.upsdc.gov.in, basis: "Trainee should enter his/her name and mobile number for registration."}
+  alaes: {place: csc, basis: "Persons with disabilities can apply through the Office of the PWD Empowerment Officer /Jan Suvidha Kendra/Lokvani kendra."}
+  aavy: {place: labour, basis: "Nearest labor office."}
+  gpmsup: {place: csc, site: scholarship.up.gov.in, basis: "Applicant need to visit the"}
+  upmbsyg: {place: panchayat, basis: "Rural areas: Village Development Officer, Gram Panchayat Officer, Block Development Officer, or District Probation Officer."}
+  srspy: {place: labour, basis: "Nearest labor office."}
+  fafspup: {place: welfare, basis: "submitted to the respective sports officer of the concerned district."}
+  ssyup: {place: panchayat, basis: "Village Panchayat Secretary/Sanitation worker verifies list and prepares a list of toilet-less workers."}
+  ccskpy: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  lpsup: {place: csc, site: sspy-up.gov.in, basis: "Fill out the online application form"}
+  kvy: {place: labour, basis: "Nearest labor office."}
+  fmtsfpwd: {place: csc, basis: "give the consent after reading the instruction."}
+  mvspkdpy: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  mpppy: {place: farm, site: updairydevelopment.gov.in, basis: "along with the documents to the Chief Development Officer or Chief Veterinary Officer."}
+  msgsy: {place: farm, site: updairydevelopment.gov.in, basis: "along with the documents to the Chief Development Officer or Chief Veterinary Officer."}
+  kdky: {place: csc, site: edistrict.up.gov.in, basis: "Go to the registered user login section on the home page"}
+  dtlfas: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  rhsmas: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  nkmds: {place: labour, basis: "Nearest labor office."}
+  kvsy: {place: csc, basis: "application will have to be made from the website of the Public Service Center / Board"}
+  jpsky: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  sksptyy: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
+  msvy: {place: csc, basis: "Visit the official site"}

@@ -1,0 +1,80 @@
+scheme_id: sbm-g-ii
+version: '2026-12-24'
+rules:
+- id: rural
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: rural
+  clause: in villages which do not have toilets
+  source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
+  ask: Do you live in a village?
+  review_status: encoded
+- id: no-toilet
+  kind: require
+  when:
+    field: has_no_toilet
+    op: eq
+    value: true
+  clause: in villages which do not have toilets
+  source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
+  ask: Is your home without its own proper toilet?
+  review_status: encoded
+- id: listed-household
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+    - field: disability_percent
+      op: gt
+      value: 0
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: gender
+      op: eq
+      value: female
+    - field: is_daily_wage
+      op: eq
+      value: true
+  clause: Only those households (BPL, SCs, STs, households with physically disabled person, landless
+    labourers with homestead, small and marginal farmers, and women headed households)
+  source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
+  ask: Is your family BPL, SC, ST, headed by a woman, with a disabled member, small farmers or landless
+    labourers?
+  review_status: encoded
+checks:
+- id: listed
+  text: 'Your family is one of these: BPL, SC, ST, with a disabled member, landless labourers, small
+    farmers (up to 2 hectares), or headed by a woman.'
+  clause: small and marginal farmers, and women headed households)
+  source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+  review_status: encoded
+- id: first-time
+  text: Your family has never had government money for a toilet.
+  clause: have not received any benefit for toilet construction under any other Government programme
+    earlier
+  source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
+  review_status: encoded

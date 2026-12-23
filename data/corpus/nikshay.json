@@ -1,0 +1,33 @@
+{
+ "scheme_id": "nikshay",
+ "short_name": "NIKSHAY",
+ "name": "Nikshay Poshan Yojana",
+ "category": "health",
+ "level": "Central",
+ "ministry": "Ministry Of Health & Family Welfare",
+ "page_url": "https://www.myscheme.gov.in/schemes/nikshay",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2023/05/23294204DBTManualForNTEP.pdf"
+  },
+  {
+   "title": "Official Website",
+   "url": "https://www.nikshay.in/"
+  },
+  {
+   "title": "State TB Officer Directory",
+   "url": "https://reports.nikshay.in/Reports/StosDirectory"
+  }
+ ],
+ "fetched_at": "2026-12-23",
+ "sections": {
+  "details": "The \"Nikshay Poshan Yojana\", launched in 2018 by the Ministry of Health and Family Welfare, provides financial assistance of ₹1,000/- per month to each notified tuberculosis (TB) patient for nutritional support. All TB patients notified on or after 1st April 2018 and registered on the NIKSHAY portal are eligible. The scheme aims to improve treatment outcomes by addressing malnutrition and supporting patients throughout their treatment.",
+  "benefits": "- **Financial Incentive:** An amount of ₹1,000/- per month for each notified TB patient.",
+  "eligibility": "- All patients with tuberculosis (TB) who are notified to the government on or after April 1, 2018, including those who are already being treated for TB, are eligible for financial incentives.\n- To be eligible for the incentives, patients must be registered or notified on the NIKSHAY portal.",
+  "exclusions": "",
+  "application": "### Application mode: Online\n\n> **Submission of Bank Account Details:**\n\n**Step 1:** Patient need to submit his/her Aadhaar-linked savings bank account to TB health provider.\n**Step 2:** Supporting documents like a Aadhaar number, passbook, canceled cheque, or bank statement must be collected.\n**Step 3:** If Patient don't have a bank account:\n\n    - Open a new account (e.g., via Jan Dhan Yojana/India Post Payments Bank).\n    - Alternatively, Patient may nominate a family member’s account with a written consent (standard format available in the manual).\n\n> **Registration in Nikshay:**\n\n**Step 1:** Patient bank details will be entered by the TB health staff into the Nikshay system.\n**Step 2:** Ensure Patient account is unique—no two beneficiaries can use the same bank account.\n**Step 3:** Nikshay will automatically send the bank details to PFMS for validation.\n> **Bank Account Validation via PFMS:**\n\n   1. Once validated:\n\n    - A PFMS Beneficiary ID is assigned.\n    - Patient status in Nikshay changes to “Validated”.\n\n   1. If rejected:\n\n    - Patient will receive an SMS asking his/her to contact the health staff to correct the bank details.",
+  "documents": "- **Bank Account Proof**\n\n   1. Photocopy of bank passbook (showing account holder name, account number, and IFSC)\n   1. Cancelled cheque\n   1. Recent bank statement.\n   1. Note: The account must be a savings bank account, active, and preferably Aadhaar-linked.\n\n- **Aadhaar Document (Optional but Recommended)**\n\n   1. Copy of Aadhaar Card (if available)\n   1. If Aadhaar is not available, you should:\n   1. Apply for Aadhaar and submit a copy of the acknowledgement receipt\n\n- **Consent/Declaration Form (Only in specific cases)**\n\n   1. If you wish to receive benefits in a family member’s bank account:\n\n      - A written consent/authorization form is required (format provided in the annexure of the manual).\n\n   1. If you refuse to receive DBT benefits:\n\n      - A signed declaration to forego benefits must be submitted.",
+  "faq": "**Q: Who is eligible to receive the DBT benefit under the Nikshay Poshan Yojana?**\n\nA: Any TB patient notified in the Nikshay portal on or after 1st April 2018, whether treated in the public or private sector, is eligible. Pediatric patients are also eligible.\n\n**Q: What benefit will I receive under the scheme?**\n\nA: ₹1,000 under this scheme.\n\n**Q: What documents are required to receive the benefit?**\n\nA: - A copy of your bank passbook, canceled cheque, or bank statement\n- Aadhaar card (if available, but not mandatory)\n- If using a family member’s bank account, a written consent form is required.\n\n**Q: Can I receive the benefit if I don’t have a bank account?**\n\nA: Yes, but you must open a savings bank account, preferably Aadhaar-linked. Health workers can help you open an account under schemes like Jan Dhan Yojana.\n\n**Q: How will I receive the payment?**\n\nA: Once your bank account is validated by PFMS (Public Financial Management System), the amount is directly credited to your account. You’ll also get an SMS confirmation.\n\n**Q: How can I check if my bank details are validated?**\n\nA: Your health provider or treatment supporter can check the validation status in Nikshay. If your account is rejected, they will assist you in correcting it.\n\n**Q: What happens if I move to another district during treatment?**\n\nA: Your benefits will be transferred to the new district. The current district TB unit will continue processing your payments based on your updated location in Nikshay.\n\n**Q: Can I opt out of receiving the benefit?**\n\nA: Yes. If you do not wish to receive the DBT benefit, you must submit a written declaration. Your record in Nikshay will be marked as “Forego Benefits.”\n\n**Q: What should I do if I haven’t received the payment?**\n\nA: - Contact your healthcare provider or treatment supporter\n- Call the national helpline: 1800-11-6666\n- Check if your bank details are validated and benefit status is approved in Nikshay"
+ }
+}

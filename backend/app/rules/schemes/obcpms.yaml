@@ -1,0 +1,79 @@
+scheme_id: obcpms
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: Beneficiary must be a resident of Uttar Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: obc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: obc
+  clause: Beneficiary must belong to the Other Backward Class (OBC) caste category.
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  ask: Are you OBC?
+  review_status: encoded
+- id: class
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: school_9_10
+  clause: who are financially disadvantaged and pursuing secondary education in Class 9 or 10.
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  ask: Are you in Class 9 or 10?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: Beneficiaries' parents' annual income should not be more than ₹2,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  ask: Is your parents' yearly income ₹2,00,000 or less?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 12
+    - field: age
+      op: lte
+      value: 20
+  clause: Beneficiary's age limit is 12 to 20 years old (as of July 1st).
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: one-scholarship
+  text: You do not get another scholarship. A few are allowed, so ask the school.
+  clause: Students cannot receive other scholarships alongside this one (with some exceptions).
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
+- id: next-round
+  text: The portal is taking new forms. The 2026-27 round closed in September or October 2026.
+  clause: who are financially disadvantaged and pursuing secondary education in Class 9 or 10.
+  source_url: https://www.myscheme.gov.in/schemes/obcpms
+  review_status: encoded

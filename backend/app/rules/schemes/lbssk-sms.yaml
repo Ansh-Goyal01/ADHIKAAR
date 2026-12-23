@@ -1,0 +1,45 @@
+scheme_id: lbssk-sms
+version: '2026-12-24'
+rules:
+- id: work
+  kind: require
+  when:
+    any:
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: social_category
+      op: eq
+      value: safai_mitra
+  clause: Safai Karamcharis (including Wastepickers), identified Manual Scavengers and their dependents.
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
+  ask: Does anyone in your family do sanitation or waste work?
+  review_status: encoded
+- id: business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: 'Quantum of loan: 90% of the total cost with a maximum of ₹15,00,000/-.'
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
+  ask: Do you want a loan to start or grow a business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: 'Quantum of loan: 90% of the total cost with a maximum of ₹15,00,000/-.'
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: certificate
+  text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,
+    or your name is on the government’s list of manual scavengers.
+  clause: All those who produce a certificate from local Revenue Officer/local Municipal Officer/Cantonment
+    Executive Officer/Railway Officer
+  source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
+  review_status: encoded

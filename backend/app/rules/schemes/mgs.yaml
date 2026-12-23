@@ -1,0 +1,80 @@
+scheme_id: mgs
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: There is a provision to provide marriage grants
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: obc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: obc
+  clause: To the daughters of poor individuals of other backward classes (excluding minorities in
+    backward classes).
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  ask: Are you OBC?
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: To the daughters of poor individuals of other backward classes (excluding minorities in
+    backward classes).
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  clause: The annual income of the applicant in urban areas should not exceed Rs. 56,460/- and in
+    rural areas Rs. 46,080/-.
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  ask: Is your family’s yearly income ₹1,00,000 or less?
+  review_status: encoded
+checks:
+- id: wedding
+  text: The wedding is within the next 90 days or was in the last 90 days. She is 18 or older and
+    the groom 21 or older.
+  clause: The age of the girl and boy must be 18 years and 21 years or more respectively. The applicant
+    will compulsorily have to apply online prior to 90 days of the date of marriage
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this grant for two daughters.
+  clause: Marriage grants will be allowed up to a maximum of 02 daughters from a family.
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹46,080 in villages and ₹56,460 in towns. News reports of 2026
+    say ₹1,00,000, so ask before you apply.
+  clause: The annual income of the applicant in urban areas should not exceed Rs. 56,460/- and in
+    rural areas Rs. 46,080/-.
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 46080
+  review_status: encoded
+- id: not-minority
+  text: Your family is not from a minority community (such as Muslim OBC). This grant leaves them
+    out.
+  clause: To the daughters of poor individuals of other backward classes (excluding minorities in
+    backward classes).
+  source_url: https://www.myscheme.gov.in/schemes/mgs
+  review_status: encoded

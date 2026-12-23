@@ -1,0 +1,79 @@
+scheme_id: sjpfsgc
+version: '2026-12-24'
+rules:
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised
+    Universities/Colleges/ Institutes is eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  ask: Are you a woman?
+  review_status: encoded
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: Any single girl child of her parents pursuing Ph.D. in any stream/subject in recognised
+    Universities/Colleges/ Institutes is eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  ask: Are you doing, or planning, a PhD?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lte
+      value: 40
+    - all:
+      - field: age
+        op: lte
+        value: 45
+      - any:
+        - any:
+          - field: caste_group
+            op: eq
+            value: sc
+          - field: caste_group
+            op: eq
+            value: st
+          - field: caste_group
+            op: eq
+            value: obc
+        - field: disability_percent
+          op: gte
+          value: 40
+  clause: Girl students up to the age of 40 years for general category and 45 years for the reserved
+    categories i.e. SC/ST/OBC and PWD (Persons with Disabilities) as on the last date of submission
+    of online application are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: only-child
+  text: You have no brother, and no sister except a twin.
+  clause: If in a family, there is one or more son and one daughter, then the girl child shall not
+    be considered for fellowship under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  skip_when:
+    field: single_girl_child
+    op: eq
+    value: true
+  review_status: encoded
+- id: full-time
+  text: You are registered for a regular, full-time PhD.
+  clause: The scheme is applicable to such a single girl child who has registered herself in regular,
+    full-time Ph. D. program.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  review_status: encoded
+- id: call-open
+  text: UGC is taking applications. The last call we found was for 2022-23.
+  clause: The scheme is applicable to such a single girl child who has registered herself in regular,
+    full-time Ph. D. program.
+  source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
+  review_status: encoded

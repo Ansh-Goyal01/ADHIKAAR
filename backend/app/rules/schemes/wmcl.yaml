@@ -1,0 +1,77 @@
+scheme_id: wmcl
+version: '2026-12-24'
+rules:
+- id: plantation
+  kind: require
+  when:
+    field: is_plantation_worker
+    op: eq
+    value: true
+  clause: Children of SC/ST labourers working in coffee plantations and Licensed Coffee Curing Works,
+    who are pursuing higher education after the 10th grade, are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  ask: Does your family work with coffee?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: who are pursuing higher education after the 10th grade, are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: coffee
+  text: Your parent is a labourer on a coffee estate or in a coffee curing works.
+  clause: Children of SC/ST labourers working in coffee plantations and Licensed Coffee Curing Works
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  review_status: encoded
+- id: two-children
+  text: You are one of the first two children.
+  clause: Eligibility extends to the first two surviving children of SC/ST labourers employed in Coffee
+    Plantations and Licensed Coffee Curing Works.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  review_status: encoded
+- id: sc-st
+  text: If you are not SC or ST, ask the Coffee Board first. The scheme page says only SC and ST,
+    and newer rules may be wider.
+  clause: Children of SC/ST labourers working in coffee plantations and Licensed Coffee Curing Works,
+    who are pursuing higher education after the 10th grade, are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: st
+  review_status: encoded
+- id: not-staff
+  text: Your parent is a labourer there, not a clerk, driver, supervisor or manager.
+  clause: Children of Clerks, Drivers, Supervisors, and Estate/Curing Works Managers are not entitled
+    to these benefits.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  review_status: encoded
+- id: recognised
+  text: Your school or college is recognised by the government.
+  clause: The educational institution where the student is enrolled must be recognized by the Central
+    or State Governments.
+  source_url: https://www.myscheme.gov.in/schemes/wmcl
+  review_status: encoded

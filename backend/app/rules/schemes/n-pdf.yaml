@@ -1,0 +1,59 @@
+scheme_id: n-pdf
+version: '2026-12-24'
+rules:
+- id: research
+  kind: require
+  when:
+    field: wants_research
+    op: eq
+    value: true
+  clause: provide them support for doing research in frontier ar
+  source_url: https://www.myscheme.gov.in/schemes/n-pdf
+  ask: Are you in research?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lte
+      value: 35
+    - all:
+      - field: age
+        op: lte
+        value: 40
+      - any:
+        - any:
+          - field: caste_group
+            op: eq
+            value: sc
+          - field: caste_group
+            op: eq
+            value: st
+          - field: caste_group
+            op: eq
+            value: obc
+        - field: disability_percent
+          op: gte
+          value: 40
+        - field: gender
+          op: eq
+          value: female
+  clause: The upper age limit for the fellowship is 35 years at the time of the submission of the
+    application, age will be calculated by taking the date of closure of the respective call. Age
+    relaxation of 5 (five) years will be given to cand
+  source_url: https://www.myscheme.gov.in/schemes/n-pdf
+  ask: How old are you?
+  review_status: encoded
+checks:
+- id: phd
+  text: You have, or have submitted the thesis for, a PhD in science or engineering, or an MD or MS.
+  clause: The applicant must have obtained PhD/M.D/M.S degree from a recognized University.
+  source_url: https://www.myscheme.gov.in/schemes/n-pdf
+  review_status: encoded
+- id: once
+  text: You have not had this fellowship before, and a scientist with a regular post in India, not
+    your PhD guide, agrees to be your mentor.
+  clause: NPDF can be availed only once by a candidate in his/her career.
+  source_url: https://www.myscheme.gov.in/schemes/n-pdf
+  review_status: encoded

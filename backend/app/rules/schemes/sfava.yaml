@@ -1,0 +1,67 @@
+scheme_id: sfava
+version: '2026-12-24'
+rules:
+- id: artist
+  kind: require
+  when:
+    any:
+    - field: is_performing_artist
+      op: eq
+      value: true
+    - field: is_artisan
+      op: eq
+      value: true
+  clause: To be eligible for assistance under the Scheme, a person's contribution to art and letters,
+    etc. must be of significance.
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  ask: Are you an artist or performer?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The applicant should not be less than 60 (sixty) years of age (This does not apply in the
+    case of a spouse).
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  ask: How old are you?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: applicant_monthly_income_inr
+    op: lte
+    value: 6000
+  clause: The personal income of the applicant (including the income of the spouse) must not exceed
+    ₹4,000/- per month or an annual income of ₹48,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  ask: Do you earn ₹6,000 a month or less?
+  review_status: encoded
+checks:
+- id: spouse-income
+  text: You and your husband or wife together have ₹6,000 a month or less, not counting an artist’s
+    pension. The scheme page still says ₹4,000. The ministry raised it in 2023.
+  clause: The personal income of the applicant (including the income of the spouse) must not exceed
+    ₹4,000/- per month or an annual income of ₹48,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 72000
+  review_status: encoded
+- id: known-work
+  text: 'Your work in the arts is recognised: you get a state artist''s pension, or a Zonal Cultural
+    Centre recommends you.'
+  clause: To be eligible for assistance under the Scheme, a person's contribution to art and letters,
+    etc. must be of significance. The applicant artiste is getting a pension of at least ₹500/- per
+    month from the concerned State Government/UT Administration or is recommended by the Zonal Cultural
+    Centres
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  review_status: encoded
+- id: no-other-culture
+  text: You get no money from another Ministry of Culture scheme.
+  clause: The applicant artists should not be getting financial assistance under other Schemes of
+    the Ministry viz. Repertory Grant etc.
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  review_status: encoded

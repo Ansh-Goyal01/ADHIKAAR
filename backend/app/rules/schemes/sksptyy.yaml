@@ -1,0 +1,51 @@
+scheme_id: sksptyy
+version: '2026-12-24'
+rules:
+- id: up-resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttar Pradesh
+  clause: is a commendable initiative launched by the Uttar Pradesh government in 2022.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  ask: Are you a permanent resident of Uttar Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
+    the tehsil.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    field: has_factory_worker_under_15k
+    op: eq
+    value: true
+  clause: The worker must be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary (basic salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  ask: Does anyone in your family work in a registered factory on ₹15,000 a month or less?
+  review_status: encoded
+checks:
+- id: six-months
+  text: The worker has been in the job for at least six months.
+  clause: The worker must have completed at least six months of continuous service in the establishment/factory
+    and must be in service at the time of application.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  review_status: encoded
+- id: once
+  text: The worker has not used this before, and the worker’s husband or wife has not claimed it.
+  clause: The worker will be able to avail this facility once in his entire service period.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  review_status: encoded
+- id: in-factory
+  text: The worker’s job is in a registered factory in Uttar Pradesh. A shop does not count.
+  clause: The worker must be working in an establishment registered under the Factories Act, 1948.
+    The monthly salary (basic salary + dearness allowance) of the worker should not exceed ₹15,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  review_status: encoded
+- id: dates
+  text: You apply between April and 30 September. This year’s date has passed.
+  clause: The last date for receiving applications in each financial year will be 30th September of
+    the respective year.
+  source_url: https://www.myscheme.gov.in/schemes/sksptyy
+  review_status: encoded

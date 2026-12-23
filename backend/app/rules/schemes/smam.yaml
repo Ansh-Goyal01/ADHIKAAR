@@ -1,0 +1,42 @@
+scheme_id: smam
+version: '2026-12-24'
+rules:
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: wants_business
+      op: eq
+      value: true
+  clause: All landholding farmers' families, Self Help Groups (SHGs), User Groups, Cooperative Societies,
+    Farmer Producer Organizations (FPOs) and Entrepreneurs
+  source_url: https://www.myscheme.gov.in/schemes/smam
+  ask: Does your family own farmland in its own name?
+  review_status: encoded
+checks:
+- id: first-time
+  text: You have not had a subsidy from another central scheme before. If you have, ask the agriculture
+    office first.
+  clause: The benefit of this scheme will be given to those farmers who have not taken the benefit
+    of subsidy from any other central scheme earlier.
+  source_url: https://www.myscheme.gov.in/schemes/smam
+  review_status: encoded
+- id: weak
+  text: Your state gives this to farmers who are financially weak. Ask how it decides.
+  clause: The benefit of this scheme will be given by the central government to those farmers who
+    are financially weak.
+  source_url: https://www.myscheme.gov.in/schemes/smam
+  review_status: encoded
+- id: hire-business
+  text: You want to start a farm-machine hire business.
+  clause: All landholding farmers' families, Self Help Groups (SHGs), User Groups, Cooperative Societies,
+    Farmer Producer Organizations (FPOs) and Entrepreneurs
+  source_url: https://www.myscheme.gov.in/schemes/smam
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: true
+  review_status: encoded

@@ -1,0 +1,98 @@
+scheme_id: fcssos
+version: '2026-12-24'
+rules:
+- id: group
+  kind: require
+  when:
+    any:
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: obc
+    - field: child_lost_parent
+      op: eq
+      value: true
+  clause: The applicant should be from Scheduled Caste or Other Backward Class.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  ask: Are you SC or OBC?
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: For the competitive exams for which the qualifying exam is class 12th, the candidate should
+    have passed class 12th or be studying in class 12th as of the date of receiving the benefit under
+    the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 800000
+    - field: child_lost_parent
+      op: eq
+      value: true
+  clause: The total annual family income of the applicant (from all sources) should be ₹8,00,000/-
+    or less.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  ask: Is your family's yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: marks
+  text: You got 50% or more in Class 10 (for exams after Class 12) or in Class 12 (for exams after
+    a degree).
+  clause: For the competitive exams for which the qualifying exam is class 12th, students having less
+    than 50% marks in their class 10th exam, shall not be considered under the scheme. Further, in
+    case of competitive exams for which the qualifying exam is Under Graduate level, students having
+    less than 50% marks in their class XII exam, shall not be considered under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  review_status: encoded
+- id: last-year
+  text: You are in Class 12 or the last year of a degree, or have passed it.
+  clause: Further, in case of competitive exams for which the qualifying exam is Undergraduate level,
+    the candidate should have completed the undergraduate level course or studying in the final year
+    of the undergraduate course concerned
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  review_status: encoded
+- id: pm-cares
+  text: You have a PM CARES for Children certificate.
+  clause: All beneficiaries of the PM CARES Children Scheme who have a certificate (with beneficiary
+    ID) issued by the Central Government confirming their status as beneficiaries are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: obc
+  review_status: encoded
+- id: no-other-coaching
+  text: You are in no other free coaching scheme, and have used this one less than twice.
+  clause: The applicant should not already be availing of the benefits of any other coaching scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fcssos
+  review_status: encoded

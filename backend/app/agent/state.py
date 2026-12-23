@@ -29,6 +29,9 @@ class UserProfile(BaseModel):
         Literal["general", "sc", "st", "obc", "minority", "ews", "dnt", "safai_mitra"]
         | None
     ) = None
+    # SC, ST, OBC, DNT, EWS or general, also for someone whose social category is
+    # "minority" or "safai_mitra": religion and trade do not settle caste.
+    caste_group: Literal["general", "sc", "st", "obc", "ews", "dnt"] | None = None
     has_bpl_card: bool | None = None
     disability_percent: int | None = None
     has_bank_account: bool | None = None
@@ -114,6 +117,47 @@ class UserProfile(BaseModel):
     # First year of the course, or second year by lateral entry.
     is_first_year_student: bool | None = None
     receives_other_scholarship: bool | None = None
+    # Kinds of work, for the person or their family (one question, many answers).
+    is_farmer: bool | None = None
+    is_artisan: bool | None = None
+    is_daily_wage: bool | None = None
+    is_self_employed: bool | None = None
+    is_unemployed: bool | None = None
+    is_handloom_weaver: bool | None = None
+    is_fisher: bool | None = None
+    keeps_animals: bool | None = None
+    is_sanitation_worker: bool | None = None
+    is_plantation_worker: bool | None = None
+    is_performing_artist: bool | None = None
+    # What the person says they are looking for. Loans, courses and savings
+    # accounts are open to nearly everyone, so they are shown only when wanted.
+    wants_business: bool | None = None
+    wants_training: bool | None = None
+    wants_savings: bool | None = None
+    wants_study_abroad: bool | None = None
+    wants_research: bool | None = None
+    # Someone in the family is being treated for this illness.
+    has_tb_patient: bool | None = None
+    has_cancer_patient: bool | None = None
+    has_serious_illness: bool | None = None
+    has_leprosy_disability: bool | None = None
+    # Someone in the family serves, or served, here (also if they have died).
+    is_ex_serviceman_family: bool | None = None
+    is_capf_family: bool | None = None
+    is_state_police_family: bool | None = None
+    is_rpf_family: bool | None = None
+    is_freedom_fighter_family: bool | None = None
+    # The home has no toilet of its own.
+    has_no_toilet: bool | None = None
+    # A family member is registered with the state's construction workers' board.
+    has_construction_worker_card: bool | None = None
+    # A family member works (or worked, if they have died) in a registered factory
+    # or shop on a basic salary of ₹15,000 a month or less.
+    has_factory_worker_under_15k: bool | None = None
+    # A child in the family has lost one or both parents.
+    child_lost_parent: bool | None = None
+    # Someone in the family was picked to play for the district, state or India.
+    played_for_state_or_country: bool | None = None
     notes: str = ""
 
     @field_validator("state", mode="before")
@@ -277,11 +321,12 @@ class ConfirmationStep(BaseModel):
     self_declared: the person said so; an office will verify it.
     unanswered:    a question that hasn't been answered yet settles it.
     unchecked:     official text the questions don't cover.
+    unread:        no person has compared the rules with the page yet.
     """
 
     rule_id: str
     text: str
-    kind: Literal["self_declared", "unanswered", "unchecked"] = "self_declared"
+    kind: Literal["self_declared", "unanswered", "unchecked", "unread"] = "self_declared"
     clause: str = ""
     source_url: str = ""
 

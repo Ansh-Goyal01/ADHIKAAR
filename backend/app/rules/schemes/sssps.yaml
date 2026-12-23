@@ -1,0 +1,34 @@
+scheme_id: sssps
+version: '2026-12-24'
+rules:
+- id: freedom-fighter
+  kind: require
+  when:
+    field: is_freedom_fighter_family
+    op: eq
+    value: true
+  clause: 'For the purpose of granting a pension under the scheme, a freedom fighter is:'
+  source_url: https://www.myscheme.gov.in/schemes/sssps
+  ask: Was someone in your family a freedom fighter?
+  review_status: encoded
+checks:
+- id: jailed
+  text: The freedom fighter was jailed, underground or kept out of their district for at least six
+    months (three in jail for women, SC and ST), or lost property, a government job or their health
+    in the struggle.
+  clause: A person who had suffered a minimum imprisonment of six months in the mainland jails before
+    Independence.
+  source_url: https://www.myscheme.gov.in/schemes/sssps
+  review_status: encoded
+- id: relative
+  text: You are the widow, widower or unmarried daughter of a freedom fighter who died less than three
+    years ago. New applications from freedom fighters themselves have stopped.
+  clause: For the purpose of granting Samman pension, the family includes (if the freedom fighter
+    is not alive) mother, father, widower/widow if he/she has not since remarried, and unmarried daughters.
+  source_url: https://www.myscheme.gov.in/schemes/sssps
+  review_status: encoded
+- id: one-person
+  text: You have not married again, and nobody else in the family gets this pension.
+  clause: Not more than one eligible dependent can be granted a pension
+  source_url: https://www.myscheme.gov.in/schemes/sssps
+  review_status: encoded

@@ -1,0 +1,57 @@
+scheme_id: scss
+version: '2026-12-24'
+rules:
+- id: saver
+  kind: require
+  when:
+    field: wants_savings
+    op: eq
+    value: true
+  clause: Individuals over 60 years can opt for the SCSS scheme by investing by making an individual
+    or joint investment.
+  source_url: https://www.myscheme.gov.in/schemes/scss
+  ask: Do you want a safe place to save money?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 50
+  clause: Indian citizens above the age of 60 years. Retirees in the age bracket of 55-60 years who
+    have opted for Voluntary Retirement Scheme (VRS) or Superannuation. Retired defense personnel
+    above 50 years and below 60 years of age
+  source_url: https://www.myscheme.gov.in/schemes/scss
+  ask: How old are you?
+  review_status: encoded
+- id: retired
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: occupation
+      op: eq
+      value: retired
+  clause: Retirees in the age bracket of 55-60 years who have opted for Voluntary Retirement Scheme
+    (VRS) or Superannuation
+  source_url: https://www.myscheme.gov.in/schemes/scss
+  ask: Have you retired?
+  review_status: encoded
+checks:
+- id: early-retired
+  text: You retired early (from 55, or from 50 in the armed forces) and got your retirement money
+    less than 3 months ago.
+  clause: Investment must be made within a month of availing the retirement benefits.
+  source_url: https://www.myscheme.gov.in/schemes/scss
+  skip_when:
+    field: age
+    op: gte
+    value: 60
+  review_status: encoded
+- id: lump-sum
+  text: You have at least ₹1,000 to put in at once.
+  clause: The Minimum Investment Amount is ₹1,000.
+  source_url: https://www.myscheme.gov.in/schemes/scss
+  review_status: encoded

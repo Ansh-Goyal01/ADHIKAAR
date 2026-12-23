@@ -199,6 +199,8 @@ def engine_scheme(rules: SchemeRules, doc: dict) -> dict:
             row["if_unknown"] = "confirm"
             row["confirm_text"] = one_line(rule.confirm_text)
         out["rules"].append(row)
+    if not rules.read_by_a_person:
+        out["unread"] = True
     if rules.checks:
         out["checks"] = [
             {
@@ -252,6 +254,7 @@ def main() -> None:
     benefit_values = load_benefit_values()
     places = yaml.safe_load(APPLY_PLACES.read_text(encoding="utf-8"))["schemes"]
     plain_names = json.loads(PLAIN_NAMES.read_text(encoding="utf-8"))
+    unread = {sid for sid, rules in load_all_rules().items() if not rules.read_by_a_person}
     schemes = []
     texts = {}
     for path in sorted(CORPUS_DIR.glob("*.json")):
@@ -290,6 +293,7 @@ def main() -> None:
                 "fetched_at": doc.get("fetched_at"),
                 "benefit_snippet": first_sentences(sections.get("benefits", "")),
                 "rule_count": len(rules),
+                "unread": doc["scheme_id"] in unread,
                 "closed": is_closed(doc["scheme_id"]),
                 "benefit_value": benefit_values.get(doc["scheme_id"]),
                 # Where to apply; the quoted basis stays in apply_places.yaml.
@@ -315,6 +319,7 @@ def main() -> None:
         "catalog": len(schemes),
         "out_of_scope": sum(1 for s in schemes if s["out_of_scope"]),
         "rules": sum(s["rule_count"] for s in still_open),
+        "unread": sum(1 for s in still_open if s["unread"]),
     }
     COUNTS_OUT.write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
     print(f"{len(schemes)} schemes -> {OUT.name}, {TEXTS_OUT.name}, {COUNTS_OUT.name}")

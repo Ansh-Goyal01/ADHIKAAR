@@ -1,0 +1,48 @@
+scheme_id: fesmwpnie
+version: '2026-12-24'
+rules:
+- id: played
+  kind: require
+  when:
+    field: played_for_state_or_country
+    op: eq
+    value: true
+  clause: The Scholarship will be provided to the Medal winners of National games and participants
+    in recognized international sporting events
+  source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
+  ask: Have you played for your state or for India?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: 'who have taken admitted to the Universities/Colleges/Institutions as indicated below:'
+  source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: medal
+  text: You won a medal at the National Games, or took part in a recognised international event.
+  clause: The Scholarship will be provided to the Medal winners of National games and participants
+    in recognized international sporting events
+  source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
+  review_status: encoded
+- id: college
+  text: Your college is government-funded or on the UGC’s 2(f) and 12(B) list. The college office
+    can tell you, and also whether it is still taking applications.
+  clause: 'who have taken admitted to the Universities/Colleges/Institutions as indicated below:'
+  source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
+  review_status: encoded

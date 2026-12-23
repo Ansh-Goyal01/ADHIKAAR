@@ -6,9 +6,9 @@ import re
 from typing import Any
 
 from app.config import settings
+from app.ingestion.added import added_schemes
 from app.ingestion.models import CorpusDoc, Reference
 from app.ingestion.schemes import SCHEME_SOURCES
-from app.ingestion.shortlist import shortlisted
 
 
 def clean_text(raw: str) -> str:
@@ -94,13 +94,10 @@ def build_corpus() -> list[CorpusDoc]:
 
     settings.corpus_dir.mkdir(parents=True, exist_ok=True)
     docs: list[CorpusDoc] = []
-    registered = {source.slug for source in SCHEME_SOURCES}
-    for source in [*SCHEME_SOURCES, *shortlisted()]:
+    for source in [*SCHEME_SOURCES, *added_schemes()]:
         raw_path = settings.raw_dir / f"{source.slug}.json"
         if not raw_path.exists():
-            # A shortlisted scheme is allowed to be waiting; a registered one is not.
-            if source.slug in registered:
-                print(f"MISSING raw bundle: {source.slug} — run fetch first")
+            print(f"MISSING raw bundle: {source.slug} — run fetch first")
             continue
         bundle = json.loads(raw_path.read_text(encoding="utf-8"))
         docs.append(corpus_doc_from_bundle(bundle))

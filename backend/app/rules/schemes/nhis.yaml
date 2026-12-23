@@ -1,0 +1,34 @@
+scheme_id: nhis
+version: '2026-12-24'
+rules:
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_type
+      op: eq
+      value: autism
+    - field: disability_type
+      op: eq
+      value: cerebral_palsy
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+    - field: disability_type
+      op: eq
+      value: multiple_disabilities
+  clause: All the disable person who have at least one of the disabilities under the National Trust
+    Act, 1999 with valid disability certificate.
+  source_url: https://www.myscheme.gov.in/schemes/nhis
+  ask: Which disability is on the certificate?
+  review_status: encoded
+- id: not-jk
+  kind: require
+  when:
+    field: state
+    op: ne
+    value: Jammu and Kashmir
+  clause: The scheme will be available in the entire country except J&K.
+  source_url: https://www.myscheme.gov.in/schemes/nhis
+  ask: Which state do you live in?
+  review_status: encoded

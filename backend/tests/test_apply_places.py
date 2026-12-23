@@ -9,7 +9,10 @@ import yaml
 from app.rules.loader import load_all_rules
 
 ROOT = Path(__file__).resolve().parents[2]
-PLACES = {"csc", "bank", "panchayat", "gas", "school", "welfare", "farm", "anganwadi", "daycare"}
+PLACES = {
+    "csc", "bank", "post", "office", "panchayat", "hospital", "ration", "gas", "welfare", "labour", "sainik",
+    "school", "farm", "anganwadi", "daycare",
+}
 ENTRIES = yaml.safe_load((ROOT / "data" / "apply_places.yaml").read_text(encoding="utf-8"))["schemes"]
 
 
@@ -31,4 +34,4 @@ def test_places_are_known_and_quoted_word_for_word():
 
 def test_sites_are_government_sites():
     for scheme_id, entry in ENTRIES.items():
-        assert entry.get("site", "x.gov.in").endswith(".gov.in"), scheme_id
+        assert entry.get("site", "x.gov.in").endswith((".gov.in", ".nic.in")), scheme_id

@@ -148,6 +148,13 @@ export default async function SchemeDetailPage({
               : "The text our rules rest on is the same."}
           </Notice>
         )}
+        {scheme.unread && (
+          <Notice title="No person has read these rules yet">
+            AI wrote and checked them against the official text below. Until a person has compared
+            the two, the check never says more than “likely” for this scheme. Read the official page
+            before you go.
+          </Notice>
+        )}
         {scheme.out_of_scope && (
           <Notice title="Not for individuals">{scheme.out_of_scope_reason}</Notice>
         )}
