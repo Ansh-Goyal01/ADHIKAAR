@@ -38,7 +38,7 @@ rules:
   ask: Are you pregnant, or have you had a baby in the last 9 months?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The question now includes births in the last 270 days, which the scheme
     accepts.
 - id: first-or-second-child
@@ -54,7 +54,7 @@ rules:
   ask: How many children did you already have before this baby?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The eligibility text says first live birth; the details section adds
     the second child if she is a girl. Third and later children are excluded by both.
 checks:

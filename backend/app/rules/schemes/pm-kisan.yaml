@@ -42,7 +42,7 @@ rules:
     D?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The official text leaves out Multi Tasking Staff, Class IV and Group
     D employees; the old rule did not.
 - id: exclude-pensioner-over-10k
@@ -62,7 +62,7 @@ rules:
     D?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: Same Multi Tasking Staff / Class IV / Group D exception.
 - id: exclude-constitutional-or-political-post
   kind: exclude

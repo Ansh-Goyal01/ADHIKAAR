@@ -54,7 +54,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: recognised-school
   text: You go to a government school, or a recognised private school with a UDISE code.

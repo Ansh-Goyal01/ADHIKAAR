@@ -60,7 +60,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: recognised-school-and-attendance
   text: Your school is recognised by the state, and you attended at least 60% of classes last

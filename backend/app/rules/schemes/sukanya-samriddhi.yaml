@@ -15,7 +15,7 @@ rules:
     has not attained the age of ten years as on the date of opening of the account.
   source_url: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf
   ask: Do you have a daughter under 10, and how old is she?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: Same meaning as before; "no daughter" now settles it.
 checks:
 - id: one-account-two-girls

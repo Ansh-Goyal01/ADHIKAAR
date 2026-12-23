@@ -82,7 +82,6 @@ export function HowItWorksContent() {
               "limitCoverage",
               "limitStates",
               "limitSelfReported",
-              "limitReview",
               "limitLanguages",
             ].map((key) => (
               <li

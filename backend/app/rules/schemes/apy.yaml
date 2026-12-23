@@ -48,7 +48,7 @@ rules:
   ask: Do you yourself pay income tax?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The exclusion is about the applicant. The old rule also turned away
     people whose husband, wife or parent pays tax.
 checks:

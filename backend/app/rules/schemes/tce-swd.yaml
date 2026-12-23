@@ -48,7 +48,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: notified-institution
   text: You study full time at a college on the scheme's list of notified institutions.

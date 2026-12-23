@@ -617,7 +617,6 @@ export const en = {
       limitStates: "Of the state schemes, only Uttar Pradesh’s are covered so far.",
       limitSelfReported:
         "It takes your answers as true. The office checks your papers and makes the final decision.",
-      limitReview: "Rules changed in December 2026 have not yet been read by a second person.",
       limitLanguages:
         "Every language except English was translated by machine and is waiting for a native speaker’s review.",
       closing: "The best way to understand it is to try it.",

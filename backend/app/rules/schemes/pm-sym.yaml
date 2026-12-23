@@ -44,7 +44,7 @@ rules:
   ask: How much do you yourself earn in a month?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The ceiling is personal. A family total of ₹1.8 lakh or less proves
     it; above that the applicant's own income decides.
 - id: has-bank-account
@@ -77,7 +77,7 @@ rules:
   ask: Do you yourself pay income tax?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: About the applicant, not the family.
 - id: exclude-engaged-in-organized-sector
   kind: exclude
@@ -92,7 +92,7 @@ rules:
   verify_hint: ''
   if_unknown: confirm
   confirm_text: You do not have a regular government or company job.
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The old rule used "any family member in government service", which turned
     away workers because of a relative's job.
 - id: exclude-epfo-esic-nps-member
@@ -110,7 +110,7 @@ rules:
   verify_hint: ''
   if_unknown: confirm
   confirm_text: You have no PF, ESI or National Pension System account through a job.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: unorganised-worker
   text: You work in the unorganised sector, for example as a daily-wage, domestic, farm or

@@ -28,7 +28,7 @@ rules:
   ask: Do you have a bank account?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: The page says the scheme is for unbanked adults but lists no refusal
     for people who already have an account. Offering a "first bank account" to someone who
     has one is not useful, so the check leaves it out.

@@ -12,7 +12,7 @@ rules:
   ask: Do you live in a village or a city?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 - id: annual-family-income
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   ask: What is your family's yearly income?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 - id: no-pucca-house-in-india
   kind: exclude
   when:
@@ -36,7 +36,7 @@ rules:
   ask: Does anyone in your family own a pucca (brick or cement) house anywhere in India?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-government-house-in-20-years
   text: Your family has not been given a house under any government scheme in the last 20 years.

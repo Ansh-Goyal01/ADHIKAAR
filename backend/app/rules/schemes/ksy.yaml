@@ -27,7 +27,7 @@ rules:
   clause: At the birth of a girl child.
   source_url: https://www.myscheme.gov.in/schemes/ksy
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: Same meaning as before, now asked as a yes/no so "no daughter" is a
     real answer.
 - id: family-income-cap-300k

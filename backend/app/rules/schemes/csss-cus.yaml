@@ -59,7 +59,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 - id: exclude-other-scholarship
   kind: exclude
   when:
@@ -74,7 +74,7 @@ rules:
   verify_hint: ''
   if_unknown: confirm
   confirm_text: You do not already get another government scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: above-80th-percentile
   text: Your Class 12 marks put you in the top 20% of your board and stream.

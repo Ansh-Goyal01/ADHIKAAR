@@ -47,7 +47,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 - id: first-year-student
   kind: require
   when:
@@ -60,7 +60,7 @@ rules:
   ask: Are you in the first year of your course (or second year by lateral entry)?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 - id: exclude-other-scholarship
   kind: exclude
   when:
@@ -75,7 +75,7 @@ rules:
   verify_hint: ''
   if_unknown: confirm
   confirm_text: You do not already get another government scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: notified-institution
   text: Your college is on the scheme's list of notified institutions.

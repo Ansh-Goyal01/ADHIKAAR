@@ -12,7 +12,7 @@ rules:
   ask: What is your age?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: one-government-health-scheme
   text: You do not use CGHS or another government health scheme. If you do, you must choose

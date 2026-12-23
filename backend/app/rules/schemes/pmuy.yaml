@@ -58,7 +58,7 @@ rules:
   self_declared: true
   verify_hint: Ask any LPG distributor to check your household in the SECC-2011/Ujjwala beneficiary
     lists, or apply with the 14-point declaration form they provide.
-  review_status: encoded
+  review_status: verified
   notes_for_reviewer: 'Added SC/ST households and the third route: anyone outside the listed
     groups can still claim with the 14-point declaration (see the check below).'
 - id: no-existing-lpg-connection

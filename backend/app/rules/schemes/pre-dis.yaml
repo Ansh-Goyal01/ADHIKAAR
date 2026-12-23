@@ -51,7 +51,7 @@ rules:
   ask: What are you studying now?
   self_declared: false
   verify_hint: ''
-  review_status: encoded
+  review_status: verified
 checks:
 - id: at-most-two-children
   text: No more than two children in your family get this scholarship.

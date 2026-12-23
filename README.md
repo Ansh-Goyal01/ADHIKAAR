@@ -55,7 +55,7 @@ flowchart LR
 
 **Results are trips, not a list.** Each scheme says where it is applied for, in [data/apply_places.yaml](data/apply_places.yaml), with the official words behind it. A test fails if those words are not on the official page. Where one pension rules out another, the plan says so.
 
-**A person signs off rules.** 138 of the 179 rules have been read by a person against the official text. The rest are listed in [docs/rule-signoff.md](docs/rule-signoff.md), with source and condition side by side.
+**A person signs off rules.** All 179 rules have been read by a person against the official text. [docs/rule-signoff.md](docs/rule-signoff.md) lists what still needs reading: the 55 conditions people are asked to confirm, and the notes on closed schemes.
 
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
@@ -74,7 +74,7 @@ flowchart LR
 
 - 46 schemes: central ones and Uttar Pradesh. India has thousands more. "Does not fit" here never means no help exists.
 - It believes what people type. Offices check papers.
-- 41 rules changed or added in December 2026 are waiting for a second reading.
+- One person has read the rules. Nobody from a government office has.
 - Every language except English was translated by machine and needs a native speaker.
 - The official pages were last compared with the stored text in July 2026.
 - This is information, not legal advice.
