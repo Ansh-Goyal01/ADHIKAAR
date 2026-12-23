@@ -13,7 +13,7 @@ carries the verbatim official text it encodes and a link to its government sourc
 |------|-------------|
 | `rules.jsonl` | One row per eligibility rule: condition tree + **verbatim `clause`** + `source_url`. |
 | `schemes.jsonl` | One row per scheme: names, version, rule counts, declared `simplifications`. |
-| `personas.jsonl` | 56 labeled household personas (`train`/`heldout`) with gold verdicts. |
+| `personas.jsonl` | 67 labeled household personas (`train`/`heldout`) with gold verdicts. |
 | `schema.json` | Field-by-field documentation for the three data files. |
 | `eval_report.json` | Reproducible headline metrics: deterministic rules engine vs LLM baseline. |
 | `manifest.json` | Version, source commit, per-file hashes and counts. |

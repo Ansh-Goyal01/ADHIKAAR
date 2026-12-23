@@ -33,7 +33,7 @@ hash-pinned `manifest.json`):
 |------|------|------------------|
 | `rules.jsonl` | see manifest | One eligibility rule: a `require`/`exclude` condition tree over typed household facts, with the **verbatim official `clause`** it encodes and the exact `source_url`. |
 | `schemes.jsonl` | see manifest | One scheme: id, names, version, rule counts, and **`simplifications`** — honestly declared criteria in the official text not yet encoded. |
-| `personas.jsonl` | 56 | One hand-written household description with **gold** verdicts (`eligible` / `not_eligible` / `need_info`) per scheme. |
+| `personas.jsonl` | 67 | One hand-written household description with **gold** verdicts (`eligible` / `not_eligible` / `need_info`) per scheme. |
 
 **Instances.** Rules are executable encodings of scheme text. Personas are
 free-text household descriptions phrased as a user would, each labelled by hand by the project's author.
@@ -43,7 +43,7 @@ eligibility and exclusion text against the household facts. `need_info` marks
 personas where the description genuinely under-determines a verdict — abstention is
 a *correct* label, not a failure.
 
-**Splits.** `personas.jsonl` carries a `split` field: `train` (41) and `heldout`
+**Splits.** `personas.jsonl` carries a `split` field: `train` (52) and `heldout`
 (15). The held-out set was written once and **withheld during rule development** to
 guard against overfitting the rules to known cases. It stopped being held out in December
 2026, when its facts were typed in by hand and used to check the rule review.

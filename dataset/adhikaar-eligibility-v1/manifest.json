@@ -2,23 +2,23 @@
   "dataset": "adhikaar-eligibility",
   "version": "v1",
   "license": "CC-BY-4.0",
-  "generated_at": "2026-12-23T15:03:03+00:00",
-  "source_commit": "79d2faaa02cc2e366b269f693afa61471539eb44",
+  "generated_at": "2026-12-23T15:17:24+00:00",
+  "source_commit": "f4a9925f63ed7e3c22f149192102440e7d49f83e",
   "counts": {
     "schemes": 51,
-    "rules": 178,
+    "rules": 179,
     "personas": 67,
     "personas_train": 52,
     "personas_heldout": 15
   },
   "files": {
     "rules.jsonl": {
-      "sha256": "46cf712dc6890f57a70722b79444fa81d99a0178f470abfc435b43c652183b4a",
-      "bytes": 92337
+      "sha256": "eeddb36555685edea8f00da0479d6ef09f41964360c4e3cd1f60f47f71739752",
+      "bytes": 92797
     },
     "schemes.jsonl": {
-      "sha256": "088ad44cbeb7928f31d794c06493d2024a39dded408a800bc22c2d4f78b63e54",
-      "bytes": 54406
+      "sha256": "550a916fe94619db34c83258d82739146fb38ad0d1ef7146e7d153add6da8e59",
+      "bytes": 54043
     },
     "personas.jsonl": {
       "sha256": "7f7661bdda299ada1e4964b79e5e0e688333ecfb8e1c084795770379e1158ca3",
@@ -33,11 +33,11 @@
       "bytes": 1793
     },
     "DATASHEET.md": {
-      "sha256": "d1ab9c876fb9c3089f6e78f4869708a81c0a471f2f873eadacc1dbf435d3c8ee",
+      "sha256": "a23ed7cec7ce8f44fc6ccc896e3de91a38506ee1eb67e079afc39b27da4483a2",
       "bytes": 6125
     },
     "README.md": {
-      "sha256": "70b9090c27d5bc779e0b5c90da5da7d0087c9aea874dc806160e1d8189568fff",
+      "sha256": "5b3dbe89a890c2483020278d7e746f3dd6153476b41125f41b410587beddb47d",
       "bytes": 2872
     },
     "LICENSE": {
