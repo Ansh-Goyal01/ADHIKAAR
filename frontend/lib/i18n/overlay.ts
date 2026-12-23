@@ -1,9 +1,9 @@
 /** Wizard string overlays: wizard.ts stays the canonical (English) source of
  * questions and logic; a locale overlays only STRINGS on top of it, keyed by
- * step id / field key / option value. Missing keys fall back to English —
- * the coverage script reports them, they never break the UI. */
+ * step id / field key / option value. Missing keys fall back to English;
+ * tests/i18n.test.mts reports them, and they never break the page. */
 
-import type { FieldDef, StepDef } from "@/lib/wizard";
+import type { FieldDef } from "@/lib/wizard";
 
 export interface FieldOverlay {
   label?: string;
@@ -19,6 +19,8 @@ export interface WizardOverlay {
   fields?: Record<string, FieldOverlay>;
 }
 
+/** Yes / no / not sure are not here: they are shared words in the dictionary
+ * (wizardChrome), so forty questions don't each need their own copy. */
 export function localizeField(field: FieldDef, overlay: WizardOverlay | null): FieldDef {
   const o = overlay?.fields?.[field.key];
   if (!o) return field;
@@ -34,15 +36,5 @@ export function localizeField(field: FieldDef, overlay: WizardOverlay | null): F
       label: o.options?.[opt.value]?.label ?? opt.label,
       description: o.options?.[opt.value]?.description ?? opt.description,
     })),
-  };
-}
-
-export function localizeStep(step: StepDef, overlay: WizardOverlay | null): StepDef {
-  const o = overlay?.steps?.[step.id];
-  return {
-    ...step,
-    title: o?.title ?? step.title,
-    lead: o?.lead ?? step.lead,
-    fields: step.fields.map((f) => localizeField(f, overlay)),
   };
 }

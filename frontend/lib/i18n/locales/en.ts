@@ -26,18 +26,18 @@ export const en = {
   },
   common: {
     skipToContent: "Skip to content",
-    edit: "Edit",
     continue: "Continue",
     back: "Back",
-    tryAgain: "Try again",
     choose: "Choose",
   },
   assisted: {
     toggle: "Assisted mode",
     on: "Assisted mode: on",
-    lead: "For a CSC / Jan Seva Kendra operator helping someone apply. Mark the documents you have seen for yourself — this adds a note beside the result and never changes it. On a shared computer, export the case and clear it when you're done.",
+    lead:
+      "For a CSC / Jan Seva Kendra operator helping someone apply. Mark the documents you have seen for yourself — this adds a note beside the result and never changes it. On a shared computer, export the case and clear it when you're done.",
     checksTitle: "Operator: documents seen",
-    checksLead: "Tick only what you have seen in person. The verdict above stays the rules engine's own.",
+    checksLead:
+      "Tick only what you have seen in person. The verdict above stays the rules engine's own.",
     documentSeen: "Document seen —",
     noteLabel: "Short operator note",
     notePlaceholder: "e.g. BPL card no. checked (optional)",
@@ -50,19 +50,23 @@ export const en = {
     handoffMissing: "Documents still missing",
     handoffNoneMissing: "None — every listed document is in hand.",
     handoffNext: "Where to go next (from the official page)",
-    handoffNoOffline: "The official page lists no in-person steps — apply online at the official link below.",
+    handoffNoOffline:
+      "The official page lists no in-person steps — apply online at the official link below.",
   },
   caseFile: {
     title: "Case file",
     haveFile: "Have a case file from an earlier check?",
-    lead: "Keep this check — answers, document ticks and operator notes — to pick up later or move between a phone and a CSC computer. No name or ID number is stored, and nothing leaves this device unless you export it.",
+    lead:
+      "Keep this check — answers, document ticks and operator notes — to pick up later or move between a phone and a CSC computer. No name or ID number is stored, and nothing leaves this device unless you export it.",
     saveOnDevice: "Save this case on this device.",
     saveOnDeviceHelp: "Next time, you'll see what changed since this check.",
-    sharedComputer: "Assisted mode: this case is not saved on this computer. Export it to hand it over, then clear it.",
+    sharedComputer:
+      "Assisted mode: this case is not saved on this computer. Export it to hand it over, then clear it.",
     export: "Export case file",
     import: "Open a case file",
     clear: "Clear from this device",
-    importInvalid: "That file isn't an Adhikaar case file, or it has been changed. Nothing was loaded.",
+    importInvalid:
+      "That file isn't an Adhikaar case file, or it has been changed. Nothing was loaded.",
     imported: "Case file opened — checking again with its answers.",
     savedToast: "This case will be kept on this device.",
     unsavedToast: "This case is no longer kept on this device.",
@@ -76,30 +80,78 @@ export const en = {
   },
   demo: {
     heading: "Try a demo",
-    lead: "See a full report for a sample person — no questions, nothing saved.",
+    lead: "See the full result for a sample person.",
     widow: "Widow, rural Uttar Pradesh",
     student: "OBC student, Lucknow",
     vendor: "Street vendor, Kanpur",
   },
+  check: {
+    openCount: "{count} still possible",
+    fitCount: "{count} fit so far",
+    outCount: "{count} ruled out",
+    stateOpen: "Possible",
+    stateFit: "Fits",
+    stateOut: "Ruled out",
+    left: "About {count} questions left",
+    decides: "This decides {schemes}.",
+    decidesMore: "This decides {schemes} and {count} more.",
+    seeResults: "See my results",
+    seeNow: "See results so far",
+    skip: "Skip this question",
+    perMonth: "a month",
+    perYear: "a year",
+    yearEcho: "That is {amount} a year.",
+    done: "That is all we need",
+    doneLead: "No other question would change your results.",
+    yourAnswers: "Your answers",
+    startOver: "Start again",
+    private: "Your answers stay on this device. Nothing is sent.",
+    register: "{count} schemes we check",
+    registerLead: "Schemes are crossed out as you answer.",
+    otherWays: "Other ways to start",
+  },
+  report: {
+    fitOne: "1 scheme fits your answers",
+    fitMany: "{count} schemes fit your answers",
+    fitNone: "No scheme fits yet",
+    fitLead:
+      "Worked out on your device from the official rules. The office makes the final decision.",
+    youSaid: "You told us",
+    allMet: "All conditions met",
+    confirmOne: "Confirm 1 thing",
+    confirmMany: "Confirm {count} things",
+    why: "How your answers compare",
+    needs: "Scheme needs",
+    you: "You said",
+    confirmTitle: "Confirm before you apply",
+    confirmLead: "If any of these is not true for you, the scheme may refuse.",
+    officialWords: "Official wording",
+    notFit: "Does not fit",
+    notFitLead: "The answer that ruled each one out.",
+    closed: "No longer open",
+    closedLead: "Official sources say these are not taking new applications.",
+    seeInstead: "Look at {scheme} instead",
+    undecided: "Still undecided",
+    undecidedLead: "Answer these and your results update at once.",
+    moreTools: "More you can do",
+    atLeast: "{value} or more",
+    atMost: "{value} or less",
+    under: "under {value}",
+    between: "{min} to {max}",
+    not: "not {value}",
+    or: "or",
+    notAnswered: "Not answered",
+    englishNote: "Official wording and some notes are shown in English.",
+  },
   wizardChrome: {
     loading: "Loading your questions…",
-    stepOf: "Step {current} of {total}",
-    review: "Check your answers",
-    reviewLead: "A quick look before we prepare your report. You can change anything.",
-    defaultLead: "Answer what you can — “Not sure” is always allowed, and nothing is stored.",
-    whyWeAsk: "Why we ask",
     saveResume: "Save & resume later",
-    getReport: "Get my report",
-    haveCode: "Have a resume code?",
-    resumeCode: "Resume code",
-    resumeHelp: "Paste the code you copied earlier to pick up where you left off.",
-    resumePlaceholder: "Paste your code",
+    resumeCode: "Your code",
     restore: "Restore my answers",
-    neverMind: "Never mind",
     resumeInvalid: "That code doesn't look right. Check it and try again.",
     resumeWelcome: "Welcome back — your answers are restored.",
-    codeCopied: "Resume code copied — paste it here any time to continue.",
-    codeIs: "Your resume code: {code}",
+    codeCopied: "Code copied. Paste it here later to carry on.",
+    codeIs: "Your code: {code}",
     fillRequired: "Please fill this in before continuing.",
     chooseAnswer: "Please choose an answer — “Not sure” is always fine.",
     numberRange: "Please enter a number between {min} and {max}.",
@@ -108,49 +160,17 @@ export const en = {
     notSure: "Not sure",
   },
   results: {
-    preparing: "Preparing your report",
-    preparingBody:
-      "Checking your answers against the official rules of {count} schemes — this usually takes under half a minute.",
-    reportLabel: "Eligibility report",
-    entitledTitleOne: "You may be entitled to 1 scheme",
-    entitledTitleMany: "You may be entitled to {count} schemes",
-    noEntitlementTitle: "We couldn't confirm an entitlement yet",
-    entitledLead:
-      "Based on what you told us and the official rules, here is where you stand — including exactly why, what to bring, and where to apply.",
-    moreInfoLead:
-      "A few schemes need one more detail each before we can say — they're listed below with exactly what to confirm.",
-    noneLead:
-      "Based on what you told us, none of the {count} covered schemes matched — the reasons are below, and the rules they rest on are linked.",
     print: "Print or save as PDF",
     copyLink: "Copy shareable link",
     shareWhatsApp: "Share on WhatsApp",
-    whatsappMessage:
-      "My scheme eligibility report from Adhikaar — every verdict explained and cited to the official rules:",
+    whatsappMessage: "My Adhikaar result: the government schemes that fit my answers, and why.",
     changeAnswers: "Change my answers",
     linkCopied: "Link copied — anyone with it sees this report, so share with care.",
     linkCopyFailed: "Couldn't copy automatically — you can copy the address bar instead.",
-    entitledSection: "You appear entitled",
-    entitledSectionLead:
-      "Verdicts marked “likely” rest on facts the office will verify, like the BPL list.",
-    moreInfoSection: "Worth checking — one detail missing",
-    moreInfoSectionLead: "We'd rather ask than guess. Each card says exactly what to confirm.",
-    notEligibleSection: "Not a match right now",
-    notEligibleSectionLead:
-      "Each card shows the specific rule that wasn't met — circumstances change, and so can this.",
     emptyTitle: "No answers to check yet",
     emptyBody:
-      "Tell us about your situation first — it takes about three minutes, and nothing is stored.",
+      "Answer a few questions first. It takes about three minutes, and your answers stay on this device.",
     emptyAction: "Check your eligibility",
-    errorTitle: "We couldn't finish your report",
-    errorFallback: "Something unexpected went wrong. Please try again.",
-    useGuidedQuestions: "Use the guided questions",
-    explanationsSimplified: "Explanations are simplified right now — our writing assistant is unavailable. Every verdict, reason and application step below still comes straight from the official rules.",
-    needInfoTitle: "One more thing before your report",
-    needInfoFallback: "Could you share a little more about your age, work, and family income?",
-    yourAnswer: "Your answer",
-    plainWords: "Plain words are perfect.",
-    typeAnswer: "Type your answer",
-    continueToReport: "Continue to my report",
     valueTitle: "What this could be worth",
     valueTotal: "about {amount} a year",
     valuePerYear: "{amount} a year",
@@ -168,7 +188,8 @@ export const en = {
     open: "Prepare application",
     hide: "Hide application packet",
     title: "Application packet",
-    lead: "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
+    lead:
+      "Everything to get ready for this scheme: your details, the documents its official page lists, and its official steps.",
     worksheetTitle: "Your details — generic worksheet",
     worksheetLead:
       "Fields most application forms ask for. This is not the scheme's official form — copy these onto the real one.",
@@ -211,7 +232,7 @@ export const en = {
     shareAllDocuments: "All listed documents are ready.",
     priorityTitle: "Get these documents first",
     priorityLead: "Ranked by how many of your schemes each document unlocks.",
-    priorityItem: "{document} — needed for {count} of your {total} schemes",
+    priorityItem: "{document}: needed for {count} of your {total} schemes",
     priorityAllInHand:
       "You've ticked every common document your schemes ask for. Check each scheme's list below for anything specific to it.",
     priorityUnlisted:
@@ -220,31 +241,24 @@ export const en = {
   },
   nearMiss: {
     title: "Close to qualifying",
-    bodyEligible:
-      "This is the only rule you don't meet — every other requirement checks out.",
+    bodyEligible: "This is the only condition you don’t meet. You meet all the others.",
     bodyLikely:
-      "This is the only rule you don't meet — everything else checks out, pending facts the office verifies.",
-    needAgeAtLeast: "It would apply from age {value}.",
-    needAgeAtMost: "It applies up to age {value}.",
-    needIncomeAtMost: "It requires an annual family income of ₹{amount} or less.",
-    needIncomeAtLeast: "It requires an annual family income of at least ₹{amount}.",
-    ruleAsks: "The rule that decides:",
+      "This is the only condition you don’t meet. The rest look fine, but the office still has to confirm some of them.",
   },
   whatIf: {
     title: "What if things were different?",
-    lead: "Try a different age, income, or a BPL card and see which verdicts would flip — checked against the same official rules. Your report above stays untouched, and nothing is stored.",
+    lead:
+      "Try a different age, income or BPL card and see which results would change. Your result above stays as it is.",
     age: "Age",
     income: "Annual family income (₹)",
     bplCard: "Has a BPL card",
-    run: "See what changes",
-    running: "Checking the rules…",
-    noChange: "No verdicts change with these values.",
-    changesHeading: "Verdicts that would change",
-    error: "The simulation couldn't run. Please try again.",
+    noChange: "No result changes with these values.",
+    changesHeading: "Results that would change",
   },
   feedback: {
     title: "Report a problem with this report",
-    lead: "Spotted a wrong verdict, a bad translation, or an outdated document list? Tell us — it goes straight to the maintainers.",
+    lead:
+      "Tell us what looks wrong. This opens a public GitHub issue with your words filled in, and you press submit there.",
     category: "What kind of problem?",
     categories: {
       wrong_verdict: "A verdict looks wrong",
@@ -256,18 +270,10 @@ export const en = {
     scheme: "Which scheme?",
     schemeNone: "Not about one scheme",
     message: "What went wrong?",
-    noPii: "Please don't include your name, phone, or any ID numbers — reports are anonymous, and identifiers are removed automatically.",
-    submit: "Send report",
-    sending: "Sending…",
-    sent: "Thank you — your report was recorded.",
-    error: "Your report couldn't be sent. Please try again.",
+    noPii: "Anyone can read it, so leave out names, phone numbers and ID numbers.",
+    submit: "Continue on GitHub",
   },
   card: {
-    why: "Why — grounded in the official text",
-    confirm: "To be sure, confirm: ",
-    beforeApply: "Before you apply — this verdict rests on facts the office will verify:",
-    documents: "Documents you'll need",
-    howToApply: "How to apply",
     officialPage: "Official scheme page",
   },
   verdicts: {
@@ -280,26 +286,19 @@ export const en = {
     listen: "Listen to this section",
     stop: "Stop reading aloud",
   },
-  voice: {
-    speak: "Answer by speaking",
-    stop: "Stop listening",
-  },
   family: {
     addMember: "Add a family member",
     addMemberHelp:
       "One report for the whole household: add a family member and the shared details — income, home, ration card — carry over, so only their personal questions remain.",
-    reportLabel: "Family entitlement report",
     entitledTitle: "Together, your family may be entitled to {count} benefits",
     noEntitlementTitle: "We couldn't confirm an entitlement for the family yet",
-    lead: "Each person was checked separately against the same official rules — household facts were shared, everything personal is their own answers. Every verdict below is cited, exactly as in a single report.",
+    lead:
+      "Each person was checked separately against the same official rules — household facts were shared, everything personal is their own answers. Every verdict below is cited, exactly as in a single report.",
     memberLabel: "Family member {n}",
-    needInfo: "One more detail is needed to finish this member's check:",
     noneForMember: "No scheme matched for this member — circumstances change, and so can this.",
     notMatchedCount: "{count} schemes didn't match for this member.",
   },
   chips: {
-    heading: "Based on what you told us",
-    ariaLabel: "The facts this report is based on",
     yearsOld: "{age} years old",
     income: "₹{amount}/year family income",
     bplCard: "BPL card",
@@ -312,48 +311,34 @@ export const en = {
     govtJobInFamily: "govt job in family",
     ownsVehicle: "owns vehicle",
     noLpg: "no LPG connection",
-    streetVendor: "street vendor",
     vendingCertificate: "vending certificate",
-    artisan: "traditional artisan",
-    postMatricStudent: "post-matric student",
-    student: "student",
     daughter: "daughter, {age}",
     children: "{count} children in family",
     otherGovtPension: "already draws a govt pension",
-    gender: { female: "female", male: "male", other: "another gender" },
-    marital: { single: "single", married: "married", widowed: "widowed", divorced: "divorced" },
-    area: { rural: "rural area", urban: "urban area" },
-    house: { kutcha: "kutcha house", pucca: "pucca house" },
-    occupation: {
-      farmer: "farmer",
-      "street vendor": "street vendor",
-      artisan: "traditional artisan",
-      "daily wage": "daily-wage worker",
-      salaried: "salaried (private)",
-      "govt service": "government service",
-      "self employed": "self-employed",
-      homemaker: "homemaker",
-      student: "student",
-      retired: "retired",
-      unemployed: "not working at the moment",
-      other: "other work",
+    house: {
+      kutcha: "kutcha house",
+      pucca: "pucca house",
     },
   },
   docGuides: {
     title: "How to get these documents",
-    lead: "Practical notes for the documents your schemes ask for. Fees and timelines vary by state — treat these as typical, not exact.",
+    lead:
+      "Practical notes for the documents your schemes ask for. Fees and timelines vary by state — treat these as typical, not exact.",
     whereLabel: "Where",
     costLabel: "Cost",
     timeLabel: "Time",
     aadhaar: {
       name: "Aadhaar card",
-      where: "Any Aadhaar Seva Kendra or Common Service Centre (CSC); book or locate one on uidai.gov.in.",
+      where:
+        "Any Aadhaar Seva Kendra or Common Service Centre (CSC); book or locate one on uidai.gov.in.",
       cost: "First enrolment is free; most updates cost about ₹50.",
-      time: "Enrolment takes minutes; the card arrives by post within about 30 days. The enrolment slip works as proof sooner.",
+      time:
+        "Enrolment takes minutes; the card arrives by post within about 30 days. The enrolment slip works as proof sooner.",
     },
     bank_account: {
       name: "Bank account / passbook",
-      where: "Any bank branch, India Post Payments Bank, or a banking correspondent. Ask for a Jan Dhan (PMJDY) account — zero balance, no charges.",
+      where:
+        "Any bank branch, India Post Payments Bank, or a banking correspondent. Ask for a Jan Dhan (PMJDY) account — zero balance, no charges.",
       cost: "Free for Jan Dhan accounts.",
       time: "Usually opened the same day with Aadhaar.",
     },
@@ -367,29 +352,35 @@ export const en = {
       name: "Income certificate",
       where: "Tehsil / revenue office, or your state’s e-district portal.",
       cost: "Nominal (usually under ₹50).",
-      time: "Typically 1–3 weeks. Note: most states treat it as valid for 6–12 months, so check yours is current.",
+      time:
+        "Typically 1–3 weeks. Note: most states treat it as valid for 6–12 months, so check yours is current.",
     },
     bpl_card: {
       name: "BPL listing",
-      where: "Your gram panchayat or the district food & civil supplies office keeps the BPL / SECC list; ask them to check your family’s inclusion.",
+      where:
+        "Your gram panchayat or the district food & civil supplies office keeps the BPL / SECC list; ask them to check your family’s inclusion.",
       cost: "Checking the list is free.",
-      time: "The check itself is quick; adding a family to the list is a state process that can take much longer.",
+      time:
+        "The check itself is quick; adding a family to the list is a state process that can take much longer.",
     },
     ration_card: {
       name: "Ration card",
-      where: "Your state food & civil supplies department — online portal or the local ration office.",
+      where:
+        "Your state food & civil supplies department — online portal or the local ration office.",
       cost: "Free to nominal, by state.",
       time: "Typically 2–4 weeks.",
     },
     land_records: {
       name: "Land records (khasra / khatauni)",
-      where: "Your patwari or tehsil office; most states also give instant online copies on their bhulekh / land-records portal.",
+      where:
+        "Your patwari or tehsil office; most states also give instant online copies on their bhulekh / land-records portal.",
       cost: "Online copies are free or a few rupees; certified copies cost a small fee.",
       time: "Online: immediate. Certified copy: a few days.",
     },
     disability_certificate: {
       name: "Disability certificate / UDID",
-      where: "The medical board at a government hospital; apply for the UDID card on swavlambancard.gov.in.",
+      where:
+        "The medical board at a government hospital; apply for the UDID card on swavlambancard.gov.in.",
       cost: "Free.",
       time: "A few weeks including the medical assessment.",
     },
@@ -401,7 +392,8 @@ export const en = {
     },
     age_proof: {
       name: "Proof of age / birth certificate",
-      where: "The municipal body or gram panchayat where the birth was registered; a school-leaving certificate usually also works.",
+      where:
+        "The municipal body or gram panchayat where the birth was registered; a school-leaving certificate usually also works.",
       cost: "Free to nominal.",
       time: "Typically 1–2 weeks for a fresh copy.",
     },
@@ -420,11 +412,8 @@ export const en = {
   },
   catalog: {
     title: "Explore the schemes",
-    lead: "Every central and Uttar Pradesh scheme documented here carries its benefits, official sources, and — for the {schemeCount} schemes the eligibility check decides today — the exact rules we check. Schemes marked “check coming soon” have machine-drafted rules awaiting human verification; we don’t judge eligibility for them until a person has certified every rule.",
-    freshnessUnchanged:
-      "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — no changes found.",
-    freshnessChanged:
-      "Freshness: all {checked} myScheme-sourced pages were re-fetched and diffed against our audited text on {date} — {changed} changed and are flagged on their pages.",
+    lead:
+      "Benefits, official text and sources for every scheme here. The check covers {schemeCount} of them today.",
     searchLabel: "Search schemes",
     searchPlaceholder: "Search by name or benefit",
     filterCategoryLabel: "Filter by category",
@@ -441,7 +430,6 @@ export const en = {
     emptyClear: "Clear search and filters",
     individualsOnly: "Individuals only",
     comingSoon: "Check coming soon",
-    viewDetails: "View details",
     categories: {
       farmers: "Farming",
       pension: "Pensions",
@@ -465,43 +453,25 @@ export const en = {
   },
   marketing: {
     home: {
-      heroTitle: "Find out exactly what government support you’re entitled to",
+      heroTitle: "Find out which government schemes you can get",
       heroLead:
-        "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central and Uttar Pradesh government schemes, shows its work — every claim linked to the government’s own words — and helps you prepare each application.",
+        "Answer a few plain questions. Adhikaar checks the official rules of {schemeCount} central and Uttar Pradesh schemes, and shows you why each one fits or doesn’t.",
       ctaCheck: "Check your eligibility",
       ctaHow: "See how it works",
-      heroNote: "Free · No login · Takes about 3 minutes",
-      trustGrounded: "Grounded in official documents",
-      trustCited: "Every claim cited",
-      trustCovered: "{schemeCount} central & UP schemes covered",
-      trustOpenSource: "Open source",
+      heroNote: "Free. No login. About 3 minutes.",
+      sampleTitle: "What a result looks like",
+      sampleLead: "Black is what the scheme asks for. Blue is what this person said.",
+      demoFits: "{count} schemes fit",
       howTitle: "How it works",
-      howLead: "Three steps from your situation to a report you can keep.",
-      stepLabel: "Step {number}",
       step1Title: "Tell us about yourself",
       step1Body:
-        "A few plain questions about your age, work, and household. No login, no documents, and nothing is stored.",
+        "A few plain questions about your age, work and home. No login and no documents. Your answers stay on this device.",
       step2Title: "We check the official rules",
       step2Body:
-        "Your answers are tested against each scheme’s actual eligibility clauses — by rules written from the government’s own text, not by guesswork.",
-      step3Title: "You get a cited report",
+        "Each condition comes from the government’s own text and is checked one by one. Nothing is guessed, and no AI decides.",
+      step3Title: "You see why, and what to do next",
       step3Body:
-        "For every scheme: why you qualify, each claim linked to its official source — and an application packet with the documents to gather, the official steps, and what to confirm at the office.",
-      differentTitle: "Most tools search and summarise. Adhikaar decides — and proves it.",
-      differentBody1:
-        "A chatbot that merely retrieves scheme text can sound confident and still be wrong — and a wrong “you qualify” costs real people real time and hope. Adhikaar works differently: every eligibility rule is written down from the official clause, your answers are checked against those rules deterministically, and a verifier confirms every sentence of the explanation against the source before you see it.",
-      differentBody2:
-        "When we tested both approaches on the same cases, the plain-language AI invented 16 entitlements that didn’t exist.",
-      differentBody2Strong: "Adhikaar’s rules engine invented zero.",
-      differentBody2End:
-        "And when it doesn’t have enough information, it asks — it never guesses.",
-      flowSituation: "Your situation",
-      flowRetrieved: "Official rules retrieved from government text",
-      flowDecides: "Deterministic rules engine decides",
-      flowVerifier: "Verifier checks every claim against the source",
-      flowCited: "Cited answer you can keep",
-      readFull: "Read the full explanation",
-      closingTitle: "Three minutes. No login. A packet you can take to the office.",
+        "For each scheme: what it asks for beside what you said, the papers to gather, the official steps, and what to confirm at the office.",
     },
     about: {
       title: "Adhikaar means “right” — because that’s what these are",
@@ -516,7 +486,7 @@ export const en = {
       linkMyscheme: "myScheme — the official scheme portal",
       privacyTitle: "Privacy, simply",
       privacyBody:
-        "There are no accounts and no database of people. Your answers live in your browser — in the link or resume code you choose to keep, or in a case file you choose to save on your device or export. They are sent to the eligibility engine only to compute your report, and are not stored there.",
+        "There are no accounts and no database of people. The rules run inside your browser, so your answers are never sent to us. They stay on your device, in a link you choose to share, or in a case file you save yourself.",
       finePrintTitle: "The honest fine print",
       contactTitle: "Contact",
       contactBody: "Found a mistake in a rule, or want to help cover more schemes?",
@@ -557,7 +527,6 @@ export const en = {
       ctaLink: "Browse all schemes",
     },
     lifeEvents: {
-      eyebrow: "A check for this moment",
       relevantTitle: "This check covers, among others:",
       ctaNote: "About 3 minutes · No login · Answers stay on your device",
       startCheck: "Start the check",
@@ -583,82 +552,45 @@ export const en = {
     howItWorks: {
       title: "Built so you can check its work",
       intro:
-        "Most AI tools answer eligibility questions by searching documents and summarising what they find. That can sound right and be wrong. Adhikaar separates the jobs: language models only read and explain — a deterministic rules engine decides, and a verifier checks every claim against the official text before you see it.",
-      pipelineTitle: "From your answers to a cited report",
-      pipe1Title: "Your situation",
+        "Adhikaar does not use AI to decide who qualifies. Each condition in the official text is written down as a rule, and the rules run on your own phone or computer.",
+      pipelineTitle: "From your answers to a result",
+      pipe1Title: "You answer a few questions",
       pipe1Body:
-        "You answer a few plain questions — age, work, household. No login, and nothing is stored anywhere.",
-      pipe2Title: "Official rules are retrieved",
+        "Only the ones that can still change your result are asked. Your answers stay on your device.",
+      pipe2Title: "Official conditions become rules",
       pipe2Body:
-        "The scheme text comes straight from government sources — myScheme and official guidelines — kept with its section labels and source links. {schemeCount} central and Uttar Pradesh schemes, {ruleCount} encoded rules.",
-      pipe3Title: "A rules engine decides — not the AI",
+        "{ruleCount} conditions from {schemeCount} schemes. Each one is kept beside the official sentence it comes from, with a link to the source.",
+      pipe3Title: "The rules decide",
       pipe3Body:
-        "Each eligibility clause is written down as an executable rule. Your answers are checked against them deterministically: met, not met, or unknown. Unknown never becomes a guess — it becomes a question.",
-      pipe4Title: "A verifier checks every claim",
+        "Each condition comes out as met, not met or not known. “Not known” becomes a question. It is never a guess.",
+      pipe4Title: "What we can’t check, we tell you",
       pipe4Body:
-        "Before anything reaches you, every sentence of the explanation is checked against the official text it cites. Claims that can’t be verified are dropped.",
-      pipe5Title: "You get a cited answer",
-      pipe5Body:
-        "Every verdict comes with the exact clause it rests on, a link to the official source, and honest “likely” wording where the office still has to verify a fact. Each scheme you qualify for gets an application packet built from its official page.",
-      measuredTitle: "Measured, honestly",
+        "Some conditions only you or the office can confirm. They are listed under “Confirm before you apply”, and until then the result never says that all conditions are met.",
+      pipe5Title: "You see why",
+      pipe5Body: "Every result shows what the scheme asks for beside what you said.",
+      measuredTitle: "How we test it",
       measuredLead:
-        "We tested the rules engine against a plain AI baseline on the same 41 labeled cases — same retrieval, same underlying model, only the decider differs.",
-      statFpCaption:
-        "false entitlements asserted by the rules engine (the AI baseline asserted 16)",
-      statAccCaption: "eligibility accuracy, against 57% for the AI-only baseline",
-      statFaithCaption: "more of its claims verifiably supported by the cited official text",
+        "We keep {people} sample people whose correct answers were worked out by hand, and run the rules against them on every change.",
+      statWrongYes: "told “yes” by mistake",
+      statWrongNo: "told “no” by mistake",
+      statChecks: "checks in total",
       measuredNote:
-        "Small labeled evaluation set — treat these as engineering counts, not population statistics. The full methodology and raw results are in the open-source repository.",
-      principlesTitle: "The principles behind it",
-      prin1Title: "We never invent an entitlement",
-      prin1Body:
-        "A wrong “you qualify” costs real people bus fare, queues, and hope. The rules engine can only conclude what the encoded official clauses support. In our evaluation it asserted zero false entitlements across 92 judgments — the AI-only baseline asserted 16.",
-      prin2Title: "“Not sure” is a first-class answer",
-      prin2Body:
-        "Eligibility rules have three outcomes here: met, not met, and unknown. Anything unknown turns into a question or an honest “needs one more detail” — never a silent assumption.",
-      prin3Title: "Some facts only the office can verify",
-      prin3Body:
-        "Whether your family is on the BPL or SECC list can’t be checked from a conversation. Verdicts that rest on such facts are marked “likely eligible” and the report says exactly what to confirm.",
-      prin4Title: "Freshness is visible",
-      prin4Body:
-        "Every scheme page shows the date its official text was fetched and verified. If the text is a transcription (one scanned PDF is), that’s disclosed too.",
-      prin5Title: "Preparing the application, not just the verdict",
-      prin5Body:
-        "Each application packet lists the documents from the scheme’s own page — or says honestly that the page lists none — with the official steps as written. Missing documents across all your schemes are ranked by how many schemes each one unlocks.",
-      prin6Title: "A person stays in the loop",
-      prin6Body:
-        "At a CSC or Jan Seva Kendra, an operator can switch on assisted mode and mark the proofs they have seen. That shows as a note beside the verdict and on the printed hand-off — the verdict itself only ever comes from the rules.",
-      limitsTitle: "What this can’t do (yet)",
+        "This is a small test, written by the people who built Adhikaar. It does not prove that every rule is right for everyone.",
+      limitsTitle: "What this can’t do yet",
       limitCoverage:
-        "The eligibility check decides {schemeCount} central and Uttar Pradesh schemes today. {pendingCount} more are documented in the catalog with machine-drafted rules awaiting human verification — each joins the check only when a person has certified every rule against its official source.",
-      limitOutOfScope:
-        "One more is listed for reference only: its applicant is an institution, not an individual, so a personal check can’t apply.",
-      limitStates:
-        "Of the state schemes — often the most relevant — only Uttar Pradesh’s are covered so far. For every other state, “not eligible here” never means “not eligible anywhere”.",
+        "It checks {schemeCount} central and Uttar Pradesh schemes. India has thousands more, so “does not fit” here never means that no help exists.",
+      limitStates: "Of the state schemes, only Uttar Pradesh’s are covered so far.",
       limitSelfReported:
-        "Answers are self-reported. The final decision always rests with the implementing authority, and the report is designed to be taken to them — not to replace them. Where a verdict rests on a fact only the office can verify (BPL or SECC lists), the report says exactly what to confirm and where.",
-      limitSimplified:
-        "A few rarely-triggered criteria are simplified — for example, notified-crop areas (PMFBY), the two-accounts-per-family cap (Sukanya Samriddhi) and Kanya Sumangala’s twins exception are not encoded. Every simplification is listed in the open-source rule files, beside the rule it affects.",
+        "It takes your answers as true. The office checks your papers and makes the final decision.",
+      limitReview: "Rules changed in December 2026 have not yet been read by a second person.",
       limitLanguages:
-        "Beyond English and Hindi, the other nine languages are machine-translated and still awaiting native-speaker review — wording may be imperfect in places.",
+        "Every language except English was translated by machine and is waiting for a native speaker’s review.",
       closing: "The best way to understand it is to try it.",
     },
   },
-  citation: {
-    sections: {
-      eligibility: "Eligibility clause",
-      exclusions: "Exclusion clause",
-      benefits: "Benefits",
-      details: "Scheme details",
-      application: "How to apply",
-      documents: "Documents",
-      faq: "Official FAQ",
-    },
-    officialText: "Official text",
-    viewSource: "View the official source",
-  },
 } as const;
 
-/** Deeply-widened dictionary type all locales must structurally match. */
-type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
-export type UiDict = Widen<typeof en>;
+/** Every key is optional in other languages: a missing one shows in English.
+ * tests/i18n.test.mts lists what may be missing. */
+type Translated<T> = { [K in keyof T]?: T[K] extends string ? string : Translated<T[K]> };
+export type UiDict = Translated<typeof en>;

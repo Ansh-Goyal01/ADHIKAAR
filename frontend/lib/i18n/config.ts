@@ -1,12 +1,10 @@
 /** Language registry — adding a language is ONE entry here plus ONE locale
  * dictionary in ./locales (see hi.ts for the shape). No code changes.
  *
- * `enabled: false` keeps a language behind a flag until its dictionary passes
- * the coverage check (scripts in P2 report untranslated keys).
- */
+ * `enabled: false` hides a language until tests/i18n.test.mts passes for it. */
 
 export interface LanguageDef {
-  /** BCP-47 primary subtag; sent to the API as `lang`. */
+  /** BCP-47 primary subtag, also the page's `lang`. */
   code: string;
   /** Endonym shown in the switcher. */
   label: string;
@@ -18,8 +16,7 @@ export interface LanguageDef {
 export const LANGUAGES: LanguageDef[] = [
   { code: "en", label: "English", ttsLang: "en-IN", enabled: true },
   { code: "hi", label: "हिन्दी", ttsLang: "hi-IN", enabled: true },
-  // Machine-translated locales (scripts/generate_locales.py), pending
-  // native-speaker review — see each dictionary's header.
+  // Translated by machine, waiting for a native speaker's review.
   { code: "bn", label: "বাংলা", ttsLang: "bn-IN", enabled: true },
   { code: "mr", label: "मराठी", ttsLang: "mr-IN", enabled: true },
   { code: "te", label: "తెలుగు", ttsLang: "te-IN", enabled: true },
