@@ -1,5 +1,5 @@
 scheme_id: pmscteoicphh
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: work
   kind: require
@@ -19,6 +19,31 @@ rules:
 - id: class
   kind: require
   when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_1_8
+        - field: study_level
+          op: eq
+          value: school_9_10
+    - field: number_of_children
+      op: gte
+      value: 1
+  clause: 'Day Scholars: Class 1st to 10th'
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  ask: Are you in Class 1 to 10?
+  review_status: encoded
+checks:
+- id: child-class
+  text: The child is in Class 1 to 10.
+  clause: 'Day Scholars: Class 1st to 10th'
+  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
+  skip_when:
     all:
     - field: is_student
       op: eq
@@ -30,11 +55,7 @@ rules:
       - field: study_level
         op: eq
         value: school_9_10
-  clause: 'Day Scholars: Class 1st to 10th'
-  source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
-  ask: Are you in Class 1 to 10?
-  review_status: verified
-checks:
+  review_status: encoded
 - id: kind-of-work
   text: Your parent is a tanner, flayer, waste picker or manual scavenger, or cleans sewers or septic
     tanks.

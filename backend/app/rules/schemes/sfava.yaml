@@ -1,5 +1,5 @@
 scheme_id: sfava
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: artist
   kind: require
@@ -41,7 +41,7 @@ rules:
 checks:
 - id: spouse-income
   text: You and your husband or wife together have ₹6,000 a month or less, not counting an artist’s
-    pension. The scheme page still says ₹4,000. The ministry raised it in 2023.
+    pension.
   clause: The personal income of the applicant (including the income of the spouse) must not exceed
     ₹4,000/- per month or an annual income of ₹48,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sfava
@@ -49,6 +49,16 @@ checks:
     field: annual_family_income_inr
     op: lte
     value: 72000
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹4,000 a month. The ministry raised it to ₹6,000 in 2023.
+  clause: The personal income of the applicant (including the income of the spouse) must not exceed
+    ₹4,000/- per month or an annual income of ₹48,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sfava
+  skip_when:
+    field: applicant_monthly_income_inr
+    op: lte
+    value: 4000
   review_status: encoded
 - id: known-work
   text: 'Your work in the arts is recognised: you get a state artist''s pension, or a Zonal Cultural

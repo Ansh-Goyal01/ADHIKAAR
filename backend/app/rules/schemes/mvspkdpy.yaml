@@ -1,5 +1,5 @@
 scheme_id: mvspkdpy
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: up-resident
   kind: require
@@ -29,17 +29,42 @@ rules:
 - id: woman
   kind: require
   when:
-    field: gender
-    op: eq
-    value: female
+    any:
+    - field: gender
+      op: eq
+      value: female
+    - field: has_daughter
+      op: eq
+      value: true
   clause: The benefit of the scheme will be available to only two daughters of the worker. In case
     the worker is a woman herself, she will be eligible for the benefit.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Is the student a woman?
-  review_status: verified
+  review_status: encoded
 - id: course
   kind: require
   when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - field: study_level
+        op: eq
+        value: postgraduate
+    - field: has_daughter
+      op: eq
+      value: true
+  clause: ₹7,500/- lump sum per candidate for postgraduate candidates.
+  source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
+  ask: Are you studying for a master's degree?
+  review_status: encoded
+checks:
+- id: daughter-course
+  text: The daughter is on a master’s course now.
+  clause: ₹7,500/- lump sum per candidate for postgraduate candidates.
+  source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
+  skip_when:
     all:
     - field: is_student
       op: eq
@@ -47,11 +72,7 @@ rules:
     - field: study_level
       op: eq
       value: postgraduate
-  clause: ₹7,500/- lump sum per candidate for postgraduate candidates.
-  source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
-  ask: Are you studying for a master's degree?
-  review_status: verified
-checks:
+  review_status: encoded
 - id: six-months
   text: The worker has been in the job for at least six months.
   clause: The worker must have completed at least six months of continuous service in the establishment/factory

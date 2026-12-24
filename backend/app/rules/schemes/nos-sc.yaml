@@ -1,5 +1,5 @@
 scheme_id: nos-sc
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: group
   kind: require
@@ -15,14 +15,17 @@ rules:
     - field: is_daily_wage
       op: eq
       value: true
-    - field: is_vishwakarma_trade_artisan
+    - field: is_artisan
+      op: eq
+      value: true
+    - field: is_handloom_weaver
       op: eq
       value: true
   clause: The applicant must be a student belonging to a Scheduled Caste, Denotified Nomadic, Semi
     Nomadic Tribe, Landless Agricultural Labourer, or a Traditional Artisan.
   source_url: https://www.myscheme.gov.in/schemes/nos-sc
   ask: Are you SC or DNT, or from a landless labourer's or traditional artisan's family?
-  review_status: verified
+  review_status: encoded
 - id: abroad
   kind: require
   when:
@@ -45,6 +48,27 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/nos-sc
   ask: Is your family's yearly income ₹8,00,000 or less?
   review_status: verified
+- id: school
+  kind: exclude
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_1_8
+      - field: study_level
+        op: eq
+        value: school_9_10
+      - field: study_level
+        op: eq
+        value: school_11_12
+  clause: Bachelors Level courses, in any discipline, are not covered under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/nos-sc
+  ask: Are you still at school?
+  review_status: encoded
 checks:
 - id: offer
   text: You have an unconditional offer for a master's or PhD from a university abroad.

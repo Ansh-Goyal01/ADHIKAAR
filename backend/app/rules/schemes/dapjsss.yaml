@@ -1,5 +1,5 @@
 scheme_id: dapjsss
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: up-resident
   kind: require
@@ -30,6 +30,37 @@ rules:
 - id: course
   kind: require
   when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: postgraduate
+        - field: study_level
+          op: eq
+          value: other
+    - field: number_of_children
+      op: gte
+      value: 1
+  clause: 'Benefits will be provided for below courses:'
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: child-course
+  text: The child is on a technical or degree course now.
+  clause: 'Benefits will be provided for below courses:'
+  source_url: https://www.myscheme.gov.in/schemes/dapjsss
+  skip_when:
     all:
     - field: is_student
       op: eq
@@ -47,11 +78,7 @@ rules:
       - field: study_level
         op: eq
         value: other
-  clause: 'Benefits will be provided for below courses:'
-  source_url: https://www.myscheme.gov.in/schemes/dapjsss
-  ask: What are you studying now?
-  review_status: verified
-checks:
+  review_status: encoded
 - id: technical
   text: The course is technical, such as BTech, BCA, MBBS, polytechnic, a PG diploma or a certificate
     course.

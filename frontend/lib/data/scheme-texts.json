@@ -2638,6 +2638,12 @@
     "kind": "require",
     "clause": "The scheme aims to provide education loans to the students from the community of safai karamcharis",
     "source_url": "https://www.myscheme.gov.in/schemes/lbssf-els"
+   },
+   {
+    "id": "age",
+    "kind": "require",
+    "clause": "their dependents aged **18 years and above** are eligible.",
+    "source_url": "https://www.myscheme.gov.in/schemes/lbssf-els"
    }
   ],
   "references": [
@@ -3984,6 +3990,12 @@
     "id": "income",
     "kind": "require",
     "clause": "The total income of the family of the applicant (from all sources) is less than or equal to ₹ 8 lakh per annum.",
+    "source_url": "https://www.myscheme.gov.in/schemes/nos-sc"
+   },
+   {
+    "id": "school",
+    "kind": "exclude",
+    "clause": "Bachelors Level courses, in any discipline, are not covered under this scheme.",
     "source_url": "https://www.myscheme.gov.in/schemes/nos-sc"
    }
   ],
@@ -6725,6 +6737,12 @@
     "id": "kerala",
     "kind": "require",
     "clause": "This scheme is implemented as per Kerala Small Plantation Worker Fund Act 2008",
+    "source_url": "https://www.myscheme.gov.in/schemes/pstsrp"
+   },
+   {
+    "id": "other-pension",
+    "kind": "exclude",
+    "clause": "A tapper who is a member of any pension scheme implemented by the Central/State Government",
     "source_url": "https://www.myscheme.gov.in/schemes/pstsrp"
    }
   ],

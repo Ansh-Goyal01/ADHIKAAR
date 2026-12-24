@@ -1,5 +1,5 @@
 scheme_id: srspy
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: up-resident
   kind: require
@@ -27,15 +27,29 @@ rules:
 - id: student
   kind: require
   when:
-    field: is_student
-    op: eq
-    value: true
+    any:
+    - field: is_student
+      op: eq
+      value: true
+    - field: number_of_children
+      op: gte
+      value: 1
   clause: The child must be enrolled in an educational institution that is recognized by a government-established
     education board/university.
   source_url: https://www.myscheme.gov.in/schemes/srspy
   ask: Are you a student?
-  review_status: verified
+  review_status: encoded
 checks:
+- id: child-studies
+  text: The child studies at a school or college now.
+  clause: The child must be enrolled in an educational institution that is recognized by a government-established
+    education board/university.
+  source_url: https://www.myscheme.gov.in/schemes/srspy
+  skip_when:
+    field: is_student
+    op: eq
+    value: true
+  review_status: encoded
 - id: one-year
   text: The worker has been registered for at least a year and the card is up to date.
   clause: The construction worker must have completed at least one year (365 days) of membership with

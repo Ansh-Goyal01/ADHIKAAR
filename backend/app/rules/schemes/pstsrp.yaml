@@ -1,5 +1,5 @@
 scheme_id: pstsrp
-version: '2026-12-24'
+version: '2026-12-25'
 rules:
 - id: plantation-worker
   kind: require
@@ -37,6 +37,16 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/pstsrp
   ask: Which state do you live in?
   review_status: verified
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: A tapper who is a member of any pension scheme implemented by the Central/State Government
+  source_url: https://www.myscheme.gov.in/schemes/pstsrp
+  ask: Do you already get another government pension?
+  review_status: encoded
 checks:
 - id: tapper
   text: You tapped rubber on at least 90 days in the last year.

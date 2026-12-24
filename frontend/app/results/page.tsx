@@ -146,6 +146,13 @@ function Report({ start }: { start: Answers }) {
   const pensions = pensionChoice(fits, (id) => getScheme(id)?.category === "pension");
   const facts = useFactList(profile);
 
+  // This report becomes household member 1; the next check starts with only the
+  // shared household facts kept.
+  const addMember = () => {
+    saveFamilyMembers([answers]);
+    router.push("/check?member=new");
+  };
+
   const onAnswer = (key: string, value: AnswerValue) => {
     const next = { ...answers, [key]: value };
     setAnswers(next);
@@ -380,6 +387,17 @@ function Report({ start }: { start: Answers }) {
             <Undecided results={undecided} answers={answers} onAnswer={onAnswer} />
           )}
 
+          {profile.is_student !== true && (
+            <div className="print-hidden flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border py-4">
+              <p className="min-w-0 flex-1 basis-72 text-lg leading-snug">
+                {t("report.studentNudge")}
+              </p>
+              <Button variant="secondary" onClick={addMember}>
+                {t("report.studentNudgeAction")}
+              </Button>
+            </div>
+          )}
+
           {out.length > 0 && (
             <RuledOut title={t("report.notFit")} lead={t("report.notFitLead")} count={out.length}>
               {[...out]
@@ -421,16 +439,7 @@ function Report({ start }: { start: Answers }) {
             )}
             <Tool title={t("family.addMember")}>
               <p className="max-w-[60ch] text-muted-foreground">{t("family.addMemberHelp")}</p>
-              <Button
-                variant="secondary"
-                className="mt-3"
-                onClick={() => {
-                  // This report becomes household member 1; the next check
-                  // starts with only the shared household facts kept.
-                  saveFamilyMembers([answers]);
-                  router.push("/check?member=new");
-                }}
-              >
+              <Button variant="secondary" className="mt-3" onClick={addMember}>
                 {t("family.addMember")}
               </Button>
             </Tool>

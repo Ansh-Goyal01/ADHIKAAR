@@ -3,6 +3,7 @@
 import { Closing } from "@/components/site/closing";
 import { Container } from "@/components/site/container";
 import { PageHead } from "@/components/site/page-head";
+import blind from "@/lib/data/blind-eval.json";
 import evaluation from "@/lib/data/rules-eval.json";
 import { useT } from "@/lib/i18n";
 import { RULE_COUNT, SCHEME_COUNT, UNREAD_COUNT } from "@/lib/site";
@@ -68,6 +69,14 @@ export function HowItWorksContent() {
             ))}
           </dl>
           <p className="max-w-[60ch] text-muted-foreground">{h("measuredNote")}</p>
+          <p className="max-w-[60ch] text-lg leading-snug">
+            {h("blindBody", {
+              people: blind.people,
+              schemeCount: blind.schemes,
+              right: blind.right,
+              warned: blind.warned,
+            })}
+          </p>
         </section>
 
         <section aria-labelledby="limits-heading">
