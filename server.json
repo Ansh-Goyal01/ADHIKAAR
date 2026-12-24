@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Ansh-Goyal01/adhikaar",
+  "title": "Adhikaar",
+  "description": "Check which Indian government welfare schemes a family can get, with the official rule for each.",
+  "version": "1.1.0",
+  "websiteUrl": "https://adhikaar-frontend.vercel.app/assistant",
+  "repository": {
+    "url": "https://github.com/Ansh-Goyal01/ADHIKAAR",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://adhikaar-frontend.vercel.app/api/mcp"
+    }
+  ]
+}

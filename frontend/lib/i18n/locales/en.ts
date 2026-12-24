@@ -9,6 +9,7 @@ export const en = {
     exploreSchemes: "Explore schemes",
     trust: "Trust & sources",
     about: "About",
+    assistant: "Ask your AI assistant",
     checkEligibility: "Check eligibility",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -535,6 +536,30 @@ export const en = {
       contactLink: "Open an issue on GitHub",
       contactEnd: "— corrections are the most valuable contribution this project can get.",
       closing: "Find out what you’re owed.",
+    },
+    assistant: {
+      title: "Ask your AI assistant instead",
+      intro:
+        "Add Adhikaar to Claude, ChatGPT or another assistant and talk about your family in your own language. The assistant asks the questions. The same rules as on this site check {schemeCount} schemes and decide.",
+      copy: "Copy the address",
+      copied: "Address copied.",
+      claudeSteps:
+        "Open the connectors page, choose to add a custom connector and paste the address. No login is needed. It works on the free plan, which allows one custom connector.",
+      openConnectors: "Claude’s connectors page",
+      chatgptSteps:
+        "On the web, open the plugins page, press the plus button, choose “Add custom MCP server” and paste the address, with no authentication. Not every account has this yet.",
+      openPlugins: "ChatGPT’s plugins page",
+      askTitle: "Try asking",
+      ask1: "My mother is 62, a widow, and lives in a village in Bihar. What can she get?",
+      ask2: "Why does PM-KISAN not fit us?",
+      ask3: "Which papers do we need for the old age pension, and where do we go?",
+      decidesTitle: "Who decides",
+      decidesBody:
+        "The assistant only asks and explains. Whether a scheme fits comes from the rules, with the official sentence behind each one. An assistant can still put something badly, so read the points it tells you to confirm. The office makes the final decision.",
+      privacyTitle: "What is sent",
+      privacyBody:
+        "On this website your answers stay on your device. Through an assistant they go to the company that runs it, and the facts it passes on reach our server, which checks them and keeps nothing. No tool asks for a name, phone number, Aadhaar or bank number.",
+      closing: "Or answer the questions here.",
     },
     trust: {
       title: "Every answer, traced to its source",

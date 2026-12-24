@@ -12,6 +12,7 @@ export const ta: UiDict = {
     exploreSchemes: "எல்லா திட்டங்கள்",
     trust: "நம்பிக்கையும் ஆதாரங்களும்",
     about: "எங்களைப் பற்றி",
+    assistant: "AI உதவியாளரிடம் கேளுங்கள்",
     checkEligibility: "தகுதியைச் சரிபார்க்க",
     openMenu: "மெனுவைத் திறக்கவும்",
     closeMenu: "மெனுவை மூடுக",

@@ -12,6 +12,7 @@ export const pa: UiDict = {
     exploreSchemes: "ਸਾਰੀਆਂ ਯੋਜਨਾਵਾਂ",
     trust: "ਭਰੋਸਾ ਅਤੇ ਸਰੋਤ",
     about: "ਸਾਡੇ ਬਾਰੇ",
+    assistant: "AI ਸਹਾਇਕ ਨੂੰ ਪੁੱਛੋ",
     checkEligibility: "ਯੋਗਤਾ ਜਾਂਚੋ",
     openMenu: "ਮੈਨੂਓਪਨ ਕਰੋ",
     closeMenu: "ਮੈਨੂ ਬੰਦ ਕਰੋ",

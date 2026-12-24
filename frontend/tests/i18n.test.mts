@@ -8,7 +8,7 @@ import { STEPS } from "../lib/wizard.ts";
 
 const LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "pa", "or"];
 /** Pages that stay in English until someone who speaks the language writes them. */
-const MAY_BE_MISSING = ["marketing.howItWorks."];
+const MAY_BE_MISSING = ["marketing.howItWorks.", "marketing.assistant."];
 
 type Tree = { [key: string]: string | Tree };
 

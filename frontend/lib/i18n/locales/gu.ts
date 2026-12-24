@@ -12,6 +12,7 @@ export const gu: UiDict = {
     exploreSchemes: "બધી યોજનાઓ",
     trust: "ભરોસો અને સ્ત્રોત",
     about: "અમારા વિશે",
+    assistant: "AI સહાયકને પૂછો",
     checkEligibility: "પાત્રતા તપાસો",
     openMenu: "મેનુ ખોલો",
     closeMenu: "મેનુ બંધ કરો",

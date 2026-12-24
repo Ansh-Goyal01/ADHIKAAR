@@ -19,5 +19,8 @@ export const RULE_COUNT = counts.rules;
 /** Schemes whose rules no person has read yet. */
 export const UNREAD_COUNT = counts.unread;
 
+/** Where an AI assistant reaches the same rules. */
+export const MCP_URL = "https://adhikaar-frontend.vercel.app/api/mcp";
+
 export const DISCLAIMER =
   "Adhikaar explains eligibility using official scheme documents. It is informational only — not legal advice — and final decisions rest with the implementing authorities. Always confirm on the official portal before acting.";

@@ -12,6 +12,7 @@ export const te: UiDict = {
     exploreSchemes: "అన్ని పథకాలు",
     trust: "నమ్మకం, మూలాలు",
     about: "మా గురించి",
+    assistant: "AI సహాయకుడిని అడగండి",
     checkEligibility: "అర్హత చూడండి",
     openMenu: "మెనూను తెరిచివేయండి",
     closeMenu: "మెనూను మూసివేయండి",

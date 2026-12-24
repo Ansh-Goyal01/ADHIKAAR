@@ -12,6 +12,7 @@ export const or: UiDict = {
     exploreSchemes: "ସବୁ ଯୋଜନା",
     trust: "ବିଶ୍ୱାସ ଓ ଉତ୍ସ",
     about: "ଆମ ବିଷୟରେ",
+    assistant: "AI ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ",
     checkEligibility: "ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ",
     openMenu: "ମେନୁ ଖୋଲନ୍ତୁ",
     closeMenu: "ମେନୁ ବନ୍ଦ କରନ୍ତୁ",

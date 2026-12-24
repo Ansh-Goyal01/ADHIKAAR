@@ -12,6 +12,7 @@ export const ml: UiDict = {
     exploreSchemes: "എല്ലാ പദ്ധതികളും",
     trust: "വിശ്വാസവും ഉറവിടങ്ങളും",
     about: "ഞങ്ങളെക്കുറിച്ച്",
+    assistant: "AI സഹായിയോട് ചോദിക്കൂ",
     checkEligibility: "യോഗ്യത പരിശോധിക്കുക",
     openMenu: "മെനു തുറക്കുക",
     closeMenu: "മെനു അടയ്ക്കുക",

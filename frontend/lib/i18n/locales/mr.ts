@@ -12,6 +12,7 @@ export const mr: UiDict = {
     exploreSchemes: "सर्व योजना",
     trust: "विश्वास आणि स्रोत",
     about: "आमच्याबद्दल",
+    assistant: "AI सहाय्यकाला विचारा",
     checkEligibility: "पात्रता तपासा",
     openMenu: "मेनू उघडा",
     closeMenu: "मेनू बंद करा",

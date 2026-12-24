@@ -10,6 +10,7 @@ import { GITHUB_URL, MYSCHEME_URL } from "@/lib/site";
 const LINKS = [
   { href: "/how-it-works", key: "nav.howItWorks" },
   { href: "/schemes", key: "nav.exploreSchemes" },
+  { href: "/assistant", key: "nav.assistant" },
   { href: "/about", key: "nav.about" },
   { href: "/check", key: "nav.checkEligibility" },
 ];

@@ -12,6 +12,7 @@ export const kn: UiDict = {
     exploreSchemes: "ಎಲ್ಲ ಯೋಜನೆಗಳು",
     trust: "ನಂಬಿಕೆ ಮತ್ತು ಮೂಲಗಳು",
     about: "ನಮ್ಮ ಬಗ್ಗೆ",
+    assistant: "AI ಸಹಾಯಕನನ್ನು ಕೇಳಿ",
     checkEligibility: "ಅರ್ಹತೆ ನೋಡಿ",
     openMenu: "ಮೆನುವನ್ನು ತೆರೆಯಿರಿ",
     closeMenu: "ಮೆನುವನ್ನು ಮುಚ್ಚಿ",

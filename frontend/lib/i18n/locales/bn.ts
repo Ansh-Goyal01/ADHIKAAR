@@ -12,6 +12,7 @@ export const bn: UiDict = {
     exploreSchemes: "সব প্রকল্প",
     trust: "বিশ্বাস ও উৎস",
     about: "আমাদের সম্পর্কে",
+    assistant: "AI সহায়ককে জিজ্ঞাসা করুন",
     checkEligibility: "যোগ্যতা যাচাই করুন",
     openMenu: "মেনু খুলুন",
     closeMenu: "মেনু বন্ধ করুন",
