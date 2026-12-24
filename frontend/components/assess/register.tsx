@@ -5,6 +5,7 @@ import * as React from "react";
 import { ENGINE_SCHEMES } from "@/lib/engine/assess";
 import { evaluateScheme, isOutOfState } from "@/lib/engine/evaluate";
 import { useT } from "@/lib/i18n";
+import { SCHEMES } from "@/lib/schemes";
 import { useSchemeName } from "@/lib/use-scheme-name";
 import { cn } from "@/lib/utils";
 import { type Answers, answersToProfile } from "@/lib/wizard";
@@ -15,19 +16,22 @@ export type RegisterState = "open" | "fit" | "out";
 const OPEN_SCHEMES = ENGINE_SCHEMES.filter((s) => !s.availability).sort(
   (a, b) => Number(a.unread ?? false) - Number(b.unread ?? false),
 );
+const STATE_SCHEMES = new Set(SCHEMES.filter((s) => s.state).map((s) => s.scheme_id));
 
 export interface RegisterEntry {
   id: string;
   state: RegisterState;
 }
 
-/** Where every scheme stands for these answers. */
+/** Where every scheme stands for these answers. Schemes of another state are
+ * left out: they were never meant for this person. */
 export function registerOf(answers: Answers): RegisterEntry[] {
   const profile = answersToProfile(answers);
-  return OPEN_SCHEMES.map((scheme) => {
+  return OPEN_SCHEMES.flatMap((scheme) => {
     const result = evaluateScheme(scheme, profile);
+    if (isOutOfState(result)) return [];
     const state: RegisterState =
-      result.verdict === "not_eligible" || isOutOfState(result)
+      result.verdict === "not_eligible"
         ? "out"
         : result.verdict === "need_more_info"
           ? "open"
@@ -40,7 +44,16 @@ export function useRegister(answers: Answers) {
   return React.useMemo(() => {
     const entries = registerOf(answers);
     const count = (state: RegisterState) => entries.filter((e) => e.state === state).length;
-    return { entries, open: count("open"), fit: count("fit"), out: count("out") };
+    // Before a state is chosen, dozens of old age pensions would only confuse.
+    const waiting = answers.state ? [] : entries.filter((e) => STATE_SCHEMES.has(e.id));
+    return {
+      entries,
+      shown: entries.filter((e) => !waiting.includes(e)),
+      waiting: waiting.length,
+      open: count("open"),
+      fit: count("fit"),
+      out: count("out"),
+    };
   }, [answers]);
 }
 

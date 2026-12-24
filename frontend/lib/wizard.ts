@@ -131,7 +131,7 @@ export const STEPS: StepDef[] = [
         key: "state",
         type: "select",
         label: "State or union territory",
-        help: "Central schemes apply across India. For Uttar Pradesh we also check its state schemes. If you study or work away from home, choose your home state.",
+        help: "Central schemes apply across India. We also check some of your state's schemes. If you study or work away from home, choose your home state.",
         core: true,
         optional: true,
         options: INDIAN_STATES.map((s) => ({ value: s, label: s })),
@@ -459,7 +459,7 @@ export const STEPS: StepDef[] = [
         type: "yesno",
         label: "Do you already receive a pension under another state or central government scheme — old-age, widow, disability or similar?",
         options: YES_NO_UNSURE,
-        help: "Uttar Pradesh's widow and divyang pensions are not paid alongside another government pension.",
+        help: "Many states' pensions are not paid alongside another government pension.",
       },
       {
         key: "has_daughter",
@@ -486,7 +486,7 @@ export const STEPS: StepDef[] = [
         max: 20,
         placeholder: "e.g. 2",
         condition: (a) => a.has_daughter === "yes",
-        help: "Uttar Pradesh's Kanya Sumangala Yojana is for families with at most two children.",
+        help: "Some schemes are only for families with one or two children.",
       },
       {
         key: "is_pregnant",

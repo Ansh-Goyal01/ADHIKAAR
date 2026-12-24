@@ -332,9 +332,14 @@ function Check() {
 
         <aside className="rounded-xl bg-muted px-5 py-5 lg:sticky lg:top-22 lg:self-start">
           <h2 id="register" className="border-b-[1.5px] border-foreground pb-1.5 text-lg font-semibold">
-            {t("check.register", { count: register.entries.length })}
+            {t("check.register", { count: register.shown.length })}
           </h2>
-          <Register entries={register.entries} labelledBy="register" className="mt-3" />
+          <Register entries={register.shown} labelledBy="register" className="mt-3" />
+          {register.waiting > 0 && (
+            <p className="mt-3 text-base">
+              {t("check.registerStates", { count: register.waiting })}
+            </p>
+          )}
           <p className="mt-4 text-base text-muted-foreground">{t("check.private")}</p>
           <SaveCode answers={answers} />
         </aside>

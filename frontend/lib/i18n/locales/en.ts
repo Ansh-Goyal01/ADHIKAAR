@@ -109,6 +109,8 @@ export const en = {
     startOver: "Start again",
     private: "Your answers stay on this device. Nothing is sent.",
     register: "{count} schemes we check",
+    registerStates:
+      "States have {count} more schemes. Choose your state and its schemes appear here.",
     registerLead: "Schemes are crossed out as you answer.",
     otherWays: "Other ways to start",
   },
@@ -521,7 +523,7 @@ export const en = {
       intro1:
         "India runs some of the largest welfare programmes in the world, but knowing what you’re entitled to still takes expertise most people don’t have: the rules live across portals and PDFs, in language written for administrators. Many entitlements go unclaimed not because people don’t qualify, but because they never find out they do.",
       intro2:
-        "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central and Uttar Pradesh schemes, in plain language, with every claim traceable to the government’s own text, and then helps prepare the application. It would rather say “not sure, ask this at the office” than be confidently wrong.",
+        "Adhikaar is an attempt to close that gap carefully. It answers one question — “what am I entitled to?” — for {schemeCount} central and state schemes, in plain language, with every claim traceable to the government’s own text, and then helps prepare the application. It would rather say “not sure, ask this at the office” than be confidently wrong.",
       openTitle: "Open source, verifiable",
       openBody:
         "The whole system is open: the rules files (one clause of official text per rule), the evaluation dataset and results, and this site. If you find a rule that’s wrong or out of date, you can point at the exact line — and fix it.",
@@ -645,10 +647,11 @@ export const en = {
         "This is a small test, written by the people who built Adhikaar. It does not prove that every rule is right for everyone.",
       limitsTitle: "What this can’t do yet",
       limitCoverage:
-        "It checks {schemeCount} central and Uttar Pradesh schemes. India has thousands more, so “does not fit” here never means that no help exists.",
+        "It checks {schemeCount} central and state schemes. India has thousands more, so “does not fit” here never means that no help exists.",
       limitUnread:
         "A person has compared the rules of {readCount} schemes with their official pages. AI wrote and checked the rules of the other {unreadCount}, and no person has read them yet. Those results always ask you to read the official page.",
-      limitStates: "Of the state schemes, only Uttar Pradesh’s are covered so far.",
+      limitStates:
+        "Uttar Pradesh has the most state schemes here. Every other state and union territory has only a few of its best-known ones, so ask your local office about others.",
       limitSelfReported:
         "It takes your answers as true. The office checks your papers and makes the final decision.",
       limitLanguages:

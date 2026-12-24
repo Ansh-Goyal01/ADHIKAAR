@@ -49,7 +49,7 @@ export function AssistantContent() {
         <p>{a("intro")}</p>
       </PageHead>
       <Container className="flex max-w-4xl flex-col gap-12 py-12">
-        <div className="flex flex-wrap items-center gap-3 rounded-lg bg-secondary p-5">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-muted p-5">
           <code className="min-w-0 flex-1 basis-72 text-lg break-all" translate="no">
             {MCP_URL}
           </code>
