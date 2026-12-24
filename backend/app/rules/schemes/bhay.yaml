@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: poor
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: To the girls who are below the poverty line (BPL).
   source_url: https://www.myscheme.gov.in/schemes/bhay
   ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
     Families but only up to two girls in a family.
   source_url: https://www.myscheme.gov.in/schemes/bhay
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: born
   kind: require
   when:
@@ -60,7 +60,7 @@ rules:
   clause: The girl who was born after July 5, 2010, will get benefit from this scheme.
   source_url: https://www.myscheme.gov.in/schemes/bhay
   ask: How old is your youngest daughter?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: birth-date
   text: The girl was born after 5 July 2010.

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Sikkim?
   self_declared: true
   verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: wants-business
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The scheme aims to provide loan to unemployed youth who belong below the poverty line.
   source_url: https://www.myscheme.gov.in/schemes/cmses
   ask: Do you want to start a business?
-  review_status: encoded
+  review_status: verified
 - id: jobless
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The applicant should be unemployed.
   source_url: https://www.myscheme.gov.in/schemes/cmses
   ask: Are you without work at the moment?
-  review_status: encoded
+  review_status: verified
 - id: age-22-35
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
   clause: The applicant's age should be between 22 to 35 years.
   source_url: https://www.myscheme.gov.in/schemes/cmses
   ask: Are you between 22 and 35 years old?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -57,7 +57,7 @@ rules:
   clause: The applicant's family annual income should not exceed ₹2,50,000/-.
   source_url: https://www.myscheme.gov.in/schemes/cmses
   ask: Is your family’s yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class-10
   text: You have passed class 10.

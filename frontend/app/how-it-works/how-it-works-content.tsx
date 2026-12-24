@@ -89,7 +89,7 @@ export function HowItWorksContent() {
           </h2>
           <ul>
             {[
-              "limitUnread",
+              UNREAD_COUNT > 0 ? "limitUnread" : "limitRead",
               "limitCoverage",
               "limitStates",
               "limitSelfReported",

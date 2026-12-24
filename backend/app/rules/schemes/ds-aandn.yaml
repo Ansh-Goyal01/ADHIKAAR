@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Andaman and Nicobar Islands ready, such as a domicile or
     residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The applicant must be a woman or a girl child to avail benefits under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/ds-aandn
   ask: Do you have a daughter, or are you a girl student yourself?
-  review_status: encoded
+  review_status: verified
 - id: girl-age
   kind: require
   when:
@@ -56,7 +56,7 @@ rules:
     Family Scheme, should be eligible only for educational incentives after passing Class VIII.
   source_url: https://www.myscheme.gov.in/schemes/ds-aandn
   ask: How old is your youngest daughter?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: born-after
   text: Your daughter (or you) was born on or after 1 October 2013. Older girls get only the school

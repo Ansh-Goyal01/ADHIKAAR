@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Assam?
   self_declared: true
   verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age-60
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     age.
   source_url: https://www.myscheme.gov.in/schemes/skksbpa
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: other-pension
   text: You get no other government pension. The scheme page does not say this, but another state

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Mizoram?
   self_declared: true
   verify_hint: Keep proof that you live in Mizoram ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: wants-business
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant should be engaged in livelihood, business, startup, or development activities.
   source_url: https://www.myscheme.gov.in/schemes/mbkhhs
   ask: Do you want to start or grow a business?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: chosen
   text: Your plan has to be chosen by the state. Many people apply and only some are picked.

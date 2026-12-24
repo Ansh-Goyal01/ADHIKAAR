@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Sikkim?
   self_declared: true
   verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     registered coaching center.
   source_url: https://www.myscheme.gov.in/schemes/cmeas
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: course
   text: You are joining a college, a university abroad or a registered coaching centre.

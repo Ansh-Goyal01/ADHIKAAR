@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Goa?
   self_declared: true
   verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
     specified period of one year shall be rejected.
   source_url: https://www.myscheme.gov.in/schemes/lls-g
   ask: Are you a woman who is 18 or newly married, or do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -70,7 +70,7 @@ rules:
   clause: The parental income of the applicant does not exceed ₹ 3,00,000 per annum.
   source_url: https://www.myscheme.gov.in/schemes/lls-g
   ask: Do the girl’s parents together earn ₹3,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: one-year
   text: The girl turned 18, or registered her civil marriage, less than one year ago. Later forms

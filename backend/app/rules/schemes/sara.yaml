@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant must have a minimum of 40% disability.
   source_url: https://www.myscheme.gov.in/schemes/sara
   ask: Is your disability 40% or more?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -34,7 +34,7 @@ rules:
     government.
   source_url: https://www.myscheme.gov.in/schemes/sara
   ask: Do you already get a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-limit
   text: The scheme page still says your income must be ₹35,000 a year or less. The state has removed

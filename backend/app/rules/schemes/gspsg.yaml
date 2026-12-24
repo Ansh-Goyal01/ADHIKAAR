@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Gujarat?
   self_declared: true
   verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be a widowed woman.
   source_url: https://www.myscheme.gov.in/schemes/gspsg
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant must be a widowed woman.
   source_url: https://www.myscheme.gov.in/schemes/gspsg
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The applicant must be aged 18 years or above.
   source_url: https://www.myscheme.gov.in/schemes/gspsg
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -71,7 +71,7 @@ rules:
     in urban areas.
   source_url: https://www.myscheme.gov.in/schemes/gspsg
   ask: Is your yearly income ₹1,20,000 or less (₹1,50,000 in a town)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: family-income
   text: Your own income is within the limit, but your family’s is above it. The office may count the

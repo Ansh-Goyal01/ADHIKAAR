@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Tamil Nadu?
   self_declared: true
   verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant should be 18 years or above in age.
   source_url: https://www.myscheme.gov.in/schemes/daps
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The applicant should have a disability of 40% or above.
   source_url: https://www.myscheme.gov.in/schemes/daps
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -49,7 +49,7 @@ rules:
     per annum.
   source_url: https://www.myscheme.gov.in/schemes/daps
   ask: Do you yourself earn ₹3,00,000 a year (₹25,000 a month) or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: not-government
   text: You do not work for the government or a government-run body.

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Tamil Nadu?
   self_declared: true
   verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
   clause: The applicant should be a female to avail of benefits from this scheme.
   source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
   ask: Are you a girl student, or do you have a daughter in college?
-  review_status: encoded
+  review_status: verified
 - id: college
   kind: require
   when:
@@ -57,7 +57,7 @@ rules:
     recognized course.
   source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
   ask: Are you studying for a degree, diploma or ITI course?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: government-school
   text: You (or your daughter) studied in a Tamil Nadu government school from class 6 to 12. Tamil-medium

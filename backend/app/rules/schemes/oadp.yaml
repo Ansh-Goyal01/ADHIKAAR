@@ -14,7 +14,7 @@ rules:
   ask: Are you a permanent resident of Puducherry?
   self_declared: true
   verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     above 21 years.
   source_url: https://www.myscheme.gov.in/schemes/oadp
   ask: Are you 55 or older, a widow, a woman left by her husband, an unmarried woman over 40, or transgender?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -69,7 +69,7 @@ rules:
   clause: Income certificate ( Not Exceeding ₹75,000/-).
   source_url: https://www.myscheme.gov.in/schemes/oadp
   ask: Will your income certificate show ₹75,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: deserted
   text: Your husband left you at least 7 years ago. The MLA and the anganwadi worker must certify

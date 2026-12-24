@@ -37,7 +37,7 @@ rules:
   clause: A child of a salt worker should be studying in Class VI to XII.
   source_url: https://www.myscheme.gov.in/schemes/sgrcsl
   ask: Are you in school?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: salt
   text: Your parent has worked in a salt works for at least a year, and you study in a government-recognised

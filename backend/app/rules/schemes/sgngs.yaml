@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Maharashtra?
   self_declared: true
   verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/sgngs
   ask: Is your family on the BPL list, or is its yearly income ₹21,000 or less (₹50,000 if you are
     disabled)?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -52,7 +52,7 @@ rules:
   clause: Destitute Men and Women below 65 Years of Age.
   source_url: https://www.myscheme.gov.in/schemes/sgngs
   ask: Are you under 65?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: who
   text: You have no one to support you, or you are an orphan, too ill to earn, a prisoner’s wife,

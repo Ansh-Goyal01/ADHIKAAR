@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: tribe
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     the central or state government.
   source_url: https://www.myscheme.gov.in/schemes/sasstsap
   ask: Are you from a Scheduled Tribe of Arunachal Pradesh?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: The applicant should be pursuing a higher and technical education.
   source_url: https://www.myscheme.gov.in/schemes/sasstsap
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: tribe-certificate
   text: Your tribe certificate is from Arunachal Pradesh, not another state.

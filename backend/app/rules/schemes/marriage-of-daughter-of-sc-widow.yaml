@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chandigarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chandigarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: sc
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The bride's mother must belong to a Scheduled Caste community.
   source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
   ask: Are you SC?
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: Financial help is available for the marriage of up to two daughters in a family.
   source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
   ask: Do you have a daughter to marry?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: Your family's monthly income cannot be more than ₹2,000/-. (Verified by the Tehsildar).
   source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
   ask: Is your family's income ₹2,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: mother
   text: The bride's mother is a widow or has been left without support, or both parents have died

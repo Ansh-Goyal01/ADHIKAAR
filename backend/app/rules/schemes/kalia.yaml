@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Odisha?
   self_declared: true
   verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: farmer
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
     Agricultural labourers and sharecroppers
   source_url: https://www.myscheme.gov.in/schemes/kalia
   ask: Does your family farm, share-crop or do farm labour?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
   clause: The applicant's annual income should be less than Rs. 2.00 lakhs per annum.
   source_url: https://www.myscheme.gov.in/schemes/kalia
   ask: Is your own yearly income less than ₹2,00,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: amount
   text: The scheme page describes the old KALIA. CM Kisan now gives small farmers ₹4,000 a year and

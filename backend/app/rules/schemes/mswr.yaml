@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Kerala?
   self_declared: true
   verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     are eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/mswr
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: alone
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The applicant should be a widow and a divorced woman.
   source_url: https://www.myscheme.gov.in/schemes/mswr
   ask: Are you a widow or divorced, or were you before a new marriage?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -52,7 +52,7 @@ rules:
     are eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/mswr
   ask: Are you between 18 and 50?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: bpl
   text: You have a BPL or priority ration card. The scheme page asks for it among the papers.

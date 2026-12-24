@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Madhya Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/ssspy
   ask: Are you 60 or older, 40% or more disabled, a widow, an unmarried woman of 50 or older, or a
     woman whose husband has left her?
-  review_status: encoded
+  review_status: verified
 - id: bpl-if-left
   kind: require
   when:
@@ -85,7 +85,7 @@ rules:
   clause: Abandoned women, who are 18 years to 59 years of age and living below the poverty line.
   source_url: https://www.myscheme.gov.in/schemes/ssspy
   ask: Do you have a BPL card? A woman whose husband has left her needs one.
-  review_status: encoded
+  review_status: verified
 - id: taxpayer
   kind: exclude
   when:
@@ -99,7 +99,7 @@ rules:
   clause: Widow (Kalyani) should be above 18 years of age and should not be an income taxpayer.
   source_url: https://www.myscheme.gov.in/schemes/ssspy
   ask: Do you pay income tax?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: deserted
   text: Your husband has left you, and the panchayat or ward office will certify it.

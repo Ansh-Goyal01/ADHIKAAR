@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Puducherry?
   self_declared: true
   verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The parents should have only one girl child/two girl children.
   source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: under-18
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     the child reaches 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
   ask: Is your youngest daughter under 18?
-  review_status: encoded
+  review_status: verified
 - id: small-family
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: The parents should have only one girl child/two girl children.
   source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
   ask: Do you have one or two children?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: The annual income of the applicant should not exceed ₹75,000/- per annum.
   source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
   ask: Does the parent who applies earn ₹75,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-son
   text: You have only one or two daughters and no son.

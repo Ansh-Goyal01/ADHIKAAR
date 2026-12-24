@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Karnataka?
   self_declared: true
   verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     private institutions affiliated with statutory universities in Karnataka.
   source_url: https://www.myscheme.gov.in/schemes/vfas
   ask: Are you studying after class 10?
-  review_status: encoded
+  review_status: verified
 - id: backward-class
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     Government.
   source_url: https://www.myscheme.gov.in/schemes/vfas
   ask: Are you from a backward class (OBC) or a nomadic community?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -66,7 +66,7 @@ rules:
     on their category.
   source_url: https://www.myscheme.gov.in/schemes/vfas
   ask: Is your family’s yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: category-limit
   text: You are in Category 1. For categories 2A, 3A and 3B the family income limit is ₹1,00,000,

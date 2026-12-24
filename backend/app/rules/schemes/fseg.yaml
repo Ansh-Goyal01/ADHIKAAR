@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Andhra Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Andhra Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: family-loss
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The beneficiary of the financial assistance should be a family member of the deceased farmer.
   source_url: https://www.myscheme.gov.in/schemes/fseg
   ask: Has the main earner of your family died?
-  review_status: encoded
+  review_status: verified
 - id: farming
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     not limited to those with title to land, but including tenant farmers and women farmers.
   source_url: https://www.myscheme.gov.in/schemes/fseg
   ask: Does your family live mainly from farming?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: suicide
   text: Your family member died by suicide because of farm troubles, such as crop loss, a failed borewell

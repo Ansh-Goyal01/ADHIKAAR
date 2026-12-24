@@ -52,7 +52,7 @@ rules:
   clause: their dependents aged **18 years and above** are eligible.
   source_url: https://www.myscheme.gov.in/schemes/lbssf-els
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,

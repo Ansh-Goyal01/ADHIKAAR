@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Uttarakhand?
   self_declared: true
   verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be at least 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/dpsuk
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant must have a disability of more than 40%.
   source_url: https://www.myscheme.gov.in/schemes/dpsuk
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
     Line (BPL) category.
   source_url: https://www.myscheme.gov.in/schemes/dpsuk
   ask: Do you have a BPL card, or an income of ₹6,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -60,7 +60,7 @@ rules:
   clause: The applicant must not be availing any other pension benefits.
   source_url: https://www.myscheme.gov.in/schemes/dpsuk
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: exactly-40
   text: The scheme page says more than 40%. If your certificate says exactly 40%, ask before you apply.

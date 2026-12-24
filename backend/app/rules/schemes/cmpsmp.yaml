@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chhattisgarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     years of age or older.
   source_url: https://www.myscheme.gov.in/schemes/cmpsmp
   ask: Are you 60 or older, a widow, or a woman whose husband has left her?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -49,7 +49,7 @@ rules:
     pension scheme.
   source_url: https://www.myscheme.gov.in/schemes/cmpsmp
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: deserted
   text: Your husband has left you, and the sarpanch or ward councillor will certify it.

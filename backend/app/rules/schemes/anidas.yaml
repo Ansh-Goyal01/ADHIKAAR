@@ -15,7 +15,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Andaman and Nicobar Islands ready, such as a domicile or
     residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     scheme.
   source_url: https://www.myscheme.gov.in/schemes/anidas
   ask: What percentage is on the disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -37,7 +37,7 @@ rules:
     anywhere.
   source_url: https://www.myscheme.gov.in/schemes/anidas
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-job
   text: You (or your disabled child) have no job and get no other allowance.

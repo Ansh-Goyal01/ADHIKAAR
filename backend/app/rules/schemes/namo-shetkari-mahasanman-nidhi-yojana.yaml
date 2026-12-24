@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Maharashtra?
   self_declared: true
   verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: land
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     having land holding on dated 01.02.2019 are eligible for both PM KISAN & NSMNY scheme.
   source_url: https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana
   ask: Does your family own farmland in its own name?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -34,7 +34,7 @@ rules:
   clause: All Persons who paid Income Tax in last assessment year.
   source_url: https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana
   ask: Did anyone in your family pay income tax last year?
-  review_status: encoded
+  review_status: verified
 - id: govt-job-family
   kind: exclude
   when:
@@ -51,7 +51,7 @@ rules:
     IV/Group D employees).
   source_url: https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana
   ask: Is anyone in your family a serving or retired government employee, other than Group D?
-  review_status: encoded
+  review_status: verified
 - id: post
   kind: exclude
   when:
@@ -66,7 +66,7 @@ rules:
   ask: Is or was anyone in your family a minister, MP, MLA, mayor or district panchayat chairperson?
   if_unknown: confirm
   confirm_text: Nobody in your family is or was a minister, MP, MLA, mayor or district panchayat chairperson.
-  review_status: encoded
+  review_status: verified
 - id: professional
   kind: exclude
   when:
@@ -80,7 +80,7 @@ rules:
   if_unknown: confirm
   confirm_text: Nobody in your family is a practising doctor, engineer, lawyer, chartered accountant
     or architect.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: govt-job
   text: Nobody in your family has or had a regular government job, or a ₹10,000 monthly pension, except

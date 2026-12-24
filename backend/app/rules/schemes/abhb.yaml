@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Haryana?
   self_declared: true
   verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     family belonging to any other caste.
   source_url: https://www.myscheme.gov.in/schemes/abhb
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: born
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     a one-time grant irrespective of their caste, creed, religion, income, and number of sons.
   source_url: https://www.myscheme.gov.in/schemes/abhb
   ask: How old is your youngest daughter?
-  review_status: encoded
+  review_status: verified
 - id: which-girl
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     girl child is born on or after 22nd January 2015 shall be eligible to receive a one-time grant.
   source_url: https://www.myscheme.gov.in/schemes/abhb
   ask: Is your family SC or below the poverty line, or do you have more than one child?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: birth-date
   text: The girl was born on or after 22 January 2015.

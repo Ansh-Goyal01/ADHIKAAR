@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Manipur?
   self_declared: true
   verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a Person with Disability.
   source_url: https://www.myscheme.gov.in/schemes/ueeupwd
   ask: Do you have a disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: age-18-48
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant should be in the age group of 18-48 years.
   source_url: https://www.myscheme.gov.in/schemes/ueeupwd
   ask: Are you between 18 and 48 years old?
-  review_status: encoded
+  review_status: verified
 - id: jobless
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     and could not be placed in any gainful occupation.
   source_url: https://www.myscheme.gov.in/schemes/ueeupwd
   ask: Are you without work at the moment?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -57,7 +57,7 @@ rules:
   clause: The annual family income of the applicant should not be more than ₹1,80,000/-.
   source_url: https://www.myscheme.gov.in/schemes/ueeupwd
   ask: Is your family’s yearly income ₹1,80,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: intellectual
   kind: exclude
   when:
@@ -70,7 +70,7 @@ rules:
   ask: Is the disability an intellectual disability?
   if_unknown: confirm
   confirm_text: Your disability is not an intellectual disability.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class-10
   text: You have passed class 10.

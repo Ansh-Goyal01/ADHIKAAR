@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Madhya Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
     to diploma courses in polytechnic colleges (where admission is based on the 12th examination).
   source_url: https://www.myscheme.gov.in/schemes/mmvy
   ask: Are you studying for a degree or a diploma?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: income
   text: Your father’s or guardian’s own income is less than ₹8,00,000 a year.

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of West Bengal?
   self_declared: true
   verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Applicant must be a disable person with 40% of disability.
   source_url: https://www.myscheme.gov.in/schemes/ms
   ask: Do you have a disability certificate of 40% or more?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: Family income of the beneficiary should not exceed ₹1,00,000/- (One thousand) per month.
   source_url: https://www.myscheme.gov.in/schemes/ms
   ask: Is your family’s income ₹1,00,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: income-limit
   text: The income limit on the scheme page is unclear. Most reports say ₹1,00,000 a year for the

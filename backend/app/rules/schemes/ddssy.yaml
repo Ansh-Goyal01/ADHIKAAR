@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Goa?
   self_declared: true
   verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: years
   text: You have lived in Goa for five years or more without a break.

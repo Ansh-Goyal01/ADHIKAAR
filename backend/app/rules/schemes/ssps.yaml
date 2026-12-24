@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chhattisgarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
     CwDs in the age group of 6-14 should be school-going.
   source_url: https://www.myscheme.gov.in/schemes/ssps
   ask: Do you have a disability of 40% or more?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -43,7 +43,7 @@ rules:
     Line.
   source_url: https://www.myscheme.gov.in/schemes/ssps
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -54,7 +54,7 @@ rules:
     pension scheme.
   source_url: https://www.myscheme.gov.in/schemes/ssps
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: school
   text: The disabled child is 6 or older, and goes to school if aged 6 to 14.

@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Dadra and Nagar Haveli and Daman and Diu ready, such as
     a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     & Diu
   source_url: https://www.myscheme.gov.in/schemes/psw
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The applicant should be a widow.
   source_url: https://www.myscheme.gov.in/schemes/psw
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The applicant should be between 18 and 59 years of age.
   source_url: https://www.myscheme.gov.in/schemes/psw
   ask: Are you between 18 and 59?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -62,7 +62,7 @@ rules:
   clause: The applicant's annual income should not exceed ₹1.5 lakh.
   source_url: https://www.myscheme.gov.in/schemes/psw
   ask: Is your yearly income ₹1,50,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -77,7 +77,7 @@ rules:
     scheme.
   source_url: https://www.myscheme.gov.in/schemes/psw
   ask: Do you already get another government widow pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: which-pension
   text: The pension you get now is not a widow pension.

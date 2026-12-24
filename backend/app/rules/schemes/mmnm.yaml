@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Assam?
   self_declared: true
   verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl-student
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
     (Master of Arts/Master of Science/Master of Commerce/Bachelor of Education) courses.
   source_url: https://www.myscheme.gov.in/schemes/mmnm
   ask: Are you, or is your daughter, studying in class 11 or above?
-  review_status: encoded
+  review_status: verified
 - id: married
   kind: exclude
   when:
@@ -76,7 +76,7 @@ rules:
   clause: Married girls will not be eligible for the scheme except those in the P.G. and B. Ed. category.
   source_url: https://www.myscheme.gov.in/schemes/mmnm
   ask: Are you married?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: which-class
   text: Your daughter is in class 11 or 12, polytechnic, college or a master’s course now.

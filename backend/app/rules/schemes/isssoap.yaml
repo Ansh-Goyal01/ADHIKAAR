@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Ladakh?
   self_declared: true
   verify_hint: Keep proof that you live in Ladakh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: poor
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should belong to the Below Poverty Line (BPL) Category.
   source_url: https://www.myscheme.gov.in/schemes/isssoap
   ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: The applicant’s age should be 60 years and above for males and 55 years and above for females.
   source_url: https://www.myscheme.gov.in/schemes/isssoap
   ask: Are you 60 or older, or 55 or older if you are a woman?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-support
   text: You have no income of your own, and your family cannot support you.

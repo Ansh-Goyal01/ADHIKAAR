@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Meghalaya?
   self_declared: true
   verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: caste
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
     (OBC).
   source_url: https://www.myscheme.gov.in/schemes/fs
   ask: Are you ST, SC or OBC?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
   clause: He/ She should be pursuing a regular course of studies in a recognized institution.
   source_url: https://www.myscheme.gov.in/schemes/fs
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -67,7 +67,7 @@ rules:
   ask: Do you already get another government scholarship?
   if_unknown: confirm
   confirm_text: You get no other government scholarship, such as the post-matric one.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: obc
   text: You are ST or SC. The scheme page adds OBC, but the state’s own notices do not, so OBC students

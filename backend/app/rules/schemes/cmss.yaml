@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Meghalaya?
   self_declared: true
   verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
   clause: provides financial support to students from Class XI to Ph.D. level.
   source_url: https://www.myscheme.gov.in/schemes/cmss
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: marks
   text: You got at least 35% marks last year.

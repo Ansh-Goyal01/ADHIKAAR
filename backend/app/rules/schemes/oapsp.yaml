@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Punjab?
   self_declared: true
   verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: 'Men: 65 Years or Above. Women :58 Years or Above.'
   source_url: https://www.myscheme.gov.in/schemes/oapsp
   ask: Are you 65 or older, or 58 or older if you are a woman?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The Annual Income of Beneficiary should not be more than Rs. 60,000/- per year.
   source_url: https://www.myscheme.gov.in/schemes/oapsp
   ask: Is your own yearly income ₹60,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: land
   text: If you or your husband or wife own farm land, it is 2.5 acres or less with irrigation, or

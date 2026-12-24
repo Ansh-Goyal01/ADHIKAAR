@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: young-daughter
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     Kanya” is a scheme for the girl child
   source_url: https://www.myscheme.gov.in/schemes/dk
   ask: Is your youngest daughter 10 or younger, or are you expecting a baby?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: hospital-birth
   text: Your daughter was, or will be, born in a government or government-recognised hospital in Arunachal

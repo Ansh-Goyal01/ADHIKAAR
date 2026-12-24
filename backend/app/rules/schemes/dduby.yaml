@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: 'Gender: The scheme is exclusively for women weavers.'
   source_url: https://www.myscheme.gov.in/schemes/dduby
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: weaver
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: 'Weaving Activity: Applicants should be engaged in weaving activities as their primary occupation.'
   source_url: https://www.myscheme.gov.in/schemes/dduby
   ask: Do you weave on a handloom?
-  review_status: encoded
+  review_status: verified
 - id: wants-business
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     entrepreneurship and sustainable livelihoods.
   source_url: https://www.myscheme.gov.in/schemes/dduby
   ask: Do you want a loan for your weaving work?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: main-work
   text: Your main work is weaving.

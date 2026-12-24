@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Tamil Nadu?
   self_declared: true
   verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The assistance is provided only for one girl child of the family.
   source_url: https://www.myscheme.gov.in/schemes/cmgcpsi
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: under-three
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The application should be submitted before the child completes 3 years of age.
   source_url: https://www.myscheme.gov.in/schemes/cmgcpsi
   ask: Is your youngest daughter still under 3?
-  review_status: encoded
+  review_status: verified
 - id: small-family
   kind: require
   when:
@@ -43,7 +43,7 @@ rules:
   clause: The family should have only one female child and no male child.
   source_url: https://www.myscheme.gov.in/schemes/cmgcpsi
   ask: Do you have one or two children?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
   clause: The annual income of the parents of the girl child should not exceed ₹72,000/-.
   source_url: https://www.myscheme.gov.in/schemes/cmgcpsi
   ask: Is your family’s yearly income ₹1,20,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-son
   text: You have no son. With two daughters, each gets ₹25,000 under the second part of the scheme.

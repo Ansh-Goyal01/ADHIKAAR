@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Nagaland?
   self_declared: true
   verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You have an Indigenous Inhabitant or Permanent Resident Certificate issued after 2016.

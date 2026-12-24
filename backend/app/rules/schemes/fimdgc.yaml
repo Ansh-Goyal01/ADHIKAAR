@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Goa?
   self_declared: true
   verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: baby
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     institution.
   source_url: https://www.myscheme.gov.in/schemes/fimdgc
   ask: Are you pregnant, or have you just had a baby girl?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: girl
   text: Your baby is a girl, born in a registered hospital or nursing home.

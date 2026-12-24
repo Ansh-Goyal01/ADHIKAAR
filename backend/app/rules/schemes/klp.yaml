@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Telangana?
   self_declared: true
   verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.
   source_url: https://www.myscheme.gov.in/schemes/klp
   ask: Is your daughter, or are you yourself, getting married?
-  review_status: encoded
+  review_status: verified
 - id: community
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.
   source_url: https://www.myscheme.gov.in/schemes/klp
   ask: Are you SC, ST, BC or EBC? (Minority families have their own scheme, Shaadi Mubarak.)
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
   clause: The applicant’s parental income should not exceed ₹2,00,000/- per annum.
   source_url: https://www.myscheme.gov.in/schemes/klp
   ask: Do the bride’s parents earn ₹2,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: village-limit
   text: Your income limit may be lower. For BC and EBC families in villages the state uses ₹1,50,000,

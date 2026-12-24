@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Jammu and Kashmir ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: The applicant should be a destitute widow/divorced/deserted woman.
   source_url: https://www.myscheme.gov.in/schemes/isss-wid
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: on-her-own
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
   clause: The applicant should be a destitute widow/divorced/deserted woman.
   source_url: https://www.myscheme.gov.in/schemes/isss-wid
   ask: Are you widowed, divorced or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The age of the applicant should be between 40 and 79 years.
   source_url: https://www.myscheme.gov.in/schemes/isss-wid
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -66,7 +66,7 @@ rules:
     be from the "Below Poverty Line (BPL)" Category.
   source_url: https://www.myscheme.gov.in/schemes/isss-wid
   ask: Is your yearly income less than ₹75,000, or do you have a below-poverty-line ration card?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-range
   text: The scheme page still says 40 to 79 years. The state's 2022 rules and 2025 rates cover other

@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The women's age should be between 18-59 years.
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The women's age should be between 18-59 years.
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Are you between 18 and 59?
-  review_status: encoded
+  review_status: verified
 - id: govt-family
   kind: exclude
   when:
@@ -48,7 +48,7 @@ rules:
     etc.
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Does anyone in your family have a government job or a government service pension?
-  review_status: encoded
+  review_status: verified
 - id: army-family
   kind: exclude
   when:
@@ -58,7 +58,7 @@ rules:
   clause: Category employees, serving/ex-servicemen and military widows
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Is anyone in your family a serving or retired soldier?
-  review_status: encoded
+  review_status: verified
 - id: taxpayer
   kind: exclude
   when:
@@ -68,7 +68,7 @@ rules:
   clause: for Goods and Services Tax Be a registered person and income tax payer etc.
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Does anyone in your family pay income tax?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -78,7 +78,7 @@ rules:
   clause: Social Security Pension Beneficiaries
   source_url: https://www.myscheme.gov.in/schemes/igpbssny
   ask: Do you already get a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: still-open
   text: Your family is on the state's list of very poor families. Names come from a survey, so ask

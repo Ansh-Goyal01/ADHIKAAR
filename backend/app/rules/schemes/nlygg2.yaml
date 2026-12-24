@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Gujarat?
   self_declared: true
   verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     school in Gujarat.
   source_url: https://www.myscheme.gov.in/schemes/nlygg2
   ask: Are you a girl in Class 9 to 12, or do you have a daughter of school age?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class
   text: Your daughter is in Class 9, 10, 11 or 12 at a school in Gujarat.

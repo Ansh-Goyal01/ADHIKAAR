@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Maharashtra?
   self_declared: true
   verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: card
   text: You have a ration card of any colour, or a Maharashtra domicile certificate if you have no

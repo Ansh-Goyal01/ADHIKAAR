@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of West Bengal?
   self_declared: true
   verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
     on the date of submitting her application.
   source_url: https://www.myscheme.gov.in/schemes/wbrupashree
   ask: Do you have a daughter, or are you an unmarried woman about to marry?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: The applicant's family income should not be more than ₹1,50,000/- per annum.
   source_url: https://www.myscheme.gov.in/schemes/wbrupashree
   ask: Is your family’s yearly income ₹1,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: ages
   text: The bride is 18 or older and the groom 21 or older.

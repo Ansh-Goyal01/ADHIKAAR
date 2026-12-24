@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Jharkhand?
   self_declared: true
   verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a female.
   source_url: https://www.myscheme.gov.in/schemes/jmmsy
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant's age should be between 21-49 years.
   source_url: https://www.myscheme.gov.in/schemes/jmmsy
   ask: Are you 18 to 49 years old?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -46,7 +46,7 @@ rules:
   clause: Income tax paying families.
   source_url: https://www.myscheme.gov.in/schemes/jmmsy
   ask: Does anyone in your family pay income tax?
-  review_status: encoded
+  review_status: verified
 - id: pension
   kind: exclude
   when:
@@ -58,7 +58,7 @@ rules:
     will not be provided the benefits of this scheme.
   source_url: https://www.myscheme.gov.in/schemes/jmmsy
   ask: Do you already get a widow, disability or other government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-18
   text: The scheme page says 21 years. The state lowered this to 18 in 2024, so ask before you apply.

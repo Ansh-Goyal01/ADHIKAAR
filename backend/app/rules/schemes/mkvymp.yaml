@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Madhya Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     time of their marriage.
   source_url: https://www.myscheme.gov.in/schemes/mkvymp
   ask: Do you have a daughter, or are you a woman who is going to marry?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: ages
   text: The bride is 18 or older and the groom is 21 or older.

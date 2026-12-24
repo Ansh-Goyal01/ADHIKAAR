@@ -2,8 +2,8 @@
   "dataset": "adhikaar-eligibility",
   "version": "v1",
   "license": "CC-BY-4.0",
-  "generated_at": "2026-12-24T12:43:57+00:00",
-  "source_commit": "7376b8a5b2584529c8b587b9fb49cc0709127bd5",
+  "generated_at": "2026-12-24T16:41:28+00:00",
+  "source_commit": "5dca4bbeec556959a9186fca0de67e417fcdf5ba",
   "counts": {
     "schemes": 362,
     "rules": 1154,
@@ -13,8 +13,8 @@
   },
   "files": {
     "rules.jsonl": {
-      "sha256": "c5c1c1d5b40dd632289d8264e8d5a6f3c27f76652c31691b7b57ef49b08d6613",
-      "bytes": 594719
+      "sha256": "0dcdc2adc9755dfc751fa88e521d5a9478adf76e1a6c38379290adf847a03be7",
+      "bytes": 595310
     },
     "schemes.jsonl": {
       "sha256": "3385140ef0a23ebce31ee931b769f2103daed43bb532ca921145f9262f47aaf3",
@@ -33,12 +33,12 @@
       "bytes": 1793
     },
     "DATASHEET.md": {
-      "sha256": "e99db462a126e020dc17711dbd441d14692524bc60ba55be82cf92681e88e903",
-      "bytes": 6364
+      "sha256": "4d80d238e109bc3300a0215c853b868bf86501b1e042953be012ae96fbbb5639",
+      "bytes": 6286
     },
     "README.md": {
-      "sha256": "8af1bed058bf5c018f06b6a2c5563f6f9a2fb317bda522a265fbd012800eafc6",
-      "bytes": 2967
+      "sha256": "bbd08c04da7861217a9b558ed59cd71cca86afaac00ea51977c79e15705c2617",
+      "bytes": 2973
     },
     "LICENSE": {
       "sha256": "fbd78d624c3fc382720e726bb3aa993770bbce0313f6c9eb9fad7057d42d0db8",

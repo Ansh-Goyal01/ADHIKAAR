@@ -46,7 +46,7 @@ rules:
   clause: A tapper who is a member of any pension scheme implemented by the Central/State Government
   source_url: https://www.myscheme.gov.in/schemes/pstsrp
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: tapper
   text: You tapped rubber on at least 90 days in the last year.

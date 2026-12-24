@@ -10,7 +10,7 @@ rules:
   clause: The applicant's disability should be more than 80%.
   source_url: https://www.myscheme.gov.in/schemes/igndps
   ask: What disability percentage does your disability certificate show?
-  review_status: encoded
+  review_status: verified
 - id: bpl-household
   kind: require
   self_declared: true

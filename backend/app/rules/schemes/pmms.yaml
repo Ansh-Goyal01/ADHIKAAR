@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Mizoram?
   self_declared: true
   verify_hint: Keep proof that you live in Mizoram ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -41,7 +41,7 @@ rules:
     in India.
   source_url: https://www.myscheme.gov.in/schemes/pmms
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: marks
   text: You got at least 60% or a first division in your last board or university exam.

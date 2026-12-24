@@ -14,7 +14,7 @@ rules:
   ask: Are you a permanent resident of Andhra Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Andhra Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: poor
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     three lakhs only).
   source_url: https://www.myscheme.gov.in/schemes/pi
   ask: Do you have a white (BPL) ration card, or do you live in a town on ₹3,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 - id: own-house
   kind: exclude
   when:
@@ -45,7 +45,7 @@ rules:
     Pradesh.
   source_url: https://www.myscheme.gov.in/schemes/pi
   ask: Does anyone in your family own a pucca house?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-plot
   text: Your family owns no house and no house plot anywhere in Andhra Pradesh, not even a kutcha

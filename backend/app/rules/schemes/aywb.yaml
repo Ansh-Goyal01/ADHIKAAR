@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of West Bengal?
   self_declared: true
   verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant must be a woman.
   source_url: https://www.myscheme.gov.in/schemes/aywb
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The applicant must be aged between 25 to 60 years,
   source_url: https://www.myscheme.gov.in/schemes/aywb
   ask: Are you 25 to 60 years old?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -51,7 +51,7 @@ rules:
   clause: The applicant must not be paying any Income Tax.
   source_url: https://www.myscheme.gov.in/schemes/aywb
   ask: Do you pay income tax yourself?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: still-open
   text: New forms were stopped after 25 August 2026. Ask the block or municipal office if they are

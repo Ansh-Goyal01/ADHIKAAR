@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Punjab?
   self_declared: true
   verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     with mental disabilities are eligible regardless of their specific disability.
   source_url: https://www.myscheme.gov.in/schemes/dpps
   ask: Do you have a disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The Annual Income of Family should not be more than Rs. 60,000/- per Year.
   source_url: https://www.myscheme.gov.in/schemes/dpps
   ask: Is your yearly income ₹60,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: half
   text: Your disability is more than 50%. The department also takes exactly 50%, so ask. A mental

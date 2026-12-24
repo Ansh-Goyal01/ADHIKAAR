@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Jharkhand?
   self_declared: true
   verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: village
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: No, the scheme primarily targets rural families.
   source_url: https://www.myscheme.gov.in/schemes/aay
   ask: Do you live in a village?
-  review_status: encoded
+  review_status: verified
 - id: home
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     for this scheme.
   source_url: https://www.myscheme.gov.in/schemes/aay
   ask: Is your home kutcha, or do you have no house (also if a disaster destroyed it)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: still-open
   text: The scheme was planned only up to 2025-26. It still has money for 2026-27, but ask the block

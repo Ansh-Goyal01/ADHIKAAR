@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Jharkhand?
   self_declared: true
   verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     assistance
   source_url: https://www.myscheme.gov.in/schemes/spksy
   ask: Do you have a daughter of school age, or are you a schoolgirl yourself?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -55,7 +55,7 @@ rules:
   clause: Mother/father will not be an income taxpayer.
   source_url: https://www.myscheme.gov.in/schemes/spksy
   ask: Do you or your child’s other parent pay income tax?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class
   text: Your daughter is in Class 8 to 12, or is 18 to 19 years old for the last ₹20,000.

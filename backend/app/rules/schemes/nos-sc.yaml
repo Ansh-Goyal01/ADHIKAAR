@@ -25,7 +25,7 @@ rules:
     Nomadic Tribe, Landless Agricultural Labourer, or a Traditional Artisan.
   source_url: https://www.myscheme.gov.in/schemes/nos-sc
   ask: Are you SC or DNT, or from a landless labourer's or traditional artisan's family?
-  review_status: encoded
+  review_status: verified
 - id: abroad
   kind: require
   when:
@@ -68,7 +68,7 @@ rules:
   clause: Bachelors Level courses, in any discipline, are not covered under this scheme.
   source_url: https://www.myscheme.gov.in/schemes/nos-sc
   ask: Are you still at school?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: offer
   text: You have an unconditional offer for a master's or PhD from a university abroad.

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Uttarakhand?
   self_declared: true
   verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be 60 years of age or above.
   source_url: https://www.myscheme.gov.in/schemes/oap
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
     to the BPL category.
   source_url: https://www.myscheme.gov.in/schemes/oap
   ask: Do you have a BPL card, or does your whole family earn ₹6,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -47,7 +47,7 @@ rules:
   clause: The applicant must not be receiving any other pension.
   source_url: https://www.myscheme.gov.in/schemes/oap
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: new-limit
   text: The scheme page still says ₹4,000 a month for the family. One report says ₹6,000 was announced

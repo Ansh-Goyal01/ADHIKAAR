@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Sikkim?
   self_declared: true
   verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a woman.
   source_url: https://www.myscheme.gov.in/schemes/suwps
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: unmarried
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should be unmarried.
   source_url: https://www.myscheme.gov.in/schemes/suwps
   ask: Have you never married?
-  review_status: encoded
+  review_status: verified
 - id: age-45-59
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
   clause: The applicant should be in the 45-59 years age group.
   source_url: https://www.myscheme.gov.in/schemes/suwps
   ask: Are you between 45 and 59 years old?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -56,7 +56,7 @@ rules:
   clause: The applicant should be from Below Poverty Line (BPL) family.
   source_url: https://www.myscheme.gov.in/schemes/suwps
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -67,7 +67,7 @@ rules:
     of the State or Central government.
   source_url: https://www.myscheme.gov.in/schemes/suwps
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 - id: own-income
   kind: exclude
   when:
@@ -79,4 +79,4 @@ rules:
   ask: Do you earn any money yourself?
   if_unknown: confirm
   confirm_text: You have no income of your own.
-  review_status: encoded
+  review_status: verified

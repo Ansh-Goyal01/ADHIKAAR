@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Puducherry?
   self_declared: true
   verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: Financial Assistance of ₹15,000/- in each case for the marriage of their two daughters.
   source_url: https://www.myscheme.gov.in/schemes/fampscb
   ask: Is your daughter, or are you yourself, getting married?
-  review_status: encoded
+  review_status: verified
 - id: sc-st
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The Parent/Guardian of the bride should be from a Scheduled Caste.
   source_url: https://www.myscheme.gov.in/schemes/fampscb
   ask: Are you SC or ST?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: The annual income of the parent/guardian should not exceed ₹2,00,000.
   source_url: https://www.myscheme.gov.in/schemes/fampscb
   ask: Do the bride’s parents earn ₹8,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: new-limit
   text: The scheme page still says ₹2,00,000. A March 2025 order raised it to ₹8,00,000, so ask before

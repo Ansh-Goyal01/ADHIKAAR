@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Jammu and Kashmir ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     ration card holder families.
   source_url: https://www.myscheme.gov.in/schemes/smaspg
   ask: Does your family have an Antyodaya or priority ration card?
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
   clause: The applicant must be a female.
   source_url: https://www.myscheme.gov.in/schemes/smaspg
   ask: Do you have a daughter to marry, or are you the bride?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: adult
   text: The bride is 18 or older.

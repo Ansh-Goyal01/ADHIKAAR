@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Manipur?
   self_declared: true
   verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     students, the scholarship will provide Rs. 6,000 per annum
   source_url: https://www.myscheme.gov.in/schemes/smsm
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: Yes, parent's/guardian's annual income from all sources should not exceed Rs. 4.5 lac.
   source_url: https://www.myscheme.gov.in/schemes/smsm
   ask: Is your family’s yearly income ₹4,50,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -57,7 +57,7 @@ rules:
   ask: Do you already get another scholarship?
   if_unknown: confirm
   confirm_text: You get no other scholarship for this course.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: rank
   text: You are near the top of Manipur’s own board list. Only about 300 are chosen after class 10

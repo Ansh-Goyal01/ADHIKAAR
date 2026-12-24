@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Telangana?
   self_declared: true
   verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: abroad
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should have obtained admission to an accredited Foreign University.
   source_url: https://www.myscheme.gov.in/schemes/cmossm
   ask: Do you want to study abroad?
-  review_status: encoded
+  review_status: verified
 - id: minority
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should belong to the minority community.
   source_url: https://www.myscheme.gov.in/schemes/cmossm
   ask: Are you from a minority community, such as Muslim or Christian?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: Family income should be less than ₹5 lakhs per annum from all sources.
   source_url: https://www.myscheme.gov.in/schemes/cmossm
   ask: Is your family’s yearly income under ₹5,00,000?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -57,7 +57,7 @@ rules:
     as of 1st July of the year.
   source_url: https://www.myscheme.gov.in/schemes/cmossm
   ask: Are you 35 or younger?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: student-age
   text: You (or your child, if it is for them) were not older than 35 on 1 July of the year of applying.

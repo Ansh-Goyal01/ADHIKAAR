@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Karnataka?
   self_declared: true
   verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a woman.
   source_url: https://www.myscheme.gov.in/schemes/us
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: wants-business
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     for undertaking business activities/ micro enterprises through banks and other financial institutions.
   source_url: https://www.myscheme.gov.in/schemes/us
   ask: Do you want to start or grow a small business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
   clause: The age of the applicant should be between 18 to 55 years for all categories.
   source_url: https://www.myscheme.gov.in/schemes/us
   ask: Are you between 18 and 55?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -76,7 +76,7 @@ rules:
     to general and special categories. No limit on family income for widowed or disabled women.
   source_url: https://www.myscheme.gov.in/schemes/us
   ask: Is your family’s yearly income under ₹1,50,000 (₹2,00,000 if you are SC or ST)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-21
   text: You may have to wait until you are 21. The page says 18, but the 2026 notice is reported to

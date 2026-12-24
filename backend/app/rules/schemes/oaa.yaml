@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Delhi?
   self_declared: true
   verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Applicants must be 60 years or older.
   source_url: https://www.myscheme.gov.in/schemes/oaa
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
     than Rs. 1,00,000.
   source_url: https://www.myscheme.gov.in/schemes/oaa
   ask: Is your family’s yearly income less than ₹1,00,000?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -46,7 +46,7 @@ rules:
     Government/other governmental local bodies or any other source for this purpose.
   source_url: https://www.myscheme.gov.in/schemes/oaa
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: places
   text: Delhi adds new names only while places are free. Ask the district social welfare office whether

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Maharashtra?
   self_declared: true
   verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: sc
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     and Nav-Buddha communities residing in rural & urban areas of Maharashtra.
   source_url: https://www.myscheme.gov.in/schemes/rassnb
   ask: Are you SC or Nav-Buddha (from a family that became Buddhist)?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
     - For Municipal Area, ₹1,50,000/- per annum. - For Municipal Corporation, ₹2,00,000/- per annum.
   source_url: https://www.myscheme.gov.in/schemes/rassnb
   ask: Is your family’s yearly income ₹1,20,000 or less (₹3,00,000 in a town)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: land
   text: You have your own plot, or a kutcha house on your own land, to build on.

@@ -3,7 +3,7 @@
 An **auditable, clause-cited dataset of Indian welfare-scheme eligibility rules**,
 plus a hand-labeled persona set for evaluating eligibility systems. Every rule
 carries the verbatim official text it encodes and a link to its government source.
-`review_status` says whether a person has read the rule (563) or only AI has checked it (591).
+`review_status` says whether a person has read the rule (all 1,154 today) or only AI has checked it.
 
 **License:** [CC BY 4.0](LICENSE) · **Datasheet:** [DATASHEET.md](DATASHEET.md) ·
 **Integrity:** [manifest.json](manifest.json) (counts + SHA-256 per file)

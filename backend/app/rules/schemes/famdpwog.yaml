@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Delhi?
   self_declared: true
   verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     or foster parents of an orphan girl or an orphan girl for her marriage.
   source_url: https://www.myscheme.gov.in/schemes/famdpwog
   ask: Are you a widow with a daughter, or is there a girl in your family who has lost her parents?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
     etc.) of the applicant.
   source_url: https://www.myscheme.gov.in/schemes/famdpwog
   ask: Is your own yearly income less than ₹1,00,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: orphan
   text: The bride has lost both parents, or her mother is a widow and applies for her.

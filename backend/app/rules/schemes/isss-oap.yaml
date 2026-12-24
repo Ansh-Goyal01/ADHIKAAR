@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Jammu and Kashmir ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The age of the applicant should be at least 60 Years for Men and at least 55 Years for Women.
   source_url: https://www.myscheme.gov.in/schemes/isss-oap
   ask: Are you 60 or older, or 55 or older if you are a woman?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
     be from the "Below Poverty Line (BPL)" Category.
   source_url: https://www.myscheme.gov.in/schemes/isss-oap
   ask: Is your yearly income less than ₹75,000, or do you have a below-poverty-line ration card?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-pension
   text: You get no other pension or monthly help from the government. You sign a paper saying so.

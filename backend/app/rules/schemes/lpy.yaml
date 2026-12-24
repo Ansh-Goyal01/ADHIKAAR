@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Rajasthan?
   self_declared: true
   verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     scheme.
   source_url: https://www.myscheme.gov.in/schemes/lpy
   ask: Are you pregnant, or do you have a daughter of 11 or younger?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: hospital
   text: Your daughter was born, or will be born, in a government hospital or a private one approved

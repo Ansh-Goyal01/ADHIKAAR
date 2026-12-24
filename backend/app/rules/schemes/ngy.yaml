@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Uttarakhand?
   self_declared: true
   verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -63,7 +63,7 @@ rules:
     is given when the girl passes Class 12th.'
   source_url: https://www.myscheme.gov.in/schemes/ngy
   ask: Are you pregnant, do you have a daughter, or are you a girl in or just out of Class 12?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -78,7 +78,7 @@ rules:
     BPL category to be eligible.
   source_url: https://www.myscheme.gov.in/schemes/ngy
   ask: Do you have a BPL card, or does your whole family earn ₹6,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: stage
   text: The girl was born in the last six months, or has passed Class 12 this year. There is no money

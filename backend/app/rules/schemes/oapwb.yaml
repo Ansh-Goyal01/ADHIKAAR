@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of West Bengal?
   self_declared: true
   verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     individuals, the age limit for eligibility is 55 years.
   source_url: https://www.myscheme.gov.in/schemes/oapwb
   ask: Are you 60 or older, or 55 or older with a disability?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: The income of the applicant should not exceed ₹ 1,000/- per month.
   source_url: https://www.myscheme.gov.in/schemes/oapwb
   ask: Is your own income ₹1,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -55,7 +55,7 @@ rules:
   clause: The applicant should not be a recipient of any other Government pension.
   source_url: https://www.myscheme.gov.in/schemes/oapwb
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: ten-years
   text: You have lived in West Bengal for the last 10 years. In hard cases the state can relax this.

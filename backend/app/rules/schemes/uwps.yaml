@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Uttarakhand?
   self_declared: true
   verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be a widow.
   source_url: https://www.myscheme.gov.in/schemes/uwps
   ask: Has your husband died?
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant must be a widow.
   source_url: https://www.myscheme.gov.in/schemes/uwps
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The widow must be at least 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/uwps
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -57,7 +57,7 @@ rules:
     BPL (Below Poverty Line) certificate.
   source_url: https://www.myscheme.gov.in/schemes/uwps
   ask: Do you have a BPL card, or does your whole family earn ₹4,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -67,7 +67,7 @@ rules:
   clause: The widow must not be receiving any other pension benefits.
   source_url: https://www.myscheme.gov.in/schemes/uwps
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: any-pension
   text: You get no other pension at all, such as a family pension from your husband’s job.

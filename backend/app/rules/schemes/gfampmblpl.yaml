@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Puducherry?
   self_declared: true
   verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   clause: The assistance is given for the performance of the marriage of one daughter only.
   source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
   ask: Is your daughter, or are you yourself, getting married?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -49,7 +49,7 @@ rules:
   clause: The annual income of the applicant should not exceed ₹75,000 per annum.
   source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
   ask: Does the parent who applies earn ₹75,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: five-years
   text: Your family is from Puducherry by birth, or has lived there for 5 years without a break.

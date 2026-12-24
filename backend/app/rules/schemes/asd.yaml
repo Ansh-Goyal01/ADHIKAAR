@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Punjab?
   self_declared: true
   verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
     and Scheduled Castes widows/divorcees at the time of their re-marriage.
   source_url: https://www.myscheme.gov.in/schemes/asd
   ask: Do you have a daughter to marry, or are you the bride?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -49,7 +49,7 @@ rules:
   clause: Annual income of the family from all sources does not exceed ₹32,790/-.
   source_url: https://www.myscheme.gov.in/schemes/asd
   ask: Is your family's yearly income ₹32,790 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: group
   text: Your family is SC, backward class, Christian or economically weaker, or the bride's mother

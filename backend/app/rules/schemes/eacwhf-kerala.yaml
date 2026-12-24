@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Kerala?
   self_declared: true
   verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
   ask: Does your family have a BPL or priority ration card, or is there a war widow or someone with
     HIV in it?
-  review_status: encoded
+  review_status: verified
 - id: woman-led
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
     to apply under this scheme.
   source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
   ask: Is your family run by a woman?
-  review_status: encoded
+  review_status: verified
 - id: child
   kind: require
   when:
@@ -73,7 +73,7 @@ rules:
   ask: Do you have a child in school or college?
   if_unknown: confirm
   confirm_text: You have a child in school or college, or you are that student.
-  review_status: encoded
+  review_status: verified
 - id: scholarship
   kind: exclude
   when:
@@ -85,7 +85,7 @@ rules:
   ask: Does the child already get another scholarship?
   if_unknown: confirm
   confirm_text: The child gets no other scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: alone
   text: The mother is widowed, divorced or left alone, or her husband is bedridden after a stroke

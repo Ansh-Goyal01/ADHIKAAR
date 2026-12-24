@@ -653,6 +653,7 @@ export const en = {
       limitsTitle: "What this can’t do yet",
       limitCoverage:
         "It checks {schemeCount} central and state schemes. India has thousands more, so “does not fit” here never means that no help exists.",
+      limitRead: "One person has compared the rules of all {schemeCount} schemes with their official pages. Nobody from a government office has.",
       limitUnread:
         "A person has compared the rules of {readCount} schemes with their official pages. AI wrote and checked the rules of the other {unreadCount}, and no person has read them yet. Those results always ask you to read the official page.",
       limitStates:

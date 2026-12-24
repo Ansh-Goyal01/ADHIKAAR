@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Gujarat?
   self_declared: true
   verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     or more and has a disability of more than 75%.
   source_url: https://www.myscheme.gov.in/schemes/fadedp
   ask: Are you 60 or older, or 45 or older with a disability above 75%?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/fadedp
   ask: Is your family’s yearly income ₹1,20,000 or less (₹1,50,000 in a town), or are you on the BPL
     list?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: son
   text: You have no son or grandson of 21 or older who is fit to earn, or you are on the BPL list

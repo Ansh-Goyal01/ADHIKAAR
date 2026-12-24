@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Rajasthan?
   self_declared: true
   verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     or older
   source_url: https://www.myscheme.gov.in/schemes/mvspy
   ask: Are you a woman of 55 or older, or a man of 58 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/mvspy
   ask: Do you have a BPL or Antyodaya card, or do you and your husband or wife together earn less
     than ₹48,000 a year? (Sahariya, Kathaudi and Khairwa families need neither.)
-  review_status: encoded
+  review_status: verified
 checks:
 - id: couple
   text: Your own income and your husband’s or wife’s, added together, are less than ₹48,000 a year.

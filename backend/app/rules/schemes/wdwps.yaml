@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Punjab?
   self_declared: true
   verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: All eligible female from the Punjab State.
   source_url: https://www.myscheme.gov.in/schemes/wdwps
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: on-her-own
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
   clause: All eligible female from the Punjab State.
   source_url: https://www.myscheme.gov.in/schemes/wdwps
   ask: Are you widowed, divorced, unmarried, or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: under-58
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
   clause: 'Widow or Destitute Women: Below 58 Years.'
   source_url: https://www.myscheme.gov.in/schemes/wdwps
   ask: Are you younger than 58?
-  review_status: encoded
+  review_status: verified
 - id: single-30
   kind: require
   when:
@@ -67,7 +67,7 @@ rules:
   clause: 'Unmarried Women: Above 30 Years.'
   source_url: https://www.myscheme.gov.in/schemes/wdwps
   ask: If you never married, are you 30 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -81,7 +81,7 @@ rules:
   clause: The Annual Income of Beneficiary should not be more than Rs. 60,000/-per year .
   source_url: https://www.myscheme.gov.in/schemes/wdwps
   ask: Is your own yearly income ₹60,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: family-income
   text: The scheme page counts only your own income. In 2026 the minister spoke of your whole family's

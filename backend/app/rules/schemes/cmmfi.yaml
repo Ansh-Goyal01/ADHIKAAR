@@ -14,7 +14,7 @@ rules:
   ask: Are you a permanent resident of Nagaland?
   self_declared: true
   verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: wants-business
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     for a better livelihood would be assisted as per the norms of the Scheme.
   source_url: https://www.myscheme.gov.in/schemes/cmmfi
   ask: Do you want to start or grow a business or farm project?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: indigenous
   text: You are an indigenous inhabitant of Nagaland and can show the certificate.

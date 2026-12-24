@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chandigarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chandigarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     to avail the benefit of same.
   source_url: https://www.myscheme.gov.in/schemes/disabled-pension
   ask: Is your disability 40% or more?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The family income of the applicant should not exceed ₹1.50 lacs annually.
   source_url: https://www.myscheme.gov.in/schemes/disabled-pension
   ask: Is your family's yearly income ₹1,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: three-years
   text: You have lived in Chandigarh for more than 3 years and have a paper that shows it.

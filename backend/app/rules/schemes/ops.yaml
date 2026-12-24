@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     are eligible to apply for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/ops
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-limit
   text: The scheme page still says your family must earn ₹35,000 a year or less. The state announced

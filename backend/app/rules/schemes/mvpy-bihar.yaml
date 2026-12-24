@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Bihar?
   self_declared: true
   verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The age of the applicant should be 60 years or above.
   source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -33,7 +33,7 @@ rules:
     or social security pension any other source for this purpose.
   source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: retired
   text: You are not a retired government employee, and you get no family pension from a government

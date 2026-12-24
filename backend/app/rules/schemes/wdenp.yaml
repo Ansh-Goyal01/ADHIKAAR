@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Applicant must be a widow, deserted woman, or unmarried woman.
   source_url: https://www.myscheme.gov.in/schemes/wdenp
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: on-her-own
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
   clause: Applicant must be a widow, deserted woman, or unmarried woman.
   source_url: https://www.myscheme.gov.in/schemes/wdenp
   ask: Are you widowed, divorced, unmarried, or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: single-45
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     of 45 years.
   source_url: https://www.myscheme.gov.in/schemes/wdenp
   ask: If you never married, are you 45 or older?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age
   text: You are above 45. The page says so in one place but not in its main rules, so ask if you are

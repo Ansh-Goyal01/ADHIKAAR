@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Nagaland?
   self_declared: true
   verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant must be a student in a Post-matric class.
   source_url: https://www.myscheme.gov.in/schemes/nsms
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -48,7 +48,7 @@ rules:
   ask: Do you already get another scholarship?
   if_unknown: confirm
   confirm_text: You get no other scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: marks
   text: You got 70% to 80% or more in your last exam. The exact mark depends on your course.

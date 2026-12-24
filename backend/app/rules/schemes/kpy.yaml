@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Uttarakhand?
   self_declared: true
   verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be above 60 years of age.
   source_url: https://www.myscheme.gov.in/schemes/kpy
   ask: Are you 60 or older?
-  review_status: encoded
+  review_status: verified
 - id: farmer
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant must be a farmer actively engaged in cultivating their own land.
   source_url: https://www.myscheme.gov.in/schemes/kpy
   ask: Are you a farmer?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: exactly-60
   text: The scheme page says above 60. If you are exactly 60, ask before you apply.

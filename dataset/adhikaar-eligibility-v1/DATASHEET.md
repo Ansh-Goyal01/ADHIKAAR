@@ -71,8 +71,7 @@ diffs them against the committed corpus, so drift in the official text is detect
 **Encoding process.** Each clause became a typed condition over a fixed household-fact
 schema. Rules carry a `review_status`: `verified` (a person read the rule beside its
 source clause) or `encoded` (AI wrote and checked it, and no person has read it yet).
-563 rules are `verified` and 591 are `encoded`: those of the 157 state schemes added last and
-of nine schemes that changed after they were read. The personas have no gold labels for the 311
+All 1,154 rules are `verified`: one person, the author, read them. The personas have no gold labels for the 311
 schemes added in December 2026; `backend/evals/blind_cases.jsonl` tests those.
 
 **Build.** The bundle is a deterministic projection produced by

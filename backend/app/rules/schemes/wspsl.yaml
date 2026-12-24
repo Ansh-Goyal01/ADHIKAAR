@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Lakshadweep?
   self_declared: true
   verify_hint: Keep proof that you live in Lakshadweep ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant is not eligible if she has remarried.
   source_url: https://www.myscheme.gov.in/schemes/wspsl
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should be a widow.
   source_url: https://www.myscheme.gov.in/schemes/wspsl
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     per annum).
   source_url: https://www.myscheme.gov.in/schemes/wspsl
   ask: Is your own income ₹1,500 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -58,7 +58,7 @@ rules:
     the government.
   source_url: https://www.myscheme.gov.in/schemes/wspsl
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: remarried
   text: You have not married again.

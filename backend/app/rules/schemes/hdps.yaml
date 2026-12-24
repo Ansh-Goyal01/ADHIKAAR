@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Haryana?
   self_declared: true
   verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
   clause: The applicant should have a disability ranging from 60% to 100%.
   source_url: https://www.myscheme.gov.in/schemes/hdps
   ask: Is your disability 60% or more, or do you have haemophilia, thalassaemia or sickle cell disease?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: The applicant should be 18 years of age or older.
   source_url: https://www.myscheme.gov.in/schemes/hdps
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -67,7 +67,7 @@ rules:
     labour as notified by the Labour Department.
   source_url: https://www.myscheme.gov.in/schemes/hdps
   ask: Do you yourself earn ₹15,220 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: blood-illness
   text: You have haemophilia, thalassaemia or sickle cell disease. Below 60% only these may count,

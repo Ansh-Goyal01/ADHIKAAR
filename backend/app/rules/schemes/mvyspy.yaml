@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Rajasthan?
   self_declared: true
   verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: condition
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     than 3 feet 6 inches. - Suffering from Eunuchism. - Cured leprosy or Silicosis disease.
   source_url: https://www.myscheme.gov.in/schemes/mvyspy
   ask: Do you have a disability of 40% or more, cured leprosy or silicosis, or are you transgender?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: Annual family income must not exceed ₹60,000/-
   source_url: https://www.myscheme.gov.in/schemes/mvyspy
   ask: Is your family’s yearly income ₹60,000 or less, or do you have a BPL card?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: which
   text: You have cured leprosy or silicosis (lung disease from stone dust), are transgender, or are

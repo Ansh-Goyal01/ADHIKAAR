@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Tripura?
   self_declared: true
   verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     Deserted Women, Unmarried Women
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: on-her-own-now
   kind: require
   when:
@@ -41,7 +41,7 @@ rules:
     Deserted Women, Unmarried Women
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Are you widowed, divorced, unmarried, or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: age-18-59
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
   clause: The age of the applicant should be between 18 to 59 years.
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Are you between 18 and 59 years old?
-  review_status: encoded
+  review_status: verified
 - id: unmarried-45
   kind: require
   when:
@@ -69,7 +69,7 @@ rules:
   clause: In the case of unmarried women, the age should be 45 years or above.
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Have you been married, or are you 45 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -79,7 +79,7 @@ rules:
   clause: The annual income of the family of the applicant should not exceed ₹1,00,000/-.
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Is your family’s yearly income ₹1,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: govt-job
   kind: exclude
   when:
@@ -90,7 +90,7 @@ rules:
     a government Job.
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Does anyone in your family have a government job?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -102,7 +102,7 @@ rules:
     Govt. of Tripura are not eligible.
   source_url: https://www.myscheme.gov.in/schemes/mssp-vm
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 - id: income-tax
   kind: exclude
   when:
@@ -118,7 +118,7 @@ rules:
   ask: Do you pay income tax?
   if_unknown: confirm
   confirm_text: You do not pay income tax.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: family-pension
   text: Your family has nobody else on this ₹2,000 state pension, apart from a disabled or very ill

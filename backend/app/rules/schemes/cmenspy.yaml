@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Rajasthan?
   self_declared: true
   verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: a pension amount is given to all the divorced, widowed or abandoned women of Rajasthan
   source_url: https://www.myscheme.gov.in/schemes/cmenspy
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: status
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: a pension amount is given to all the divorced, widowed or abandoned women of Rajasthan
   source_url: https://www.myscheme.gov.in/schemes/cmenspy
   ask: Are you widowed, divorced or separated, or has your husband left you?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
   clause: The applicant's age should be 18 years or more.
   source_url: https://www.myscheme.gov.in/schemes/cmenspy
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
     for subsistence. (or) - Annual income from all sources should be less than Rs. 48,000/-.
   source_url: https://www.myscheme.gov.in/schemes/cmenspy
   ask: Do you have no regular income of your own, or less than ₹48,000 a year?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: deserted
   text: If your husband left you, the SDM or block development office can certify it.

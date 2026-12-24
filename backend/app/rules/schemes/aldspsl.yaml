@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Lakshadweep?
   self_declared: true
   verify_hint: Keep proof that you live in Lakshadweep ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a divorced, abandoned, or destitute woman.
   source_url: https://www.myscheme.gov.in/schemes/aldspsl
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: not-married
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
   clause: The applicant should be a divorced, abandoned, or destitute woman.
   source_url: https://www.myscheme.gov.in/schemes/aldspsl
   ask: Are you widowed, divorced, unmarried, or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
     per month (₹18,000/- per annum).
   source_url: https://www.myscheme.gov.in/schemes/aldspsl
   ask: Is your own income ₹1,500 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -65,7 +65,7 @@ rules:
     the government.
   source_url: https://www.myscheme.gov.in/schemes/aldspsl
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: left
   text: You have nobody to support you, if you are not divorced or left by your husband.

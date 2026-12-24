@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Meghalaya?
   self_declared: true
   verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age-18
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be 18 years of age or above.
   source_url: https://www.myscheme.gov.in/schemes/cmhap
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     or the Low Income Group (income between ₹1,00,001 and ₹2,00,000).
   source_url: https://www.myscheme.gov.in/schemes/cmhap
   ask: Is your family’s yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: pucca-house
   kind: exclude
   when:
@@ -43,7 +43,7 @@ rules:
   clause: The applicant should not own a pucca house in their or any family member's name.
   source_url: https://www.myscheme.gov.in/schemes/cmhap
   ask: Does anyone in your family own a pucca house?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: still-open
   text: You should first ask the block or housing office if new names are being taken. We found no

@@ -37,7 +37,7 @@ rules:
   clause: 'Day Scholars: Class 1st to 10th'
   source_url: https://www.myscheme.gov.in/schemes/pmscteoicphh
   ask: Are you in Class 1 to 10?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-class
   text: The child is in Class 1 to 10.

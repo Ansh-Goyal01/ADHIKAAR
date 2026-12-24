@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Delhi?
   self_declared: true
   verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Patients with annual family income up to Rs 3 lacs are eligible.
   source_url: https://www.myscheme.gov.in/schemes/dak
   ask: Is your family’s yearly income ₹3,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: patient
   text: Someone in your family needs an operation, treatment or a costly test at a government hospital

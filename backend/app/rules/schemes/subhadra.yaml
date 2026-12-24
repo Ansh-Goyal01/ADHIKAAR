@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Odisha?
   self_declared: true
   verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     to social safety nets.
   source_url: https://www.myscheme.gov.in/schemes/subhadra
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     date.
   source_url: https://www.myscheme.gov.in/schemes/subhadra
   ask: Are you 21 to 59 years old?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
     family income is not more than ₹2,50,000/-.
   source_url: https://www.myscheme.gov.in/schemes/subhadra
   ask: Do you have a ration card, or is your family’s yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -68,7 +68,7 @@ rules:
   clause: The applicant should not be an Income Tax Payee.
   source_url: https://www.myscheme.gov.in/schemes/subhadra
   ask: Do you pay income tax yourself?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: window
   text: New names are taken only at set times. The last time was April 2026, so ask when forms open

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Tripura?
   self_declared: true
   verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter-under-15
   kind: require
   when:
@@ -28,7 +28,7 @@ rules:
     the age of 15 years.
   source_url: https://www.myscheme.gov.in/schemes/tsigc
   ask: Is your youngest daughter under 15?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
     to parents having less than ₹1,00,000/- of family income per annum is eligible.
   source_url: https://www.myscheme.gov.in/schemes/tsigc
   ask: Do you have a BPL card, or is your family’s yearly income under ₹1,00,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: two-girls
   text: Your family does not already get this money for two girls.

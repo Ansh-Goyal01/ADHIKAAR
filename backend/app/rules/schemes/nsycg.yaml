@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chhattisgarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
     can be submitted until the girl is five years old.
   source_url: https://www.myscheme.gov.in/schemes/nsycg
   ask: Are you pregnant, or do you have a daughter under 2 (under 5 if a parent has died)?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -60,7 +60,7 @@ rules:
   clause: The girl must belong to a family living below the poverty line.
   source_url: https://www.myscheme.gov.in/schemes/nsycg
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: which-scheme
   text: The state announced a new girls’ scheme in 2026, Rani Durgavati, with ₹1,50,000. Ask the Anganwadi

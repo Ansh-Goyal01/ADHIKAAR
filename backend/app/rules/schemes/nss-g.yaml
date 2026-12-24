@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Gujarat?
   self_declared: true
   verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: pregnant
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be a pregnant woman or a lactating mother.
   source_url: https://www.myscheme.gov.in/schemes/nss-g
   ask: Are you pregnant, or have you had a baby in the last few months?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant's family income must not be more than ₹8,00,000/- per year.
   source_url: https://www.myscheme.gov.in/schemes/nss-g
   ask: Is your family’s yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: group
   text: You are a woman farmer, or have a food-ration, Ayushman, e-Shram or NREGA job card. Some sites

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Karnataka?
   self_declared: true
   verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a woman.
   source_url: https://www.myscheme.gov.in/schemes/gls
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: tax
   kind: exclude
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The families where the woman head is paying income tax or GST.
   source_url: https://www.myscheme.gov.in/schemes/gls
   ask: Do you yourself pay income tax?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: head
   text: You are named as the head of the family on the ration card.

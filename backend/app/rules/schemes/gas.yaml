@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Goa?
   self_declared: true
   verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a married woman.
   source_url: https://www.myscheme.gov.in/schemes/gas
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: married
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     and divorcees.
   source_url: https://www.myscheme.gov.in/schemes/gas
   ask: Are you married, widowed or divorced?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
   clause: The applicant should be above the age of 18 years.
   source_url: https://www.myscheme.gov.in/schemes/gas
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
     per annum.
   source_url: https://www.myscheme.gov.in/schemes/gas
   ask: Do you and your husband together earn ₹5,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 - id: dsss
   kind: exclude
   when:
@@ -80,7 +80,7 @@ rules:
     Social Security Scheme (DSSS) rolled out by the Directorate of Social Welfare, Government of Goa.
   source_url: https://www.myscheme.gov.in/schemes/gas
   ask: Do you already get the Dayanand Social Security (DSSS) pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: husband-dsss
   text: Your husband does not get the Dayanand Social Security (DSSS) pension.

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Karnataka?
   self_declared: true
   verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: minority
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The student should belong to the State Religious Minority Community.
   source_url: https://www.myscheme.gov.in/schemes/aels
   ask: Are you from a minority community (Muslim, Christian, Jain, Sikh, Buddhist or Parsi)?
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
   clause: The scheme aims to provide loans to students who wish to pursue professional courses
   source_url: https://www.myscheme.gov.in/schemes/aels
   ask: Are you in college, or finishing class 12?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -56,7 +56,7 @@ rules:
   clause: The annual income of the family should not exceed ₹8,00,000/-.
   source_url: https://www.myscheme.gov.in/schemes/aels
   ask: Is your family’s yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: professional-course
   text: Your course is a professional one, such as medicine, engineering, pharmacy, law, management

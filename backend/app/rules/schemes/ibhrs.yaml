@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Kerala?
   self_declared: true
   verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant must be a widow, divorced woman, or abandoned woman.
   source_url: https://www.myscheme.gov.in/schemes/ibhrs
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: alone
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The applicant must be a widow, divorced woman, or abandoned woman.
   source_url: https://www.myscheme.gov.in/schemes/ibhrs
   ask: Are you a widow, divorced, or left by your husband?
-  review_status: encoded
+  review_status: verified
 - id: community
   kind: require
   when:
@@ -52,7 +52,7 @@ rules:
     Christian, Buddhist, Sikh, Parsi, or Jain.'
   source_url: https://www.myscheme.gov.in/schemes/ibhrs
   ask: Are you Muslim, Christian, Buddhist, Sikh, Parsi or Jain?
-  review_status: encoded
+  review_status: verified
 - id: no-house
   kind: exclude
   when:
@@ -64,7 +64,7 @@ rules:
   ask: Do you have no house at all?
   if_unknown: confirm
   confirm_text: The house to be repaired is yours or your husband’s.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: round
   text: The 2026-27 forms closed on 22 October 2026. Ask the collectorate when they open again.

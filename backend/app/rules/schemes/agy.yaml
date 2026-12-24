@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Odisha?
   self_declared: true
   verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: village
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     in a kutcha house.
   source_url: https://www.myscheme.gov.in/schemes/agy
   ask: Do you live in a village?
-  review_status: encoded
+  review_status: verified
 - id: home
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
     in a kutcha house.
   source_url: https://www.myscheme.gov.in/schemes/agy
   ask: Is your home kutcha, or do you have no house (also if a flood, storm or fire destroyed it)?
-  review_status: encoded
+  review_status: verified
 - id: govt
   kind: exclude
   when:
@@ -50,7 +50,7 @@ rules:
     employee or pensioner.
   source_url: https://www.myscheme.gov.in/schemes/agy
   ask: Is anyone in your family a government employee or pensioner?
-  review_status: encoded
+  review_status: verified
 - id: earner
   kind: exclude
   when:
@@ -60,7 +60,7 @@ rules:
   clause: Any family member earns more than ₹15,000/- per month.
   source_url: https://www.myscheme.gov.in/schemes/agy
   ask: Do you earn more than ₹15,000 a month?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: group
   text: Your family has forest-rights land, or a main earner with 40% disability, or is poor and was

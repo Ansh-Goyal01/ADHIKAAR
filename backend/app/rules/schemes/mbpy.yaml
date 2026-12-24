@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Odisha?
   self_declared: true
   verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -60,7 +60,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/mbpy
   ask: Are you 60 or older, a widow, a poor unmarried or divorced woman, a person with 40% disability,
     or left disabled by leprosy?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -70,7 +70,7 @@ rules:
   clause: The applicant has family income from all sources not exceeding ₹ 24,000/- per annum.
   source_url: https://www.myscheme.gov.in/schemes/mbpy
   ask: Is your family’s yearly income ₹60,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -81,7 +81,7 @@ rules:
     government or any organization aided by either Government.
   source_url: https://www.myscheme.gov.in/schemes/mbpy
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: new-limit
   text: The scheme page says family income up to ₹24,000 a year. A newer government guide says ₹60,000,

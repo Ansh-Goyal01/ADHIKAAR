@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Dadra and Nagar Haveli and Daman and Diu ready, such as
     a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: baby
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     of the U.T. of Dadra & Nagar Haveli & Daman & Diu.
   source_url: https://www.myscheme.gov.in/schemes/dds
   ask: Are you pregnant, or have you just had a baby girl?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: three-months
   text: You apply within three months of the birth.

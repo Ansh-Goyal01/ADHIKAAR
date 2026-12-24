@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Rajasthan?
   self_declared: true
   verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: govt-family
   text: Your family has no regular government job or government pension that already pays for treatment.

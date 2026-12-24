@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Nagaland?
   self_declared: true
   verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: school-child
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: Scholarship for Persons with Disabilities will be applicable from Class I to Class VIII.
   source_url: https://www.myscheme.gov.in/schemes/sdsspd
   ask: Is the child in class 1 to 8?
-  review_status: encoded
+  review_status: verified
 - id: disability-40
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
     under this scheme.
   source_url: https://www.myscheme.gov.in/schemes/sdsspd
   ask: What percentage is on the child’s disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     ₹2.50 lakhs.
   source_url: https://www.myscheme.gov.in/schemes/sdsspd
   ask: Is your family’s yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -67,7 +67,7 @@ rules:
   ask: Does the child already get another scholarship?
   if_unknown: confirm
   confirm_text: Your child gets no other scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-class
   text: Your child, the one with the disability, is in class 1 to 8.

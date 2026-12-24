@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Bihar?
   self_declared: true
   verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     in an authorized institute.
   source_url: https://www.myscheme.gov.in/schemes/bsccs
   ask: Are you studying, or have you got admission to, a course after Class 12?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -63,7 +63,7 @@ rules:
     to be benefited under this scheme.
   source_url: https://www.myscheme.gov.in/schemes/bsccs
   ask: Are you 25 or younger (30 for a master’s course)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: master-age
   text: The scheme page says 25 years. Reports say master’s students can apply up to 30, so ask before

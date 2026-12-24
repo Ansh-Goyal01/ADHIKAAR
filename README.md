@@ -59,7 +59,7 @@ flowchart LR
 
 **Results are trips, not a list.** Each scheme says where it is applied for, in [data/apply_places.yaml](data/apply_places.yaml), with the official words behind it. A test fails if those words are not on the official page. Where one pension rules out another, the plan says so.
 
-**It says who read the rules.** I have read the rules of 191 schemes against the official text. AI wrote and checked the rules of the other 166; no person has read them yet. They are the 157 state schemes added last, and nine whose rules changed after I had read them. For those schemes the best result is "likely", and the result says that no person has compared the rules. [docs/rule-signoff.md](docs/rule-signoff.md) lists the 591 rules still to read, each beside its official sentence.
+**It says who read the rules.** AI wrote most of the rules, and I have read all 1,154 against the official text. When a rule is new or changed, its scheme goes back to "likely" at best, and the result says that no person has compared it yet. [docs/rule-signoff.md](docs/rule-signoff.md) lists whatever is still to read, beside its official sentence.
 
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
@@ -102,7 +102,7 @@ Unlike the website, this does send answers over the internet: to the assistant, 
 
 - 357 schemes: 160 central, 39 of Uttar Pradesh, and 3 to 6 of the best known in every other state and union territory. India has thousands more. "Does not fit" here never means no help exists.
 - It believes what people type. Offices check papers.
-- One person has read the rules of 191 schemes. Nobody has read the other 166, and nobody from a government office has read any.
+- One person has read the rules. Nobody from a government office has.
 - Some big state schemes are missing, because myScheme has no page for them: Delhi Lakshmi, Haryana's Lado Lakshmi, Tamil Nadu's Magalir Urimai Thogai, Telangana's Cheyutha pensions and others.
 - Many state scholarships open once a year. The dates in the notes are for 2026-27 and will go stale.
 - Every language except English was translated by machine and needs a native speaker.
@@ -162,10 +162,9 @@ To deploy, point Vercel at `frontend/`. It needs no environment variables.
 
 ## Next
 
-1. A person reads the 591 unread rules.
-2. Test people written by someone outside the project, such as a service-centre operator.
-3. About 50 real users, and what stopped them.
-4. The big state schemes that myScheme has no page for.
+1. Test people written by someone outside the project, such as a service-centre operator.
+2. About 50 real users, and what stopped them.
+3. The big state schemes that myScheme has no page for.
 
 ## Sources
 

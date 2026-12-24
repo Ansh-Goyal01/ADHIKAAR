@@ -15,7 +15,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Andaman and Nicobar Islands ready, such as a domicile or
     residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -29,7 +29,7 @@ rules:
   clause: The applicant should be a poor widow.
   source_url: https://www.myscheme.gov.in/schemes/aniwps
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
   clause: The household income of the applicant does not exceed ₹4000/- per month.
   source_url: https://www.myscheme.gov.in/schemes/aniwps
   ask: Is your household’s income ₹4,000 a month (₹48,000 a year) or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -50,7 +50,7 @@ rules:
     government or any other source.
   source_url: https://www.myscheme.gov.in/schemes/aniwps
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-other-help
   text: You get no other regular money help, from the government or anyone else.

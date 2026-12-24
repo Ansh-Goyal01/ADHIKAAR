@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Assam?
   self_declared: true
   verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     not very sound
   source_url: https://www.myscheme.gov.in/schemes/ags
   ask: Do you have a daughter, or are you the bride?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
   clause: The total income of the parents of the applicant girl should be below Rs 5.00 Lakh per annum.
   source_url: https://www.myscheme.gov.in/schemes/ags
   ask: Is the yearly income of the bride’s parents under ₹5,00,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: same-day
   text: The bride must apply on the same day she applies to register the marriage.

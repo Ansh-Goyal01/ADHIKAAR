@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Madhya Pradesh?
   self_declared: true
   verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
   clause: The girl child should be born on or after January 1, 2006.
   source_url: https://www.myscheme.gov.in/schemes/lly
   ask: Are you pregnant, or do you have a daughter born in 2006 or later?
-  review_status: encoded
+  review_status: verified
 - id: taxpayer
   kind: exclude
   when:
@@ -44,7 +44,7 @@ rules:
   clause: Parents should not be income taxpayers.
   source_url: https://www.myscheme.gov.in/schemes/lly
   ask: Do you pay income tax?
-  review_status: encoded
+  review_status: verified
 - id: many-children
   kind: exclude
   when:
@@ -59,7 +59,7 @@ rules:
     birth of the second child.
   source_url: https://www.myscheme.gov.in/schemes/lly
   ask: How many children do you have?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: late
   text: Your daughter is under one year old, or is already registered. A late form needs the District

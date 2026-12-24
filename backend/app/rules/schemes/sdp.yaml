@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Mizoram?
   self_declared: true
   verify_hint: Keep proof that you live in Mizoram ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant must be entirely blind or bedridden due to a disability.
   source_url: https://www.myscheme.gov.in/schemes/sdp
   ask: Do you have a disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should be from the Below Poverty Line (BPL) family.
   source_url: https://www.myscheme.gov.in/schemes/sdp
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: blind-or-bedridden
   text: You are fully blind, or cannot leave your bed because of a disability.

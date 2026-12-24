@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Manipur?
   self_declared: true
   verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: No, only female candidates can apply to this scheme.
   source_url: https://www.myscheme.gov.in/schemes/fapnw
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should be a Widow.
   source_url: https://www.myscheme.gov.in/schemes/fapnw
   ask: Has your husband died?
-  review_status: encoded
+  review_status: verified
 - id: age-18-40
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
   clause: The age of applicant should be between 18-40 years.
   source_url: https://www.myscheme.gov.in/schemes/fapnw
   ask: Are you between 18 and 40 years old?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -56,7 +56,7 @@ rules:
   clause: The applicant should belong to a Below Poverty Line (BPL) household.
   source_url: https://www.myscheme.gov.in/schemes/fapnw
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: central-pension
   text: You do not get the central government’s widow pension.

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Karnataka?
   self_declared: true
   verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     scheme.
   source_url: https://www.myscheme.gov.in/schemes/bys
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: Girl children must be born after 31 March 2006 in a BPL family.
   source_url: https://www.myscheme.gov.in/schemes/bys
   ask: Do you have a BPL ration card?
-  review_status: encoded
+  review_status: verified
 - id: born-after-2006
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: Girl children must be born after 31 March 2006 in a BPL family.
   source_url: https://www.myscheme.gov.in/schemes/bys
   ask: Was your daughter born after 31 March 2006?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-year
   text: Your daughter’s birth was registered before she turned 1. If she is older and was never enrolled,

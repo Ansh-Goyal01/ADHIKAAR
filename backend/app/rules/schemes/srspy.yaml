@@ -38,7 +38,7 @@ rules:
     education board/university.
   source_url: https://www.myscheme.gov.in/schemes/srspy
   ask: Are you a student?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-studies
   text: The child studies at a school or college now.

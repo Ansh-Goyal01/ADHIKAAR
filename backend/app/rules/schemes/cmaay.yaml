@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
     certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: who
   text: You have an Arunachal tribe certificate, or a resident certificate in Changlang, Lohit or

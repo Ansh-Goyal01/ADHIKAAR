@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Jharkhand?
   self_declared: true
   verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: ration
   text: Your family has a pink, yellow or green Jharkhand ration card, or is on the 2011 poverty survey

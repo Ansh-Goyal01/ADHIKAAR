@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Telangana?
   self_declared: true
   verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: abroad
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The students should have obtained admission to an accredited Foreign University.
   source_url: https://www.myscheme.gov.in/schemes/mjpovnbcebcs
   ask: Do you want to study abroad?
-  review_status: encoded
+  review_status: verified
 - id: community
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The applicant should belong to the Backward Classes & Economically Backward Classes community.
   source_url: https://www.myscheme.gov.in/schemes/mjpovnbcebcs
   ask: Are you BC, or from an economically backward (EBC) family?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: Family income shall be less than ₹5.00 Lakhs per annum from all sources.
   source_url: https://www.myscheme.gov.in/schemes/mjpovnbcebcs
   ask: Is your family’s yearly income under ₹5,00,000?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -72,7 +72,7 @@ rules:
   clause: The student’s age should be less than 35 years as of 1st July of the year of advertisement.
   source_url: https://www.myscheme.gov.in/schemes/mjpovnbcebcs
   ask: Are you under 35?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: student-age
   text: You (or your child, if it is for them) were under 35 on 1 July of the year of applying.

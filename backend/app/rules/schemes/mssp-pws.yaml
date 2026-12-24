@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Tripura?
   self_declared: true
   verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be a Person with Disability.
   source_url: https://www.myscheme.gov.in/schemes/mssp-pws
   ask: Do you have a disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: age-10
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The age of the applicant should be 10 years and above.
   source_url: https://www.myscheme.gov.in/schemes/mssp-pws
   ask: Is the disabled person 10 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The annual income of the family of the applicant should not exceed ₹1,00,000/-
   source_url: https://www.myscheme.gov.in/schemes/mssp-pws
   ask: Is your family’s yearly income ₹1,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: govt-job
   kind: exclude
   when:
@@ -53,7 +53,7 @@ rules:
     a Government Job.
   source_url: https://www.myscheme.gov.in/schemes/mssp-pws
   ask: Does anyone in your family have a government job?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -65,7 +65,7 @@ rules:
     Govt. of Tripura are not eligible.
   source_url: https://www.myscheme.gov.in/schemes/mssp-pws
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 - id: income-tax
   kind: exclude
   when:
@@ -81,7 +81,7 @@ rules:
   ask: Do you pay income tax?
   if_unknown: confirm
   confirm_text: You do not pay income tax.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: percent-60
   text: Your disability is above 60%. The state order says this, though the scheme page does not.

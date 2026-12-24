@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Tamil Nadu?
   self_declared: true
   verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -27,7 +27,7 @@ rules:
   clause: The applicant should be a widow.
   source_url: https://www.myscheme.gov.in/schemes/dwps
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: The applicant's age should be 18 years and above.
   source_url: https://www.myscheme.gov.in/schemes/dwps
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: destitute
   text: You have no regular income and no one who supports you.

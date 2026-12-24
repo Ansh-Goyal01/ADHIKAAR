@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Lakshadweep?
   self_declared: true
   verify_hint: Keep proof that you live in Lakshadweep ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be above 60 years of age.
   source_url: https://www.myscheme.gov.in/schemes/oaspsl
   ask: Are you over 60?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant’s monthly income should not exceed ₹1,500/- (₹18,000 per annum).
   source_url: https://www.myscheme.gov.in/schemes/oaspsl
   ask: Is your own income ₹1,500 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -47,7 +47,7 @@ rules:
     the government.
   source_url: https://www.myscheme.gov.in/schemes/oaspsl
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-income
   text: You have no regular income from work, rent or business.

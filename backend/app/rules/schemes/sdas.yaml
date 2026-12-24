@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Kerala?
   self_declared: true
   verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     PG courses and technical training are eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/sdas
   ask: Are you a student?
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The differently abled student should have a disability of 40 % or more.
   source_url: https://www.myscheme.gov.in/schemes/sdas
   ask: Is your disability 40% or more?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -43,7 +43,7 @@ rules:
   clause: The annual family income of the applicant should be below ₹36,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sdas
   ask: Is your family’s yearly income ₹36,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: kind
   text: Your disability is in sight, hearing, movement or intellect.

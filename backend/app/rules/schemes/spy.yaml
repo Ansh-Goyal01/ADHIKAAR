@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Jharkhand?
   self_declared: true
   verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: who
   kind: require
   when:
@@ -71,7 +71,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/spy
   ask: Are you 60 or older (50 for women and for SC or ST), a widow, a woman left alone, or a person
     with a disability?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-50
   text: The scheme page says 60 years. Since 2024 all women, and SC and ST men, can get it from 50,

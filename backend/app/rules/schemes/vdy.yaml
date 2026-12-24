@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Gujarat?
   self_declared: true
   verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant should be one of the first two girl children of the family.
   source_url: https://www.myscheme.gov.in/schemes/vdy
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 - id: born
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: Girls born on or after 02-08-2019 should be eligible for financial assistance.
   source_url: https://www.myscheme.gov.in/schemes/vdy
   ask: Was your youngest daughter born on or after 2 August 2019?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The annual family income should not exceed ₹2 lakh.
   source_url: https://www.myscheme.gov.in/schemes/vdy
   ask: Is your family’s yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-year
   text: You apply before she turns one. Several sites say later forms are refused, so ask the anganwadi

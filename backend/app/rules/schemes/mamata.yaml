@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Odisha?
   self_declared: true
   verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: mother
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The scheme is primarily aimed at pregnant women.
   source_url: https://www.myscheme.gov.in/schemes/mamata
   ask: Are you pregnant, or have you had a baby in the last 9 months?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: Pregnant & Lactating women of 19 years of age and above for the first two live births
   source_url: https://www.myscheme.gov.in/schemes/mamata
   ask: Are you 18 or older?
-  review_status: encoded
+  review_status: verified
 - id: births
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: Pregnant & Lactating women of 19 years of age and above for the first two live births
   source_url: https://www.myscheme.gov.in/schemes/mamata
   ask: Is this your first or second child?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-19
   text: You were at least 18 years and 7 months old when this pregnancy began. The scheme page still

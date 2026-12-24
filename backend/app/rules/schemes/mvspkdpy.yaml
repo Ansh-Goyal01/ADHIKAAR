@@ -40,7 +40,7 @@ rules:
     the worker is a woman herself, she will be eligible for the benefit.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Is the student a woman?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: ₹7,500/- lump sum per candidate for postgraduate candidates.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Are you studying for a master's degree?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: daughter-course
   text: The daughter is on a master’s course now.

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of West Bengal?
   self_declared: true
   verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: girl
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     the ages of 13 and 18 years.
   source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
   ask: Do you have a daughter who studies, or are you an unmarried girl who studies?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age
   text: The girl is 13 to 18 years old. For the one-time ₹25,000 she has turned 18 and is not yet

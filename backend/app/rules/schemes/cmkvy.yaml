@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Chhattisgarh?
   self_declared: true
   verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: bride
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     girls have also been included.
   source_url: https://www.myscheme.gov.in/schemes/cmkvy
   ask: Do you have a daughter, or are you a woman who is going to marry?
-  review_status: encoded
+  review_status: verified
 - id: poor
   kind: require
   when:
@@ -52,7 +52,7 @@ rules:
   clause: Families living below the poverty line. Widows/orphans/destitute girls have also been included.
   source_url: https://www.myscheme.gov.in/schemes/cmkvy
   ask: Do you have a BPL card, or is the bride a widow or an orphan?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-card
   text: The bride is a widow, an orphan or has nobody to support her. Ask the Anganwadi if she still

@@ -13,7 +13,7 @@ rules:
   ask: Are you a permanent resident of Maharashtra?
   self_declared: true
   verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The applicant should be 65 years or above in age.
   source_url: https://www.myscheme.gov.in/schemes/sbssps
   ask: Are you 65 or older?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     the annual income of the family should be less than or equal to ₹ 21,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sbssps
   ask: Is your family on the BPL list, or is its yearly income ₹21,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: destitute
   text: You have no regular income and nobody who supports you.

@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Manipur?
   self_declared: true
   verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
   clause: The applicant should be a woman. Single Transgender Women.
   source_url: https://www.myscheme.gov.in/schemes/inyts
   ask: Are you a woman, or a transgender woman?
-  review_status: encoded
+  review_status: verified
 - id: age-40
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: The applicant's age should be 40 years and above.
   source_url: https://www.myscheme.gov.in/schemes/inyts
   ask: Are you 40 or older?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -47,7 +47,7 @@ rules:
     beneficiaries.
   source_url: https://www.myscheme.gov.in/schemes/inyts
   ask: Do you already get another government pension?
-  review_status: encoded
+  review_status: verified
 - id: own-income
   kind: exclude
   when:
@@ -59,7 +59,7 @@ rules:
   ask: Do you earn any money yourself?
   if_unknown: confirm
   confirm_text: You have no income or livelihood of your own.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: group
   text: Your family is poor, or you live apart from your husband.

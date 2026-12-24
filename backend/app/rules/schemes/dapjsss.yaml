@@ -54,7 +54,7 @@ rules:
   clause: 'Benefits will be provided for below courses:'
   source_url: https://www.myscheme.gov.in/schemes/dapjsss
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-course
   text: The child is on a technical or degree course now.

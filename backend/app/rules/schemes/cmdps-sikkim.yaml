@@ -12,7 +12,7 @@ rules:
   ask: Are you a permanent resident of Sikkim?
   self_declared: true
   verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
-  review_status: encoded
+  review_status: verified
 - id: disability-40
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   clause: The applicant with 40% and above disability is eligible for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: The applicant should belong to Below Poverty Line (BPL) household.
   source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
   ask: Is your family on the BPL list?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: central-pension
   text: You do not get the central government’s disability pension.
