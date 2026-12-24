@@ -1,0 +1,97 @@
+scheme_id: bhay
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Himachal Pradesh
+  clause: The candidate must be a permanent resident of Himachal Pradesh
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  ask: Are you a permanent resident of Himachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: To the girls who are below the poverty line (BPL).
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: lte
+        value: 17
+  clause: This scheme is a welfare scheme to provide financial assistance to girl children of BPL
+    Families but only up to two girls in a family.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: born
+  kind: require
+  when:
+    any:
+    - field: daughter_age
+      op: lte
+      value: 17
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: lte
+        value: 17
+  clause: The girl who was born after July 5, 2010, will get benefit from this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  ask: How old is your youngest daughter?
+  review_status: encoded
+checks:
+- id: birth-date
+  text: The girl was born after 5 July 2010.
+  clause: The girl who was born after July 5, 2010, will get benefit from this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  skip_when:
+    field: daughter_age
+    op: lte
+    value: 15
+  review_status: encoded
+- id: two-girls
+  text: Your family has not already had this money for two daughters.
+  clause: From each BPL family, only two girl children are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: new-name
+  text: If she was born from April 2026, ask for Indira Gandhi Sukh Suraksha Yojana. That is the new
+    name, with ₹25,000.
+  clause: The government will deposit ₹ 21,000/- per girl child to the post office or bank account.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  skip_when:
+    field: daughter_age
+    op: gte
+    value: 1
+  review_status: encoded
+- id: before-18
+  text: The girl does not marry before she is 18.
+  clause: A beneficiary girl should not get married before completing 18 years.
+  source_url: https://www.myscheme.gov.in/schemes/bhay
+  review_status: encoded

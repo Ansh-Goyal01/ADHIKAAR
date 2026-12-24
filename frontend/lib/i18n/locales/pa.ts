@@ -647,7 +647,7 @@ export const paWizard: WizardOverlay = {
           label: "ਵਿਧਵਾ ਜਾਂ ਵਿਧੁਰ",
         },
         divorced_separated: {
-          label: "ਤਲਾਕਸ਼ੁਦਾ ਜਾਂ ਵੱਖ ਰਹਿੰਦੇ",
+          label: "ਤਲਾਕਸ਼ੁਦਾ, ਵੱਖ ਰਹਿੰਦੇ ਜਾਂ ਪਤੀ/ਪਤਨੀ ਨੇ ਛੱਡ ਦਿੱਤਾ",
         },
         unsure: {
           label: "ਦੱਸਣਾ ਨਹੀਂ ਚਾਹੁੰਦੇ",

@@ -650,7 +650,7 @@ export const orWizard: WizardOverlay = {
           label: "ବିଧବା କିମ୍ବା ବିପତ୍ନୀକ",
         },
         divorced_separated: {
-          label: "ଛାଡ଼ପତ୍ର ହୋଇଥିବା କିମ୍ବା ଅଲଗା ରହୁଥିବା",
+          label: "ଛାଡ଼ପତ୍ର, ଅଲଗା ରହୁଥିବା କିମ୍ବା ସ୍ୱାମୀ/ସ୍ତ୍ରୀ ଛାଡ଼ି ଦେଇଥିବା",
         },
         unsure: {
           label: "କହିବାକୁ ଚାହୁଁ ନାହିଁ",

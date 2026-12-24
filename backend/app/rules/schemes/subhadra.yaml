@@ -1,0 +1,143 @@
+scheme_id: subhadra
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Odisha
+  clause: The applicant must be a resident of Odisha.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  ask: Are you a permanent resident of Odisha?
+  self_declared: true
+  verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: aimed at empowering women through financial support, enhanced digital literacy, and access
+    to social safety nets.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  ask: Are you a woman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 21
+    - field: age
+      op: lt
+      value: 60
+  clause: The applicant’s age should be 21 years or more and less than 60 years as on the qualifying
+    date.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  ask: Are you 21 to 59 years old?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 250000
+  clause: The applicant should be covered under the National Food Security Act (NFSA)/ State Food
+    Security Scheme (SFSS). Applicant without an NFSA or SFSS Card can apply under SUBHADRA if her
+    family income is not more than ₹2,50,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  ask: Do you have a ration card, or is your family’s yearly income ₹2,50,000 or less?
+  review_status: encoded
+- id: tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: The applicant should not be an Income Tax Payee.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  ask: Do you pay income tax yourself?
+  review_status: encoded
+checks:
+- id: window
+  text: New names are taken only at set times. The last time was April 2026, so ask when forms open
+    again.
+  clause: Eligible beneficiaries receive a total of ₹50,000/- over 5 years (₹10,000/- annually between
+    2024-25 to 2028-29).
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  review_status: encoded
+- id: family
+  text: 'Your family counts too under the state’s order: no one should pay income tax or have a government
+    job or pension.'
+  clause: The applicant should not be Employed as a regular or contractual employee in State Government
+    or Government of India or Public Sector Undertaking or Board or Local Body or Government Organization
+    or is receiving pension after retirement.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  skip_when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: false
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+  review_status: encoded
+- id: other-money
+  text: You do not get ₹1,500 or more a month from another government scheme, such as a pension or
+    scholarship.
+  clause: Applicants receiving financial assistance such as pension, scholarship etc. of ₹1,500/-
+    per month or more or ₹18,000/- per annum or more under any State or Central Government Scheme
+    would be ineligible.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  skip_when:
+    all:
+    - field: receives_other_govt_pension
+      op: eq
+      value: false
+    - field: receives_other_scholarship
+      op: eq
+      value: false
+  review_status: encoded
+- id: car
+  text: Your family has no car or other four-wheeler. Tractors, mini-trucks and small goods vehicles
+    are allowed.
+  clause: An owner of a 4-wheeler Motor Vehicle except tractors, mini-trucks, small commercial vehicles
+    and other similar light goods vehicles.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  skip_when:
+    field: owns_motorized_vehicle
+    op: eq
+    value: false
+  review_status: encoded
+- id: land
+  text: Your family owns no more than 5 acres of irrigated land or 10 acres of dry land. District
+    lists use this limit.
+  clause: Applicant without an NFSA or SFSS Card can apply under SUBHADRA if her family income is
+    not more than ₹2,50,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: elected
+  text: You and your family hold no elected post, except ward member or councillor.
+  clause: The applicant should not be an elected public representative in any Urban Local Body or
+    Panchayati Raj Institution (excluding Ward Member / Councillor)
+  source_url: https://www.myscheme.gov.in/schemes/subhadra
+  skip_when:
+    field: holds_constitutional_or_political_post
+    op: eq
+    value: false
+  review_status: encoded

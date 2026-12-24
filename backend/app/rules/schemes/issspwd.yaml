@@ -1,0 +1,92 @@
+scheme_id: issspwd
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Ladakh
+  clause: The applicant should be a permanent resident of the Union Territory of Ladakh.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  ask: Are you a permanent resident of Ladakh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Ladakh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a distressed woman, such as a destitute, separated, divorced, or
+    widow.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+    - field: marital_status
+      op: eq
+      value: single
+  clause: The applicant should be a distressed woman, such as a destitute, separated, divorced, or
+    widow.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  ask: Are you widowed, divorced, unmarried, or left by your husband?
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should belong to the Below Poverty Line (BPL) category.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 40
+    - field: age
+      op: lte
+      value: 79
+  clause: The applicant's age should be between 40 and 79 years.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  ask: Are you between 40 and 79?
+  review_status: encoded
+checks:
+- id: alone
+  text: You have nobody to support you.
+  clause: The applicant should be a distressed woman, such as a destitute, separated, divorced, or
+    widow.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  review_status: encoded
+- id: no-income
+  text: You have no income of your own.
+  clause: The applicant should have no source of income.
+  source_url: https://www.myscheme.gov.in/schemes/issspwd
+  skip_when:
+    field: applicant_monthly_income_inr
+    op: lte
+    value: 0
+  review_status: encoded

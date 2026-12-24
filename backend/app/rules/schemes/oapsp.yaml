@@ -1,0 +1,75 @@
+scheme_id: oapsp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Punjab
+  clause: Beneficiary should be a Permanent Resident of Punjab.
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  ask: Are you a permanent resident of Punjab?
+  self_declared: true
+  verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 65
+    - all:
+      - field: age
+        op: gte
+        value: 58
+      - any:
+        - field: gender
+          op: eq
+          value: female
+        - field: gender
+          op: eq
+          value: other
+  clause: 'Men: 65 Years or Above. Women :58 Years or Above.'
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  ask: Are you 65 or older, or 58 or older if you are a woman?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 5000
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+  clause: The Annual Income of Beneficiary should not be more than Rs. 60,000/- per year.
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  ask: Is your own yearly income ₹60,000 or less?
+  review_status: encoded
+checks:
+- id: land
+  text: If you or your husband or wife own farm land, it is 2.5 acres or less with irrigation, or
+    5 acres or less without.
+  clause: Maximum 2.5 Acre Nehri or Chahi Land, OR - Maximum 5 Acre Barani Land, OR - Waterlogged
+    5 Acre Land.
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  review_status: encoded
+- id: town-house
+  text: If you live in a town, your house is smaller than 200 square metres. The town office checks
+    this.
+  clause: 'Urban Area: Property verification from EOMC.'
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  skip_when:
+    field: area
+    op: eq
+    value: rural
+  review_status: encoded
+- id: no-work
+  text: You have no job and no business. You sign a paper saying so.
+  clause: The main objective is to provide financial security to those sections of society who doesn't
+    have any stable source of income.
+  source_url: https://www.myscheme.gov.in/schemes/oapsp
+  review_status: encoded

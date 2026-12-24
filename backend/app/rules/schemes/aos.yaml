@@ -1,0 +1,136 @@
+scheme_id: aos
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Assam
+  clause: socio-economic inclusion of financially vulnerable women of the state
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Are you a permanent resident of Assam?
+  self_declared: true
+  verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: ration-card
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The basic precondition to become a beneficiary for Orunodoi 3.0 is that the individual must
+    be enrolled under the National Food Security Act (NFSA) as a beneficiary.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Do you have a priority or Antyodaya ration card (the card for free or cheap rice)?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 400000
+  clause: Composite household income exceeds the limits notified in the extant “Assam Food Security
+    Rules” under the “National Food Security Act” (NFSA)
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Is your family’s yearly income ₹4,00,000 or less?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Any Government regular employee, pensioner or contractual employee (including Anganwadi
+    worker, Mid-day meal worker, ASHA worker, ASHA supervisor, Gaon Pradhan)
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Does anyone in your family have a government job or government pension?
+  review_status: encoded
+- id: post-or-profession
+  kind: exclude
+  when:
+    any:
+    - field: holds_constitutional_or_political_post
+      op: eq
+      value: true
+    - field: is_practicing_registered_professional
+      op: eq
+      value: true
+  clause: MPs, MLAS, CEMS, EMS, Ex MPs, Ex MLAS, Ex-CEMs, Ex-EMs. Current Members of Panchayati Raj
+    Institutions, Urban Local Bodies and Autonomous Councils/ VCDCs etc (in Sixth Scheduled districts).
+    Doctors, Engineers, Architects, Charted Accountants, Bank officials, Lawyers.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Is anyone at home an elected leader, doctor, engineer, lawyer or bank officer?
+  if_unknown: confirm
+  confirm_text: Your home has no MP, MLA, council or panchayat member, doctor, engineer, architect,
+    accountant, lawyer or bank officer.
+  review_status: encoded
+- id: business-tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: is_self_employed
+      op: eq
+      value: true
+  clause: Businessmen/entrepreneurs, Shopkeepers, traders who pay income tax.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  ask: Does anyone at home run a business or shop and pay income tax?
+  if_unknown: confirm
+  confirm_text: Your home has no shopkeeper, trader or business owner who pays income tax.
+  review_status: encoded
+checks:
+- id: contract-work
+  text: Your home has no Anganwadi, ASHA or mid-day meal worker, village headman, teacher or contract
+    government worker.
+  clause: Any Government regular employee, pensioner or contractual employee (including Anganwadi
+    worker, Mid-day meal worker, ASHA worker, ASHA supervisor, Gaon Pradhan)
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  review_status: encoded
+- id: woman
+  text: Your family names one woman of the house to get the money. A disabled person of any gender
+    can also be named.
+  clause: To take benefit from the scheme, the family has to nominate a woman from their home.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  skip_when:
+    field: gender
+    op: eq
+    value: female
+  review_status: encoded
+- id: income-2-lakh
+  text: Your family earns less than ₹2,00,000 a year. Some reports say up to ₹4,00,000. Widows, disabled
+    people and single women over 45 also count.
+  clause: Women in the household, composite income of which is less than Rs.2 lacs per annum.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  skip_when:
+    any:
+    - field: annual_family_income_inr
+      op: lt
+      value: 200000
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gt
+      value: 0
+  review_status: encoded
+- id: four-wheeler
+  text: Your family does not own a car or any other four-wheeler.
+  clause: Owning motorized four-wheeler vehicles.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  skip_when:
+    field: owns_motorized_vehicle
+    op: eq
+    value: false
+  review_status: encoded
+- id: land
+  text: Your family owns 2 hectares (about 15 bigha) of land or less.
+  clause: Land holders other than small and marginal categories.
+  source_url: https://www.myscheme.gov.in/schemes/aos
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded

@@ -1,0 +1,58 @@
+scheme_id: sbssps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Maharashtra
+  clause: The applicant should be a domicile / permanent resident of the state of Maharashtra for
+    at least 15 years.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  ask: Are you a permanent resident of Maharashtra?
+  self_declared: true
+  verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 65
+  clause: The applicant should be 65 years or above in age.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  ask: Are you 65 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 21000
+  clause: The name of the applicant should be in the list of Below Poverty Line (BPL) families OR
+    the annual income of the family should be less than or equal to ₹ 21,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  ask: Is your family on the BPL list, or is its yearly income ₹21,000 or less?
+  review_status: encoded
+checks:
+- id: destitute
+  text: You have no regular income and nobody who supports you.
+  clause: The applicant should be destitute.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  review_status: encoded
+- id: years
+  text: You have lived in Maharashtra for at least 15 years.
+  clause: The applicant should be a domicile / permanent resident of the state of Maharashtra for
+    at least 15 years.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹600 a month. District offices say it is ₹1,500 now.
+  clause: a monthly pension of ₹ 600/- is provided to destitute persons in the state of Maharashtra.
+  source_url: https://www.myscheme.gov.in/schemes/sbssps
+  review_status: encoded

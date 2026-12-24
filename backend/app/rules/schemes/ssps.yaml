@@ -1,0 +1,73 @@
+scheme_id: ssps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chhattisgarh
+  clause: The applicant should be a native of Chhattisgarh.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  ask: Are you a permanent resident of Chhattisgarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_percent
+      op: gte
+      value: 40
+    - all:
+      - field: age
+        op: lt
+        value: 18
+      - field: disability_percent
+        op: gt
+        value: 0
+  clause: Persons with disabilities who are 18 years or older and have a disability of 40% or above
+    are eligible for the scheme. Children with disabilities (CwDs) aged 6-17 years are eligible, the
+    CwDs in the age group of 6-14 should be school-going.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  ask: Do you have a disability of 40% or more?
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant's name should be included in the list of families living the Below Poverty
+    Line.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  ask: Is your family on the BPL list?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be receiving pension benefits from any other central or state government
+    pension scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: school
+  text: The disabled child is 6 or older, and goes to school if aged 6 to 14.
+  clause: Disabled children aged 6-14 years who are not attending school are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  skip_when:
+    field: age
+    op: gte
+    value: 15
+  review_status: encoded
+- id: bpl-list
+  text: Your family’s name is on the BPL list itself. A priority ration card alone may not be enough.
+  clause: The applicant's name should be included in the list of families living the Below Poverty
+    Line.
+  source_url: https://www.myscheme.gov.in/schemes/ssps
+  review_status: encoded

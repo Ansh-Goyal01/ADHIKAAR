@@ -1,0 +1,59 @@
+scheme_id: aay
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jharkhand
+  clause: The scheme aims to provide pucca houses to 8 lakh homeless families in Jharkhand.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  ask: Are you a permanent resident of Jharkhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: village
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: rural
+  clause: No, the scheme primarily targets rural families.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  ask: Do you live in a village?
+  review_status: encoded
+- id: home
+  kind: require
+  when:
+    any:
+    - field: house_type
+      op: eq
+      value: kutcha
+    - field: house_type
+      op: eq
+      value: none
+  clause: The families living in kutcha houses or without permanent housing. The specially vulnerable
+    tribal groups (PVTG), victims of natural calamities, and released bonded laborers are eligible
+    for this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  ask: Is your home kutcha, or do you have no house (also if a disaster destroyed it)?
+  review_status: encoded
+checks:
+- id: still-open
+  text: The scheme was planned only up to 2025-26. It still has money for 2026-27, but ask the block
+    office if new names are taken.
+  clause: The scheme will be implemented in three phases from 2023-24 to 2025-26.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  review_status: encoded
+- id: earlier-house
+  text: Your family has not already got a house from PM Awas, Indira Awas or Birsa Awas.
+  clause: The family should not be benefited from existing housing schemes like PMAY-R, Indira Awas
+    Yojana, or Birsa Awas Yojana.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  review_status: encoded
+- id: list
+  text: Your name must be on the village meeting’s (gram sabha) waiting list.
+  clause: Gram Sabha will prepare a permanent waiting list of beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/aay
+  review_status: encoded

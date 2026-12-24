@@ -1,0 +1,87 @@
+scheme_id: lpy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Rajasthan
+  clause: The applicant should be a woman who is a native of Rajasthan.
+  source_url: https://www.myscheme.gov.in/schemes/lpy
+  ask: Are you a permanent resident of Rajasthan?
+  self_declared: true
+  verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 11
+  clause: The applicant should deliver the girl child in a government medical institution or a private
+    medical institution authorized under the Janani Suraksha Yojana (JSY). All girls who have already
+    received the first two installments will be entitled to continue receiving benefits under the
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/lpy
+  ask: Are you pregnant, or do you have a daughter of 11 or younger?
+  review_status: encoded
+checks:
+- id: hospital
+  text: Your daughter was born, or will be born, in a government hospital or a private one approved
+    for Janani Suraksha. Births at home do not count.
+  clause: Only institutional deliveries in authorized facilities are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/lpy
+  review_status: encoded
+- id: older-girl
+  text: Your daughter was born on or after 1 August 2024. If she is older, she was already getting
+    the earlier Rajshri money.
+  clause: The Rajshree Yojana will be merged with the Laado Protsahan Yojana, and the remaining installments
+    of the Rajshree Yojana will be provided under the Laado Protsahan Yojana as per eligibility.
+  source_url: https://www.myscheme.gov.in/schemes/lpy
+  skip_when:
+    any:
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+    - all:
+      - field: number_of_children
+        op: eq
+        value: 1
+      - field: daughter_age
+        op: lte
+        value: 1
+  review_status: encoded
+- id: school
+  text: Your daughter goes to a government school or a private school recognised by Rajasthan.
+  clause: Government schools or private schools recognized by the Rajasthan Government.
+  source_url: https://www.myscheme.gov.in/schemes/lpy
+  skip_when:
+    any:
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+    - all:
+      - field: number_of_children
+        op: eq
+        value: 1
+      - field: daughter_age
+        op: lte
+        value: 3
+  review_status: encoded

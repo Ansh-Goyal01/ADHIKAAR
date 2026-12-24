@@ -640,7 +640,7 @@ export const guWizard: WizardOverlay = {
           label: "વિધવા કે વિધુર",
         },
         divorced_separated: {
-          label: "છૂટાછેડા લીધેલ કે અલગ રહેતા",
+          label: "છૂટાછેડા, અલગ રહેતા કે જીવનસાથીએ છોડી દીધેલ",
         },
         unsure: {
           label: "કહેવું નથી",

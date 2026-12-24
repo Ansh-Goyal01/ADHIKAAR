@@ -1,0 +1,119 @@
+scheme_id: dpsuk
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttarakhand
+  clause: The applicant must be a resident of Uttarakhand.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  ask: Are you a permanent resident of Uttarakhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant must be at least 18 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The applicant must have a disability of more than 40%.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 72000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 6000
+  clause: The applicant must have a monthly income of up to ₹4,000/- or belong to the Below Poverty
+    Line (BPL) category.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  ask: Do you have a BPL card, or an income of ₹6,000 a month or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant must not be availing any other pension benefits.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: exactly-40
+  text: The scheme page says more than 40%. If your certificate says exactly 40%, ask before you apply.
+  clause: The applicant must have a disability of more than 40%.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  skip_when:
+    field: disability_percent
+    op: gt
+    value: 40
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹4,000 a month. One report says ₹6,000 was announced on 30 November
+    2026, so ask if it has started.
+  clause: The applicant must have a monthly income of up to ₹4,000/- or belong to the Below Poverty
+    Line (BPL) category.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 48000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 4000
+  review_status: encoded
+- id: whose-income
+  text: Your whole family’s income may be counted, not only yours. The page asks for a family income
+    certificate, so check before you apply.
+  clause: Valid family income certificate or BPL certificate
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 48000
+  review_status: encoded
+- id: any-pension
+  text: You get no other pension at all, such as one from an old job.
+  clause: No, the applicant must not be availing any other pension benefits to be eligible for this
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/dpsuk
+  skip_when:
+    all:
+    - field: has_pf_esi_or_nps
+      op: eq
+      value: false
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+  review_status: encoded

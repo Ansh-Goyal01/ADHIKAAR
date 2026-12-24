@@ -1,0 +1,88 @@
+scheme_id: oapwb
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: West Bengal
+  clause: Applicant must be a resident of West Bengal State.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  ask: Are you a permanent resident of West Bengal?
+  self_declared: true
+  verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: age
+        op: gte
+        value: 55
+      - field: disability_percent
+        op: gt
+        value: 0
+  clause: Applicant must be 60 years old or above, but in the case of physically and mentally handicapped
+    individuals, the age limit for eligibility is 55 years.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  ask: Are you 60 or older, or 55 or older with a disability?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 1000
+    - field: annual_family_income_inr
+      op: lte
+      value: 12000
+  clause: The income of the applicant should not exceed ₹ 1,000/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  ask: Is your own income ₹1,000 a month or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be a recipient of any other Government pension.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: ten-years
+  text: You have lived in West Bengal for the last 10 years. In hard cases the state can relax this.
+  clause: The applicant should be residing in the State for not less than ten years on the date of
+    making the application.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  review_status: encoded
+- id: no-support
+  text: You have no husband, wife, son, grandson, unmarried daughter or parent who is able to support
+    you.
+  clause: 'Applicant should not have any relation capable of providing financial support (here “relation”
+    means: Son/ Grand Son/ Husband/Wife/ Unmarried daughter/ Parents).'
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  review_status: encoded
+- id: begging
+  text: You do not live by begging in a city or town. The rules refuse this.
+  clause: Professional beggars and mendicants of urban areas (cities and towns) are not eligible for
+    pension under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  skip_when:
+    field: area
+    op: eq
+    value: rural
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹1,000 a month. The state raised it to ₹1,500 from August 2026,
+    so ask for the new amount.
+  clause: An amount of ₹1,000/- per Month through DBT mode to the beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/oapwb
+  review_status: encoded

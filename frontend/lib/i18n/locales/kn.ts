@@ -651,7 +651,7 @@ export const knWizard: WizardOverlay = {
           label: "ವಿಧವೆ ಅಥವಾ ವಿಧುರ",
         },
         divorced_separated: {
-          label: "ವಿಚ್ಛೇದಿತ ಅಥವಾ ಬೇರೆಯಾಗಿರುವವರು",
+          label: "ವಿಚ್ಛೇದಿತ, ಬೇರೆಯಾಗಿರುವ ಅಥವಾ ಸಂಗಾತಿ ತೊರೆದವರು",
         },
         unsure: {
           label: "ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ",

@@ -1,0 +1,24 @@
+{
+ "scheme_id": "spy",
+ "short_name": "SPY",
+ "name": "Sarvajan Pension Yojana",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/spy",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://cm.jharkhand.gov.in/node/13224"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The \"Sarvajan Pension Yojana\" was launched by the Department of Women, Child Development & Social Security, Government of Jharkhand. The scheme aims to provide financial assistance of ₹1,000/- per month to elderly individuals, widows, destitute women, differently-abled persons, primitive tribes, and HIV/AIDS patients. The scheme eliminates previous age restrictions and targets inclusivity by guaranteeing pensions to all eligible citizens above the age of 60.",
+  "benefits": "- **A pension of ₹1,000/- per month.**\n\n> Note: Timely pension disbursal by the 5th of every month.",
+  "eligibility": "1. The applicant must be a resident of Jharkhand.\n1. The applicants should be elderly, widows, destitute women, differently-abled, primitive tribes and people suffering from HIV/AIDS.\n1. The senior citizen's age should be 60 years or above.\n1. The destitute women's age should be 18 years or above\n1. The differently-abled age should be 5 years or above.",
+  "application": "### Application mode: Offline\n\n**Step 1:** The interested applicant should visit (during office hours) the Block Development Officer in the rural area and the Circle Officer in the urban area and request a hard copy of the prescribed format of the application form from the staff exclusively entrusted to issue and collect filled-in applications.\n**Step 2:** In the application form, fill in all the mandatory fields, and attach copies of all the mandatory documents (self-attest, if required).\n**Step 3:** Submit the duly filled and signed application form along with the documents to the Block Development Officer in the rural area and the Circle Officer in the urban area.\n**Step 4:** Request a receipt or acknowledgment from the Block Development Officer in the rural area and the Circle Officer in the urban area to whom the application has been submitted. Ensure that the receipt contains essential details such as the date and time of submission, and a unique identification number (if applicable).",
+  "documents": "1. Voter ID\n1. Disability Certificate (if applicable)\n1. HIV/AIDS Medical Certificate (if applicable)\n1. Any Other Document if Required",
+  "faq": "**Q: Who is eligible for the Sarvajan Pension Yojana?**\n\nA: All residents of Jharkhand aged 60 or above, widows, differently-abled individuals, destitute women, primitive tribes, and HIV/AIDS patients.\n\n**Q: What is the monthly pension amount?**\n\nA: Beneficiaries receive [?]1,000 per month.\n\n**Q: What happens if I do not receive my pension on time?**\n\nA: Delays beyond the 5th of every month will result in penalties for responsible officials.\n\n**Q: Are primitive tribe members eligible?**\n\nA: Yes, primitive tribe members are eligible under this scheme.\n\n**Q: Can HIV/AIDS patients apply?**\n\nA: Yes, they are included in the scheme.\n\n**Q: Can non-residents of Jharkhand apply for this scheme?**\n\nA: No, only permanent residents of Jharkhand are eligible.\n\n**Q: Is there a specific process for submitting applications?**\n\nA: The application process typically involves completing and submitting the prescribed application form to the Block Development Officer in the rural area and the Circle Officer in the urban area.\n\n**Q: Is there an application fee for the scheme?**\n\nA: No, applying for the scheme is free of charge.\n\n**Q: What documents are required for application?**\n\nA: Voter ID and specific certificates for widows, differently-abled persons, or HIV/AIDS patients.\n\n**Q: Is there an age limit for differently-abled persons?**\n\nA: Yes, the age should be five years or above."
+ }
+}

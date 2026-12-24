@@ -1,0 +1,74 @@
+scheme_id: pudhumai-penn-scheme
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tamil Nadu
+  clause: The applicant should be residing in the state of Tamil Nadu.
+  source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
+  ask: Are you a permanent resident of Tamil Nadu?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - any:
+      - field: gender
+        op: eq
+        value: female
+      - field: gender
+        op: eq
+        value: other
+    - field: has_daughter
+      op: eq
+      value: true
+  clause: The applicant should be a female to avail of benefits from this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
+  ask: Are you a girl student, or do you have a daughter in college?
+  review_status: encoded
+- id: college
+  kind: require
+  when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: other
+    - field: has_daughter
+      op: eq
+      value: true
+  clause: All girl students who studied from Classes 6th to 12th in Government schools will be paid
+    ₹1,000/- per month till the completion of their undergraduate degree, diploma, ITI, and any other
+    recognized course.
+  source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
+  ask: Are you studying for a degree, diploma or ITI course?
+  review_status: encoded
+checks:
+- id: government-school
+  text: You (or your daughter) studied in a Tamil Nadu government school from class 6 to 12. Tamil-medium
+    classes in a government-aided school count too since 2024.
+  clause: All girl students who studied from Classes 6th to 12th in Government schools of Tamil Nadu
+    are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
+  review_status: encoded
+- id: first-course
+  text: You (or your daughter) are now in the first college, diploma or ITI course after school, not
+    a second one.
+  clause: Only the first course of higher education will be considered as an eligible factor.
+  source_url: https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme
+  review_status: encoded

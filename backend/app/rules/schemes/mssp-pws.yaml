@@ -1,0 +1,110 @@
+scheme_id: mssp-pws
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tripura
+  clause: The applicant should be a resident of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Are you a permanent resident of Tripura?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gt
+    value: 0
+  clause: The applicant should be a Person with Disability.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Do you have a disability certificate?
+  review_status: encoded
+- id: age-10
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 10
+  clause: The age of the applicant should be 10 years and above.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Is the disabled person 10 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  clause: The annual income of the family of the applicant should not exceed ₹1,00,000/-
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Is your family’s yearly income ₹1,00,000 or less?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Government employees are not eligible. A member of the family of the beneficiary getting
+    a Government Job.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Does anyone in your family have a government job?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: Pensioners who are getting benefits under the “National Social Assistance Program (NSAP)”
+    or the 32 State Social Pension Schemes run by the Social Welfare & Social Education Department,
+    Govt. of Tripura are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Do you already get another government pension?
+  review_status: encoded
+- id: income-tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Income taxpayers are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  ask: Do you pay income tax?
+  if_unknown: confirm
+  confirm_text: You do not pay income tax.
+  review_status: encoded
+checks:
+- id: percent-60
+  text: Your disability is above 60%. The state order says this, though the scheme page does not.
+    If it is 60% or lower, ask first.
+  clause: The applicant should be a Person with Disability.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  skip_when:
+    field: disability_percent
+    op: gt
+    value: 60
+  review_status: encoded
+- id: children-school
+  text: Your children aged 6 to 14, if any, go to school.
+  clause: If the family has children in the age group of 6 to 14 years, those children must be enrolled
+    in a school recognized by the Government of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  skip_when:
+    field: number_of_children
+    op: eq
+    value: 0
+  review_status: encoded
+- id: certificate
+  text: You have a Permanent Resident of Tripura Certificate, or can get one.
+  clause: Permanent Resident of Tripura Certificate (PRTC issued by the Sub Divisional Administration).
+  source_url: https://www.myscheme.gov.in/schemes/mssp-pws
+  review_status: encoded

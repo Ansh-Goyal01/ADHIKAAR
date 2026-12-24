@@ -1,0 +1,87 @@
+scheme_id: ptwadwc
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chandigarh
+  clause: The applicant should be a resident of UT, Chandigarh for more than 3 years.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  ask: Are you a permanent resident of Chandigarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chandigarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant women's age should be 18-60 years.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+    - field: marital_status
+      op: eq
+      value: single
+  clause: The applicant women's age should be 18-60 years.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  ask: Are you widowed, divorced, unmarried, or left by your husband?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 60
+  clause: The applicant women's age should be 18-60 years.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  ask: Are you between 18 and 60?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 150000
+  clause: The applicant's family's annual income should not exceed ₹1,50,000/-
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  ask: Is your family's yearly income ₹1,50,000 or less?
+  review_status: encoded
+checks:
+- id: alone
+  text: Your husband has left you, or you have nobody to support you.
+  clause: To provide financial assistance to Widows and Destitute Women.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: three-years
+  text: You have lived in Chandigarh for more than 3 years and have a paper that shows it.
+  clause: The applicant should be a resident of UT, Chandigarh for more than 3 years.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  review_status: encoded
+- id: still-open
+  text: The welfare office is taking new names. Pensions stopped in late 2025 because money had not
+    come, so ask before you apply.
+  clause: Pension payments are typically made every month to eligible beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/ptwadwc
+  review_status: encoded

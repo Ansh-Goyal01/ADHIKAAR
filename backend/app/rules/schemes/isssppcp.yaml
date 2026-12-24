@@ -1,0 +1,62 @@
+scheme_id: isssppcp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Ladakh
+  clause: The applicant should be a permanent resident of the Union Territory of Ladakh.
+  source_url: https://www.myscheme.gov.in/schemes/isssppcp
+  ask: Are you a permanent resident of Ladakh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Ladakh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The applicant should be a physically challenged person with a disability of 40% or more
+    (including Blind, Deaf, Dumb).
+  source_url: https://www.myscheme.gov.in/schemes/isssppcp
+  ask: Is your disability 40% or more?
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should belong to the Below Poverty Line (BPL) category.
+  source_url: https://www.myscheme.gov.in/schemes/isssppcp
+  ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 79
+  clause: The applicant's age should be between 18 and 79 years.
+  source_url: https://www.myscheme.gov.in/schemes/isssppcp
+  ask: Are you between 18 and 79?
+  review_status: encoded
+- id: own-income
+  kind: exclude
+  when:
+    field: applicant_monthly_income_inr
+    op: gt
+    value: 0
+  clause: The applicant should have no source of income.
+  source_url: https://www.myscheme.gov.in/schemes/isssppcp
+  ask: Do you have any income of your own?
+  if_unknown: confirm
+  confirm_text: You have no income of your own.
+  review_status: encoded

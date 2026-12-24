@@ -1,0 +1,67 @@
+scheme_id: wspsl
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Lakshadweep
+  clause: The applicant should be a permanent resident of the Union Territory of Lakshadweep.
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  ask: Are you a permanent resident of Lakshadweep?
+  self_declared: true
+  verify_hint: Keep proof that you live in Lakshadweep ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant is not eligible if she has remarried.
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  ask: Are you a woman?
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    field: marital_status
+    op: eq
+    value: widowed
+  clause: The applicant should be a widow.
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  ask: Are you a widow?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 1500
+    - field: annual_family_income_inr
+      op: lte
+      value: 18000
+  clause: The applicant should have only nominal income, not exceeding ₹1,500/- per month (₹18,000/-
+    per annum).
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  ask: Is your own income ₹1,500 a month or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be a beneficiary of any other similar pension scheme provided by
+    the government.
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: remarried
+  text: You have not married again.
+  clause: The applicant should not have remarried.
+  source_url: https://www.myscheme.gov.in/schemes/wspsl
+  review_status: encoded

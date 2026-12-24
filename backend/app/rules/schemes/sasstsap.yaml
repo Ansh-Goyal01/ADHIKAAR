@@ -1,0 +1,93 @@
+scheme_id: sasstsap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Arunachal Pradesh
+  clause: The applicant must be a permanent resident of Arunachal Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  ask: Are you a permanent resident of Arunachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: tribe
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: st
+  clause: The applicant must belong to a scheduled tribe (ST) of Arunachal Pradesh, as notified by
+    the central or state government.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  ask: Are you from a Scheduled Tribe of Arunachal Pradesh?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: The applicant should be pursuing a higher and technical education.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: tribe-certificate
+  text: Your tribe certificate is from Arunachal Pradesh, not another state.
+  clause: The applicant must belong to a scheduled tribe (ST) of Arunachal Pradesh, as notified by
+    the central or state government.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  review_status: encoded
+- id: regular
+  text: Your course is full-time at a recognised college, not by distance or correspondence.
+  clause: The applicant enrolled in correspondence or distance education programs is not eligible
+    for the stipend. The applicant must be enrolled in an institution recognized by the State or Central
+    regulatory bodies, such as UGC, AICTE, MCI, DCI, BCI, CCH, etc.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  review_status: encoded
+- id: no-job
+  text: You do not have a full-time job.
+  clause: The applicant must not be in full-time employment.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  review_status: encoded
+- id: one-scholarship
+  text: You will have to choose one if you already get another scholarship.
+  clause: The applicant must not be a recipient of another scholarship/stipend. If receiving another,
+    the student must choose one.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  skip_when:
+    field: receives_other_scholarship
+    op: eq
+    value: false
+  review_status: encoded
+- id: changed-course
+  text: You did not fail a class and then join another course at the same level.
+  clause: The applicant who has failed in the same class previously and was then re-admitted to a
+    different course or stream at the same level of study is not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  skip_when:
+    field: is_first_year_student
+    op: eq
+    value: false
+  review_status: encoded
+- id: next-round
+  text: The 2026-27 forms closed on 16 October 2026. Ask your college when the next round opens.
+  clause: The Department shall announce the details of the scheme and invite applications in May-June,
+    every year
+  source_url: https://www.myscheme.gov.in/schemes/sasstsap
+  review_status: encoded

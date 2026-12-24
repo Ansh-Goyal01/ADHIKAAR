@@ -1,0 +1,33 @@
+{
+ "scheme_id": "oapsp",
+ "short_name": "Oapsp",
+ "name": "Old Age Pension Scheme - Punjab",
+ "category": "pension",
+ "level": "State",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/oapsp",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://upload.indiacode.nic.in/showfile?actid=AC_PB_82_985_00002_00002_1553492693909&type=rule&filename=notification_pdf_13.6.2017_in_eng.pdf"
+  },
+  {
+   "title": "Portal",
+   "url": "https://connect.punjab.gov.in/service/citizenservice/108"
+  },
+  {
+   "title": "Application Form",
+   "url": "https://punjab.gov.in/wp-content/uploads/2023/08/OldAgePension-1_merged.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "Punjab State Government started a pension for old age person of the state people. The main objective is to provide financial security to those sections of society who doesn't have any stable source of income. its a DBT scheme so pension amount will directly transferred in the bank account of beneficiary.",
+  "benefits": "Amount : ₹ 1,500/- per month",
+  "eligibility": "1. Beneficiary should be a Permanent Resident of Punjab.\n1. The Annual Income of Beneficiary should not be more than Rs. 60,000/- per year.\n1. The Age of Beneficiary should be :-\n\n   1. Men: 65 Years or Above.\n   1. Women :58 Years or Above.\n\n1. Beneficiary should own any of the below mentioned amount of land :-\n\n   1. Maximum 2.5 Acre Nehri or Chahi Land, OR\n   1. Maximum 5 Acre Barani Land, OR\n   1. Waterlogged 5 Acre Land.",
+  "exclusions": "",
+  "application": "### Application mode: Online\n\n**Step-1:** Applicants have to visit the [official website.](https://connect.punjab.gov.in/service/citizenservice/108)\n**Step-2**: Click on the \"Click to apply services\".\n**Step-3**: Now login on Digital Punjab portal with Email/Phone number and password. If does have any account then register [here](https://ssocitizen.psegs.in/register)\n**Step-4:** Fill out the application form.\n**Step-5**: Attach the required documents\n**Step-6**: Submit.\n\n### Application mode: Offline\n\n**Step-1:** Applicants have to visit the official website and download the [application form.](https://punjab.gov.in/wp-content/uploads/2023/08/OldAgePension-1_merged.pdf)\n**Step-2**: Beneficiary can get the Offline Application Form of Punjab Old Age Pension Scheme free of cost from any of the following Offices or Centre :-\n\n1. Office of District Social Security Officer.\n1. Office of Child Development Project Officer.\n1. Panchayat and B.D.P.O Office.\n1. SDM Office.\n1. Anganwadi Centre.\n1. Sewa Kendra\n\n**Step-3**: Fill out the application form.\n**Step-4**: Attach required documents.\n**Step-5**: Submit the Application Form of Punjab Old Age Pension Scheme along with all the documents in the same office or\n\ncentre from where it was collected.",
+  "documents": "1. Proof of Identity.\n1. Proof of Address of Beneficiary.\n1. First page of Passbook.\n1. Proof of date of birth of Beneficiary.\n1. Self-declaration.\n1. Rural Area: Land Report from Patwari.\n1. Urban Area: Property verification from EOMC.",
+  "faq": "**Q: What is this scheme?**\n\nA: Punjab State Government started a pension for old age person of the state people.\n\n**Q: What are benefits ?**\n\nA: Financial Assistance is provided.\n\n**Q: How much amount will be provided in financial aid ?**\n\nA: Amount : [?] 1,500/- per month\n\n**Q: Who will get the benefits?**\n\nA: All Eligible male and female from the Punjab State.\n\n**Q: What is the financial eligibility criteria?**\n\nA: The Annual Income of Beneficiary should not be more than Rs. 60,000/- per year.\n\n**Q: What is minimum age criteria for Male ?**\n\nA: Men: 65 Years or Above.\n\n**Q: What is minimum age criteria for Female ?**\n\nA: Women :58 Years or Above.\n\n**Q: How to apply online ?**\n\nA: Step-1: Applicants have to visit the official website.\nStep-2: Click on the \"Click to apply services\".\nStep-3: Now login on Digital Punjab portal with Email/Phone number and password. If does have any account then register here\nStep-4: Fill out the application form.\nStep-5: Attach the required documents\nStep-6: Submit.\n\n**Q: How to apply Offline ?**\n\nA: Step-1: Applicants have to visit the official website and download the application form.\nStep-2: Beneficiary can get the Offline Application Form of Punjab Old Age Pension Scheme free of cost from any of the following Offices or Centre :-\nOffice of District Social Security Officer.Office of Child Development Project Officer.Panchayat and B.D.P.O Office.SDM Office.Anganwadi Centre.Sewa Kendra\nStep-3: Fill out the application form.\nStep-4: Attach required documents.\nStep-5: Submit the Application Form of Punjab Old Age Pension Scheme along with all the documents in the same office or centre from where it was collected.\n\n**Q: How to download the application form?**\n\nA: URL : https://punjab.gov.in/wp-content/uploads/2023/08/OldAgePension-1_merged.pdf"
+ }
+}

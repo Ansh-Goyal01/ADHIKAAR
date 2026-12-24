@@ -646,7 +646,7 @@ export const mrWizard: WizardOverlay = {
           label: "विधवा किंवा विधुर",
         },
         divorced_separated: {
-          label: "घटस्फोटित किंवा वेगळे राहणारे",
+          label: "घटस्फोटित, वेगळे राहणारे किंवा जोडीदाराने सोडलेले",
         },
         unsure: {
           label: "सांगायचे नाही",

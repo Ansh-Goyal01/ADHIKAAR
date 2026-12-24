@@ -1,0 +1,101 @@
+scheme_id: cmenspy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Rajasthan
+  clause: A native of the Rajasthan state.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  ask: Are you a permanent resident of Rajasthan?
+  self_declared: true
+  verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: a pension amount is given to all the divorced, widowed or abandoned women of Rajasthan
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  ask: Are you a woman?
+  review_status: encoded
+- id: status
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: a pension amount is given to all the divorced, widowed or abandoned women of Rajasthan
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  ask: Are you widowed, divorced or separated, or has your husband left you?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant's age should be 18 years or more.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lt
+      value: 48000
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 4000
+  clause: A widow/abandoned/divorced woman who does not have any source of regular income of her own
+    for subsistence. (or) - Annual income from all sources should be less than Rs. 48,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  ask: Do you have no regular income of your own, or less than ₹48,000 a year?
+  review_status: encoded
+checks:
+- id: deserted
+  text: If your husband left you, the SDM or block development office can certify it.
+  clause: Certificate issued by the Sub-Divisional Officer / Development Officer for abandoned women
+    pension.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: divorced
+  text: If you are divorced, it came through a court.
+  clause: Certificate issued by the court for divorcee woman pension.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: govt-job
+  text: You and your son have no government job and no pension from one.
+  clause: If the applicant himself or his son is serving in Central Government/Other State Government/State
+    Government/State Undertaking or is a pensioner of Central Government/Other State Government/State
+    Government/State Undertaking, then he/she is not eligible to receive a pension under these rules.
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: amount
+  text: The scheme page shows old amounts that start at ₹500. News reports of 2026 say ₹1,350 a month,
+    and ₹1,450 from January 2027.
+  clause: 'From 18 to 55 years old: Rs. 500/- per month.'
+  source_url: https://www.myscheme.gov.in/schemes/cmenspy
+  review_status: encoded

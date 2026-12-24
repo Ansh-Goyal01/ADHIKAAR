@@ -1,0 +1,63 @@
+scheme_id: fimdgc
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Goa
+  clause: The applicant should be a resident of Goa for at least three years.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  ask: Are you a permanent resident of Goa?
+  self_declared: true
+  verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: baby
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: eq
+        value: 0
+  clause: The applicant should be a mother who has delivered a live Girl Child in a registered medical
+    institution.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  ask: Are you pregnant, or have you just had a baby girl?
+  review_status: encoded
+checks:
+- id: girl
+  text: Your baby is a girl, born in a registered hospital or nursing home.
+  clause: The applicant should be a mother who has delivered a live Girl Child in a registered medical
+    institution.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  review_status: encoded
+- id: sixty-days
+  text: You apply within 45 days of the birth. A Goa gazette of 2025 allows 60 days, so ask if you
+    are a little late.
+  clause: The application for the scheme should have been made within 45 days of the delivery.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  review_status: encoded
+- id: first-two
+  text: This is your first or second delivery.
+  clause: The scheme is open to all mothers who deliver a live Girl Child (max. 02 deliveries) in
+    a registered medical institution.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  skip_when:
+    field: earlier_children
+    op: lte
+    value: 1
+  review_status: encoded
+- id: years
+  text: You have lived in Goa for three years, or you are married to a resident of Goa.
+  clause: The applicant should be a resident of Goa for at least three years. The applicant should
+    be married to a resident of Goa.
+  source_url: https://www.myscheme.gov.in/schemes/fimdgc
+  review_status: encoded

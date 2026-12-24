@@ -1,0 +1,71 @@
+scheme_id: sms
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Telangana
+  clause: The unmarried girl should be a resident of Telangana state.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  ask: Are you a permanent resident of Telangana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: age
+          op: lte
+          value: 30
+  clause: The unmarried girl should belong to the minority community.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  ask: Is your daughter, or are you yourself, getting married?
+  review_status: encoded
+- id: minority
+  kind: require
+  when:
+    field: social_category
+    op: eq
+    value: minority
+  clause: The unmarried girl should belong to the minority community.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  ask: Are you from a minority community, such as Muslim or Christian?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: The combined income of the Parents shall not exceed ₹2,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  ask: Do the bride’s parents together earn ₹2,00,000 a year or less?
+  review_status: encoded
+checks:
+- id: wedding
+  text: The wedding is planned or has just taken place, it is the bride’s first, and she is 18 or
+    older on that day.
+  clause: The unmarried girl should have completed 18 years of age at the time of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  review_status: encoded
+- id: late-money
+  text: Your money may come many months after the wedding. Long delays were reported in 2026, so do
+    not borrow against it.
+  clause: Under this scheme at the time of marriage of the bride financial aid will be transferred
+    into the bank account of the mother.
+  source_url: https://www.myscheme.gov.in/schemes/sms
+  review_status: encoded

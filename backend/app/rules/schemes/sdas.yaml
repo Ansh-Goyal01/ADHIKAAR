@@ -1,0 +1,69 @@
+scheme_id: sdas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: The applicant should be a permanent resident of Kerala.
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  ask: Are you a permanent resident of Kerala?
+  self_declared: true
+  verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    field: is_student
+    op: eq
+    value: true
+  clause: The differently abled students studying in Schools, Colleges and attending Professional,
+    PG courses and technical training are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  ask: Are you a student?
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The differently abled student should have a disability of 40 % or more.
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  ask: Is your disability 40% or more?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 36000
+  clause: The annual family income of the applicant should be below ₹36,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  ask: Is your family’s yearly income ₹36,000 or less?
+  review_status: encoded
+checks:
+- id: kind
+  text: Your disability is in sight, hearing, movement or intellect.
+  clause: Disability category of students (Blind / Deaf / Orthopedically handicapped/ Mental Retardation).
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  skip_when:
+    field: disability_type
+    op: eq
+    value: intellectual_disability
+  review_status: encoded
+- id: marks
+  text: You got at least 40% marks in last year’s exam.
+  clause: Students with disabilities who have secured at least 40% marks in the previous year can
+    apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  review_status: encoded
+- id: window
+  text: You apply within three months of the school year starting. Ask the social justice office if
+    forms are open now.
+  clause: The applications must be submitted after the commencement of the Academic year (within 3
+    months).
+  source_url: https://www.myscheme.gov.in/schemes/sdas
+  review_status: encoded

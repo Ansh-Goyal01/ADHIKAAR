@@ -1,0 +1,84 @@
+scheme_id: uwps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttarakhand
+  clause: The applicant must be a resident of Uttarakhand.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Are you a permanent resident of Uttarakhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    field: marital_status
+    op: eq
+    value: widowed
+  clause: The applicant must be a widow.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Has your husband died?
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant must be a widow.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Are you a woman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The widow must be at least 18 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 48000
+  clause: The widow’s family monthly income should not exceed ₹4,000/-, or she must possess a valid
+    BPL (Below Poverty Line) certificate.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Do you have a BPL card, or does your whole family earn ₹4,000 a month or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The widow must not be receiving any other pension benefits.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: any-pension
+  text: You get no other pension at all, such as a family pension from your husband’s job.
+  clause: No. Applicants should not be availing of any other pension benefits.
+  source_url: https://www.myscheme.gov.in/schemes/uwps
+  skip_when:
+    all:
+    - field: has_pf_esi_or_nps
+      op: eq
+      value: false
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+  review_status: encoded

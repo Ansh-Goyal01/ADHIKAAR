@@ -1,0 +1,51 @@
+scheme_id: cmdps-sikkim
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Sikkim
+  clause: The applicant should be a resident of the state of Sikkim.
+  source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
+  ask: Are you a permanent resident of Sikkim?
+  self_declared: true
+  verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability-40
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The applicant with 40% and above disability is eligible for the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should belong to Below Poverty Line (BPL) household.
+  source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
+  ask: Is your family on the BPL list?
+  review_status: encoded
+checks:
+- id: central-pension
+  text: You do not get the central government’s disability pension.
+  clause: The applicant should not be covered under Indira Gandhi National Disability Pension Scheme
+    (IGNDPS).
+  source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: jan-dhan
+  text: Your bank account is a Jan Dhan account, or you can open one.
+  clause: The applicant should have opened the Bank Account under “Pradhan Mantri Jan Dhan Yojana”.
+  source_url: https://www.myscheme.gov.in/schemes/cmdps-sikkim
+  review_status: encoded

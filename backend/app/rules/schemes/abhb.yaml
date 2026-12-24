@@ -1,0 +1,95 @@
+scheme_id: abhb
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Haryana
+  clause: All parents resident of Haryana or having a Haryana domicile and at least one of the parents
+    along with the girl child should be residing in Haryana.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  ask: Are you a permanent resident of Haryana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: Under the scheme, the State Government will invest a sum of ₹21000/- with Life Insurance
+    Corporation (LIC) in the name of the 1st Girl child of SC/BPL families, and the 2nd child of a
+    family belonging to any other caste.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: born
+  kind: require
+  when:
+    field: daughter_age
+    op: lte
+    value: 12
+  clause: All families whose second girl child is born on or after 22nd January 2015, will receive
+    a one-time grant irrespective of their caste, creed, religion, income, and number of sons.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  ask: How old is your youngest daughter?
+  review_status: encoded
+- id: which-girl
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: number_of_children
+      op: gte
+      value: 2
+  clause: All Scheduled Caste families whose first girl child is born on or after 22nd January 2015
+    shall be eligible to receive a one-time grant. All Below Poverty Line (BPL) families whose first
+    girl child is born on or after 22nd January 2015 shall be eligible to receive a one-time grant.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  ask: Is your family SC or below the poverty line, or do you have more than one child?
+  review_status: encoded
+checks:
+- id: birth-date
+  text: The girl was born on or after 22 January 2015.
+  clause: All families whose second girl child is born on or after 22nd January 2015, will receive
+    a one-time grant irrespective of their caste, creed, religion, income, and number of sons.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  skip_when:
+    field: daughter_age
+    op: lte
+    value: 10
+  review_status: encoded
+- id: second-girl
+  text: The girl is your second or third daughter, or a twin. A first daughter counts only in SC or
+    poor families.
+  clause: All families whose second girl child is born on or after 22nd January 2015, will receive
+    a one-time grant irrespective of their caste, creed, religion, income, and number of sons.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: has_bpl_card
+      op: eq
+      value: true
+  review_status: encoded
+- id: lives-there
+  text: The girl lives in Haryana with at least one parent.
+  clause: at least one of the parents along with the girl child should be residing in Haryana.
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  review_status: encoded
+- id: at-18
+  text: The money is paid when she turns 18, and only if she is not married by then.
+  clause: 'In order to obtain the maturity value of the investment in the Membership Certificate at
+    the time of applying the beneficiary girl must be: 18 years of age Unmarried'
+  source_url: https://www.myscheme.gov.in/schemes/abhb
+  review_status: encoded

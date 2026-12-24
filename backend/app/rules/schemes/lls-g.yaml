@@ -1,0 +1,110 @@
+scheme_id: lls-g
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Goa
+  clause: The applicant should be born in the State of Goa OR should be a resident of Goa for the
+    last fifteen years.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  ask: Are you a permanent resident of Goa?
+  self_declared: true
+  verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: eq
+        value: 18
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: married
+      - field: age
+        op: gte
+        value: 18
+      - field: age
+        op: lte
+        value: 45
+    - field: has_daughter
+      op: eq
+      value: true
+  clause: The application shall be submitted within one year, from the date of attaining the age of
+    18 years or from the date of Civil Marriage Registration. All applications received beyond the
+    specified period of one year shall be rejected.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  ask: Are you a woman who is 18 or newly married, or do you have a daughter?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 300000
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: married
+      - field: age
+        op: lte
+        value: 45
+      - field: has_daughter
+        op: eq
+        value: false
+  clause: The parental income of the applicant does not exceed ₹ 3,00,000 per annum.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  ask: Do the girl’s parents together earn ₹3,00,000 a year or less?
+  review_status: encoded
+checks:
+- id: one-year
+  text: The girl turned 18, or registered her civil marriage, less than one year ago. Later forms
+    are refused.
+  clause: The application shall be submitted within one year, from the date of attaining the age of
+    18 years or from the date of Civil Marriage Registration. All applications received beyond the
+    specified period of one year shall be rejected.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  review_status: encoded
+- id: parents-income
+  text: The girl’s father and mother together earn ₹3,00,000 or less a year. Her husband’s income
+    does not count.
+  clause: The parental income of the applicant does not exceed ₹ 3,00,000 per annum.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  skip_when:
+    all:
+    - field: annual_family_income_inr
+      op: lte
+      value: 300000
+    - field: marital_status
+      op: eq
+      value: single
+  review_status: encoded
+- id: schooling
+  text: The girl was born in Goa, or has lived there 15 years and studied there 7 years in a row.
+  clause: In case, the applicant is a resident of Goa for the last fifteen years, she should have
+    been educated in Goa for a minimum period of 7 years (continuous).
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  review_status: encoded
+- id: parents-goa
+  text: One parent was born in Goa and has lived there 15 years, or one parent has lived there 25
+    years.
+  clause: At least one of the parents of the applicant is born in Goa and is also a resident of Goa
+    for the last fifteen years. b) One of the parents of the applicant is residing in Goa for the
+    last twenty-five years.
+  source_url: https://www.myscheme.gov.in/schemes/lls-g
+  review_status: encoded

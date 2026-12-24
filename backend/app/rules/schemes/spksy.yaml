@@ -1,0 +1,111 @@
+scheme_id: spksy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jharkhand
+  clause: The scheme has been approved across the entire state of Jharkhand to address these issues.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  ask: Are you a permanent resident of Jharkhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 19
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: gte
+        value: 12
+      - field: age
+        op: lte
+        value: 19
+  clause: Under this scheme, girls/adolescent girls will be provided with the following financial
+    assistance
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  ask: Do you have a daughter of school age, or are you a schoolgirl yourself?
+  review_status: encoded
+- id: tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+    - field: age
+      op: gte
+      value: 20
+  clause: Mother/father will not be an income taxpayer.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  ask: Do you or your child’s other parent pay income tax?
+  review_status: encoded
+checks:
+- id: class
+  text: Your daughter is in Class 8 to 12, or is 18 to 19 years old for the last ₹20,000.
+  clause: Girls enrolled in Class 8₹2,500/-
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  review_status: encoded
+- id: school
+  text: Your daughter’s school is run or aided by the government.
+  clause: all eligible girls studying from class 12 in the Government/Scheduled Tribes, Scheduled
+    Castes, Minority and Backward Classes Welfare Department, Jharkhand supported/run by Women Child
+    Development and Social Security Department
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  review_status: encoded
+- id: all-daughters
+  text: The scheme page says only the first two daughters. The state removed this limit in 2023, so
+    ask for every daughter.
+  clause: This assistance shall be payable to the first two daughters of the mother.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: govt
+  text: The girl’s parents have no permanent government job and no pension from one.
+  clause: Mother/father is not permanently employed in or retired from the Central Government/State
+    Government/Central Public Sector Undertakings/State Public Sector Undertakings and is not in receipt
+    of pension/family pension from these employers.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: tax-parent
+  text: The girl’s mother and father do not pay income tax.
+  clause: Mother/father will not be an income taxpayer.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  skip_when:
+    field: pays_income_tax
+    op: eq
+    value: false
+  review_status: encoded
+- id: poor-list
+  text: The scheme page lists an Antyodaya card or a paper from the 2011 poverty survey. Ask the anganwadi
+    if you need one.
+  clause: Antyodaya Card. Certificate of Inclusion under SECC-2011.
+  source_url: https://www.myscheme.gov.in/schemes/spksy
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded

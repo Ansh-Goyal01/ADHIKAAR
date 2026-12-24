@@ -1,0 +1,72 @@
+scheme_id: dpps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Punjab
+  clause: Applicant should be a Permanent Resident of Punjab.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  ask: Are you a permanent resident of Punjab?
+  self_declared: true
+  verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gt
+    value: 0
+  clause: Applicant should be Disabled and the Disability Percentage should be more than 50%. People
+    with mental disabilities are eligible regardless of their specific disability.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  ask: Do you have a disability certificate?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 5000
+  clause: The Annual Income of Family should not be more than Rs. 60,000/- per Year.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  ask: Is your yearly income ₹60,000 or less?
+  review_status: encoded
+checks:
+- id: half
+  text: Your disability is more than 50%. The department also takes exactly 50%, so ask. A mental
+    disability or mental illness counts at any percentage.
+  clause: Applicant should be Disabled and the Disability Percentage should be more than 50%. People
+    with mental disabilities are eligible regardless of their specific disability.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  skip_when:
+    any:
+    - field: disability_percent
+      op: gt
+      value: 50
+    - field: disability_type
+      op: eq
+      value: intellectual_disability
+  review_status: encoded
+- id: family-income
+  text: The scheme page says your whole family must earn ₹60,000 or less a year. In 2026 the minister
+    spoke of your own income, so ask.
+  clause: The Annual Income of Family should not be more than Rs. 60,000/- per Year.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 60000
+  review_status: encoded
+- id: no-work
+  text: You have no job and no business. You sign a paper saying so.
+  clause: The main objective behind launching this scheme is to provide financial support to disabled
+    people of Punjab.
+  source_url: https://www.myscheme.gov.in/schemes/dpps
+  review_status: encoded

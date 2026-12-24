@@ -1,0 +1,73 @@
+scheme_id: aan
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Assam
+  clause: All Indian citizens who are ordinarily resident of the State of Assam will be eligible under
+    the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  ask: Are you a permanent resident of Assam?
+  self_declared: true
+  verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 500000
+  clause: to provide financial assistance to BPL families and families having an annual income of
+    less than ₹5.00 Lakhs.
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  ask: Do you have a BPL card, or is your family’s yearly income ₹5,00,000 or less?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: No Govt. employee or Govt. pensioners and their family members will be eligible under the
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  ask: Does anyone in your family have a government job or government pension?
+  review_status: encoded
+checks:
+- id: illness
+  text: Your family member needs costly treatment for a grave illness (heart, cancer, kidney, bone,
+    thalassaemia, AIDS) or a bad accident.
+  clause: Under this scheme, any serious disease is to be covered which requires surgery/ implants/
+    procedures like Bone Marrow Transplant (BMT) or any other critical disease including serious accident
+    cases.
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  skip_when:
+    any:
+    - field: has_cancer_patient
+      op: eq
+      value: true
+    - field: has_serious_illness
+      op: eq
+      value: true
+  review_status: encoded
+- id: hospital
+  text: The treatment is in a government hospital or a registered private hospital.
+  clause: Treatment should be undertaken in any govt. hospital including Govt. Medical Colleges and
+    all reputed Pvt. Hospitals registered under Clinical Establishment Act. anywhere in the state
+    or in the country.
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  review_status: encoded
+- id: where
+  text: The place to hand in the form has changed. Ask your hospital or the National Health Mission
+    office before you travel.
+  clause: The applicant must complete the application in all respects and submit it to NHM, Assam,
+    or to the Joint Director of Health Services of the District
+  source_url: https://www.myscheme.gov.in/schemes/aan
+  review_status: encoded

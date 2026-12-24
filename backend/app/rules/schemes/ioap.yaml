@@ -1,0 +1,138 @@
+scheme_id: ioap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Andhra Pradesh
+  clause: Launched in 2006-07, the scheme "INDIRAMMA Old Age Pension (Rural)" by the Department of
+    Rural Development, Government of Andhra Pradesh, aims to disburse monthly pensions to old age
+    citizens
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  ask: Are you a permanent resident of Andhra Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Andhra Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: age
+        op: gte
+        value: 50
+      - any:
+        - field: caste_group
+          op: eq
+          value: st
+        - field: is_handloom_weaver
+          op: eq
+          value: true
+        - field: is_fisher
+          op: eq
+          value: true
+  clause: The applicant should be 65 years of age or above in age.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  ask: Are you 60 or older (50 if you are ST, a weaver or a fisherman)?
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 120000
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: annual_family_income_inr
+        op: lte
+        value: 144000
+  clause: The applicant should be from a Below Poverty Line (BPL) family.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  ask: Do you have a rice (white) card, or does your family earn ₹10,000 a month or less (₹12,000
+    in towns)?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be covered under any other Pension Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: age-now
+  text: 'You can apply before 65 now: from 60, or from 50 if you yourself are ST, a weaver or a fisherman.
+    The page still says 65.'
+  clause: The applicant should be 65 years of age or above in age.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  skip_when:
+    field: age
+    op: gte
+    value: 65
+  review_status: encoded
+- id: no-support
+  text: You have little or no income of your own and no family able to support you.
+  clause: The applicant should be destitute.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  review_status: encoded
+- id: one-per-home
+  text: Your household has no one else on an NTR Bharosa pension. Usually only one is given per home.
+  clause: The applicant should not be covered under any other Pension Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  review_status: encoded
+- id: family-checks
+  text: Your family pays no income tax, owns no car, and has no government job or government pension.
+  clause: The applicant should be from a Below Poverty Line (BPL) family.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  skip_when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: false
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+    - field: owns_motorized_vehicle
+      op: eq
+      value: false
+  review_status: encoded
+- id: land
+  text: Your family’s land is small. The pension website says up to 2.5 acres wet or 5 acres dry;
+    other guides say 3 and 10.
+  clause: The applicant should be from a Below Poverty Line (BPL) family.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: town
+  text: You can apply in a town too, at the ward secretariat. The scheme page linked here is only
+    the village one.
+  clause: The applicant should be from a rural area.
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  skip_when:
+    field: area
+    op: eq
+    value: rural
+  review_status: encoded
+- id: window
+  text: You can apply only when the village or ward secretariat opens a window. The last was 7 to
+    16 September 2026, so ask about the next.
+  clause: The Panchayat Secretary maintains a register of eligible persons and sends the Gram Sabha
+    resolution recommending eligible persons to the Mandal Parishad Development Officer (MPDO).
+  source_url: https://www.myscheme.gov.in/schemes/ioap
+  review_status: encoded

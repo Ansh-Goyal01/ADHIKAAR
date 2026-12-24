@@ -1,0 +1,134 @@
+scheme_id: lly
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Madhya Pradesh
+  clause: Parents should be natives of Madhya Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  ask: Are you a permanent resident of Madhya Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 20
+  clause: The girl child should be born on or after January 1, 2006.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  ask: Are you pregnant, or do you have a daughter born in 2006 or later?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Parents should not be income taxpayers.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  ask: Do you pay income tax?
+  review_status: encoded
+- id: many-children
+  kind: exclude
+  when:
+    all:
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: number_of_children
+      op: gte
+      value: 4
+  clause: Parents who have two or less than two children, family planning has been adopted after the
+    birth of the second child.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  ask: How many children do you have?
+  review_status: encoded
+checks:
+- id: late
+  text: Your daughter is under one year old, or is already registered. A late form needs the District
+    Collector’s approval, so ask the Anganwadi first.
+  clause: District collector will provide approval/rejection under special cases, after minutely examining
+    the applications received late.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  skip_when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: daughter_age
+      op: lt
+      value: 1
+  review_status: encoded
+- id: two-children
+  text: You have only two children, or your girls were born together as triplets.
+  clause: Parents who have two or less than two children, family planning has been adopted after the
+    birth of the second child. If there are 03 girls together born at the time of first delivery,
+    all three girls will get the benefit.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: operation
+  text: If the money is for your second child, you or your husband or wife have had a family planning
+    operation.
+  clause: The girl child born from the first delivery will be given benefits without family planning
+    but It is necessary for the mother/father to adopt family planning in order to get the benefit
+    for the second girl child.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  skip_when:
+    any:
+    - field: number_of_children
+      op: eq
+      value: 1
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+  review_status: encoded
+- id: anganwadi
+  text: Your daughter’s name is, or will be, in the register at your Anganwadi.
+  clause: The girl child should be registered in the local Anganwadi center.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  review_status: encoded
+- id: spouse-tax
+  text: Your husband or wife does not pay income tax either.
+  clause: Parents should not be income taxpayers.
+  source_url: https://www.myscheme.gov.in/schemes/lly
+  skip_when:
+    any:
+    - field: pays_income_tax
+      op: eq
+      value: false
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+      - field: marital_status
+        op: eq
+        value: divorced
+  review_status: encoded

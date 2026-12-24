@@ -1,0 +1,144 @@
+scheme_id: gas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Goa
+  clause: The applicant should be a resident of Goa for the last fifteen years.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Are you a permanent resident of Goa?
+  self_declared: true
+  verify_hint: Keep proof that you live in Goa ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a married woman.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Are you a woman?
+  review_status: encoded
+- id: married
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: married
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: The term "married woman" includes not only a woman who is currently married but also widows
+    and divorcees.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Are you married, widowed or divorced?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant should be above the age of 18 years.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 500000
+  clause: The gross income of the husband and wife, taken together should not exceed ₹ 3,00,000/-
+    per annum.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Do you and your husband together earn ₹5,00,000 a year or less?
+  review_status: encoded
+- id: dsss
+  kind: exclude
+  when:
+    all:
+    - field: receives_other_govt_pension
+      op: eq
+      value: true
+    - any:
+      - field: marital_status
+        op: eq
+        value: married
+      - field: marital_status
+        op: eq
+        value: divorced
+  clause: The married woman or her husband shall not be in receipt of benefits under the Dayanand
+    Social Security Scheme (DSSS) rolled out by the Directorate of Social Welfare, Government of Goa.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  ask: Do you already get the Dayanand Social Security (DSSS) pension?
+  review_status: encoded
+checks:
+- id: husband-dsss
+  text: Your husband does not get the Dayanand Social Security (DSSS) pension.
+  clause: The married woman or her husband shall not be in receipt of benefits under the Dayanand
+    Social Security Scheme (DSSS) rolled out by the Directorate of Social Welfare, Government of Goa.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  review_status: encoded
+- id: widow-dsss
+  text: You have a child under 18. A widow on the Dayanand Social Security (DSSS) pension gets both
+    only then.
+  clause: A widow with a minor child who is in receipt of benefits under the Dayanand Social Security
+    Scheme (DSSS) rolled out by the Directorate of Social Welfare, Government of Goa shall be eligible
+    for benefits under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  skip_when:
+    any:
+    - any:
+      - field: marital_status
+        op: eq
+        value: married
+      - field: marital_status
+        op: eq
+        value: divorced
+    - field: receives_other_govt_pension
+      op: eq
+      value: false
+  review_status: encoded
+- id: job
+  text: Neither you nor your husband has a regular job in government, a government company or a bank.
+    Contract and co-operative bank jobs are fine.
+  clause: 'This scheme shall not be applicable to those married women who or whose husband is employed
+    in any of the following entities on a regular basis (contract/daily wages are excluded):'
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  review_status: encoded
+- id: years
+  text: You have lived in Goa for 15 years. If you came by marriage, your Goan husband’s 15 years
+    count after one year there.
+  clause: The applicant should be a resident of Goa for the last fifteen years.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  review_status: encoded
+- id: new-limit
+  text: The scheme page still says ₹3,00,000 a year and ₹1,500 a month. News of December 2026 says
+    ₹5,00,000 and ₹2,000.
+  clause: The gross income of the husband and wife, taken together should not exceed ₹ 3,00,000/-
+    per annum.
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  review_status: encoded
+- id: new-form
+  text: You use the new form that came out in December 2026, from an anganwadi. Hand it in by 31 December
+    2026 if you can.
+  clause: 'The applicant should send the application to:'
+  source_url: https://www.myscheme.gov.in/schemes/gas
+  review_status: encoded

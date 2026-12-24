@@ -1,0 +1,130 @@
+scheme_id: mjsyakm
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Madhya Pradesh
+  clause: a scheme launched by the Madhya Pradesh government to provide social security to unorganized
+    workers in the state.
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  ask: Are you a permanent resident of Madhya Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: worker
+  kind: require
+  when:
+    any:
+    - field: is_daily_wage
+      op: eq
+      value: true
+    - field: is_farmer
+      op: eq
+      value: true
+    - field: is_self_employed
+      op: eq
+      value: true
+    - field: is_street_vendor
+      op: eq
+      value: true
+    - field: is_artisan
+      op: eq
+      value: true
+    - field: is_handloom_weaver
+      op: eq
+      value: true
+    - field: is_fisher
+      op: eq
+      value: true
+    - field: keeps_animals
+      op: eq
+      value: true
+    - field: is_plantation_worker
+      op: eq
+      value: true
+    - field: is_sanitation_worker
+      op: eq
+      value: true
+    - field: is_performing_artist
+      op: eq
+      value: true
+    - field: occupation
+      op: eq
+      value: salaried
+    - field: occupation
+      op: eq
+      value: other
+  clause: Applicant must be a Unorganized worker.
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  ask: Do you do daily-wage work, farm work, street selling, a craft or other work without PF?
+  review_status: encoded
+- id: pf
+  kind: exclude
+  when:
+    field: has_pf_esi_or_nps
+    op: eq
+    value: true
+  clause: Applicant should not have other social security cover like Provident Fund, Employees' State
+    Insurance Scheme, Gratuity etc
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  ask: Do you have a PF or ESI account through a job?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Should not an income tax payer.
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  ask: Do you pay income tax?
+  review_status: encoded
+checks:
+- id: age
+  text: You are between 18 and 60. The official page gives no ages, only news reports do, so ask if
+    you are near either end.
+  clause: This scheme covers unorganized workers from specific age group who are not covered under
+    any other social security scheme
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  review_status: encoded
+- id: land
+  text: You and your husband or wife own 1 hectare (about 2.5 acres) of farmland or less.
+  clause: Should not have more than 01 hectare of agricultural land,
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: govt-job
+  text: You and your husband or wife do not work for the government.
+  clause: Should not be in government service
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: spouse-pf
+  text: Your husband or wife has no PF or ESI account and pays no income tax.
+  clause: Applicant or his wife/husband (as the case may be) should not follow below categories
+  source_url: https://www.myscheme.gov.in/schemes/mjsyakm
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: single
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  review_status: encoded

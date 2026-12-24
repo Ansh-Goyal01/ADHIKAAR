@@ -1,0 +1,32 @@
+{
+ "scheme_id": "mjsyakm",
+ "short_name": "MJSYAKM",
+ "name": "Mukh‍yamantri Janakal‍yaan (Sambal 2.0) Yojana (Asangathit Karmakaar Man‍da)",
+ "category": "insurance",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/mjsyakm",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://sambal.mp.gov.in/Public/PDF/%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%9C%E0%A4%A8%20%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A3%20(%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%B2)%20%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE.pdf"
+  },
+  {
+   "title": "Official Portal",
+   "url": "https://sambal.mp.gov.in/"
+  },
+  {
+   "title": "Application",
+   "url": "https://sambal.mp.gov.in/Public/Survey/ShramikRegApplicationeKYC.aspx"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The Mukhyamantri Jan Kalyan (Sambal 2.0) Yojana (Asangathit Karmakar Mandal) is a scheme launched by the Madhya Pradesh government to provide social security to unorganized workers in the state. This scheme covers unorganized workers from specific age group who are not covered under any other social security scheme and benefits will be provided directly into the beneficiary's account through the DBT system.",
+  "benefits": "1. Funeral Grant Amount : ₹5,000/-  Ex-gratia\n1. On accidental death : ₹4,00,000/-\n1. General Death Benefit : ₹2,00,000/-\n1. Permanent Disability Benefit : ₹2,00,000/-\n1. Partial Permanent Disability Benefit : ₹1,00,000/-",
+  "eligibility": "1. Applicant must be a Unorganized worker.\n1. Applicant have a \"Samagra ID\" and \"Pariwar ID\".\n1. Applicant should not have other social security cover like Provident Fund, Employees' State Insurance Scheme, Gratuity etc\n1. Applicant or his wife/husband (as the case may be) should not follow below categories\n\n   1. Should not have more than 01 hectare of agricultural land,\n   1. Should not be in government service\n   1. Should not an income tax payer.\n   1. Should not have other social security cover like Provident Fund, Employees' State Insurance Scheme, Gratuity etc",
+  "application": "### Application mode: Online\n\n> **Samagra ID Creation:**\n\n1. Visit the [official website](https://samagra.gov.in/default.aspx) and click on the \"[Register family](https://samagra.gov.in/Citizen/Pages/AddNewFamilyRegistration.aspx)\".1. On the new page, enter the Mobile number which was linked with Aadhaar Number and authenticate via OTP.\n1. Now provide the Aadhaar number and enter the new OTP.\n1. On the new page, provide the basic details, complete address\n1. Give the consent and submit.\n\n> **Apply Process:**\n\n1. Visit the official [Sambal Portal.](https://sambal.mp.gov.in/)1. Under \"Sevaaye\", click on \"[Panchikaran Hetu Aavedan Kren](https://sambal.mp.gov.in/Public/Survey/ShramikRegApplicationeKYC.aspx)\".1. Enter \"Samagra ID\" and \"Pariwar ID\".\n1. Fill out the online application form with required details.\n1. Give the consent and submit.",
+  "documents": "1. Aadhar card.\n1. Samagra id.\n1. Bank account .",
+  "faq": "**Q: What is Mukhyamantri Jan Kalyan Yojana (MJKY)?**\n\nA: The Mukhyamantri Jan Kalyan (Sambal 2.0) Yojana is a initiative of Madhya Pradesh government. The scheme will provide much-needed social security to unorganized workers in the state and help them live a dignified life.\n\n**Q: What Are The benefits ?**\n\nA: Financial assistance will be provided.\n\n**Q: How much financial assistance will be provided ?**\n\nA: 1. Funeral Grant Amount : [?]5,000/-  Ex-gratia\n2. On accidental death : [?]4,00,000/-\n3. General Death Benefit : [?]2,00,000/-\n4. Permanent Disability Benefit : [?]2,00,000/-\n5. Partial Permanent Disability Benefit : [?]1,00,000/-\n\n**Q: How can one apply for benefits under Mukhyamantri Jan Kalyan Yojana?**\n\nA: Applicant need to visit the official website(https://sambal.mp.gov.in/) and need to resigter him/her self.\n\n**Q: Is this scheme a DBT scheme?**\n\nA: Yes, this is a DBT scheme. Here the money will be directly transferred to the bank account of the beneficiaries.\n\n**Q: Is there any Application Fee?**\n\nA: No\n\n**Q: What documents are required ?**\n\nA: 1. Aadhar card.\n2. Samagra id.\n3. Bank account .\n\n**Q: Can applicants from outside Madhya Pradesh apply for the scheme?**\n\nA: No\n\n**Q: How do I know if a field in the application form is mandatory?**\n\nA: There may be instructions or labels near the beginning of the form field indicating that all fields marked with an asterisk (*) are mandatory.\n\n**Q: Is this scheme apply in Rural areas?**\n\nA: Yes, Rural and Urban areas both."
+ }
+}

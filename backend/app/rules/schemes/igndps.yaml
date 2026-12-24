@@ -1,33 +1,21 @@
 scheme_id: igndps
-version: '2026-12-23'
+version: '2026-12-25'
 rules:
-- id: age-at-least-18
-  kind: require
-  when:
-    field: age
-    op: gte
-    value: 18
-  clause: The age of the applicant should be 18 years and above.
-  source_url: https://www.myscheme.gov.in/schemes/igndps
-  ask: What is your age?
-  review_status: verified
-  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
-    itself is unchanged.
-- id: disability-at-least-80
+- id: disability-at-least-40
   kind: require
   when:
     field: disability_percent
     op: gte
-    value: 80
+    value: 40
   clause: The applicant's disability should be more than 80%.
   source_url: https://www.myscheme.gov.in/schemes/igndps
   ask: What disability percentage does your disability certificate show?
-  review_status: verified
+  review_status: encoded
 - id: bpl-household
   kind: require
   self_declared: true
-  verify_hint: Confirm your household is on the current BPL list at your Gram Panchayat office
-    (rural) or municipal ward office (urban) — carry your BPL/ration card.
+  verify_hint: Confirm your household is on the current BPL list at your Gram Panchayat office (rural)
+    or municipal ward office (urban) — carry your BPL/ration card.
   when:
     field: has_bpl_card
     op: eq
@@ -36,16 +24,20 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/igndps
   ask: Is your household on the Below Poverty Line (BPL) list?
   review_status: verified
-  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule
-    itself is unchanged.
+  notes_for_reviewer: Quote replaced with the exact official wording (Dec 2026); the rule itself is
+    unchanged.
 checks:
-- id: more-than-80-percent
-  text: Your certificate shows more than 80% disability. At exactly 80%, ask the office before
-    applying.
-  clause: The applicant’s disability should be more than 80%.
+- id: new-rule
+  text: The scheme page still says 80% and age 18. In October 2026 the government lowered it to 40%
+    at any age, so ask if the office uses the new rule.
+  clause: The applicant's disability should be more than 80%.
   source_url: https://www.myscheme.gov.in/schemes/igndps
   skip_when:
-    field: disability_percent
-    op: gt
-    value: 80
+    all:
+    - field: disability_percent
+      op: gt
+      value: 80
+    - field: age
+      op: gte
+      value: 18
   review_status: encoded

@@ -1,0 +1,78 @@
+scheme_id: oasas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Haryana
+  clause: The applicant should be domiciled in and a resident of Haryana.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  ask: Are you a permanent resident of Haryana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The applicant should be 60 years or above in age.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 300000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 25000
+  clause: The income of the applicant, from all sources, including that of their spouse, should not
+    exceed ₹3,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  ask: Do you and your husband or wife together earn ₹3,00,000 a year or less?
+  review_status: encoded
+- id: big-pension
+  kind: exclude
+  when:
+    field: receives_govt_pension_over_10k
+    op: eq
+    value: true
+  clause: any person receiving a pension from any Government or Local/ Statutory Body or any organization
+    substantially financed by any Government or Local/ Statutory Body will not be eligible to receive
+    allowance under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  ask: Do you get a government pension of more than ₹10,000 a month?
+  review_status: encoded
+checks:
+- id: couple-income
+  text: Your income and your husband's or wife's income together are ₹3,00,000 a year or less.
+  clause: The income of the applicant, from all sources, including that of their spouse, should not
+    exceed ₹3,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 300000
+  review_status: encoded
+- id: small-pension
+  text: You get no other pension, not even from a provident fund or insurance. If yours is smaller
+    than this one, ask for the difference.
+  clause: any person receiving a pension from any Government or Local/ Statutory Body or any organization
+    substantially financed by any Government or Local/ Statutory Body will not be eligible to receive
+    allowance under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  review_status: encoded
+- id: years
+  text: You have lived in Haryana for 15 years or more and have an old paper that shows it. Without
+    one, ask the welfare office.
+  clause: Residential Proof (any one of the following self-attested documents, issued prior to 15
+    years)
+  source_url: https://www.myscheme.gov.in/schemes/oasas
+  review_status: encoded

@@ -1,0 +1,96 @@
+scheme_id: inyts
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Manipur
+  clause: The applicant should be a resident of Manipur.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  ask: Are you a permanent resident of Manipur?
+  self_declared: true
+  verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    any:
+    - field: gender
+      op: eq
+      value: female
+    - field: gender
+      op: eq
+      value: other
+  clause: The applicant should be a woman. Single Transgender Women.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  ask: Are you a woman, or a transgender woman?
+  review_status: encoded
+- id: age-40
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 40
+  clause: The applicant's age should be 40 years and above.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  ask: Are you 40 or older?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be a beneficiary of any existing government scheme for individual
+    beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  ask: Do you already get another government pension?
+  review_status: encoded
+- id: own-income
+  kind: exclude
+  when:
+    field: applicant_monthly_income_inr
+    op: gt
+    value: 0
+  clause: The applicant should be living without any source of income/livelihood.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  ask: Do you earn any money yourself?
+  if_unknown: confirm
+  confirm_text: You have no income or livelihood of your own.
+  review_status: encoded
+checks:
+- id: group
+  text: Your family is poor, or you live apart from your husband.
+  clause: Women belonging to low-income households and Other Marginalized Groups.
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  skip_when:
+    any:
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: divorced
+      - field: marital_status
+        op: eq
+        value: single
+    - field: has_bpl_card
+      op: eq
+      value: true
+  review_status: encoded
+- id: other-scheme
+  text: You get no money from any other government scheme. The panchayat, municipality or district
+    council must certify this.
+  clause: Certification that the applicant is not a beneficiary of any existing government schemes
+    for individual beneficiaries (issued by the Panchayat or Municipality or District Council).
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  review_status: encoded
+- id: next-round
+  text: The last round of forms closed on 31 October 2026. Ask when the next one opens.
+  clause: Submit the duly filled and signed application form along with the documents to the District
+    Social Welfare Officer
+  source_url: https://www.myscheme.gov.in/schemes/inyts
+  review_status: encoded

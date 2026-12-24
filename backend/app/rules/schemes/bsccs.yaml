@@ -1,0 +1,110 @@
+scheme_id: bsccs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Bihar
+  clause: The applicant must be a resident of Bihar state
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  ask: Are you a permanent resident of Bihar?
+  self_declared: true
+  verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: The applicant must have passed the class 12th. The applicant must get admission to a course
+    in an authorized institute.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  ask: Are you studying, or have you got admission to, a course after Class 12?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lte
+      value: 25
+    - all:
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - field: study_level
+          op: eq
+          value: postgraduate
+      - field: age
+        op: lte
+        value: 30
+  clause: The applicant's age should not be more than 25 years on the date of applying for the loan
+    to be benefited under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  ask: Are you 25 or younger (30 for a master’s course)?
+  review_status: encoded
+checks:
+- id: master-age
+  text: The scheme page says 25 years. Reports say master’s students can apply up to 30, so ask before
+    you apply.
+  clause: The applicant's age should not be more than 25 years on the date of applying for the loan
+    to be benefited under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  skip_when:
+    field: age
+    op: lte
+    value: 25
+  review_status: encoded
+- id: class-12
+  text: You passed Class 12 in Bihar.
+  clause: Students should be passed the 12th class from the state of Bihar.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  review_status: encoded
+- id: admission
+  text: You have admission in a college or institute that the government recognises.
+  clause: It is mandatory that the students have taken enrollment in an educational institution recognized
+    by the concerned regulatory agency of Bihar and other state or central government.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  review_status: encoded
+- id: same-level
+  text: You do not already hold a degree of the same level. Technical and management courses are excepted.
+  clause: If the applicant has a degree of one level, then the same level of degree will not be covered
+    under this scheme. This provision will not apply to technical or managerial courses.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: school_11_12
+  review_status: encoded
+- id: loan
+  text: You must pay this loan back after the course. Since September 2025 the state says it takes
+    no interest, so check your papers.
+  clause: Repayment of the loan starts once the course has been completed and student have secured
+    a job.
+  source_url: https://www.myscheme.gov.in/schemes/bsccs
+  review_status: encoded

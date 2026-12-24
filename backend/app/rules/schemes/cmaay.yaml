@@ -1,0 +1,40 @@
+scheme_id: cmaay
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Arunachal Pradesh
+  clause: To equitably ensure assured access to quality health care for all bonafide citizens of the
+    state.
+  source_url: https://www.myscheme.gov.in/schemes/cmaay
+  ask: Are you a permanent resident of Arunachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+checks:
+- id: who
+  text: You have an Arunachal tribe certificate, or a resident certificate in Changlang, Lohit or
+    Namsai, or a state government job.
+  clause: The people who are enrolled in the Arunachal Pradesh Scheduled Tribe (APST) are directly
+    eligible. The applicant should be legally residing in the Changlang, Lohit, or Namsai Districts
+    of Arunachal Pradesh. In the case the applicant has employment with the state government, the
+    insurance program’s benefits are also available to their dependents.
+  source_url: https://www.myscheme.gov.in/schemes/cmaay
+  review_status: encoded
+- id: land-papers
+  text: You have papers for your own land there, if you are not from an Arunachal tribe.
+  clause: For Non-APST - A Resident Certificate is mandatory. Permanent Land Holding Documents.
+  source_url: https://www.myscheme.gov.in/schemes/cmaay
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: st
+    - field: family_member_in_govt_service
+      op: eq
+      value: true
+  review_status: encoded

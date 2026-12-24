@@ -1,0 +1,102 @@
+scheme_id: ssychh
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chhattisgarh
+  clause: The applicant should be a native of Chhattisgarh.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: Are you a permanent resident of Chhattisgarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be either a widow or a deserted woman.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: Are you a woman?
+  review_status: encoded
+- id: status
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: The applicant should be either a widow or a deserted woman.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: Are you a widow, or has your husband left you?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - all:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: age
+        op: gte
+        value: 18
+      - field: age
+        op: lte
+        value: 39
+    - all:
+      - field: marital_status
+        op: eq
+        value: divorced
+      - field: age
+        op: gte
+        value: 18
+  clause: The age of the widow should be between 18 and 39 years. The age of the deserted woman should
+    be 18 years or older.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: How old are you? A widow must be 18 to 39. A woman whose husband has left her can be any age
+    from 18.
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant's name should be included in the list of families living Below Poverty Line.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: Is your family on the BPL list?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be receiving pension benefits from any other Central or State Government
+    pension scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: deserted
+  text: Your husband has left you, and you can get a certificate that says so.
+  clause: Certificate of abandonment by the husband
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: bpl-list
+  text: Your family’s name is on the BPL list itself. A priority ration card alone may not be enough.
+  clause: The applicant's name should be included in the list of families living Below Poverty Line.
+  source_url: https://www.myscheme.gov.in/schemes/ssychh
+  review_status: encoded

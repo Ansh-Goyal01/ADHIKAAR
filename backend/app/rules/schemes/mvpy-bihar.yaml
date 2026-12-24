@@ -1,0 +1,51 @@
+scheme_id: mvpy-bihar
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Bihar
+  clause: The applicant should be a permanent resident of Bihar.
+  source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
+  ask: Are you a permanent resident of Bihar?
+  self_declared: true
+  verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The age of the applicant should be 60 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be receiving any pension from government service, family pension
+    or social security pension any other source for this purpose.
+  source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: retired
+  text: You are not a retired government employee, and you get no family pension from a government
+    job.
+  clause: The applicant should not be a retired government employee, in order to avail of the benefits
+    of the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹400 or ₹500 a month. The state raised it to ₹1,100 in 2025, so
+    ask for the new amount.
+  clause: A monthly pension of ₹400/- will be provided to individuals who are in the age group of
+    60-79 years.
+  source_url: https://www.myscheme.gov.in/schemes/mvpy-bihar
+  review_status: encoded

@@ -1,0 +1,54 @@
+scheme_id: isssoap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Ladakh
+  clause: The applicant should be a permanent resident of the Union Territory of Ladakh.
+  source_url: https://www.myscheme.gov.in/schemes/isssoap
+  ask: Are you a permanent resident of Ladakh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Ladakh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should belong to the Below Poverty Line (BPL) Category.
+  source_url: https://www.myscheme.gov.in/schemes/isssoap
+  ask: Do you have a below-poverty-line, Antyodaya or priority ration card?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: age
+        op: gte
+        value: 55
+      - any:
+        - field: gender
+          op: eq
+          value: female
+        - field: gender
+          op: eq
+          value: other
+  clause: The applicant’s age should be 60 years and above for males and 55 years and above for females.
+  source_url: https://www.myscheme.gov.in/schemes/isssoap
+  ask: Are you 60 or older, or 55 or older if you are a woman?
+  review_status: encoded
+checks:
+- id: no-support
+  text: You have no income of your own, and your family cannot support you.
+  clause: The applicant should have no means of subsistence from their own source of income or through
+    financial support from family members or other sources.
+  source_url: https://www.myscheme.gov.in/schemes/isssoap
+  review_status: encoded

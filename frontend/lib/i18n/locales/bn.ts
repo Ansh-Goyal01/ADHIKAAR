@@ -649,7 +649,7 @@ export const bnWizard: WizardOverlay = {
           label: "বিধবা বা বিপত্নীক",
         },
         divorced_separated: {
-          label: "তালাকপ্রাপ্ত বা আলাদা থাকেন",
+          label: "তালাকপ্রাপ্ত, আলাদা থাকেন বা স্বামী/স্ত্রী ছেড়ে গেছেন",
         },
         unsure: {
           label: "বলতে চাই না",

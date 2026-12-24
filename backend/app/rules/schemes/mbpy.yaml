@@ -1,0 +1,174 @@
+scheme_id: mbpy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Odisha
+  clause: The applicant is a permanent resident/domicile of Odisha since 20 years.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  ask: Are you a permanent resident of Odisha?
+  self_declared: true
+  verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: who
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: gender
+        op: eq
+        value: female
+    - field: disability_percent
+      op: gte
+      value: 40
+    - field: has_leprosy_disability
+      op: eq
+      value: true
+    - all:
+      - field: marital_status
+        op: eq
+        value: single
+      - field: gender
+        op: eq
+        value: female
+      - field: has_bpl_card
+        op: eq
+        value: true
+    - all:
+      - field: marital_status
+        op: eq
+        value: divorced
+      - field: gender
+        op: eq
+        value: female
+    - field: gender
+      op: eq
+      value: other
+  clause: The age of the applicant is 60 years and above. The applicant is a widow. The applicant
+    is a leprosy patient with visible signs of deformity. The applicant is an unmarried woman belonging
+    to BPL category. The scheme is applicable to person with benchmark disability (irrespective of
+    age)
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  ask: Are you 60 or older, a widow, a poor unmarried or divorced woman, a person with 40% disability,
+    or left disabled by leprosy?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 60000
+  clause: The applicant has family income from all sources not exceeding ₹ 24,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  ask: Is your family’s yearly income ₹60,000 or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant is not in receipt of any other pension from the union Government or the state
+    government or any organization aided by either Government.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: new-limit
+  text: The scheme page says family income up to ₹24,000 a year. A newer government guide says ₹60,000,
+    so ask before you apply.
+  clause: The applicant has family income from all sources not exceeding ₹ 24,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 24000
+  review_status: encoded
+- id: twenty-years
+  text: You have lived in Odisha for 20 years.
+  clause: The applicant is a permanent resident/domicile of Odisha since 20 years.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  review_status: encoded
+- id: crime
+  text: You have never been found guilty by a court of a serious crime such as cheating or theft.
+  clause: The applicant should not been convicted of any criminal offence involving moral turpitude.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  review_status: encoded
+- id: unable-to-work
+  text: Your disability keeps you from doing normal work.
+  clause: unable to do normal work due to his/her deformity or any other disability notified under
+    the Rights of Persons with Disability Act.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  skip_when:
+    any:
+    - field: disability_percent
+      op: eq
+      value: 0
+    - field: age
+      op: gte
+      value: 60
+  review_status: encoded
+- id: unmarried-30
+  text: You are over 30, if you apply as an unmarried woman. Newer lists give this age.
+  clause: The applicant is an unmarried woman belonging to BPL category.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  skip_when:
+    any:
+    - field: marital_status
+      op: ne
+      value: single
+    - field: gender
+      op: ne
+      value: female
+    - field: age
+      op: gt
+      value: 30
+  review_status: encoded
+- id: divorced
+  text: The scheme page names only widows and unmarried women. A newer guide adds divorced and deserted
+    women, so ask first.
+  clause: The applicant is a widow.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  skip_when:
+    any:
+    - field: marital_status
+      op: ne
+      value: divorced
+    - field: age
+      op: gte
+      value: 60
+  review_status: encoded
+- id: trans
+  text: If you apply as a transgender person, ask first. This group was added in 2020 and is not on
+    the scheme page.
+  clause: The applicant should qualify for one of the following
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  skip_when:
+    any:
+    - any:
+      - field: gender
+        op: eq
+        value: male
+      - field: gender
+        op: eq
+        value: female
+    - field: age
+      op: gte
+      value: 60
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹500 or ₹700. The state now pays ₹1,000 a month, and ₹3,500 from
+    age 80.
+  clause: For the beneficiary who is between 60-79 years of age, the pension would be ₹ 500/- per
+    month.
+  source_url: https://www.myscheme.gov.in/schemes/mbpy
+  review_status: encoded

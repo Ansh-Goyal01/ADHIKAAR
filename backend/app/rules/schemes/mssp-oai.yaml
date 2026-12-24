@@ -1,0 +1,124 @@
+scheme_id: mssp-oai
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tripura
+  clause: The applicant should be a resident of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Are you a permanent resident of Tripura?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: old-or-ill
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: has_cancer_patient
+      op: eq
+      value: true
+    - field: has_leprosy_disability
+      op: eq
+      value: true
+    - field: has_serious_illness
+      op: eq
+      value: true
+  clause: The age of the applicant should be 60 years or above. The applicant should be affected by
+    Cancer/ AIDS/ Leprosy.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Are you 60 or older, or ill with cancer, AIDS or leprosy?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  clause: The annual income of the family of the applicant should not exceed ₹1,00,000/-
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Is your family’s yearly income ₹1,00,000 or less?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Government employees are not eligible. A member of the family of the beneficiary getting
+    a Government Job.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Does anyone in your family have a government job?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: Pensioners who are getting benefits under the “National Social Assistance Program (NSAP)”
+    or the 32 State Social Pension Schemes run by the Social Welfare & Social Education Department,
+    Govt. of Tripura are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Do you already get another government pension?
+  review_status: encoded
+- id: income-tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Income taxpayers are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  ask: Do you pay income tax?
+  if_unknown: confirm
+  confirm_text: You do not pay income tax.
+  review_status: encoded
+checks:
+- id: which-illness
+  text: The illness is cancer, AIDS or leprosy. Under 60, no other illness counts.
+  clause: The applicant should be affected by Cancer/ AIDS/ Leprosy.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  skip_when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: has_cancer_patient
+      op: eq
+      value: true
+    - field: has_leprosy_disability
+      op: eq
+      value: true
+  review_status: encoded
+- id: family-pension
+  text: Your family has nobody else on this ₹2,000 state pension, apart from a disabled or very ill
+    member.
+  clause: The individuals whose family members are already getting benefits under any of the Category/Sub-Category
+    under ‘Mukhyamantri Samajik Sahayata Prakalpa' (except infirm & PwDs) are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  review_status: encoded
+- id: children-school
+  text: Your children aged 6 to 14, if any, go to school.
+  clause: If the family has children in the age group of 6 to 14 years, those children must be enrolled
+    in a school recognized by the Government of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  skip_when:
+    field: number_of_children
+    op: eq
+    value: 0
+  review_status: encoded
+- id: certificate
+  text: You have a Permanent Resident of Tripura Certificate, or can get one.
+  clause: Permanent Resident of Tripura Certificate (PRTC), issued by the Sub Divisional Administration.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-oai
+  review_status: encoded

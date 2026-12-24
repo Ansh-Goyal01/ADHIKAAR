@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Adhikaar — the help is there, let’s find yours",
     short_name: "Adhikaar",
-    description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and Uttar Pradesh welfare schemes — every verdict cited to the official scheme text.`,
+    description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and state welfare schemes — every verdict cited to the official scheme text.`,
     start_url: "/",
     display: "standalone",
     background_color: "#fffdf7",

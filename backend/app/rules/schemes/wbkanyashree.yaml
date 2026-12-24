@@ -1,0 +1,87 @@
+scheme_id: wbkanyashree
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: West Bengal
+  clause: The applicant should be a resident of West Bengal.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  ask: Are you a permanent resident of West Bengal?
+  self_declared: true
+  verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 19
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: gte
+        value: 13
+      - field: age
+        op: lte
+        value: 19
+      - field: is_student
+        op: eq
+        value: true
+      - field: marital_status
+        op: ne
+        value: married
+  clause: The applicant should be enrolled and regularly attending an educational institution. The
+    applicant should be unmarried. The applicant for the Annual Scholarship (K1) should be between
+    the ages of 13 and 18 years.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  ask: Do you have a daughter who studies, or are you an unmarried girl who studies?
+  review_status: encoded
+checks:
+- id: age
+  text: The girl is 13 to 18 years old. For the one-time ₹25,000 she has turned 18 and is not yet
+    19.
+  clause: The applicant for the Annual Scholarship (K1) should be between the ages of 13 and 18 years.
+    The applicant for the One-Time Grant (K2) should be between the ages of 18 and 19 years.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  review_status: encoded
+- id: unmarried
+  text: The girl is not married.
+  clause: The applicant should be unmarried.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  review_status: encoded
+- id: school
+  text: The girl goes regularly to a recognised school, college or training centre in West Bengal,
+    in Class 8 or above.
+  clause: The educational institution that the applicant is studying in must be registered in West
+    Bengal and recognized by the government. In Class VIII or above in a school, madrassah, or equivalent
+    open school course.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  review_status: encoded
+- id: income
+  text: The scheme page still says family income up to ₹1,20,000 a year. Reports say this limit is
+    gone, so ask the school.
+  clause: The applicant should be from a family where the total income is not more than ₹1,20,000/-
+    per year.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 120000
+  review_status: encoded
+- id: new-name
+  text: The scheme is now called Kanyaratna and new amounts start in 2027. Ask the school what your
+    daughter will get.
+  clause: A grant of ₹25,000/- is paid after a girl turns 18, provided that she was engaged in an
+    academic or occupational pursuit and was unmarried.
+  source_url: https://www.myscheme.gov.in/schemes/wbkanyashree
+  review_status: encoded

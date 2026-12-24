@@ -1,0 +1,109 @@
+scheme_id: ueeupwd
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Manipur
+  clause: No, the scope of this scheme is restricted to the residents of the state of Manipur.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Are you a permanent resident of Manipur?
+  self_declared: true
+  verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gt
+    value: 0
+  clause: The applicant should be a Person with Disability.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Do you have a disability certificate?
+  review_status: encoded
+- id: age-18-48
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 48
+  clause: The applicant should be in the age group of 18-48 years.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Are you between 18 and 48 years old?
+  review_status: encoded
+- id: jobless
+  kind: require
+  when:
+    field: is_unemployed
+    op: eq
+    value: true
+  clause: The applicant should be registered with Special Employment Exchange for more than two years
+    and could not be placed in any gainful occupation.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Are you without work at the moment?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 180000
+  clause: The annual family income of the applicant should not be more than ₹1,80,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Is your family’s yearly income ₹1,80,000 or less?
+  review_status: encoded
+- id: intellectual
+  kind: exclude
+  when:
+    field: disability_type
+    op: eq
+    value: intellectual_disability
+  clause: All categories of disabilities except Intellectual Disabilities as specified in the Rights
+    of Persons with Disabilities Act, 2016.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  ask: Is the disability an intellectual disability?
+  if_unknown: confirm
+  confirm_text: Your disability is not an intellectual disability.
+  review_status: encoded
+checks:
+- id: class-10
+  text: You have passed class 10.
+  clause: The applicant should have a minimum qualification of Matriculate.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  review_status: encoded
+- id: exchange
+  text: You have been registered at the Special Employment Exchange for more than two years.
+  clause: The applicant should be registered with Special Employment Exchange for more than two years
+    and could not be placed in any gainful occupation.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  review_status: encoded
+- id: ten-years
+  text: You are Manipuri by birth, or have lived in Manipur for at least 10 years.
+  clause: The applicant should be a Manipuri by birth or a person who has settled in the state for
+    at least 10 years.
+  source_url: https://www.myscheme.gov.in/schemes/ueeupwd
+  review_status: encoded

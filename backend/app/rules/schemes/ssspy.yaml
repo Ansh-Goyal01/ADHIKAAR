@@ -1,0 +1,166 @@
+scheme_id: ssspy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Madhya Pradesh
+  clause: In which those people of the state who are destitute such as – old people, handicapped,
+    disabled and poor class people have been kept under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  ask: Are you a permanent resident of Madhya Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: who
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: disability_percent
+      op: gte
+      value: 40
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: age
+        op: gte
+        value: 18
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: single
+      - field: age
+        op: gte
+        value: 50
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: divorced
+      - field: age
+        op: gte
+        value: 18
+  clause: Destitute-aged people above 60 years. (or) - Widow (Kalyani) should be above 18 years of
+    age and should not be an income taxpayer. (or) - Unmarried women who are above 50 years of age
+    and not an income taxpayer. (or) - Abandoned women, who are 18 years to 59 years of age and living
+    below the poverty line. (or)
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  ask: Are you 60 or older, 40% or more disabled, a widow, an unmarried woman of 50 or older, or a
+    woman whose husband has left her?
+  review_status: encoded
+- id: bpl-if-left
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: age
+      op: gte
+      value: 60
+    - field: disability_percent
+      op: gte
+      value: 40
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+  clause: Abandoned women, who are 18 years to 59 years of age and living below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  ask: Do you have a BPL card? A woman whose husband has left her needs one.
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Widow (Kalyani) should be above 18 years of age and should not be an income taxpayer.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  ask: Do you pay income tax?
+  review_status: encoded
+checks:
+- id: deserted
+  text: Your husband has left you, and the panchayat or ward office will certify it.
+  clause: Abandoned women, who are 18 years to 59 years of age and living below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  skip_when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: disability_percent
+      op: gte
+      value: 40
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+  review_status: encoded
+- id: poor
+  text: You have nobody to support you, and the panchayat or ward office will certify that you are
+    poor.
+  clause: BPL Card or destitute/poor certificate.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: widowed
+  review_status: encoded
+- id: disabled-adult
+  text: The scheme page names disabled children of 6 to 18. Reports say disabled adults get the same
+    ₹600 at the same office, so ask there.
+  clause: Diable persons who are above 6 to 18 years of age whose disability is 40% or more and not
+    income taxpayers.
+  source_url: https://www.myscheme.gov.in/schemes/ssspy
+  skip_when:
+    any:
+    - field: disability_percent
+      op: lt
+      value: 40
+    - field: age
+      op: gte
+      value: 60
+    - field: age
+      op: lt
+      value: 18
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: widowed
+  review_status: encoded

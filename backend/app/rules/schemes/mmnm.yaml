@@ -1,0 +1,178 @@
+scheme_id: mmnm
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Assam
+  clause: The applicant must be a girl student domiciled in Assam irrespective of economic status.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  ask: Are you a permanent resident of Assam?
+  self_declared: true
+  verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl-student
+  kind: require
+  when:
+    any:
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - any:
+          - field: study_level
+            op: eq
+            value: school_11_12
+          - field: study_level
+            op: eq
+            value: diploma
+          - field: study_level
+            op: eq
+            value: degree
+          - field: study_level
+            op: eq
+            value: postgraduate
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - any:
+        - field: daughter_age
+          op: gte
+          value: 14
+        - field: number_of_children
+          op: gte
+          value: 2
+  clause: The applicant must be enrolled in government and venture educational institutions for Higher
+    Secondary, Graduation (Bachelor of Arts/Bachelor of Science/Bachelor of Commerce), or Post-Graduation
+    (Master of Arts/Master of Science/Master of Commerce/Bachelor of Education) courses.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  ask: Are you, or is your daughter, studying in class 11 or above?
+  review_status: encoded
+- id: married
+  kind: exclude
+  when:
+    all:
+    - field: marital_status
+      op: eq
+      value: married
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: diploma
+  clause: Married girls will not be eligible for the scheme except those in the P.G. and B. Ed. category.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  ask: Are you married?
+  review_status: encoded
+checks:
+- id: which-class
+  text: Your daughter is in class 11 or 12, polytechnic, college or a master’s course now.
+  clause: The applicant must be enrolled in government and venture educational institutions for Higher
+    Secondary, Graduation
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  skip_when:
+    all:
+    - field: gender
+      op: eq
+      value: female
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: postgraduate
+  review_status: encoded
+- id: not-married
+  text: The girl is not married. Married students get it only in a master’s course or BEd.
+  clause: Married girls will not be eligible for the scheme except those in the P.G. and B. Ed. category.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  skip_when:
+    all:
+    - field: gender
+      op: eq
+      value: female
+    - any:
+      - field: marital_status
+        op: eq
+        value: single
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - field: study_level
+          op: eq
+          value: postgraduate
+  review_status: encoded
+- id: college
+  text: The school or college is a government one or on the state’s list of venture colleges. Private
+    ones do not count.
+  clause: No, students enrolled in private educational institutions are not eligible for this program.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  review_status: encoded
+- id: regular
+  text: The course is regular, not part-time or by correspondence.
+  clause: The applicant must be a regular student (no correspondence or part-time students).
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  review_status: encoded
+- id: scooter
+  text: The girl has not taken a free scooter from the state for her class 12 marks.
+  clause: Students receiving scooter under Banikanta Kakati Award (Pragyan Bharati Scheme) are not
+    eligible unless they opt out of scooter benefit.
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  review_status: encoded
+- id: polytechnic
+  text: Your polytechnic is a government one. These were added in 2026, and the scheme page does not
+    say so yet.
+  clause: The applicant must be enrolled in government and venture educational institutions for Higher
+    Secondary, Graduation
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  skip_when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: postgraduate
+    - field: is_student
+      op: eq
+      value: false
+  review_status: encoded
+- id: next-round
+  text: The 2026-27 forms closed in September 2026. Ask the school or college when the next round
+    opens.
+  clause: 'Application Closing Date: 5th September 2025'
+  source_url: https://www.myscheme.gov.in/schemes/mmnm
+  review_status: encoded

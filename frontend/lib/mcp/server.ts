@@ -7,6 +7,7 @@ import { createMcpHandler } from "mcp-handler";
 import * as z from "zod";
 
 import { CATEGORIES } from "../schemes.ts";
+import { INDIAN_STATES } from "../wizard.ts";
 import { FACT_KEYS, type Facts, FactsSchema, SameFactsSchema } from "./facts.ts";
 import {
   ToolInputError,
@@ -89,10 +90,14 @@ export const handleMcp = createMcpHandler(
       {
         ...readOnly("Find a scheme"),
         description:
-          "Finds schemes by words or category, and says whether each is open, closed or not checked yet. Use it when the person names a scheme.",
+          "Finds schemes by words, category or state, and says whether each is open, closed or not checked yet. Use it when the person names a scheme.",
         inputSchema: z.strictObject({
           query: z.string().max(200).optional().describe('For example "widow pension".'),
           category: z.enum(CATEGORIES as [string, ...string[]]).optional(),
+          state: z
+            .enum(INDIAN_STATES)
+            .optional()
+            .describe("The state the person lives in: leaves out other states' schemes."),
         }),
       },
       async (args) => reply(() => listSchemes(args)),

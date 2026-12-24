@@ -1,0 +1,83 @@
+scheme_id: cmeas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Sikkim
+  clause: The student must be a domicile of the Sikkim state.
+  source_url: https://www.myscheme.gov.in/schemes/cmeas
+  ask: Are you a permanent resident of Sikkim?
+  self_declared: true
+  verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    any:
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+        - field: study_level
+          op: eq
+          value: postgraduate
+        - field: study_level
+          op: eq
+          value: other
+    - field: wants_study_abroad
+      op: eq
+      value: true
+  clause: The student must be enrolled in a recognized educational institution, a recognized distance
+    education institution, or a recognized institution abroad. The student should be studying in a
+    registered coaching center.
+  source_url: https://www.myscheme.gov.in/schemes/cmeas
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: course
+  text: You are joining a college, a university abroad or a registered coaching centre.
+  clause: Under this scheme, students receive financial aid for pursuing education within the state,
+    outside the state, abroad, and in registered coaching institutions.
+  source_url: https://www.myscheme.gov.in/schemes/cmeas
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  review_status: encoded
+- id: poor-family
+  text: Your family counts as economically weak. The page gives no income limit, so ask for it before
+    you apply.
+  clause: The student must belong to the Economically Weaker Section (EWS) as defined by the government.
+    The annual family income of the student shall not exceed a limit specified by the government,
+    as revised from time to time.
+  source_url: https://www.myscheme.gov.in/schemes/cmeas
+  review_status: encoded
+- id: certificate
+  text: You or your father have a Sikkim Certificate of Identification.
+  clause: Certificate of Identification (COI) of the student/father
+  source_url: https://www.myscheme.gov.in/schemes/cmeas
+  review_status: encoded

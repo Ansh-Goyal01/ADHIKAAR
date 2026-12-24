@@ -1,0 +1,108 @@
+scheme_id: klp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Telangana
+  clause: The applicant should be a resident of Telangana.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  ask: Are you a permanent resident of Telangana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: age
+          op: lte
+          value: 30
+  clause: The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  ask: Is your daughter, or are you yourself, getting married?
+  review_status: encoded
+- id: community
+  kind: require
+  when:
+    field: social_category
+    op: ne
+    value: minority
+  clause: The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  ask: Are you SC, ST, BC or EBC? (Minority families have their own scheme, Shaadi Mubarak.)
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: The applicant’s parental income should not exceed ₹2,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  ask: Do the bride’s parents earn ₹2,00,000 a year or less?
+  review_status: encoded
+checks:
+- id: village-limit
+  text: Your income limit may be lower. For BC and EBC families in villages the state uses ₹1,50,000,
+    not ₹2,00,000.
+  clause: The applicant’s parental income should not exceed ₹2,00,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  skip_when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 150000
+    - field: area
+      op: eq
+      value: urban
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+  review_status: encoded
+- id: ebc
+  text: You can get a certificate as an economically backward (EBC) family, if you are not SC, ST
+    or BC.
+  clause: The applicant should be an unmarried girl belonging to the SC/ST/BC/EBC community.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: st
+    - field: caste_group
+      op: eq
+      value: obc
+  review_status: encoded
+- id: wedding
+  text: The wedding is planned or has just taken place, it is the bride’s first, and she is 18 or
+    older on that day.
+  clause: The applicant should be 18 years of age at the time of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  review_status: encoded
+- id: late-money
+  text: Your money may come many months after the wedding. Long delays were reported in 2026, so do
+    not borrow against it.
+  clause: Upon approval, the sanctioned amount will be credited to the bride’s bank account.
+  source_url: https://www.myscheme.gov.in/schemes/klp
+  review_status: encoded

@@ -1,0 +1,111 @@
+scheme_id: igpbssny
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Himachal Pradesh
+  clause: The applicant should be a permanent resident of Himachal Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Are you a permanent resident of Himachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The women's age should be between 18-59 years.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Are you a woman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 59
+  clause: The women's age should be between 18-59 years.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Are you between 18 and 59?
+  review_status: encoded
+- id: govt-family
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Central/State Government employees/pensioners, contract/outsourced/daily wage earners/part-time,
+    etc.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Does anyone in your family have a government job or a government service pension?
+  review_status: encoded
+- id: army-family
+  kind: exclude
+  when:
+    field: is_ex_serviceman_family
+    op: eq
+    value: true
+  clause: Category employees, serving/ex-servicemen and military widows
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Is anyone in your family a serving or retired soldier?
+  review_status: encoded
+- id: taxpayer
+  kind: exclude
+  when:
+    field: pays_income_tax
+    op: eq
+    value: true
+  clause: for Goods and Services Tax Be a registered person and income tax payer etc.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Does anyone in your family pay income tax?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: Social Security Pension Beneficiaries
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  ask: Do you already get a government pension?
+  review_status: encoded
+checks:
+- id: still-open
+  text: Your family is on the state's list of very poor families. Names come from a survey, so ask
+    your panchayat if new ones are still taken.
+  clause: Applications are received, sorted, and registered by the Tehsil Welfare Officer before being
+    presented to the competent authority for approval.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  review_status: encoded
+- id: family-limit
+  text: Your family earns ₹75,000 a year or less. The scheme page gives no limit, but the December
+    2026 rules do.
+  clause: 'The applicant''s family members do not fall into the following categories:'
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 75000
+  review_status: encoded
+- id: govt-linked
+  text: Nobody in your family does contract or daily-wage work for the government, or is an Anganwadi,
+    ASHA or midday-meal worker.
+  clause: honorarium receiving Anganwadi workers/helpers/ Asha Workers/Mid-Day Meal Workers, Multi-Task
+    Workers
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  review_status: encoded
+- id: gst
+  text: Nobody in your family is registered for GST.
+  clause: for Goods and Services Tax Be a registered person and income tax payer etc.
+  source_url: https://www.myscheme.gov.in/schemes/igpbssny
+  review_status: encoded

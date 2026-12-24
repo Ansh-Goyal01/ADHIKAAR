@@ -1,0 +1,72 @@
+scheme_id: vdy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Gujarat
+  clause: The applicant should be a resident of Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  ask: Are you a permanent resident of Gujarat?
+  self_declared: true
+  verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: The applicant should be one of the first two girl children of the family.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: born
+  kind: require
+  when:
+    field: daughter_age
+    op: lte
+    value: 7
+  clause: Girls born on or after 02-08-2019 should be eligible for financial assistance.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  ask: Was your youngest daughter born on or after 2 August 2019?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: The annual family income should not exceed ₹2 lakh.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  ask: Is your family’s yearly income ₹2,00,000 or less?
+  review_status: encoded
+checks:
+- id: first-year
+  text: You apply before she turns one. Several sites say later forms are refused, so ask the anganwadi
+    if she is older.
+  clause: Applicants can get the application form from the Anganwadi Centre/Gram Panchayat/ CDPO(ICDS)
+    Office/District Women and child Officer office.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  review_status: encoded
+- id: born-date
+  text: Your daughter was born on or after 2 August 2019.
+  clause: Girls born on or after 02-08-2019 should be eligible for financial assistance.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  skip_when:
+    field: daughter_age
+    op: lte
+    value: 6
+  review_status: encoded
+- id: which-child
+  text: She is one of your first two daughters. The department also counts daughters among a couple’s
+    first three children, so ask.
+  clause: The applicant should be one of the first two girl children of the family.
+  source_url: https://www.myscheme.gov.in/schemes/vdy
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded

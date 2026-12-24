@@ -1,0 +1,102 @@
+scheme_id: cmossm
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Telangana
+  clause: The applicant should be a resident of Telangana.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  ask: Are you a permanent resident of Telangana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Telangana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: abroad
+  kind: require
+  when:
+    field: wants_study_abroad
+    op: eq
+    value: true
+  clause: The applicant should have obtained admission to an accredited Foreign University.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  ask: Do you want to study abroad?
+  review_status: encoded
+- id: minority
+  kind: require
+  when:
+    field: social_category
+    op: eq
+    value: minority
+  clause: The applicant should belong to the minority community.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  ask: Are you from a minority community, such as Muslim or Christian?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 500000
+  clause: Family income should be less than ₹5 lakhs per annum from all sources.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  ask: Is your family’s yearly income under ₹5,00,000?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lte
+      value: 36
+    - field: number_of_children
+      op: gte
+      value: 1
+  clause: The qualifying upper age limit for applicants for the scheme should not exceed 35 years
+    as of 1st July of the year.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  ask: Are you 35 or younger?
+  review_status: encoded
+checks:
+- id: student-age
+  text: You (or your child, if it is for them) were not older than 35 on 1 July of the year of applying.
+  clause: The qualifying upper age limit for applicants for the scheme should not exceed 35 years
+    as of 1st July of the year.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  skip_when:
+    field: age
+    op: lte
+    value: 35
+  review_status: encoded
+- id: degree-marks
+  text: You have a degree with 60% marks and want a master’s or PhD. For a PhD, the 60% is needed
+    in the master’s.
+  clause: 'For Post Graduate Course: 60% marks or equivalent grade in foundation Degree in Engineering/
+    Management/Pure Sciences/Agriculture Sciences/Medicine and Nursing/Social Sciences/Humanities.'
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  review_status: encoded
+- id: admission
+  text: You have admission to a university in the USA, UK, Australia, Canada, Singapore, Germany,
+    New Zealand, Japan, France or South Korea.
+  clause: The applicant should have obtained admission to an accredited Foreign University.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  review_status: encoded
+- id: tests
+  text: You have a valid TOEFL or IELTS score, and a GRE or GMAT score.
+  clause: The applicant should have a valid TOEFL/IELTS & GRE/GMAT.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  review_status: encoded
+- id: one-child
+  text: Your brother or sister has not already had this money. Only one child per family gets it.
+  clause: Only one child from a family is eligible.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  review_status: encoded
+- id: rounds
+  text: You can apply only when a round is open. One was reported open until 31 December 2026, so
+    check the ePASS website now.
+  clause: All such students desirous of applying for financial assistance for studies abroad shall
+    apply online from 1st August to 30th September and again from 1st January to 28th /29th February
+    of the year.
+  source_url: https://www.myscheme.gov.in/schemes/cmossm
+  review_status: encoded

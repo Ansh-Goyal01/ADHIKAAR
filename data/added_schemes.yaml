@@ -1,8 +1,8 @@
-# Schemes added in December 2026, by category. Their rules were written and checked by AI
-# against the official myScheme page. No person has read them yet, so the site never
-# calls them more than "likely". A person who has read one marks its rules verified.
+# Schemes added in December 2026. AI wrote their rules against the official myScheme page
+# and checked them. `review_status` on each rule says whether a person has read it since.
 #   cd backend && uv run python -m app.ingestion fetch --added
 
+# Central schemes and Uttar Pradesh, by category.
 schemes:
   health:
     nikshay: {short: "NIKSHAY", name: "Nikshay Poshan Yojana"}
@@ -168,6 +168,201 @@ schemes:
     msgsy: {short: "MSGSY", name: "Mukhyamantri Svadeshi Gau Samvardhan Yojana"}
     kdky: {short: "KDKY", name: "Krishak Durghatna Kalyan Yojana"}
 
+# The other states and union territories.
+states:
+  Andaman and Nicobar Islands:
+    anioaas: {category: pension, short: "ANIOAAS", name: "The Andaman & Nicobar Islands Old Age Assistance Scheme"}
+    aniwps: {category: pension, short: "ANIWPS", name: "The Andaman & Nicobar Islands Widow Pension Scheme"}
+    anidas: {category: pension, short: "ANIDAS", name: "The Andaman & Nicobar Islands Disability Allowance Scheme"}
+    ds-aandn: {category: savings, short: "DS-A&N", name: "Dulari Scheme"}
+  Andhra Pradesh:
+    ioap: {category: pension, short: "IOAP", name: "INDIRAMMA Old Age Pension (Rural)"}
+    iwp-andhra: {category: pension, short: "IWP-ANDHRA", name: "INDIRAMMA Widow Pension (Rural)"}
+    idp-andhra: {category: pension, short: "IDP-ANDHRA", name: "INDIRAMMA Disabled Pension (Rural)"}
+    pi: {category: housing, short: "PI", name: "Pedalandariki Illu"}
+    fseg: {category: farmers, short: "FSEG", name: "Farmer Suicide Ex-Gratia"}
+  Arunachal Pradesh:
+    cmaay: {category: health, short: "CMAAY", name: "Chief Minister Arogya Arunachal Yojana"}
+    dk: {category: savings, short: "DK", name: "Dulari Kanya"}
+    sasstsap: {category: education, short: "APSSS", name: "Arunachal Pradesh State Stipend Scheme"}
+    dduby: {category: livelihood, short: "Dduby", name: "Deen Dayal Upadhyaya Bunkar Yojana"}
+  Assam:
+    aos: {category: household, short: "ORUNODOI 3.0", name: "Orunodoi 3.0"}
+    mmnm: {category: education, short: "MMNM", name: "Mukhya Mantrir Nijut Moina Aasoni"}
+    skksbpa: {category: pension, short: "SKKSBPA", name: "Swahid Kushal Konwar Sarbajanin Briddha Pension Achoni"}
+    aan: {category: health, short: "AAN", name: "Assam Arogya Nidhi Scheme"}
+    ags: {category: household, short: "AGS", name: "Arundhati Gold Scheme"}
+  Bihar:
+    mvpy-bihar: {category: pension, short: "MVPY-BIHAR", name: "Mukhyamantri Vridhjan Pension Yojna"}
+    lbsspy: {category: pension, short: "LBSSPY", name: "Lakshmi Bai Samajik Suraksha Pension Yojana"}
+    bdps: {category: pension, short: "BDPS", name: "Bihar Disability Pension Scheme"}
+    mkvy: {category: household, short: "MKVY", name: "Mukhyamantri Kanya Vivah Yojana"}
+    bsccs: {category: education, short: "BSCCS", name: "Bihar Student Credit Card Scheme"}
+  Chandigarh:
+    oapc: {category: pension, short: "OAPC", name: "Old Age Pension - Chandigarh"}
+    ptwadwc: {category: pension, short: "PTWADWC", name: "Pension To Widows And Destitute Women-Chandigarh"}
+    disabled-pension: {category: pension, short: "PTTDP", name: "Pension To The Disabled Person"}
+    marriage-of-daughter-of-sc-widow: {category: household, short: "FAMDW", name: "Financial Assistance for the Marriage of Daughters of Widows/Destitute Women belonging to the Scheduled Caste"}
+  Chhattisgarh:
+    cmpsmp: {category: pension, short: "CMPS", name: "Chief Minister Pension Scheme"}
+    ssps: {category: pension, short: "SSPS", name: "Social Security Pension Scheme"}
+    ssychh: {category: pension, short: "SSYCHH", name: "Sukhad Sahara Yojana"}
+    cmkvy: {category: household, short: "CMKVY", name: "Chhattisgarh Mukhyamantri Kanya Vivah Yojana"}
+    nsycg: {category: household, short: "NSYCG", name: "Noni Suraksha Yojana"}
+  Dadra and Nagar Haveli and Daman and Diu:
+    psoap: {category: pension, short: "PSOAP", name: "Pension Scheme to Old Age Persons (Senior Citizen)-DNH&DD"}
+    psw: {category: pension, short: "PSW", name: "Pension Scheme to Widow- DNH & DD"}
+    psdp: {category: pension, short: "PSDP", name: "Pension Scheme to Disabled Persons (Divyangjan)- DNH & DD"}
+    dds: {category: household, short: "DDS", name: "Dikri Development Scheme-DNH&DD"}
+  Delhi:
+    oaa: {category: pension, short: "OAA", name: "Old Age Assistance"}
+    dpswdwp: {category: pension, short: "DPSWD(WP)", name: "Delhi Pension Scheme To Women In Distress (Widow Pension)"}
+    dlbs: {category: household, short: "DLBS", name: "Delhi Lakhpati Bitiya Scheme"}
+    dak: {category: health, short: "DAK", name: "Delhi Arogya Kosh"}
+    famdpwog: {category: household, short: "FAMDPWOG", name: "Financial Assistance For The Marriage Of Daughters Of Poor Widows And Orphan Girls"}
+  Goa:
+    gas: {category: household, short: "GAS", name: "Griha Aadhar Scheme"}
+    lls-g: {category: household, short: "LLS-G", name: "Laadli Laxmi Scheme"}
+    ddssy: {category: health, short: "DDSSY", name: "Deen Dayal Swasthya Seva Yojana"}
+    fimdgc: {category: household, short: "FIMDGC", name: "Financial Incentives To Mothers Who Deliver A Girl Child (Mamta)"}
+  Gujarat:
+    gspsg: {category: pension, short: "GSPSG", name: "Ganga Swarupa Pension Scheme"}
+    fadedp: {category: pension, short: "FADEDP", name: "Financial Assistance to Destitute Elderly and Disabled Person"}
+    vdy: {category: household, short: "VDY", name: "Vahli Dikri Yojana"}
+    nlygg2: {category: education, short: "NLYGU", name: "Namo Laxmi Yojana"}
+    nss-g: {category: household, short: "NSS-G", name: "NAMO Shree Scheme"}
+  Haryana:
+    oasas: {category: pension, short: "OASAS", name: "Old Age Samman Allowance"}
+    ptwadw: {category: pension, short: "PTWADW", name: "Pension to Widows and Destitute Women"}
+    hdps: {category: pension, short: "HDPS", name: "Haryana Divyang Pension Scheme"}
+    mmvsy: {category: household, short: "MMVSY", name: "Mukhya Mantri Vivah Shagun Yojna"}
+    abhb: {category: household, short: "ABHB", name: "Aapki Beti Hamari Beti"}
+  Himachal Pradesh:
+    igpbssny: {category: household, short: "IGPBSSNY", name: "Indira Gandhi Pyari Behna Sukh-Samman Nidhi Yojana"}
+    wdenp: {category: pension, short: "WDENP", name: "Widow/Abandoned/Single Woman Pension Scheme"}
+    ops: {category: pension, short: "OPS", name: "Old-Age Pension Scheme"}
+    sara: {category: pension, short: "DRAS", name: "Disability Relief Allowance Scheme"}
+    bhay: {category: household, short: "BHAY", name: "Beti Hai Anmol Yojana"}
+  Jammu and Kashmir:
+    isss-oap: {category: pension, short: "ISSS-OAP", name: "Integrated Social Security Scheme - Old Age Pension"}
+    isss-wid: {category: pension, short: "ISSS-WID", name: "Integrated Social Security Scheme - Women In Distress"}
+    isss-ppcp: {category: pension, short: "ISSS-PPCP", name: "Integrated Social Security Scheme - Pension For Physically Challenged Persons"}
+    smaspg: {category: household, short: "SMASPG", name: "State Marriage Assistance Scheme For Poor Girls"}
+  Jharkhand:
+    jmmsy: {category: household, short: "JMMSY", name: "Jharkhand Mukhyamantri Maiya Samman Yojana"}
+    spy: {category: pension, short: "SPY", name: "Sarvajan Pension Yojana"}
+    spksy: {category: education, short: "SPKSY", name: "Savitribai Phule Kishori Samriddhi Yojana"}
+    massy: {category: health, short: "MASSY", name: "Mukhyamantri Abua Swasthya Suraksha Yojana"}
+    aay: {category: housing, short: "AAY", name: "Abua Awas Yojana"}
+  Karnataka:
+    gls: {category: household, short: "GLS", name: "Griha Lakshmi Scheme"}
+    bys: {category: savings, short: "BYS", name: "Bhagyalaxmi Scheme"}
+    us: {category: livelihood, short: "US", name: "Udyogini Scheme"}
+    vfas: {category: education, short: "VFASS", name: "Vidyasiri food And Accommodation Scholarship Scheme"}
+    aels: {category: education, short: "AELS", name: "Arivu Education Loan Scheme"}
+  Kerala:
+    as-fadw: {category: household, short: "AS-FADW", name: "Abhayakiranam Scheme-Financial Assistance To Destitute Widows"}
+    mswr: {category: household, short: "Mswr", name: "Mangalya Scheme For Widow Remarriage"}
+    eacwhf-kerala: {category: education, short: "EACWHF-KERALA", name: "Educational Assistance to Children of Women Headed Families"}
+    sdas: {category: education, short: "SDAS", name: "Scholarship For Differently Abled Students"}
+    ibhrs: {category: housing, short: "IBHRS", name: "Imbichi Bawa Housing Renovation Scheme"}
+  Ladakh:
+    isssoap: {category: pension, short: "ISSSOAP", name: "Integrated Social Security Scheme: Old Age Pension"}
+    issspwd: {category: pension, short: "ISSSPWD", name: "Integrated Social Security Scheme: Pension for Women in Distress"}
+    isssppcp: {category: pension, short: "ISSSPPCP", name: "Integrated Social Security Scheme: Pension to Physically Challenged Persons"}
+    smas: {category: household, short: "SMAS", name: "State Marriage Assistance Scheme"}
+  Lakshadweep:
+    oaspsl: {category: pension, short: "UTLPSOA", name: "Union Territory of Lakshadweep Pension Scheme for Old Age"}
+    wspsl: {category: pension, short: "UTLPSW", name: "Union Territory of Lakshadweep Pension Scheme for Widows"}
+    sapsp: {category: pension, short: "UTLPSSAP", name: "Union Territory of Lakshadweep Pension Scheme for Specially Abled Persons"}
+    aldspsl: {category: pension, short: "UTLPSSLD", name: "Union Territory of Lakshadweep Pension Scheme for Abandoned Ladies/Destitute"}
+  Madhya Pradesh:
+    lly: {category: household, short: "LLY", name: "Ladli Laxmi Yojana"}
+    mkvymp: {category: household, short: "MKVYMP", name: "Mukhyamantri Kanya Vivaah / Nikaah Yojana"}
+    ssspy: {category: pension, short: "SSSPY", name: "Samagr Samajik Suraksha Pension Yojana"}
+    mmvy: {category: education, short: "MMVY", name: "Mukhyamantri Medhavi Vidhyarti Yojana"}
+    mjsyakm: {category: insurance, short: "MJSYAKM", name: "Mukh‍yamantri Janakal‍yaan (Sambal 2.0) Yojana (Asangathit Karmakaar Man‍da)"}
+  Maharashtra:
+    sgngs: {category: pension, short: "SGNGS", name: "Sanjay Gandhi Niradhar Grant Scheme"}
+    sbssps: {category: pension, short: "SBSSPS", name: "Shravanbal Seva State Pension Scheme"}
+    mjpjay: {category: health, short: "MJPJAY", name: "Mahatma Jyotirao Phule Jan Arogya Yojana"}
+    namo-shetkari-mahasanman-nidhi-yojana: {category: farmers, short: "NAMO SHETKARI MAHASANMAN NIDHI YOJANA", name: "Namo Shetkari Mahasanman Nidhi Yojana"}
+    rassnb: {category: housing, short: "RASSNB", name: "Ramai Awas (Gharkul) Scheme for SC & Nav-Buddha (Urban and Rural)"}
+  Manipur:
+    inyts: {category: pension, short: "INYTS", name: "IMA Nongthangleima Yaipha Tengbang Scheme"}
+    fapnw: {category: pension, short: "FAPNW", name: "Financial Assistance To Poor & Needy Widow Women"}
+    ueeupwd: {category: pension, short: "UEEUPWD", name: "Unemployment Allowance To The Educated Unemployed Persons With Disabilities"}
+    smsm: {category: education, short: "Smsm", name: "State Merit Scholarship Manipur"}
+  Meghalaya:
+    cmhap: {category: housing, short: "CMHAP", name: "Chief Minister Housing Assistance Programme"}
+    cmss: {category: education, short: "CMSS", name: "Chief Minister's Scholarship Scheme"}
+    fs: {category: education, short: "FS", name: "Free Studentship"}
+  Mizoram:
+    sdp: {category: pension, short: "SDP", name: "State Disability Pension"}
+    pmms: {category: education, short: "PMMS", name: "Post Matric Merit Scholarship"}
+    mbkhhs: {category: livelihood, short: "MBKHHS", name: "Mizoram Bana Kaih (Handholding) Scheme"}
+  Nagaland:
+    cmhisn: {category: health, short: "CMHISN", name: "Chief Minister’s Health Insurance Scheme - Nagaland"}
+    nsms: {category: education, short: "NSMS", name: "Nagaland State Merit Scholarship"}
+    sdsspd: {category: education, short: "SDS(SPD)", name: "State Disability Scholarship (Scholarship for Persons with Disabilities)"}
+    cmmfi: {category: livelihood, short: "CMMFI", name: "Chief Minister's Micro Finance Initiative"}
+  Odisha:
+    subhadra: {category: household, short: "SUBHADRA", name: "SUBHADRA"}
+    mbpy: {category: pension, short: "MBPY", name: "Madhu Babu Pension Yojana"}
+    kalia: {category: farmers, short: "KALIA", name: "Krushak Assistance For Livelihood And Income Augmentation"}
+    mamata: {category: health, short: "MS-ODISHA", name: "Mamata Scheme"}
+    agy: {category: housing, short: "AGY", name: "Antyodaya Gruha Yojana: Construction of New House"}
+  Puducherry:
+    oadp: {category: pension, short: "Oadp", name: "Old Age And Destitute Pension"}
+    gfampmblpl: {category: household, short: "GFAMPMBLPL", name: "Grant of Financial Assistance for Performance of Marriage of Poor Brides Living Below Poverty Line"}
+    gifogc-fp: {category: savings, short: "GIFOGC-FP", name: "Grant of Incentive to the Family having One Girl/Two Girl Children and Parents who have undergone Family Planning"}
+    fampscb: {category: household, short: "FAMPSCB", name: "Financial Assistance for Marriage of Poor Scheduled Caste Brides"}
+  Punjab:
+    oapsp: {category: pension, short: "Oapsp", name: "Old Age Pension Scheme - Punjab"}
+    wdwps: {category: pension, short: "Wdwps", name: "Widow / Destitute Women Pension Scheme - Punjab"}
+    dpps: {category: pension, short: "Dpps", name: "Disabled Person Pension Scheme - Punjab"}
+    asd: {category: household, short: "ASD", name: "Ashirwad"}
+    mmsby: {category: health, short: "MMSBY", name: "Mukhmantri Sehat Bima Yojana"}
+  Rajasthan:
+    mvspy: {category: pension, short: "MVSPY", name: "Mukhyamantri Vriddhjan Samman Pension Yojana"}
+    cmenspy: {category: pension, short: "CMENSPY", name: "Chief Minister Ekal Nari Samman Pension Yojana"}
+    mvyspy: {category: pension, short: "MVYSPY", name: "Mukhyamantri Vishesh Yogyajan Sammaan Pension Yojana"}
+    maayr: {category: health, short: "MAAYR", name: "Mukhyamantri Ayushman Aarogya Yojana"}
+    lpy: {category: household, short: "LPY", name: "Laado Protsahan Yojana"}
+  Sikkim:
+    cmdps-sikkim: {category: pension, short: "CMDPS-SIKKIM", name: "Chief Minister's State Disability Pension Scheme - Sikkim"}
+    suwps: {category: pension, short: "SUWPS", name: "Sikkim Unmarried Women Pension Scheme"}
+    cmeas: {category: education, short: "CMEAS", name: "Chief Ministers’ Education Assistance Scheme"}
+    cmses: {category: livelihood, short: "CMSES", name: "Chief Minister's Self Employment Scheme"}
+  Tamil Nadu:
+    pudhumai-penn-scheme: {category: education, short: "PUDHUMAI PENN SCHEME", name: "Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme"}
+    dwps: {category: pension, short: "DWPS", name: "Destitute Widow Pension Scheme"}
+    daps: {category: pension, short: "DAPS", name: "Differently Abled Pension Scheme"}
+    cmchis-tn: {category: health, short: "CMCHIS-TN", name: "Chief Minister’s Comprehensive Health Insurance Scheme - Tamil Nadu"}
+    cmgcpsi: {category: savings, short: "CMGCPSI", name: "Chief Minister’s Girl Child Protection Scheme-I"}
+  Telangana:
+    klp: {category: household, short: "KLP", name: "Kalyana Lakshmi Pathakam"}
+    sms: {category: household, short: "SMS", name: "Shaadi Mubarak Scheme"}
+    cmossm: {category: education, short: "CMOSSM", name: "Chief Minister's Overseas Scholarship Scheme for Minorities"}
+    mjpovnbcebcs: {category: education, short: "MJPOVNBCEBCS", name: "Mahatma Jyothiba Phule Overseas Vidya Nidhi for BC and EBC Students"}
+  Tripura:
+    mssp-vm: {category: pension, short: "MSSP-VM", name: "Mukhyamantri Samajik Sahayata Prakalpa - Vulnerable Women"}
+    mssp-oai: {category: pension, short: "MSSP-OAI", name: "Mukhyamantri Samajik Sahayata Prakalpa - Old and Infirm"}
+    mssp-pws: {category: pension, short: "MSSP-PWS", name: "Mukhyamantri Samajik Sahayata Prakalpa - Persons with Disabilities"}
+    tsigc: {category: household, short: "TSIGC", name: "Tripura Scheme For Incentive To Girl Child"}
+  Uttarakhand:
+    oap: {category: pension, short: "OAPS", name: "Old Age Pension Scheme - Uttarakhand"}
+    uwps: {category: pension, short: "DWPSUK", name: "Destitute Widow Pension Scheme - Uttarakhand"}
+    dpsuk: {category: pension, short: "DPSUK", name: "Divyang Pension Scheme - Uttarakhand"}
+    ngy: {category: household, short: "NGY", name: "Nandaa Gaura Yojana"}
+    kpy: {category: pension, short: "FPSUK", name: "Farmer Pension Scheme"}
+  West Bengal:
+    aywb: {category: household, short: "AYWB", name: "Annapurna Yojana"}
+    oapwb: {category: pension, short: "OAPWB", name: "Old Age Pension"}
+    ms: {category: pension, short: "MS", name: "Manabik Scheme"}
+    wbkanyashree: {category: education, short: "WBKANYASHREE", name: "Kanyashree Prakalpa"}
+    wbrupashree: {category: household, short: "RPWB", name: "Rupashree Prakalpa"}
+
 # Looked at and not added, with the reason.
 left_out:
   bydbta: "Not for one person or family to apply for, or its rules need facts this site does not ask"
@@ -224,3 +419,127 @@ left_out:
   visvasi: "No official page could be downloaded"
   wise-phd: "The last call closed in December 2024 and no new one was found"
   wos-a: "Not for one person or family to apply for, or its rules need facts this site does not ask"
+
+# The same for the other states.
+left_out_states:
+  a-pudu: "Not among the best-known few of its state yet"
+  aay-goa: "Not among the best-known few of its state yet"
+  aby: "Not among the best-known few of its state yet"
+  ak: "New applications have waited since 2018"
+  aniadws: "Not among the best-known few of its state yet"
+  anishi: "Merged into PM-JAY"
+  bas: "Not among the best-known few of its state yet"
+  bnlbks: "Not among the best-known few of its state yet"
+  bsky-chcsgh: "Merged into Ayushman Bharat - Gopabandhu Jan Arogya Yojana"
+  byswb: "Discontinued in 2026"
+  bysy: "Not among the best-known few of its state yet"
+  cbtfw60ya-p: "Not among the best-known few of its state yet"
+  cm-sky: "Targets ended in 2021-22"
+  cmcsrs: "Only for 2023-24"
+  cmfccs: "Only for government staff"
+  cmgcpsii: "Same rules as cmgcpsi, which covers both"
+  cmkuy: "Not among the best-known few of its state yet"
+  cmlby: "No new names since August 2023"
+  cmst: "Not among the best-known few of its state yet"
+  css: "Not among the best-known few of its state yet"
+  daaa: "Only for registered construction workers"
+  dayalu: "Not among the best-known few of its state yet"
+  dayalu-ii: "Not among the best-known few of its state yet"
+  dcps: "Not among the best-known few of its state yet"
+  ddwps: "Not among the best-known few of its state yet"
+  dwp: "Not among the best-known few of its state yet"
+  eacw: "Not among the best-known few of its state yet"
+  fadcs: "Not among the best-known few of its state yet"
+  farmer-insurance: "Replaced by Indiramma Jeevitha Bima in 2026"
+  fat75opd: "Only for registered construction workers"
+  fawdsddaw: "Same as famdpwog"
+  fdrdap: "Not among the best-known few of its state yet"
+  focuss: "For groups, not families"
+  giatb: "Only the 1997 rules were found"
+  gkb: "Not among the best-known few of its state yet"
+  gmawd: "Not among the best-known few of its state yet"
+  gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana: "Not among the best-known few of its state yet"
+  gsccs: "Not among the best-known few of its state yet"
+  gsfmoddw: "Not among the best-known few of its state yet"
+  gsfmssg: "Not among the best-known few of its state yet"
+  haps: "Not among the best-known few of its state yet"
+  hcmmsss: "Not among the best-known few of its state yet"
+  hesdgs: "Not among the best-known few of its state yet"
+  himcare: "New cards closed. Replaced by Mukhya Mantri Sukh Swasthya Bima Yojana from January 2027"
+  hssm: "Not among the best-known few of its state yet"
+  iamdp: "Not among the best-known few of its state yet"
+  iftsm: "Not among the best-known few of its state yet"
+  ignoaps-sikkim: "State copy of the central pension"
+  ignoapstn: "State copy of the central pension"
+  igteicm: "Not among the best-known few of its state yet"
+  ioap-u: "Same scheme as ioap"
+  isss-pot: "Not among the best-known few of its state yet"
+  jjoaps: "Not among the best-known few of its state yet"
+  kaay: "Not among the best-known few of its state yet"
+  kbbmcss: "Not among the best-known few of its state yet"
+  kbnmyg: "Not among the best-known few of its state yet"
+  kbs: "Renamed twice, and how to apply is not announced"
+  kcr-nutrition-kit: "No proof that it still runs"
+  kpsap: "Only for brides of temple priests"
+  lbs: "Not among the best-known few of its state yet"
+  lbs-wb: "Replaced by Annapurna Yojana in 2026"
+  lkdss: "Not on the scholarship portal for 2026-27"
+  lssas: "Not among the best-known few of its state yet"
+  mbspy: "The questions cannot tell who has finished a degree"
+  mgbuy: "Not among the best-known few of its state yet"
+  mkay: "Not among the best-known few of its state yet"
+  mkkpy: "Part of ssspy"
+  mksyodisha: "Not among the best-known few of its state yet"
+  mky: "Not among the best-known few of its state yet"
+  mmkvymp: "Same as mkvymp"
+  mmky: "Merged into Shubh Vivah Yojana in the 2026-27 budget"
+  mmkyu: "Not among the best-known few of its state yet"
+  mmlby: "No new names since October 2024"
+  mmssyj: "Not among the best-known few of its state yet"
+  mmsy: "Reported closed"
+  mmsy-uk: "Not among the best-known few of its state yet"
+  mmus: "Not among the best-known few of its state yet"
+  mmuyb: "Not among the best-known few of its state yet"
+  mmyg: "Not among the best-known few of its state yet"
+  mnssby: "Not among the best-known few of its state yet"
+  mrf: "Not among the best-known few of its state yet"
+  mrnmspy: "Covered by Sarvajan Pension Yojana (spy)"
+  msay: "Not among the best-known few of its state yet"
+  mtyyd: "No sign that it resumed under the new government"
+  mvy: "New names promised, but the portal was still shut in August 2026"
+  mysy: "Not among the best-known few of its state yet"
+  naari: "Not among the best-known few of its state yet"
+  obs: "Not among the best-known few of its state yet"
+  ostf: "Not among the best-known few of its state yet"
+  pmpy: "Not among the best-known few of its state yet"
+  pmsscsn: "Not among the best-known few of its state yet"
+  ps: "Not among the best-known few of its state yet"
+  pscp: "Not among the best-known few of its state yet"
+  ptupiwoa50yaa: "Not among the best-known few of its state yet"
+  rtfd: "One guide says it ended in March 2025"
+  rythu-bima: "Replaced by Indiramma Jeevitha Bima in 2026"
+  s-kerala: "Not among the best-known few of its state yet"
+  seloanwomen: "Not among the best-known few of its state yet"
+  ses-goa: "Not among the best-known few of its state yet"
+  sgssds: "Not among the best-known few of its state yet"
+  slesvkspy: "Not among the best-known few of its state yet"
+  solap: "Not among the best-known few of its state yet"
+  sps-assam: "Not among the best-known few of its state yet"
+  ssbs: "Not among the best-known few of its state yet"
+  sss-gujarat: "Not among the best-known few of its state yet"
+  sssvpy: "Part of ssspy"
+  ssws: "Not among the best-known few of its state yet"
+  steu: "Not among the best-known few of its state yet"
+  stssts: "Not among the best-known few of its state yet"
+  su-swastha-yojana: "Only for government staff"
+  sy: "Merged into Shubh Vivah Yojana in the 2026-27 budget"
+  tnztbtsfw: "No application needed"
+  uas: "Not among the best-known few of its state yet"
+  uea: "Sources disagree on whether it still pays"
+  ueas: "Not among the best-known few of its state yet"
+  uyegp: "Not among the best-known few of its state yet"
+  wbsccs: "Not among the best-known few of its state yet"
+  wbsishusathi: "Not among the best-known few of its state yet"
+  wpwb: "Page and reports disagree on the age. Widows can try Annapurna or the old age pension"
+  wsfw: "Not among the best-known few of its state yet"
+  wsosdp: "Not among the best-known few of its state yet"

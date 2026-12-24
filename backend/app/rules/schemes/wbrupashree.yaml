@@ -1,0 +1,65 @@
+scheme_id: wbrupashree
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: West Bengal
+  clause: The applicant should have been born in West Bengal, OR she should have been a resident of
+    West Bengal for the last 5 years, OR her parents should be permanent residents of West Bengal.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  ask: Are you a permanent resident of West Bengal?
+  self_declared: true
+  verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: gte
+        value: 18
+      - field: marital_status
+        op: eq
+        value: single
+  clause: The applicant should be a woman who proposes to be married. The applicant should be unmarried
+    on the date of submitting her application.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  ask: Do you have a daughter, or are you an unmarried woman about to marry?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 150000
+  clause: The applicant's family income should not be more than ₹1,50,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  ask: Is your family’s yearly income ₹1,50,000 or less?
+  review_status: encoded
+checks:
+- id: ages
+  text: The bride is 18 or older and the groom 21 or older.
+  clause: The applicant should have attained the age of 18 years. Her prospective groom should have
+    attained the age of 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  review_status: encoded
+- id: first
+  text: The wedding is the bride’s first marriage.
+  clause: The proposed marriage should be her first marriage.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  review_status: encoded
+- id: before
+  text: The wedding is still 30 to 60 days away. You cannot apply after it.
+  clause: The application should be submitted 30-60 days before the proposed marriage date.
+  source_url: https://www.myscheme.gov.in/schemes/wbrupashree
+  review_status: encoded

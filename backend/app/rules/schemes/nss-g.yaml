@@ -1,0 +1,76 @@
+scheme_id: nss-g
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Gujarat
+  clause: The applicant must be from Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  ask: Are you a permanent resident of Gujarat?
+  self_declared: true
+  verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: pregnant
+  kind: require
+  when:
+    field: is_pregnant
+    op: eq
+    value: true
+  clause: The applicant must be a pregnant woman or a lactating mother.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  ask: Are you pregnant, or have you had a baby in the last few months?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The applicant's family income must not be more than ₹8,00,000/- per year.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  ask: Is your family’s yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: group
+  text: You are a woman farmer, or have a food-ration, Ayushman, e-Shram or NREGA job card. Some sites
+    say income under ₹8,00,000 is enough, so ask.
+  clause: 'The applicant must belong to one of the following categories: - Scheduled Tribe - Scheduled
+    Caste - Beneficiary of the National Food Security Act - Pradhan Mantri Jan Arogya Yojana Beneficiary
+    - Below Poverty Line families - E Shram Card holder women beneficiary - Women who are farmers'
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: st
+  review_status: encoded
+- id: first-two
+  text: This is your first or second living child.
+  clause: Eligible women beneficiaries receive ₹12,000/- from conception to delivery of the child
+    for their first two live children, distributed in phases.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  skip_when:
+    field: earlier_children
+    op: lte
+    value: 1
+  review_status: encoded
+- id: check-up
+  text: You register at the anganwadi at your first pregnancy check-up.
+  clause: The applicant must register at the time of the first antenatal check-up.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  review_status: encoded
+- id: hospital
+  text: You give birth in a hospital, government or private.
+  clause: The applicant must deliver the child in any government or private hospital.
+  source_url: https://www.myscheme.gov.in/schemes/nss-g
+  review_status: encoded

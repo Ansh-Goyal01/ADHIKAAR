@@ -1,0 +1,33 @@
+{
+ "scheme_id": "oap",
+ "short_name": "OAPS",
+ "name": "Old Age Pension Scheme - Uttarakhand",
+ "category": "pension",
+ "level": "State",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/oap",
+ "references": [
+  {
+   "title": "Guidelines (Page No. 16)",
+   "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf"
+  },
+  {
+   "title": "Online Application Portal",
+   "url": "https://ssp.uk.gov.in/OnlineRegistration/FrmOnlineRegisApplicationOldage.aspx"
+  },
+  {
+   "title": "Website",
+   "url": "https://socialwelfare.uk.gov.in/service/old-age-pension/"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The scheme &quot;Old Age Pension Scheme&quot; has been launched by the Department of Social Welfare, Government of Uttarakhand. The scheme aims to help elderly persons meet their basic needs and improve their quality of life. Under this scheme, a monthly pension is provided to senior citizens (both husband and wife) in the state who are 60 years of age or above.",
+  "benefits": "A pension of ₹1,500/- per month is provided to eligible beneficiaries.",
+  "eligibility": "1. The applicant must be a resident of Uttarakhand.\n1. The applicant must be 60 years of age or above.\n1. The applicant’s family monthly income must not exceed ₹4,000/- or the applicant must belong to the BPL category.\n1. The applicant must not be receiving any other pension.",
+  "exclusions": "",
+  "application": "### Application mode: Online\n\nThe applicant can apply online either by themselves or through a Common Service Center (CSC) via the Department’s Pension Portal ([https://ssp.uk.gov.in](https://ssp.uk.gov.in)), the [UMANG](https://web.umang.gov.in) Mobile App, or the Apuni Sarkar Portal ([https://eservices.uk.gov.in](https://eservices.uk.gov.in)).\n**The following documents are mandatory at the time of applying:** Applicant’s mobile number, Passport-size photograph (attested by Gram Pradhan / V.P.D.O. / certified by Councillor), Photocopy of Aadhaar card and Voter ID card, CBS bank account details (linked/seeded with Aadhaar), Valid family income certificate or BPL certificate, Copy of family register (for rural areas only), Copy of the resolution passed in the open meeting of Gram Panchayat (for rural areas) / certified by Councillor (for urban areas)\n**All the above documents must be issued from the district where the application is being submitted.**\n> For verification of the online application form in rural areas, the final decision is taken by the District Social Welfare Officer after recommendations from the Gram Panchayat Development Officer, Assistant Social Welfare Officer, and Block Development Officer, respectively. In urban areas, verification and recommendation are done by the Assistant Social Welfare Officer and Sub-District Magistrate. If the application is found correct, the District Social Welfare Officer approves it, after which the pension payment process is initiated.\n\n**The pension is credited to the applicant’s bank account one month after the approval of the application.**",
+  "documents": "1. Applicant’s mobile number\n   1. Passport-size photograph (certified by Gram Pradhan / V.P.D.O. / Councillor)\n   1. Aadhaar card\n   1. Voter ID card\n   1. CBS bank account linked/seeded with Aadhaar card\n   1. Valid family income certificate or BPL certificate\n   1. Copy of family register (only for rural areas)\n   1. Copy of the resolution passed in the open meeting of the Gram Panchayat (for rural areas) or by the Councillor (for urban areas)\n\n**Note:** All the above documents must be issued from the district where the application is submitted.",
+  "faq": "**Q: Who is eligible for under this scheme?**\n\nA: Senior citizens (both husband and wife) aged 60 years or above whose family’s monthly income is up to ₹4,000/- or who belong to the BPL category are eligible.\n\n**Q: Can a husband and wife both apply for the pension?**\n\nA: Yes, if both are aged 60 years or above and meet the eligibility criteria, they can apply separately.\n\n**Q: Can I get this pension if I am already receiving another pension?**\n\nA: No, applicants receiving any other pension are not eligible for the Old Age Pension.\n\n**Q: What is the monthly pension amount provided under the scheme?**\n\nA: The pension amount is ₹1,500/- per month.\n\n**Q: Is there an income limit for eligibility?**\n\nA: Yes, the family’s monthly income should not exceed ₹4,000/- unless the applicant belongs to the BPL category.\n\n**Q: How can I apply for the scheme?**\n\nA: You can apply online through the Department’s pension portal h[ttps://ssp.uk.gov.in/](https://ssp.uk.gov.in/), Umang mobile app, Apni Sarkar portal [https://eservices.uk.gov.in](https://eservices.uk.gov.in), or by visiting a Common Service Centre (CSC).\n\n**Q: Can BPL cardholders apply without an income certificate?**\n\nA: Yes, BPL cardholders are eligible without an income certificate but must submit a valid BPL certificate.\n\n**Q: How long does it take for the pension to start after approval?**\n\nA: The pension is credited to the applicant’s bank account one month after the application is approved."
+ }
+}

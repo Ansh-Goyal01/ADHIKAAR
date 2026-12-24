@@ -1,0 +1,87 @@
+scheme_id: aels
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Karnataka
+  clause: The student should be a permanent resident of the State.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  ask: Are you a permanent resident of Karnataka?
+  self_declared: true
+  verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: minority
+  kind: require
+  when:
+    field: social_category
+    op: eq
+    value: minority
+  clause: The student should belong to the State Religious Minority Community.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  ask: Are you from a minority community (Muslim, Christian, Jain, Sikh, Buddhist or Parsi)?
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: The scheme aims to provide loans to students who wish to pursue professional courses
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  ask: Are you in college, or finishing class 12?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The annual income of the family should not exceed ₹8,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  ask: Is your family’s yearly income ₹8,00,000 or less?
+  review_status: encoded
+checks:
+- id: professional-course
+  text: Your course is a professional one, such as medicine, engineering, pharmacy, law, management
+    or farm science.
+  clause: The scheme aims to provide loans to students who wish to pursue professional courses such
+    as M.B.B.S., M.D., M.S., B.E., B.Tech., M.E., M.Tech., B.D.S., M.D.S., B.Ayush, M.Ayush, M.B.A.,
+    M.C.A., L.L.B., B.Arch, M.Arch
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  review_status: encoded
+- id: entrance-seat
+  text: You got your seat through CET or NEET, under the government quota.
+  clause: Students selected through CET/NEET for government or private colleges under the government
+    quota are eligible for a maximum loan of [?]5,00,000.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  review_status: encoded
+- id: next-round
+  text: 'You may have to wait for the next round. The 2026-27 dates have passed: 27 June, or 30 September
+    for Christian students.'
+  clause: Applications must be submitted online through the Karnataka Minorities Development Corporation
+    (KMDC) website.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  review_status: encoded
+- id: repay
+  text: You must pay back the loan after the course. Each year you also pay 12% of last year’s loan
+    to renew it.
+  clause: Repay the loan with service charges of 2% after 6 months of completion of the course.
+  source_url: https://www.myscheme.gov.in/schemes/aels
+  review_status: encoded

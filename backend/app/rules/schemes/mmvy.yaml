@@ -1,0 +1,108 @@
+scheme_id: mmvy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Madhya Pradesh
+  clause: The applicant must be a resident of Madhya Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  ask: Are you a permanent resident of Madhya Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+  clause: The applicant should have obtained admission to any course operated in all government and
+    grant-in-aid colleges/universities of the state government. The applicant must have obtained admission
+    to diploma courses in polytechnic colleges (where admission is based on the 12th examination).
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  ask: Are you studying for a degree or a diploma?
+  review_status: encoded
+checks:
+- id: income
+  text: Your father’s or guardian’s own income is less than ₹8,00,000 a year.
+  clause: The annual income of the applicant's father/guardian must be less than ₹8,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  skip_when:
+    field: annual_family_income_inr
+    op: lt
+    value: 800000
+  review_status: encoded
+- id: marks
+  text: You scored 70% or more in Class 12 from the MP Board, or 85% or more from CBSE or ICSE.
+  clause: The applicant must have secured 70% or more marks in the 12th examination conducted by the
+    Board of Secondary Education from the academic session 2018-19 onwards. The applicant must have
+    secured 85% or more marks in the 12th examination conducted by the Central Board of Secondary
+    Education (CBSE) or the Indian Certificate of Secondary Education (ICSE).
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  review_status: encoded
+- id: college
+  text: Your college is a government or government-aided one. A private college counts only for engineering
+    and for MBBS in Madhya Pradesh.
+  clause: All courses run in MP's universities/colleges and grant-in-aid colleges have been included
+    in the scheme. However, this scheme is not applicable for private sector universities/colleges.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  review_status: encoded
+- id: entrance
+  text: For engineering, your JEE Main rank is 1,50,000 or better. For medicine or law, you got in
+    through NEET, CLAT or the university’s own test.
+  clause: The applicant should have obtained a rank within 1,50,000/- in the Joint Entrance Examination
+    (JEE) Mains exam. The applicant should have obtained admission based on the National Eligibility
+    cum Entrance Test (NEET) into an MBBS/BDS course of a Central or State Government Medical/Dental
+    College.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: diploma
+  review_status: encoded
+- id: after-12
+  text: You joined the diploma after Class 12. A diploma joined after Class 10 does not count.
+  clause: The applicant must have obtained admission to diploma courses in polytechnic colleges (where
+    admission is based on the 12th examination).
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: degree
+  review_status: encoded
+- id: dates
+  text: The form opens once a year. One report gives 30 November 2026 as this year’s last date, so
+    ask your college.
+  clause: Choose the relevant academic year, "Register for Academic Year 2024-25(Fresh/Renewal)",
+    and click on it.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  review_status: encoded
+- id: one-course
+  text: You have not already had this money for a different course.
+  clause: Under the current rules of the scheme, the benefit of the scheme can be taken for only one
+    course.
+  source_url: https://www.myscheme.gov.in/schemes/mmvy
+  skip_when:
+    field: is_first_year_student
+    op: eq
+    value: false
+  review_status: encoded

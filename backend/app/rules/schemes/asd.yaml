@@ -1,0 +1,128 @@
+scheme_id: asd
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Punjab
+  clause: Parents/Guardians of the girl should be domiciled in Punjab State.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  ask: Are you a permanent resident of Punjab?
+  self_declared: true
+  verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: marital_status
+          op: eq
+          value: widowed
+        - field: marital_status
+          op: eq
+          value: divorced
+  clause: Financial assistance is given to Scheduled Castes/Christian girls, Backward Classes/Castes,
+    Economically weaker sections girls, daughters of widows of any caste at the time of their marriage,
+    and Scheduled Castes widows/divorcees at the time of their re-marriage.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  ask: Do you have a daughter to marry, or are you the bride?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 32790
+  clause: Annual income of the family from all sources does not exceed ₹32,790/-.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  ask: Is your family's yearly income ₹32,790 or less?
+  review_status: encoded
+checks:
+- id: group
+  text: Your family is SC, backward class, Christian or economically weaker, or the bride's mother
+    is a widow.
+  clause: Financial assistance is given to Scheduled Castes/Christian girls, Backward Classes/Castes,
+    Economically weaker sections girls, daughters of widows of any caste at the time of their marriage,
+    and Scheduled Castes widows/divorcees at the time of their re-marriage.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  skip_when:
+    any:
+    - any:
+      - field: caste_group
+        op: eq
+        value: sc
+      - field: caste_group
+        op: eq
+        value: obc
+      - field: caste_group
+        op: eq
+        value: ews
+    - all:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: has_daughter
+        op: eq
+        value: true
+  review_status: encoded
+- id: own-wedding
+  text: If it is your own second wedding, you are SC. Others get this only for a daughter's wedding.
+  clause: Scheduled Castes widows/divorcees at the time of their re-marriage.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - any:
+      - field: marital_status
+        op: eq
+        value: single
+      - field: marital_status
+        op: eq
+        value: married
+  review_status: encoded
+- id: adult
+  text: The bride is 18 or older.
+  clause: Girl should be 18 years old or above.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  review_status: encoded
+- id: days
+  text: You apply before the wedding or within 60 days after it. The scheme page still says 30 days,
+    so do not wait.
+  clause: The application can be given before the fixed date of marriage or after the 30 days of the
+    marriage by the applicant for getting financial assistance.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  review_status: encoded
+- id: two-girls
+  text: Your family has not already had this money for two daughters.
+  clause: The amount of Ashirwad is limited up to two girls of the concerned family under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: poor-card
+  text: Your family counts as below the poverty line. Officials said this in 2026, so ask if you have
+    no such card.
+  clause: Annual income of the family from all sources does not exceed ₹32,790/-.
+  source_url: https://www.myscheme.gov.in/schemes/asd
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded

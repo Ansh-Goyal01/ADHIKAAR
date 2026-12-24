@@ -1,0 +1,112 @@
+scheme_id: jmmsy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jharkhand
+  clause: The applicant should be a permanent resident of Jharkhand.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  ask: Are you a permanent resident of Jharkhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a female.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  ask: Are you a woman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lt
+      value: 50
+  clause: The applicant's age should be between 21-49 years.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  ask: Are you 18 to 49 years old?
+  review_status: encoded
+- id: tax
+  kind: exclude
+  when:
+    field: pays_income_tax
+    op: eq
+    value: true
+  clause: Income tax paying families.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  ask: Does anyone in your family pay income tax?
+  review_status: encoded
+- id: pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The beneficiaries who are already getting the benefits of any other social security pension
+    scheme run by the Women, Child Development and Social Security Department, Jharkhand, Ranchi,
+    will not be provided the benefits of this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  ask: Do you already get a widow, disability or other government pension?
+  review_status: encoded
+checks:
+- id: age-18
+  text: The scheme page says 21 years. The state lowered this to 18 in 2024, so ask before you apply.
+  clause: The applicant's age should be between 21-49 years.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  skip_when:
+    field: age
+    op: gte
+    value: 21
+  review_status: encoded
+- id: ration
+  text: 'Your family has a Jharkhand ration card: yellow, pink, green or white.'
+  clause: Applicants need to submit a photocopy of Aadhaar-linked bank account, voter identity card,
+    Aadhaar card, and ration card (Antyodaya Anna Yojana/Household Card/Kerosene Oil Ration Card).
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: govt
+  text: You and your husband have no government job, contract or honorarium post, and no government
+    pension.
+  clause: The applicant herself or her husband should be employed as a regular/permanent employee/contractual
+    employee/honorarium employee in the Central/State Government or Central/State Public Sector Undertakings,
+    Statutory Body, Local Body, Urban Body and Government Aided Educational Institution or Should
+    be receiving pension/family pension after retirement.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: pf
+  text: You do not have a PF (EPF) account of your own.
+  clause: EPF account holder applicant woman.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  skip_when:
+    field: has_pf_esi_or_nps
+    op: eq
+    value: false
+  review_status: encoded
+- id: mla
+  text: Your family has no present or former MP or MLA.
+  clause: The family member is a current or former MP/MLA.
+  source_url: https://www.myscheme.gov.in/schemes/jmmsy
+  skip_when:
+    field: holds_constitutional_or_political_post
+    op: eq
+    value: false
+  review_status: encoded

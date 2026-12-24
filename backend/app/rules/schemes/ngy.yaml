@@ -1,0 +1,184 @@
+scheme_id: ngy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttarakhand
+  clause: The applicant family must be permanent residents of Uttarakhand.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  ask: Are you a permanent resident of Uttarakhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: ne
+        value: married
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - field: study_level
+          op: eq
+          value: school_11_12
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: ne
+        value: married
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - any:
+          - field: study_level
+            op: eq
+            value: diploma
+          - field: study_level
+            op: eq
+            value: degree
+      - field: is_first_year_student
+        op: eq
+        value: true
+  clause: 'The assistance is given in two installments per girl child: the first installment is provided
+    at the time of birth if the girl is born in a hospital or ANM center, and the second installment
+    is given when the girl passes Class 12th.'
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  ask: Are you pregnant, do you have a daughter, or are you a girl in or just out of Class 12?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 72000
+  clause: The family’s monthly income should not exceed ₹6,000/-, or the family should belong to the
+    BPL category to be eligible.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  ask: Do you have a BPL card, or does your whole family earn ₹6,000 a month or less?
+  review_status: encoded
+checks:
+- id: stage
+  text: The girl was born in the last six months, or has passed Class 12 this year. There is no money
+    for the years between.
+  clause: For the first installment, the application must be submitted within six months of the girl’s
+    birth, and the child must be born in a hospital/ANM center. For the second installment, the application
+    can be submitted when the girl passes Class 12.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  skip_when:
+    field: is_pregnant
+    op: eq
+    value: true
+  review_status: encoded
+- id: hospital
+  text: For the ₹11,000 at birth, the girl is born in a hospital or health centre.
+  clause: For the first installment, the application must be submitted within six months of the girl’s
+    birth, and the child must be born in a hospital/ANM center.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  skip_when:
+    any:
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: gte
+        value: 1
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_11_12
+        - field: study_level
+          op: eq
+          value: diploma
+        - field: study_level
+          op: eq
+          value: degree
+  review_status: encoded
+- id: dates
+  text: For the ₹51,000, you apply between July and November of the year she passes Class 12. Reports
+    say the 2026 form closed on 30 November.
+  clause: Applications are invited from July to November of the same year in which she passes. If
+    applied in the next year, the application will not be considered valid.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  skip_when:
+    any:
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+    - all:
+      - field: number_of_children
+        op: eq
+        value: 1
+      - field: daughter_age
+        op: lte
+        value: 12
+  review_status: encoded
+- id: unmarried
+  text: For the ₹51,000, the girl is not married.
+  clause: The girl must be unmarried when applying for the second installment.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  skip_when:
+    any:
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+    - all:
+      - field: number_of_children
+        op: eq
+        value: 1
+      - field: daughter_age
+        op: lte
+        value: 12
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this for two daughters.
+  clause: The benefit is applicable for up to two girls per family.
+  source_url: https://www.myscheme.gov.in/schemes/ngy
+  skip_when:
+    any:
+    - field: number_of_children
+      op: eq
+      value: 1
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+  review_status: encoded

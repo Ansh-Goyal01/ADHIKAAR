@@ -1,0 +1,64 @@
+scheme_id: dduby
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Arunachal Pradesh
+  clause: is a scheme launched by the Government of Arunachal Pradesh to empower women weavers by
+    facilitating their access to affordable credit from banks.
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  ask: Are you a permanent resident of Arunachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: 'Gender: The scheme is exclusively for women weavers.'
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  ask: Are you a woman?
+  review_status: encoded
+- id: weaver
+  kind: require
+  when:
+    field: is_handloom_weaver
+    op: eq
+    value: true
+  clause: 'Weaving Activity: Applicants should be engaged in weaving activities as their primary occupation.'
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  ask: Do you weave on a handloom?
+  review_status: encoded
+- id: wants-business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: The scheme aims to provide financial support to women engaged in weaving activities, encouraging
+    entrepreneurship and sustainable livelihoods.
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  ask: Do you want a loan for your weaving work?
+  review_status: encoded
+checks:
+- id: main-work
+  text: Your main work is weaving.
+  clause: Applicants should be engaged in weaving activities as their primary occupation.
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  review_status: encoded
+- id: loom
+  text: You have a working loom.
+  clause: Applicants must possess or have ownership of a working loom(s).
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  review_status: encoded
+- id: which-bank
+  text: Your loan is from an ordinary bank or rural bank, not a cooperative bank.
+  clause: No, loans from cooperative banks are not eligible for the interest subvention.
+  source_url: https://www.myscheme.gov.in/schemes/dduby
+  review_status: encoded

@@ -1,0 +1,77 @@
+scheme_id: cmpsmp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chhattisgarh
+  clause: The applicant should be a native of Chhattisgarh.
+  source_url: https://www.myscheme.gov.in/schemes/cmpsmp
+  ask: Are you a permanent resident of Chhattisgarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: who
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: gte
+        value: 18
+      - any:
+        - field: marital_status
+          op: eq
+          value: widowed
+        - field: marital_status
+          op: eq
+          value: divorced
+  clause: Senior citizens should be 60 years of age or older. Widow or abandoned woman should be 18
+    years of age or older.
+  source_url: https://www.myscheme.gov.in/schemes/cmpsmp
+  ask: Are you 60 or older, a widow, or a woman whose husband has left her?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant must not be receiving pension benefits from any other central or state government
+    pension scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cmpsmp
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: deserted
+  text: Your husband has left you, and the sarpanch or ward councillor will certify it.
+  clause: In case of an abandoned woman, the certification related to abandonment has been done by
+    the concerned Sarpanch or Panch/Councilor of Gram Panchayat/Municipal Corporation/Municipality/Nagar
+    Panchayat
+  source_url: https://www.myscheme.gov.in/schemes/cmpsmp
+  skip_when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - field: marital_status
+      op: eq
+      value: widowed
+  review_status: encoded
+- id: survey-list
+  text: Your family is on the 2011 survey (SECC) list as a poor household. The panchayat or municipal
+    office can check this.
+  clause: In urban areas, the name of the applicant should be listed in the survey list of Socio-Economic
+    and Caste Census 2011. In rural areas, the name of the applicant should be in the list of households
+    having at least one deprivation index in the automatically included index or deprivation index
+    of the survey list of Socio-Economic and Caste Census, 2011.
+  source_url: https://www.myscheme.gov.in/schemes/cmpsmp
+  review_status: encoded

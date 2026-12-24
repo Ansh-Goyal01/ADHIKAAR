@@ -1,0 +1,88 @@
+scheme_id: mamata
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Odisha
+  clause: The applicant must be a resident of Odisha.
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  ask: Are you a permanent resident of Odisha?
+  self_declared: true
+  verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: mother
+  kind: require
+  when:
+    field: is_pregnant
+    op: eq
+    value: true
+  clause: The scheme is primarily aimed at pregnant women.
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  ask: Are you pregnant, or have you had a baby in the last 9 months?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: Pregnant & Lactating women of 19 years of age and above for the first two live births
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: births
+  kind: require
+  when:
+    field: earlier_children
+    op: lte
+    value: 1
+  clause: Pregnant & Lactating women of 19 years of age and above for the first two live births
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  ask: Is this your first or second child?
+  review_status: encoded
+checks:
+- id: age-19
+  text: You were at least 18 years and 7 months old when this pregnancy began. The scheme page still
+    says 19 years.
+  clause: Pregnant & Lactating women of 19 years of age and above for the first two live births
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  skip_when:
+    field: age
+    op: gte
+    value: 21
+  review_status: encoded
+- id: govt
+  text: You and your husband do not work for the government or a government company.
+  clause: except all Government/Public Sector Undertakings (Central and State) employees and their
+    wives will be covered.
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: income
+  text: Your family earns ₹8 lakh a year or less. The state’s newer rule leaves out families above
+    this.
+  clause: The scheme is primarily aimed at pregnant women.
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  review_status: encoded
+- id: check-ups
+  text: You register the pregnancy at the anganwadi and have at least two check-ups. The money depends
+    on this.
+  clause: Pregnancy registered at AWC/Mini AWC. Received at least 2 antenatal checkup (ANC)
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  review_status: encoded
+- id: joint
+  text: The scheme page says ₹5,000. Since 2025 it runs with the central mothers’ scheme and gives
+    ₹10,000, or ₹12,000 for a girl.
+  clause: Overall, Rs.5,000 in two instalments as incentive is provided to mothers.
+  source_url: https://www.myscheme.gov.in/schemes/mamata
+  review_status: encoded

@@ -1,0 +1,69 @@
+scheme_id: dds
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Dadra and Nagar Haveli and Daman and Diu
+  clause: Either of the applicant's parents should be a domicile of Dadra & Nagar Haveli & Daman &
+    Diu.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  ask: Are you a permanent resident of Dadra and Nagar Haveli and Daman and Diu?
+  self_declared: true
+  verify_hint: Keep proof that you live in Dadra and Nagar Haveli and Daman and Diu ready, such as
+    a domicile or residence certificate.
+  review_status: encoded
+- id: baby
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: eq
+        value: 0
+  clause: The applicant delivery shall be carried out at Government / registered private hospitals
+    of the U.T. of Dadra & Nagar Haveli & Daman & Diu.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  ask: Are you pregnant, or have you just had a baby girl?
+  review_status: encoded
+checks:
+- id: three-months
+  text: You apply within three months of the birth.
+  clause: the application should be submitted within three months from the date of delivery.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  review_status: encoded
+- id: girl-hospital
+  text: Your baby is a girl, born in a government or registered private hospital in this union territory.
+  clause: The applicant delivery shall be carried out at Government / registered private hospitals
+    of the U.T. of Dadra & Nagar Haveli & Daman & Diu.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  review_status: encoded
+- id: first-two
+  text: She is one of your first two living children.
+  clause: The applicant will be eligible for the first two girl children who are among the first two
+    living children that the couple has.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  skip_when:
+    field: earlier_children
+    op: lte
+    value: 1
+  review_status: encoded
+- id: checkups
+  text: You registered the pregnancy with the health worker and had at least three check-ups.
+  clause: The applicant's expected mother must have undergone at least 3 Antenatal Checkups as per
+    the Reproductive and Child Health scheme
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  review_status: encoded
+- id: marriage-age
+  text: The baby’s mother was over 18 when she married.
+  clause: The applicant's mother must be of above 18 years old at the time of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/dds
+  review_status: encoded

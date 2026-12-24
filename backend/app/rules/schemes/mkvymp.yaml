@@ -1,0 +1,81 @@
+scheme_id: mkvymp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Madhya Pradesh
+  clause: The guardian of the bride/groom should be a native of Madhya Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  ask: Are you a permanent resident of Madhya Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Madhya Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: ne
+        value: married
+  clause: to provide financial assistance to needy girls/widows (Kalyani)/abandoned sisters at the
+    time of their marriage.
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  ask: Do you have a daughter, or are you a woman who is going to marry?
+  review_status: encoded
+checks:
+- id: ages
+  text: The bride is 18 or older and the groom is 21 or older.
+  clause: The bride has completed the prescribed age for marriage (At present, the minimum legal age
+    for marriage for a girl is 18 years and the minimum legal age for a man is 21 years).
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  review_status: encoded
+- id: mass-wedding
+  text: The wedding is at the government’s mass wedding (Vivah or Nikah). A wedding you hold on your
+    own gets nothing.
+  clause: it will be necessary that the beneficiary should get his marriage done only by participating
+    in the group marriage program to be organized on the scheduled dates. In case of a single marriage,
+    the benefit of the scheme will not be available.
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  review_status: encoded
+- id: early
+  text: The couple hands in the form at least 15 days before the mass wedding.
+  clause: It will be the responsibility of the concerned local body to complete the said process 7
+    days prior to the mass marriage programme.
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  review_status: encoded
+- id: bpl-check
+  text: The scheme page says there is no income limit. Since 2025 the office checks the BPL list,
+    so ask first if you have no BPL card.
+  clause: There will be no restriction on income for the beneficiary to get assistance under the scheme
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: divorce
+  text: Your divorce is a legal one, if you are the bride.
+  clause: Abandoned women who have been legally divorced.
+  source_url: https://www.myscheme.gov.in/schemes/mkvymp
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: married
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: single
+  review_status: encoded

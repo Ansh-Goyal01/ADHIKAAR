@@ -1,0 +1,73 @@
+scheme_id: psoap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Dadra and Nagar Haveli and Daman and Diu
+  clause: The applicant should be a domicile of the Dadra & Nagar Haveli and Daman & Diu.
+  source_url: https://www.myscheme.gov.in/schemes/psoap
+  ask: Are you a permanent resident of Dadra and Nagar Haveli and Daman and Diu?
+  self_declared: true
+  verify_hint: Keep proof that you live in Dadra and Nagar Haveli and Daman and Diu ready, such as
+    a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The applicant should be 60 years or older.
+  source_url: https://www.myscheme.gov.in/schemes/psoap
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 150000
+  clause: The applicant's annual family income should not exceed ₹1,50,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/psoap
+  ask: Is your family’s yearly income ₹1,50,000 or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    all:
+    - field: receives_other_govt_pension
+      op: eq
+      value: true
+    - any:
+      - field: marital_status
+        op: eq
+        value: married
+      - field: marital_status
+        op: eq
+        value: single
+      - field: marital_status
+        op: eq
+        value: divorced
+    - field: disability_percent
+      op: eq
+      value: 0
+  clause: The applicant should not be receiving financial assistance under any other old age pension
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/psoap
+  ask: Do you already get another government old age pension?
+  review_status: encoded
+checks:
+- id: which-pension
+  text: The pension you get now is a widow or disability pension, not an old age one. At 60 the office
+    moves you to this one.
+  clause: The applicant should not be receiving financial assistance under any other old age pension
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/psoap
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded

@@ -1,0 +1,127 @@
+scheme_id: sgngs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Maharashtra
+  clause: The applicant should be a domicile / permanent resident of the state of Maharashtra.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  ask: Are you a permanent resident of Maharashtra?
+  self_declared: true
+  verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 21000
+    - all:
+      - field: disability_percent
+        op: gt
+        value: 0
+      - field: annual_family_income_inr
+        op: lte
+        value: 50000
+  clause: The name of the applicant should be in the list of Below Poverty Line (BPL) families OR
+    the annual income of the family should be less than or equal to ₹ 21,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  ask: Is your family on the BPL list, or is its yearly income ₹21,000 or less (₹50,000 if you are
+    disabled)?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: lte
+      value: 64
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gt
+      value: 0
+  clause: Destitute Men and Women below 65 Years of Age.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  ask: Are you under 65?
+  review_status: encoded
+checks:
+- id: who
+  text: You have no one to support you, or you are an orphan, too ill to earn, a prisoner’s wife,
+    or an unmarried woman over 35.
+  clause: a) Destitute Men and Women below 65 Years of Age. b) Orphan Children.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  skip_when:
+    any:
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: divorced
+    - field: disability_percent
+      op: gt
+      value: 0
+  review_status: encoded
+- id: alimony
+  text: You get no maintenance money from your former husband.
+  clause: f) Women in the Divorce Process and Divorced but Not Alimony.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: married
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: single
+  review_status: encoded
+- id: over-65
+  text: You may be moved to the Shravanbal old age pension, because district offices keep this one
+    for people under 65.
+  clause: a) Destitute Men and Women below 65 Years of Age.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  skip_when:
+    field: age
+    op: lte
+    value: 64
+  review_status: encoded
+- id: disabled-limit
+  text: The scheme page still says ₹21,000 a year. District offices say ₹50,000 for disabled people,
+    so ask before you apply.
+  clause: The name of the applicant should be in the list of Below Poverty Line (BPL) families OR
+    the annual income of the family should be less than or equal to ₹ 21,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 21000
+  review_status: encoded
+- id: years
+  text: You have lived in Maharashtra for 15 years. Some district offices ask for this.
+  clause: The applicant should be a domicile / permanent resident of the state of Maharashtra.
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹600 a month. District offices say ₹1,500 now, and ₹2,500 for disabled
+    people.
+  clause: financial assistance of ₹600/- per month is given if there is only one beneficiary in the
+    eligible family
+  source_url: https://www.myscheme.gov.in/schemes/sgngs
+  review_status: encoded

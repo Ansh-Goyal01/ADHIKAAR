@@ -1,0 +1,106 @@
+scheme_id: cmses
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Sikkim
+  clause: Sikkim Subject Certificate/Certificate of Identification holders and their descendants aged
+    22 to 35 years, who have passed Class X and are unemployed, are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  ask: Are you a permanent resident of Sikkim?
+  self_declared: true
+  verify_hint: Keep proof that you live in Sikkim ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: wants-business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: The scheme aims to provide loan to unemployed youth who belong below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  ask: Do you want to start a business?
+  review_status: encoded
+- id: jobless
+  kind: require
+  when:
+    field: is_unemployed
+    op: eq
+    value: true
+  clause: The applicant should be unemployed.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  ask: Are you without work at the moment?
+  review_status: encoded
+- id: age-22-35
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 22
+    - field: age
+      op: lte
+      value: 35
+  clause: The applicant's age should be between 22 to 35 years.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  ask: Are you between 22 and 35 years old?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 250000
+  clause: The applicant's family annual income should not exceed ₹2,50,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  ask: Is your family’s yearly income ₹2,50,000 or less?
+  review_status: encoded
+checks:
+- id: class-10
+  text: You have passed class 10.
+  clause: The applicant should have passed the 10th class.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  review_status: encoded
+- id: certificate
+  text: You or your family have a Sikkim Subject Certificate or Certificate of Identification.
+  clause: Sikkim Subject Certificate/Certificate of Identification holders and their descendants aged
+    22 to 35 years
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  review_status: encoded
+- id: one-per-family
+  text: Your family has nobody else with this loan. BPL families can have more than one.
+  clause: Only one member per family shall be considered for the benefit, except in the case of Below
+    Poverty Line (BPL) families.
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: training
+  text: You may need training at a state livelihood school first. Ask the loan office.
+  clause: shall be a link program for all those unemployed youth who are trained in the Constituency
+    wise Livelihood schools across the State
+  source_url: https://www.myscheme.gov.in/schemes/cmses
+  review_status: encoded

@@ -9,6 +9,7 @@ import { DEMO_PROFILES } from "../lib/demo-profiles.ts";
 import { ENGINE_SCHEMES, assessProfile } from "../lib/engine/assess.ts";
 import { questionsFor } from "../lib/engine/questions.ts";
 import { handleMcp } from "../lib/mcp/server.ts";
+import { SCHEMES } from "../lib/schemes.ts";
 import { type Answers, FIELDS, answersToProfile } from "../lib/wizard.ts";
 
 const client = new Client({ name: "test", version: "1" });
@@ -195,7 +196,19 @@ test("details exist for every scheme, and a wrong id suggests a right one", asyn
   }
   const wrong = await call("scheme_details", { scheme_id: "widow-pension" });
   assert.ok(wrong.error);
-  assert.match(wrong.text, /wpup/);
+  const suggested = wrong.text.match(/mean (.*?)\?/)![1].split(", ");
+  for (const id of suggested) {
+    const scheme = SCHEMES.find((s) => s.scheme_id === id)!;
+    assert.match(`${scheme.name} ${scheme.plain_name}`, /widow/i, id);
+  }
+});
+
+test("a state leaves out the other states' schemes", async () => {
+  const { json } = await call("list_schemes", { query: "widow pension", state: "Uttar Pradesh" });
+  const top = json.schemes.slice(0, 2).map((s: Json) => s.scheme_id);
+  assert.deepEqual(top.toSorted(), ["ignwps", "wpup"]);
+  for (const s of json.schemes)
+    assert.ok(["all of India", "Uttar Pradesh"].includes(s.for_state), s.scheme_id);
 });
 
 test("a reply stays small enough to read in a conversation", async () => {

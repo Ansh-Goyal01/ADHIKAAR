@@ -1,0 +1,68 @@
+scheme_id: isss-oap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jammu and Kashmir
+  clause: ISSS (Integrated Social Security Scheme) is a State Sponsored Scheme by the Social Welfare
+    Department of the Govt. of Jammu and Kashmir
+  source_url: https://www.myscheme.gov.in/schemes/isss-oap
+  ask: Are you a permanent resident of Jammu and Kashmir?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jammu and Kashmir ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: age
+        op: gte
+        value: 55
+      - any:
+        - field: gender
+          op: eq
+          value: female
+        - field: gender
+          op: eq
+          value: other
+  clause: The age of the applicant should be at least 60 Years for Men and at least 55 Years for Women.
+  source_url: https://www.myscheme.gov.in/schemes/isss-oap
+  ask: Are you 60 or older, or 55 or older if you are a woman?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 6250
+    - field: annual_family_income_inr
+      op: lt
+      value: 75000
+  clause: The income of the applicant should be less than ₹ 75,000/- per annum or the applicant should
+    be from the "Below Poverty Line (BPL)" Category.
+  source_url: https://www.myscheme.gov.in/schemes/isss-oap
+  ask: Is your yearly income less than ₹75,000, or do you have a below-poverty-line ration card?
+  review_status: encoded
+checks:
+- id: no-pension
+  text: You get no other pension or monthly help from the government. You sign a paper saying so.
+  clause: The aim of the scheme is to provide monthly financial assistance to Old Age Pensioners who
+    have meager support or no source of livelihood.
+  source_url: https://www.myscheme.gov.in/schemes/isss-oap
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded

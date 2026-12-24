@@ -1,0 +1,38 @@
+scheme_id: cmhisn
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Nagaland
+  clause: The Chief Minister Health Insurance Scheme is available to all permanent and indigenous
+    residents of Nagaland.
+  source_url: https://www.myscheme.gov.in/schemes/cmhisn
+  ask: Are you a permanent resident of Nagaland?
+  self_declared: true
+  verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
+  review_status: encoded
+checks:
+- id: certificate
+  text: You have an Indigenous Inhabitant or Permanent Resident Certificate issued after 2016.
+  clause: The applicant should possess an Indigenous Inhabitant Certificate (IIC) or Permanent Resident
+    Certificate (PRC) issued after 2016, along with an Aadhaar card and valid mobile number.
+  source_url: https://www.myscheme.gov.in/schemes/cmhisn
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  review_status: encoded
+- id: ayushman
+  text: Your family is not already covered by an Ayushman card or another government health scheme.
+  clause: CMHIS (GEN) category includes all Indigenous and/or Permanent residents of the State who
+    are not beneficiaries under the AB PM-JAY or any other public funded health insurance scheme of
+    the government and who are not covered under CMHIS (EP) category.
+  source_url: https://www.myscheme.gov.in/schemes/cmhisn
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  review_status: encoded

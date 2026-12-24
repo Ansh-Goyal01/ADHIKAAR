@@ -1,0 +1,108 @@
+scheme_id: hdps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Haryana
+  clause: The applicant should be a domicile of Haryana and should have been residing in the state
+    for at least 3 years at the time of submitting the application.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  ask: Are you a permanent resident of Haryana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    any:
+    - field: disability_percent
+      op: gte
+      value: 60
+    - all:
+      - field: disability_percent
+        op: gt
+        value: 0
+      - field: has_serious_illness
+        op: eq
+        value: true
+  clause: The applicant should have a disability ranging from 60% to 100%.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  ask: Is your disability 60% or more, or do you have haemophilia, thalassaemia or sickle cell disease?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 18
+    - field: has_serious_illness
+      op: eq
+      value: true
+  clause: The applicant should be 18 years of age or older.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 15220
+    - field: annual_family_income_inr
+      op: lte
+      value: 182640
+    - all:
+      - field: has_serious_illness
+        op: eq
+        value: true
+      - field: applicant_monthly_income_inr
+        op: lte
+        value: 25000
+  clause: The applicant’s self-income from all sources should not exceed the minimum wage for unskilled
+    labour as notified by the Labour Department.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  ask: Do you yourself earn ₹15,220 a month or less?
+  review_status: encoded
+checks:
+- id: blood-illness
+  text: You have haemophilia, thalassaemia or sickle cell disease. Below 60% only these may count,
+    so ask the welfare office first.
+  clause: The applicant should have a disability ranging from 60% to 100%.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  skip_when:
+    field: disability_percent
+    op: gte
+    value: 60
+  review_status: encoded
+- id: wage
+  text: Your own income is within the state's minimum wage for unskilled work, ₹15,220 a month since
+    April 2026. Ask which figure the office uses.
+  clause: The applicant’s self-income from all sources should not exceed the minimum wage for unskilled
+    labour as notified by the Labour Department.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  skip_when:
+    field: applicant_monthly_income_inr
+    op: lte
+    value: 11000
+  review_status: encoded
+- id: no-pension
+  text: You do not already get another government pension. If you do, ask if you can have both.
+  clause: “Pension” wherever occurring in any Government notification concerning Social Security Benefits
+    means and includes, income received or accrued from accumulated earnings
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: three-years
+  text: You have lived in Haryana for at least the last 3 years.
+  clause: The applicant should be a domicile of Haryana and should have been residing in the state
+    for at least 3 years at the time of submitting the application.
+  source_url: https://www.myscheme.gov.in/schemes/hdps
+  review_status: encoded

@@ -1,0 +1,132 @@
+scheme_id: kalia
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Odisha
+  clause: 'Residency: The applicant must be a permanent resident of Odisha.'
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  ask: Are you a permanent resident of Odisha?
+  self_declared: true
+  verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: is_farmer
+      op: eq
+      value: true
+    - field: cultivates_crops
+      op: eq
+      value: true
+    - field: keeps_animals
+      op: eq
+      value: true
+    - all:
+      - field: is_daily_wage
+        op: eq
+        value: true
+      - field: area
+        op: eq
+        value: rural
+  clause: The applicant must be engaged in agricultural activities, such as farming, cultivation,
+    horticulture, or animal husbandry, either as a landowner, tenant farmer or sharecropper. Small
+    and marginal farmers, landless Agricultural household, vulnerable Agricultural household, landless
+    Agricultural labourers and sharecroppers
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  ask: Does your family farm, share-crop or do farm labour?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lt
+      value: 200000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 16666
+  clause: The applicant's annual income should be less than Rs. 2.00 lakhs per annum.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  ask: Is your own yearly income less than ₹2,00,000?
+  review_status: encoded
+checks:
+- id: amount
+  text: The scheme page describes the old KALIA. CM Kisan now gives small farmers ₹4,000 a year and
+    landless farm families ₹12,500.
+  clause: Financial assistance of Rs.25,000/- per farm family over five seasons will be provided to
+    small and marginal farmers
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  review_status: encoded
+- id: farmer-id
+  text: You have a Farmer ID. You need one to register now, so ask the block farm office how to get
+    it.
+  clause: The applicant must be engaged in agricultural activities
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  review_status: encoded
+- id: land
+  text: Your family owns no more than 5 acres (2 hectares) of farm land.
+  clause: A small farmer is cultivator who owns 1 hectare (2.5 acres) to 2 hectares (5 acres) of Agricultural
+    land.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: landless
+  text: Your family has no farm land and lives mainly by farm work.
+  clause: Land less agricultural households are eligible to get livelihood support under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  skip_when:
+    any:
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: cultivates_crops
+      op: eq
+      value: true
+  review_status: encoded
+- id: village
+  text: Your family lives in a village. Reports say town families are not given this money.
+  clause: The applicant must be engaged in agricultural activities, such as farming, cultivation,
+    horticulture, or animal husbandry
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  skip_when:
+    field: area
+    op: eq
+    value: rural
+  review_status: encoded
+- id: tax-govt
+  text: Your family has no income-tax payer and no government employee or pensioner. Reports say CM
+    Kisan refuses them.
+  clause: The applicant's annual income should be less than Rs. 2.00 lakhs per annum.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  skip_when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: false
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+  review_status: encoded
+- id: survey
+  text: Your family is listed as poor in a government survey. Ask if CM Kisan still needs this.
+  clause: The applicant's household should be categorized as "deprived" or "vulnerable" under the
+    Socio-Economic Caste Census (SECC) 2011 or any other state government survey.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: crime
+  text: You have no criminal record.
+  clause: The applicant must not have any criminal record or involvement in any illegal activities.
+  source_url: https://www.myscheme.gov.in/schemes/kalia
+  review_status: encoded

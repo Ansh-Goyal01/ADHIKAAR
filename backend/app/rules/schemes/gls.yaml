@@ -1,0 +1,73 @@
+scheme_id: gls
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Karnataka
+  clause: The family of the applicant should be a resident of Karnataka.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  ask: Are you a permanent resident of Karnataka?
+  self_declared: true
+  verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a woman.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  ask: Are you a woman?
+  review_status: encoded
+- id: tax
+  kind: exclude
+  when:
+    field: applicant_pays_income_tax
+    op: eq
+    value: true
+  clause: The families where the woman head is paying income tax or GST.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  ask: Do you yourself pay income tax?
+  review_status: encoded
+checks:
+- id: head
+  text: You are named as the head of the family on the ration card.
+  clause: The applicant should be listed as the head of the family on the ration card.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  review_status: encoded
+- id: husband-tax
+  text: Your husband does not pay income tax. The government order counts him too.
+  clause: The families where the woman head is paying income tax or GST.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  skip_when:
+    any:
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+      - field: marital_status
+        op: eq
+        value: divorced
+    - field: pays_income_tax
+      op: eq
+      value: false
+  review_status: encoded
+- id: gst
+  text: You do not file GST returns, and neither does your husband if you are married.
+  clause: The families where the woman head is paying income tax or GST.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  review_status: encoded
+- id: on-hold
+  text: You should ask at Grama One if new names are being taken. The state is re-checking all women,
+    so this may be on hold.
+  clause: The scheme offers a monthly financial aid of ₹2,000/- to eligible women, helping them manage
+    household expenses and improve their quality of life.
+  source_url: https://www.myscheme.gov.in/schemes/gls
+  review_status: encoded

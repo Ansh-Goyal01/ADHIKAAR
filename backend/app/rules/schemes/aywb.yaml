@@ -1,0 +1,108 @@
+scheme_id: aywb
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: West Bengal
+  clause: Women residing in West Bengal and aged between 25 years and 60 years can apply for the scheme
+    subject to eligibility conditions.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  ask: Are you a permanent resident of West Bengal?
+  self_declared: true
+  verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant must be a woman.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  ask: Are you a woman?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 25
+    - field: age
+      op: lte
+      value: 60
+  clause: The applicant must be aged between 25 to 60 years,
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  ask: Are you 25 to 60 years old?
+  review_status: encoded
+- id: tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: The applicant must not be paying any Income Tax.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  ask: Do you pay income tax yourself?
+  review_status: encoded
+checks:
+- id: still-open
+  text: New forms were stopped after 25 August 2026. Ask the block or municipal office if they are
+    being taken again.
+  clause: Online application facilities for new applicants are available through the Annapurna Yojana
+    Portal from 1st June, 2026.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  review_status: encoded
+- id: voter
+  text: Your name is on the West Bengal voter list after the 2026 check, or your appeal is still being
+    heard.
+  clause: except dead, shifted, deleted, and absentee electors identified during SIR-2026, deletion
+    in the 2™ list after publication of draft list, deleted after adjudication, ASDD found during
+    voter slip distribution. Beneficiaries who have filed an appeal before the SIR Tribunal/applications
+    under the Citizenship (Amendment) Act shall get financial assistance under the New Scheme till
+    disposal of their applications.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  review_status: encoded
+- id: govt
+  text: You have no permanent government job or pension. News reports say your family members should
+    not have one either, so ask.
+  clause: The applicant must not be in any permanent government employment getting regular salary/
+    pension under the union or this state government, any statutory body, government undertaking,
+    panchayat, municipal body, local body
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: family-tax
+  text: The scheme page speaks only of your own income tax. News reports say no one in the family
+    may pay it, so ask.
+  clause: The applicant must not be paying any Income Tax.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  skip_when:
+    field: pays_income_tax
+    op: eq
+    value: false
+  review_status: encoded
+- id: income
+  text: Your own income is under ₹10,000 a month and your family’s within ₹12 lakh a year. Reports
+    of 2026 give these limits.
+  clause: The applicant must not be paying any Income Tax.
+  source_url: https://www.myscheme.gov.in/schemes/aywb
+  skip_when:
+    all:
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 10000
+    - field: annual_family_income_inr
+      op: lte
+      value: 1200000
+  review_status: encoded

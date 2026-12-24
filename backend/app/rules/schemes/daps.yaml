@@ -1,0 +1,68 @@
+scheme_id: daps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tamil Nadu
+  clause: The 'Differently Abled Pension Scheme' is a state scheme launched by the Social Welfare
+    and Women Empowerment Department, Tamil Nadu.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  ask: Are you a permanent resident of Tamil Nadu?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant should be 18 years or above in age.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The applicant should have a disability of 40% or above.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  ask: What percentage is on your disability certificate?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 25000
+    - field: annual_family_income_inr
+      op: lte
+      value: 300000
+  clause: If the applicant is employed permanently in the private sector institutions and drawing
+    monthly salaries, OR if the applicant is self-employed, his/her income should not exceed ₹ 3,00,000/-
+    per annum.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  ask: Do you yourself earn ₹3,00,000 a year (₹25,000 a month) or less?
+  review_status: encoded
+checks:
+- id: not-government
+  text: You do not work for the government or a government-run body.
+  clause: The applicant should not be employed in government or government-affiliated organizations.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: amount
+  text: You get ₹1,500 a month now. The scheme page still says ₹1,000.
+  clause: The scheme aims to provide a pension of ₹1,000/- to differently-abled persons with disability
+    40% and above.
+  source_url: https://www.myscheme.gov.in/schemes/daps
+  review_status: encoded

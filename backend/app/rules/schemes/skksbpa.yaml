@@ -1,0 +1,57 @@
+scheme_id: skksbpa
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Assam
+  clause: The scheme is meant for the residents of the State of Assam, who are 60 years or above in
+    age.
+  source_url: https://www.myscheme.gov.in/schemes/skksbpa
+  ask: Are you a permanent resident of Assam?
+  self_declared: true
+  verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age-60
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The scheme is meant for the residents of the State of Assam, who are 60 years or above in
+    age.
+  source_url: https://www.myscheme.gov.in/schemes/skksbpa
+  ask: Are you 60 or older?
+  review_status: encoded
+checks:
+- id: other-pension
+  text: You get no other government pension. The scheme page does not say this, but another state
+    page does.
+  clause: The scheme is meant for the residents of the State of Assam, who are 60 years or above in
+    age.
+  source_url: https://www.myscheme.gov.in/schemes/skksbpa
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: stricter-limits
+  text: You may be asked for income under ₹2,50,000 a year and no child in a government job. Ask the
+    panchayat first.
+  clause: The scheme is meant for the residents of the State of Assam, who are 60 years or above in
+    age.
+  source_url: https://www.myscheme.gov.in/schemes/skksbpa
+  skip_when:
+    all:
+    - field: annual_family_income_inr
+      op: lt
+      value: 250000
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+    - field: pays_income_tax
+      op: eq
+      value: false
+  review_status: encoded

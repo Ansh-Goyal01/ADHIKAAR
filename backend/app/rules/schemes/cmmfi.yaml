@@ -1,0 +1,61 @@
+scheme_id: cmmfi
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Nagaland
+  clause: Applicants must be indigenous inhabitants of Nagaland, not defaulters to any bank, possess
+    sufficient land for land-based activities, and have adequate experience or training in the proposed
+    activity.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  ask: Are you a permanent resident of Nagaland?
+  self_declared: true
+  verify_hint: Keep proof that you live in Nagaland ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: wants-business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: Individuals who are keen to invest in Agri-allied activities, Entrepreneurs, and other activities
+    for a better livelihood would be assisted as per the norms of the Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  ask: Do you want to start or grow a business or farm project?
+  review_status: encoded
+checks:
+- id: indigenous
+  text: You are an indigenous inhabitant of Nagaland and can show the certificate.
+  clause: Applicants must be indigenous inhabitants of Nagaland
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  review_status: encoded
+- id: own-share
+  text: You can put in 10% of the cost yourself. The bank lends 60%, and the state’s 30% comes at
+    the end.
+  clause: The funding pattern consists of a 10% beneficiary contribution, 60% bank loan, and 30% back-ended
+    subsidy from the Government of Nagaland.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  review_status: encoded
+- id: old-loans
+  text: You have no unpaid, overdue bank loan.
+  clause: They should not be defaulters to any bank.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  review_status: encoded
+- id: govt-job
+  text: You do not work for the government yourself.
+  clause: They should not be serving Government Employees.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  skip_when:
+    field: family_member_in_govt_service
+    op: eq
+    value: false
+  review_status: encoded
+- id: land
+  text: Your land, if the work needs any, is in your name, on lease, or certified by the village council.
+  clause: They should have sufficient land for land-based activity in the name of the borrower or
+    on lease with a remaining period of the lease agreement not less than the tenure of the loan.
+  source_url: https://www.myscheme.gov.in/schemes/cmmfi
+  review_status: encoded

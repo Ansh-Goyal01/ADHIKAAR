@@ -1,0 +1,144 @@
+scheme_id: mssp-vm
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tripura
+  clause: The applicant should be a resident of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Are you a permanent resident of Tripura?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The scheme provides a monthly pension of ₹2,000/- to the vulnerable women, such as Widows,
+    Deserted Women, Unmarried Women
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own-now
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+    - field: marital_status
+      op: eq
+      value: single
+  clause: The scheme provides a monthly pension of ₹2,000/- to the vulnerable women, such as Widows,
+    Deserted Women, Unmarried Women
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Are you widowed, divorced, unmarried, or left by your husband?
+  review_status: encoded
+- id: age-18-59
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 59
+  clause: The age of the applicant should be between 18 to 59 years.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Are you between 18 and 59 years old?
+  review_status: encoded
+- id: unmarried-45
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: ne
+      value: single
+    - field: age
+      op: gte
+      value: 45
+  clause: In the case of unmarried women, the age should be 45 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Have you been married, or are you 45 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  clause: The annual income of the family of the applicant should not exceed ₹1,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Is your family’s yearly income ₹1,00,000 or less?
+  review_status: encoded
+- id: govt-job
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Government employees are not eligible. A member of the family of the beneficiary getting
+    a government Job.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Does anyone in your family have a government job?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: Pensioners who are getting benefits under the “National Social Assistance Program (NSAP)”
+    or the 32 State Social Pension Schemes run by the Social Welfare & Social Education Department,
+    Govt. of Tripura are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Do you already get another government pension?
+  review_status: encoded
+- id: income-tax
+  kind: exclude
+  when:
+    all:
+    - field: pays_income_tax
+      op: eq
+      value: true
+    - field: applicant_pays_income_tax
+      op: eq
+      value: true
+  clause: Income taxpayers are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  ask: Do you pay income tax?
+  if_unknown: confirm
+  confirm_text: You do not pay income tax.
+  review_status: encoded
+checks:
+- id: family-pension
+  text: Your family has nobody else on this ₹2,000 state pension, apart from a disabled or very ill
+    member.
+  clause: The individuals whose family members are already getting benefits under any of the Category/Sub-Category
+    under ‘Mukhyamantri Samajik Sahayata Prakalpa' (except infirm & PwDs) are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  review_status: encoded
+- id: children-school
+  text: Your children aged 6 to 14, if any, go to school.
+  clause: If the family has children in the age group of 6 to 14 years, those children must be enrolled
+    in a school recognized by the Government of Tripura.
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  skip_when:
+    field: number_of_children
+    op: eq
+    value: 0
+  review_status: encoded
+- id: certificate
+  text: You have a Permanent Resident of Tripura Certificate, or can get one.
+  clause: Permanent Resident of Tripura Certificate (PRTC).
+  source_url: https://www.myscheme.gov.in/schemes/mssp-vm
+  review_status: encoded

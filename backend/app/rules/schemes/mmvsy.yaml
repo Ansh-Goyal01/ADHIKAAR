@@ -1,0 +1,69 @@
+scheme_id: mmvsy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Haryana
+  clause: The beneficiary should be a resident of Haryana.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  ask: Are you a permanent resident of Haryana?
+  self_declared: true
+  verify_hint: Keep proof that you live in Haryana ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: marital_status
+          op: eq
+          value: widowed
+        - field: marital_status
+          op: eq
+          value: divorced
+  clause: The beneficiary should be a girl aged 18 years or older.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  ask: Do you have a daughter to marry, or are you the bride?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 180000
+  clause: The beneficiary’s annual family income should not exceed ₹1,80,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  ask: Is your family's yearly income ₹1,80,000 or less?
+  review_status: encoded
+checks:
+- id: adult
+  text: The bride is 18 or older.
+  clause: The beneficiary should be a girl aged 18 years or older.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  review_status: encoded
+- id: six-months
+  text: The wedding is registered, and you apply within 6 months after it. Later applications are
+    not taken.
+  clause: The applicant will submit his application within 6 months after marriage with their marriage
+    registration. No application will be entertained received after 6 months of the date of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  review_status: encoded
+- id: both-haryana
+  text: The bride and the groom both live in Haryana.
+  clause: Yes, the couple must be residents of Haryana to qualify for the marriage grant under this
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/mmvsy
+  review_status: encoded

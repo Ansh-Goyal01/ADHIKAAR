@@ -2,7 +2,7 @@
 
 **Find out which Indian government schemes you can get, and why.**
 
-[Open the site](https://adhikaar-frontend.vercel.app) · 200 schemes checked · 11 languages · no login
+[Open the site](https://adhikaar-frontend.vercel.app) · 357 schemes checked · 11 languages · no login
 
 ![Adhikaar home page](docs/screenshots/home.png)
 
@@ -22,9 +22,11 @@ For this job a wrong "yes" is the worst mistake: someone loses a day's wage trav
 | Wrong "no" | **0** | **0** | 14 |
 | Left undecided | 4 | 8 | 14 |
 
-The 126 checks cover the first 46 schemes only. The 154 added in December 2026 have no labelled test people yet.
+The 126 checks cover the first 46 schemes only.
 
-I wrote the test people and their correct answers myself, so this shows the rules do what I read in the official text. It does not show how often a real office would agree. The middle and right columns are older than the current rules. On a separate set of 15 checks in July, the middle version gave 1 wrong "yes".
+The 311 schemes added in December 2026 have a separate test. AI testers who saw only the official text, never a rule, wrote 788 people: for each scheme, someone who should get it and usually someone the text refuses. The first runs found five wrong answers in the rules, which are fixed. Now 709 come out right. Another 74 should be refused and are told "likely", next to the exact condition they fail. Five are left undecided and none is wrong. Two of the testers' own answers were wrong, because I had cut the application deadline from the text they were given; I corrected those and had two new people written. Nobody outside the project wrote or checked these cases, and because the rules were corrected against them, they are now regression tests too. Run it with `python -m evals.run_blind`.
+
+For the first test, I wrote the test people and their correct answers myself, so this shows the rules do what I read in the official text. It does not show how often a real office would agree. The middle and right columns are older than the current rules. On a separate set of 15 checks in July, the middle version gave 1 wrong "yes".
 
 ## How it works
 
@@ -42,14 +44,14 @@ flowchart LR
         TS -->|"what could still change?"| Q
     end
     JSON --> TS
-    PY -.->|"62,935 verdicts must be identical"| TS
+    PY -.->|"111,134 verdicts must be identical"| TS
 ```
 
 **The website has no server.** It is static files. The rules run in the browser, so a result appears as you answer and nothing you type is sent anywhere. The first version ran an LLM, an embedding model and a vector index on a 512 MB server, and ran out of memory before it could answer.
 
-**Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 205 schemes in both and fails on the first difference in verdict, reason or missing fact.
+**Two engines, one meaning.** Rules are written and tested in Python and run in TypeScript. A test runs 307 people through 362 schemes in both and fails on the first difference in verdict, reason or missing fact.
 
-**Three answers, not two.** A condition is met, not met or unknown. Unknown becomes a question. A question is asked only while some scheme still depends on it, so nine sample people saw 23 to 31 of the 47.
+**Three answers, not two.** A condition is met, not met or unknown. Unknown becomes a question. A question is asked only while some scheme still depends on it, so a farmer, a widow, a young mother and a student, tried in all 36 states and union territories, saw 24 to 32 of the 47.
 
 **It says what it did not check.** Some official conditions have no sensible question ("your crop is notified this season"). While one is open, the best result is "likely", with that condition listed to confirm. A test fails if a scheme can ever say "all conditions met" with one open.
 
@@ -57,7 +59,7 @@ flowchart LR
 
 **Results are trips, not a list.** Each scheme says where it is applied for, in [data/apply_places.yaml](data/apply_places.yaml), with the official words behind it. A test fails if those words are not on the official page. Where one pension rules out another, the plan says so.
 
-**It says who read the rules.** A person has read the rules of 46 schemes against the official text. AI wrote the rules of the other 154, and AI checked them twice against the same text; no person has read them yet. For those schemes the best result is "likely", and the result says that no person has compared the rules. [docs/rule-signoff.md](docs/rule-signoff.md) lists the 393 rules still to read, each beside its official sentence.
+**It says who read the rules.** I have read the rules of 191 schemes against the official text. AI wrote and checked the rules of the other 166; no person has read them yet. They are the 157 state schemes added last, and nine whose rules changed after I had read them. For those schemes the best result is "likely", and the result says that no person has compared the rules. [docs/rule-signoff.md](docs/rule-signoff.md) lists the 591 rules still to read, each beside its official sentence.
 
 ![Questions with the live list of schemes](docs/screenshots/check.png)
 
@@ -65,7 +67,7 @@ flowchart LR
 
 ## Ask it from an AI assistant
 
-`https://adhikaar-frontend.vercel.app/api/mcp` is an [MCP](https://modelcontextprotocol.io) server. Add that address to an assistant that takes remote MCP servers (in Claude it is called a custom connector). It needs no login.
+`https://adhikaar-frontend.vercel.app/api/mcp` is an [MCP](https://modelcontextprotocol.io) server. Add that address to an assistant that takes remote MCP servers (in Claude it is called a custom connector). It needs no login. The [assistant page](https://adhikaar-frontend.vercel.app/assistant) on the site has the steps.
 
 The assistant does the talking, in any language. The rules still do the deciding.
 
@@ -74,7 +76,9 @@ The assistant does the talking, in any language. The rules still do the deciding
 | `check_schemes` | Matches, what to confirm first, and the three most useful questions to ask next |
 | `explain_scheme` | Each rule for one scheme, whether it is met, and the official sentence |
 | `scheme_details` | Papers and steps |
-| `list_schemes` | Finds a scheme by name, and says if it is open, closed or not checked |
+| `list_schemes` | Finds a scheme by name, category or state, and says if it is open, closed or not checked |
+
+A scheduled check calls the live server every day the way an assistant would.
 
 An assistant can still get things wrong, so the server is strict about what it accepts:
 
@@ -87,7 +91,7 @@ Unlike the website, this does send answers over the internet: to the assistant, 
 
 ## Built for the phones people have
 
-- On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 375 KB of scripts. Each language downloads only its own typeface.
+- On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 470 KB of scripts, a third of it the rules themselves. Each language downloads only its own typeface.
 - All eleven languages use one typeface family drawn for Indian scripts, and fit a 360-pixel screen.
 - Nothing people need to read is smaller than 15 px. Colour pairs are tested for contrast. Everything works from a keyboard.
 - A result can be printed, sent on WhatsApp, or saved as a file and opened on another computer. Operator mode lets a helper at a Common Service Centre note which papers they have seen; it never changes a result.
@@ -96,12 +100,14 @@ Unlike the website, this does send answers over the internet: to the assistant, 
 
 ## Limits
 
-- 200 schemes: central ones and Uttar Pradesh. India has thousands more. "Does not fit" here never means no help exists.
+- 357 schemes: 160 central, 39 of Uttar Pradesh, and 3 to 6 of the best known in every other state and union territory. India has thousands more. "Does not fit" here never means no help exists.
 - It believes what people type. Offices check papers.
-- One person has read the rules of 46 schemes. Nobody has read the other 154, and nobody from a government office has read any.
+- One person has read the rules of 191 schemes. Nobody has read the other 166, and nobody from a government office has read any.
+- Some big state schemes are missing, because myScheme has no page for them: Delhi Lakshmi, Haryana's Lado Lakshmi, Tamil Nadu's Magalir Urimai Thogai, Telangana's Cheyutha pensions and others.
+- Many state scholarships open once a year. The dates in the notes are for 2026-27 and will go stale.
 - Every language except English was translated by machine and needs a native speaker.
-- The official pages of the first 46 schemes were last compared with the stored text in July 2026. The other 154 were fetched in December 2026.
-- 54 more schemes were looked at and left out, because they had closed, been replaced or could not be checked with questions. [data/added_schemes.yaml](data/added_schemes.yaml) gives the reason for each.
+- The official pages of the first 46 schemes were last compared with the stored text in July 2026. The others were fetched in December 2026. Where a newer source gives a wider limit than the page, the rule uses the wider one and the result says so.
+- 175 more schemes were looked at and left out, because they had closed, been replaced, could not be checked with questions, or were less known than the ones chosen. [data/added_schemes.yaml](data/added_schemes.yaml) gives the reason for each.
 - This is information, not legal advice.
 
 ## Run it
@@ -122,6 +128,7 @@ cd backend
 uv sync
 uv run python -m pytest -m "not slow"
 uv run python -m evals.run_rules_only        # the first column of the table; no API key needed
+uv run python -m evals.run_blind             # the people written without seeing the rules
 ```
 
 After changing a rule in `backend/app/rules/schemes/`, from `backend/`:
@@ -155,10 +162,11 @@ To deploy, point Vercel at `frontend/`. It needs no environment variables.
 
 ## Next
 
-1. A person reads the 393 new rules.
-2. A larger test set, written by someone else, that covers the new schemes.
-3. Agents that draft rules for more states from official pages.
+1. A person reads the 591 unread rules.
+2. Test people written by someone outside the project, such as a service-centre operator.
+3. About 50 real users, and what stopped them.
+4. The big state schemes that myScheme has no page for.
 
 ## Sources
 
-Scheme text belongs to the Government of India and the Government of Uttar Pradesh and comes from public official pages, mostly [myScheme](https://www.myscheme.gov.in/), with links and dates kept. Anek typeface: SIL Open Font License.
+Scheme text belongs to the Government of India and the state governments and comes from public official pages, mostly [myScheme](https://www.myscheme.gov.in/), with links and dates kept. Anek typeface: SIL Open Font License.

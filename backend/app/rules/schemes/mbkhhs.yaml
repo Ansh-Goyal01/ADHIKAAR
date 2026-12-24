@@ -1,0 +1,38 @@
+scheme_id: mbkhhs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Mizoram
+  clause: by the Planning & Programme Implementation Department, Government of Mizoram, aims to promote
+    socio-economic development
+  source_url: https://www.myscheme.gov.in/schemes/mbkhhs
+  ask: Are you a permanent resident of Mizoram?
+  self_declared: true
+  verify_hint: Keep proof that you live in Mizoram ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: wants-business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: The applicant should be engaged in livelihood, business, startup, or development activities.
+  source_url: https://www.myscheme.gov.in/schemes/mbkhhs
+  ask: Do you want to start or grow a business?
+  review_status: encoded
+checks:
+- id: chosen
+  text: Your plan has to be chosen by the state. Many people apply and only some are picked.
+  clause: The applicant should be selected as a “Progress Partner” by the Apex Body.
+  source_url: https://www.myscheme.gov.in/schemes/mbkhhs
+  review_status: encoded
+- id: round
+  text: The third round opened in September 2026. Ask if forms are still being taken.
+  clause: After registration, the Application (Loan or Chief Minister Package) may be submitted online
+    by Progress Partners through the portal.
+  source_url: https://www.myscheme.gov.in/schemes/mbkhhs
+  review_status: encoded

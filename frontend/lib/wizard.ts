@@ -115,7 +115,7 @@ export const STEPS: StepDef[] = [
           { value: "single", label: "Single" },
           { value: "married", label: "Married" },
           { value: "widowed", label: "Widowed" },
-          { value: "divorced_separated", label: "Divorced or separated" },
+          { value: "divorced_separated", label: "Divorced, separated or left by husband or wife" },
           { value: "unsure", label: "Prefer not to say" },
         ],
         whyWeAsk:

@@ -1,0 +1,120 @@
+scheme_id: us
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Karnataka
+  clause: The applicant should be a permanent resident of Karnataka.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  ask: Are you a permanent resident of Karnataka?
+  self_declared: true
+  verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a woman.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  ask: Are you a woman?
+  review_status: encoded
+- id: wants-business
+  kind: require
+  when:
+    field: wants_business
+    op: eq
+    value: true
+  clause: It also provides for a subsidy on loans from the Karnataka State Women’s Development Corporations
+    for undertaking business activities/ micro enterprises through banks and other financial institutions.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  ask: Do you want to start or grow a small business?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 55
+  clause: The age of the applicant should be between 18 to 55 years for all categories.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  ask: Are you between 18 and 55?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 150000
+    - all:
+      - any:
+        - field: caste_group
+          op: eq
+          value: sc
+        - field: caste_group
+          op: eq
+          value: st
+      - field: annual_family_income_inr
+        op: lte
+        value: 200000
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gt
+      value: 0
+  clause: The family income of the applicant should be less than ₹ 1,50,000/- for women belonging
+    to general and special categories. No limit on family income for widowed or disabled women.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  ask: Is your family’s yearly income under ₹1,50,000 (₹2,00,000 if you are SC or ST)?
+  review_status: encoded
+checks:
+- id: age-21
+  text: You may have to wait until you are 21. The page says 18, but the 2026 notice is reported to
+    say 21.
+  clause: The age of the applicant should be between 18 to 55 years for all categories.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  skip_when:
+    field: age
+    op: gte
+    value: 21
+  review_status: encoded
+- id: sc-st-limit
+  text: Your SC or ST certificate lets you use the ₹2,00,000 limit. The scheme page does not mention
+    it, but the 2026 notice is reported to.
+  clause: The family income of the applicant should be less than ₹ 1,50,000/- for women belonging
+    to general and special categories.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  skip_when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 150000
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: disability_percent
+      op: gt
+      value: 0
+  review_status: encoded
+- id: no-default
+  text: You have not failed to repay an earlier loan.
+  clause: The applicant should not have defaulted on any past loan with any financial institution.
+  source_url: https://www.myscheme.gov.in/schemes/us
+  review_status: encoded
+- id: next-round
+  text: You can apply only when the state calls for applications. The last round closed on 31 October
+    2026, so ask at Grama One about the next.
+  clause: Loans are disbursed through financial institutions like commercial banks, district cooperative
+    banks, and Regional Rural Banks (RRBs).
+  source_url: https://www.myscheme.gov.in/schemes/us
+  review_status: encoded

@@ -1,0 +1,49 @@
+scheme_id: maayr
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Rajasthan
+  clause: other remaining families of the state can join the scheme on payment of premium amount of
+    Rs 850/-
+  source_url: https://www.myscheme.gov.in/schemes/maayr
+  ask: Are you a permanent resident of Rajasthan?
+  self_declared: true
+  verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
+  review_status: encoded
+checks:
+- id: govt-family
+  text: Your family has no regular government job or government pension that already pays for treatment.
+    Contract workers of the state can join.
+  clause: Families who are not government employees or pensioners. - Families who are not availing
+    benefits under the Medical Attendance Rules.
+  source_url: https://www.myscheme.gov.in/schemes/maayr
+  skip_when:
+    any:
+    - field: family_member_in_govt_service
+      op: eq
+      value: false
+    - field: has_bpl_card
+      op: eq
+      value: true
+  review_status: encoded
+- id: cost
+  text: You pay ₹850 a year, unless your family is on the food security list, farms a small plot,
+    or works on contract for the state.
+  clause: These families can enroll by paying ₹850 per year per family (50% of the premium), while
+    the remaining 50% is borne by the State Government.
+  source_url: https://www.myscheme.gov.in/schemes/maayr
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: admitted
+  text: The cover is for treatment after you are admitted to a hospital on its list, not for ordinary
+    check-ups.
+  clause: Only IPD (In-patient Department) and identified procedures.
+  source_url: https://www.myscheme.gov.in/schemes/maayr
+  review_status: encoded

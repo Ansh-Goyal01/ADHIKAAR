@@ -1,0 +1,81 @@
+scheme_id: bys
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Karnataka
+  clause: The Karnataka state government will give female children financial aid under the Karnataka
+    Bhagya Lakshmi Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  ask: Are you a permanent resident of Karnataka?
+  self_declared: true
+  verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: The mother/father or the natural guardians of the girl child can apply for the Bhagya Laxmi
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: Girl children must be born after 31 March 2006 in a BPL family.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  ask: Do you have a BPL ration card?
+  review_status: encoded
+- id: born-after-2006
+  kind: require
+  when:
+    field: daughter_age
+    op: lte
+    value: 20
+  clause: Girl children must be born after 31 March 2006 in a BPL family.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  ask: Was your daughter born after 31 March 2006?
+  review_status: encoded
+checks:
+- id: first-year
+  text: Your daughter’s birth was registered before she turned 1. If she is older and was never enrolled,
+    it may be too late, so ask.
+  clause: A girl’s birth must be registered within a year after her birth date.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  review_status: encoded
+- id: two-daughters
+  text: Your claim is for your first or second daughter. A third daughter is not covered.
+  clause: Benefits from the Bhagyalakshmi scheme are available to BPL families with up to 2 female
+    children.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: open-now
+  text: You should ask the anganwadi worker whether new girls are being enrolled now. No dates for
+    2026-27 have been announced.
+  clause: 'You can visit: Aanganwadi Center, Grampanchayat Office, NGOs, Authorized Banks'
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  review_status: encoded
+- id: family-planning
+  text: You may be asked for a family-planning certificate, so ask who needs one.
+  clause: Photograph of child with parents, Family Planning certificate.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  review_status: encoded
+- id: keep-rules
+  text: Your daughter gets the full money only if she finishes class 8 and does not marry before 18.
+  clause: A girl must have completed the eighth grade to be eligible for the maturity amount. She
+    cannot have been married off before turning 18 years old.
+  source_url: https://www.myscheme.gov.in/schemes/bys
+  review_status: encoded

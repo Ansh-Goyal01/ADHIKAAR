@@ -1,0 +1,34 @@
+scheme_id: massy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jharkhand
+  clause: The applicant should be a resident of Jharkhand.
+  source_url: https://www.myscheme.gov.in/schemes/massy
+  ask: Are you a permanent resident of Jharkhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jharkhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+checks:
+- id: ration
+  text: Your family has a pink, yellow or green Jharkhand ration card, or is on the 2011 poverty survey
+    (SECC) list.
+  clause: Families with ration cards under NFSA or Jharkhand Food Security Act and SECC-2011 data
+    beneficiaries are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/massy
+  review_status: encoded
+- id: names
+  text: Your details on the ration card match your Aadhaar. If they do not, get them corrected first.
+  clause: If the details in the Ration Card and Aadhaar Card do not match, you will not be able to
+    download the card immediately.
+  source_url: https://www.myscheme.gov.in/schemes/massy
+  review_status: encoded
+- id: inside
+  text: You get treatment in a listed hospital inside Jharkhand. Ask the hospital before you are admitted.
+  clause: Benefits are restricted to empaneled hospitals within Jharkhand.
+  source_url: https://www.myscheme.gov.in/schemes/massy
+  review_status: encoded

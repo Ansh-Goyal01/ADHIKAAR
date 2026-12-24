@@ -1,0 +1,105 @@
+scheme_id: mvspy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Rajasthan
+  clause: The applicant should be a native of Rajasthan and living in Rajasthan,
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  ask: Are you a permanent resident of Rajasthan?
+  self_declared: true
+  verify_hint: Keep proof that you live in Rajasthan ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 58
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: gte
+        value: 55
+  clause: The female applicant should be 55 years or older. The male applicant should be aged 58 years
+    or older
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  ask: Are you a woman of 55 or older, or a man of 58 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lt
+      value: 48000
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 4000
+    - field: caste_group
+      op: eq
+      value: st
+  clause: The total annual income of the wife/husband from all sources should be less than ₹48,000/-
+    - People belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa castes
+    have been exempted from the income-related condition.
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  ask: Do you have a BPL or Antyodaya card, or do you and your husband or wife together earn less
+    than ₹48,000 a year? (Sahariya, Kathaudi and Khairwa families need neither.)
+  review_status: encoded
+checks:
+- id: couple
+  text: Your own income and your husband’s or wife’s, added together, are less than ₹48,000 a year.
+  clause: The total annual income of the wife/husband from all sources should be less than ₹48,000/-
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lt
+      value: 48000
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+      - field: marital_status
+        op: eq
+        value: divorced
+  review_status: encoded
+- id: tribe
+  text: Your family is Sahariya, Kathaudi or Khairwa, or has an Aastha card. Other ST families must
+    meet the ₹48,000 limit.
+  clause: People belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa
+    castes have been exempted from the income-related condition.
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  skip_when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lt
+      value: 48000
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 4000
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹1,000 a month. News reports of 2026 say ₹1,350, and ₹1,450 from
+    January 2027.
+  clause: 'Pension amount : ₹1,000/- per month'
+  source_url: https://www.myscheme.gov.in/schemes/mvspy
+  review_status: encoded

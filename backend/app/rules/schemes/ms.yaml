@@ -1,0 +1,88 @@
+scheme_id: ms
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: West Bengal
+  clause: Applicant must be a resident of the state namely West Bengal for not less than 10 Years
+    on the date of making application for Pension.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  ask: Are you a permanent resident of West Bengal?
+  self_declared: true
+  verify_hint: Keep proof that you live in West Bengal ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: Applicant must be a disable person with 40% of disability.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  ask: Do you have a disability certificate of 40% or more?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 1200000
+  clause: Family income of the beneficiary should not exceed ₹1,00,000/- (One thousand) per month.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  ask: Is your family’s income ₹1,00,000 a month or less?
+  review_status: encoded
+checks:
+- id: income-limit
+  text: The income limit on the scheme page is unclear. Most reports say ₹1,00,000 a year for the
+    family, so ask before you apply.
+  clause: Family income of the beneficiary should not exceed ₹1,00,000/- (One thousand) per month.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  review_status: encoded
+- id: ten-years
+  text: You have lived in West Bengal for the last 10 years.
+  clause: Applicant must have been a resident of West Bengal for at least ten years on the date of
+    making the application.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  review_status: encoded
+- id: doctor
+  text: You have a government doctor’s paper saying that you cannot do physical work.
+  clause: The differently abled person should be declared unsuitable for physical work by the respective
+    Medical officer.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  review_status: encoded
+- id: fifty
+  text: One line on the scheme page says 50%. The limit has been 40% since 2020, so ask before you
+    apply.
+  clause: Applicant should be a disable with minimum 50% of disability.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  skip_when:
+    any:
+    - field: disability_percent
+      op: gte
+      value: 50
+    - field: disability_percent
+      op: lt
+      value: 40
+  review_status: encoded
+- id: other-pension
+  text: If you already get another government pension, ask first. Reports say you may not get both.
+  clause: designed to provide financial support to individuals who are unable to work due to a disability.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹1,000 a month. The state raised it to ₹1,500 from August 2026,
+    so ask for the new amount.
+  clause: An amount of ₹1,000/- per Month through DBT mode to the beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/ms
+  review_status: encoded

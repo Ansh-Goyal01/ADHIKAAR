@@ -1,0 +1,79 @@
+scheme_id: as-fadw
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: The applicant should be a resident of Kerala State.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  ask: Are you a permanent resident of Kerala?
+  self_declared: true
+  verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The age limit of the applicant (destitute widow) must be above 50 years.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  ask: Are you a woman?
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    field: marital_status
+    op: eq
+    value: widowed
+  clause: this scheme is only for destitute widows.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  ask: Are you a widow?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 50
+  clause: The age limit of the applicant (destitute widow) must be above 50 years.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  ask: Are you over 50?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lt
+    value: 100000
+  clause: The annual family income should be below ₹1,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  ask: Is your family’s yearly income below ₹1,00,000?
+  review_status: encoded
+checks:
+- id: relative
+  text: You have no home of your own and a relative shelters you. The money is paid to that relative.
+  clause: Certificate from the concerned Village officer showing that the applicant is a widow and
+    is under the protection of a relative.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  review_status: encoded
+- id: service-pension
+  text: You get no service pension or family pension from your own or your husband’s old job.
+  clause: The applicant should not be receiving a service pension or family pension.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  review_status: encoded
+- id: other-help
+  text: You do not get Aswasakiranam (carer) or Samaswasam (long illness) money.
+  clause: The applicant should not be a beneficiary of schemes implemented through the Social Justice
+    Department (Aswasakiranam, Samashwasam).
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  review_status: encoded
+- id: where
+  text: The women and child office now takes this form online, not the social justice office. An anganwadi
+    can help.
+  clause: The applicant needs to fill out the application form completely.
+  source_url: https://www.myscheme.gov.in/schemes/as-fadw
+  review_status: encoded

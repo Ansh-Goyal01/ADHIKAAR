@@ -1,0 +1,86 @@
+scheme_id: ds-aandn
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Andaman and Nicobar Islands
+  clause: The applicant must be a domicile of the Union Territory of Andaman & Nicobar Islands.
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  ask: Are you a permanent resident of Andaman and Nicobar Islands?
+  self_declared: true
+  verify_hint: Keep proof that you live in Andaman and Nicobar Islands ready, such as a domicile or
+    residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: is_student
+        op: eq
+        value: true
+      - field: age
+        op: lte
+        value: 26
+  clause: The applicant must be a woman or a girl child to avail benefits under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  ask: Do you have a daughter, or are you a girl student yourself?
+  review_status: encoded
+- id: girl-age
+  kind: require
+  when:
+    any:
+    - field: daughter_age
+      op: lte
+      value: 26
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: is_student
+        op: eq
+        value: true
+      - field: age
+        op: lte
+        value: 26
+  clause: Girl children between 0–13 years, born before 01.10.2013 and not covered under the Planned
+    Family Scheme, should be eligible only for educational incentives after passing Class VIII.
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  ask: How old is your youngest daughter?
+  review_status: encoded
+checks:
+- id: born-after
+  text: Your daughter (or you) was born on or after 1 October 2013. Older girls get only the school
+    money, for passing class 8, 10 and 12.
+  clause: The applicant must be born on or after 01.10.2013 to receive full benefits.
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  skip_when:
+    field: daughter_age
+    op: lte
+    value: 12
+  review_status: encoded
+- id: old-scheme
+  text: Your daughter (or you) was not already in the older Planned Family Scheme.
+  clause: Girl children between 0–13 years, born before 01.10.2013 and not covered under the Planned
+    Family Scheme, should be eligible only for educational incentives after passing Class VIII.
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  skip_when:
+    field: daughter_age
+    op: lte
+    value: 12
+  review_status: encoded
+- id: stays-in-school
+  text: Your daughter stays in school and does not marry before 21. Otherwise the later payments stop.
+  clause: The girl gets married before attaining 21 years of age. The girl drops out of school (as
+    further education-based incentives will not be granted).
+  source_url: https://www.myscheme.gov.in/schemes/ds-aandn
+  review_status: encoded

@@ -1,0 +1,62 @@
+scheme_id: oaa
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Delhi
+  clause: The Financial Assistance Scheme is only available to Delhi residents who meet the eligibility
+    criteria
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  ask: Are you a permanent resident of Delhi?
+  self_declared: true
+  verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: Applicants must be 60 years or older.
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lt
+    value: 100000
+  clause: The applicant's annual family income from all sources, including rent, interest/dividends
+    on savings and investments, earnings from farming, property sale proceeds, etc., should be less
+    than Rs. 1,00,000.
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  ask: Is your family’s yearly income less than ₹1,00,000?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant must not be receiving any pension/financial assistance from the Central Government/State
+    Government/other governmental local bodies or any other source for this purpose.
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: places
+  text: Delhi adds new names only while places are free. Ask the district social welfare office whether
+    forms are being taken now.
+  clause: which aims to provide financial assistance to eligible senior citizens in the form of periodic
+    pensions.
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  review_status: encoded
+- id: five-years
+  text: You have lived in Delhi for at least the last 5 years.
+  clause: They must have resided in Delhi for a minimum of five years before the date of application.
+  source_url: https://www.myscheme.gov.in/schemes/oaa
+  review_status: encoded

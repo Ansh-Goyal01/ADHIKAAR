@@ -1,0 +1,28 @@
+{
+ "scheme_id": "massy",
+ "short_name": "MASSY",
+ "name": "Mukhyamantri Abua Swasthya Suraksha Yojana",
+ "category": "health",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/massy",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://www.jharkhand.gov.in/PDepartment/ViewDoc?id=D011DO003SD00302072024050748252"
+  },
+  {
+   "title": "Official Website",
+   "url": "https://bis.jharkhand.gov.in/"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The \"Mukhyamantri Abua Swasthya Suraksha Yojana\" by the Department of Health and Family Welfare, Government of Jharkhand, aims to provide quality and affordable healthcare services to the people of Jharkhand. The scheme provides a yearly health insurance cover per family, ensuring access to advanced medical treatments. The Jharkhand State Arogya Society implements the scheme and operates in a hybrid mode to maximize efficiency and reach.",
+  "benefits": "1. Health insurance cover of ₹15,00,000/- per family per year.\n1. Coverage includes expenses for both general treatments and critical illnesses listed under the scheme.\n1. Beneficiaries can access services at empaneled public and private hospitals.\n1. Includes treatment costs for diabetes, blood pressure, and dialysis, with free medicines provided at government hospitals.\n1. Beneficiaries also gain access to treatment for [21 critical illnesses](https://www.jharkhand.gov.in/PDepartment/ViewDoc?id=D011DO003SD00302072024050748252) under the existing Mukhyamantri Gambhir Bimari Upchar Yojana.\n\n**NOTE:**\n\n1. Temporary health cards will be issued for urgent treatments based on the beneficiary’s ration card.\n1. The first ₹1,00,000/- of coverage is managed by a selected insurance company, while the remaining up to ₹15,00,000/- is borne by the government in trust mode.",
+  "eligibility": "1. The applicant should be a resident of Jharkhand.\n1. The applicant’s family should possess a ration card under the National Food Security Act (NFSA) or Jharkhand State Food Security Act.\n1. The applicant's have pink, yellow, and green ration cards are eligible under the scheme.",
+  "application": "### Application mode: Online\n\n***Mukhyamantri Abua Swasthya Suraksha Card Apply Process:***\n**Step 1: Visit the Official Portal**\n\n- Go to the official website of Mukhyamantri Abua Swasthya Suraksha Yojana: [https://bis.jharkhand.gov.in/.](https://bis.jharkhand.gov.in/search)\n**Step 2: Login Using Mobile Number**\n\n- Enter your mobile number and click on Get OTP.\n\n- Enter the OTP received on your mobile phone.\n- Fill in the Captcha code and proceed.\n\n**Step 3: Search Using Ration Card**\n\n- Enter your Ration Card Number and Captcha code.\n\n- Click on the Search button.\n- The portal will display the list of family members based on the ration card details.\n\n**Step 4: Download the Health Card**\n\n- If the details of the applicant match the Ration Card and Aadhaar Card, you can download the card directly.\n- Click on Download to save your card.\n\n***If e-KYC is Incomplete:***\nFollow these steps to complete e-KYC and apply:\n**Step 1: Complete Aadhaar Verification**\n\n- Click on the e-KYC option.\n- Enter your Aadhaar Number and select the verification method:\n- Aadhaar OTP (sent to the mobile number linked with Aadhaar).\n- Fingerprint verification.\n- Accept the Terms and Conditions (T&C).\n- Enter the OTP and click on Verify.\n\n**Step 2: Rectify Details (If Needed)**\n\n- If the details in the Ration Card and Aadhaar Card do not match, you will not be able to download the card immediately.\n- The portal will provide an option to update or correct the mismatched details.\n- Submit the corrected details for verification.\n\n**Step 3: Re-Apply and Download**\n\n- Once the details are updated and verified, repeat the above steps.\n- Download the card after successful verification.",
+  "documents": "1. Aadhaar Card (Linked with Ration Card)\n1. Ration Card (Pink, Yellow, or Green)",
+  "faq": "**Q: Who is eligible for the scheme?**\n\nA: Families with ration cards under NFSA or Jharkhand Food Security Act and SECC-2011 data beneficiaries are eligible.\n\n**Q: What illnesses are covered under the scheme?**\n\nA: Both general and critical illnesses, including 21 major diseases like cancer, heart surgery, and kidney transplants, are covered.\n\n**Q: How can I apply for the scheme?**\n\nA: Apply online through the state health portal using your Aadhaar and ration card details.\n\n**Q: What if I don’t have a health card yet?**\n\nA: Temporary health cards are issued based on ration card details for urgent treatments.\n\n**Q: What is the validity of the health insurance coverage?**\n\nA: The coverage is valid for one year and is renewable annually.\n\n**Q: Can I avail of the scheme benefits outside Jharkhand?**\n\nA: Benefits are restricted to empaneled hospitals within Jharkhand.\n\n**Q: What is the hybrid mode of implementation?**\n\nA: It means partial coverage by an insurance company and the remaining by the state in trust mode.\n\n**Q: How can I verify if my family is included in the scheme?**\n\nA: Check eligibility through the state health portal or at district health offices.\n\n**Q: Are private hospitals included in the scheme?**\n\nA: Yes, empaneled private hospitals provide services under the scheme.\n\n**Q: Can additional family members be added later?**\n\nA: Yes, families can update their details online for inclusion of additional members."
+ }
+}

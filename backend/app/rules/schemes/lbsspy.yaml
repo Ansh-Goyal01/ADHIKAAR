@@ -1,0 +1,76 @@
+scheme_id: lbsspy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Bihar
+  clause: Widow woman must be a resident of Bihar.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  ask: Are you a permanent resident of Bihar?
+  self_declared: true
+  verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    all:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: gender
+      op: eq
+      value: female
+  clause: The woman should be a widow.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  ask: Are you a widow?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The age of the woman should be 18 years or more.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+  clause: The woman should be living below the poverty line or 2. The annual income of the woman's
+    family should be Rs. 60,000/- or less.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  ask: Do you have a poverty-line ration card, or is your family’s yearly income ₹60,000 or less?
+  review_status: encoded
+checks:
+- id: both
+  text: You may be asked to show both a poverty-line ration card and a yearly family income of ₹60,000
+    or less.
+  clause: The woman should be living below the poverty line. The annual income of the woman's family
+    should be Rs. 60,000/- or less.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  skip_when:
+    all:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹300 a month. The state raised it to ₹1,100 in 2025, so ask for
+    the new amount.
+  clause: Financial Assistance of Rs. 300/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/lbsspy
+  review_status: encoded

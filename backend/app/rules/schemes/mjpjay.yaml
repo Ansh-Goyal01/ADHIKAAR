@@ -1,0 +1,30 @@
+scheme_id: mjpjay
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Maharashtra
+  clause: Initially targeted at low-income families, the scheme now covers all families in the state
+  source_url: https://www.myscheme.gov.in/schemes/mjpjay
+  ask: Are you a permanent resident of Maharashtra?
+  self_declared: true
+  verify_hint: Keep proof that you live in Maharashtra ready, such as a domicile or residence certificate.
+  review_status: encoded
+checks:
+- id: card
+  text: You have a ration card of any colour, or a Maharashtra domicile certificate if you have no
+    ration card.
+  clause: White ration card holder families (including Govt./Semi Gov employees). • A family without
+    having any kind of ration card but having domicile certificate of Maharashtra
+  source_url: https://www.myscheme.gov.in/schemes/mjpjay
+  review_status: encoded
+- id: listed
+  text: The treatment is on the scheme’s list and the hospital has joined the scheme. Ask at the hospital’s
+    help desk.
+  clause: The scheme provides cashless medical services for secondary and tertiary treatments through
+    empaneled hospitals.
+  source_url: https://www.myscheme.gov.in/schemes/mjpjay
+  review_status: encoded

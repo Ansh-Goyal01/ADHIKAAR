@@ -1,0 +1,33 @@
+{
+ "scheme_id": "dpsuk",
+ "short_name": "DPSUK",
+ "name": "Divyang Pension Scheme - Uttarakhand",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/dpsuk",
+ "references": [
+  {
+   "title": "Guidelines (Page No. 16)",
+   "url": "https://uk.gov.in/department92/library_file/file-04-12-2023-06-02-23.pdf"
+  },
+  {
+   "title": "Online Application Portal",
+   "url": "https://ssp.uk.gov.in/OnlineRegistration/FrmDisabilityOnlineApplicationForm.aspx"
+  },
+  {
+   "title": "Official Website",
+   "url": "https://socialwelfare.uk.gov.in/service/%e0%a4%a6%e0%a4%bf%e0%a4%b5%e0%a5%8d%e0%a4%af%e0%a4%be%e0%a4%82%e0%a4%97-%e0%a4%aa%e0%a5%87%e0%a4%82%e0%a4%b6%e0%a4%a8/"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The \"Divyang Pension Scheme\" has been launched by the Department of Social Welfare, Government of Uttarakhand, aims to provide financial support to persons with disabilities (PwDs) to help them meet their basic needs and improve their quality of life. Under this scheme, a monthly pension is provided to persons with disabilities who are  above 18 years of age and have a disability of more than 40%.",
+  "benefits": "A pension of ₹1,500/- per month is provided to eligible beneficiaries.",
+  "eligibility": "1. The applicant must be a resident of Uttarakhand.\n1. The applicant must be  above18 years of age.\n1. The applicant must have a disability of more than 40%.\n1. The applicant must have a monthly income of up to ₹4,000/- or belong to the Below Poverty Line (BPL) category.\n1. The applicant must not be availing any other pension benefits.",
+  "exclusions": "",
+  "application": "### Application mode: Online\n\nThe applicant can apply online either by themselves or through a Common Service Center (CSC) via the Department’s Pension Portal ([https://ssp.uk.gov.in](https://ssp.uk.gov.in)), the [UMANG](https://web.umang.gov.in) Mobile App, or the Apuni Sarkar Portal ([https://eservices.uk.gov.in](https://eservices.uk.gov.in)).\n**The following documents are mandatory at the time of applying:** Applicant’s mobile number, Passport-size photograph (attested by Gram Pradhan / V.P.D.O. / certified by Councillor), Photocopy of Aadhaar card and Voter ID card, Disability certificate showing more than 40% disability issued by the Chief Medical Officer, CBS bank account details (linked/seeded with Aadhaar), Valid family income certificate or BPL certificate, Copy of family register (for rural areas only), Copy of the resolution passed in the open meeting of Gram Panchayat (for rural areas) / certified by Councillor (for urban areas)\n**All the above documents must be issued from the district where the application is being submitted.**\n> For verification of the online application form in rural areas, the final decision is taken by the District Social Welfare Officer after recommendations from the Gram Panchayat Development Officer, Assistant Social Welfare Officer, and Block Development Officer, respectively. In urban areas, verification and recommendation are done by the Assistant Social Welfare Officer and Sub-District Magistrate. If the application is found correct, the District Social Welfare Officer approves it, after which the pension payment process is initiated.\n\n**The pension is credited to the applicant’s bank account one month after the approval of the application.**",
+  "documents": "1. Applicant’s mobile number\n   1. Passport-size photograph (certified by Gram Pradhan / V.P.D.O. / Councillor)\n   1. Aadhaar card\n   1. Voter ID card\n   1. CBS bank account linked/seeded with Aadhaar card\n   1. Valid family income certificate or BPL certificate\n   1. Disability certificate showing more than 40% disability issued by the Chief Medical Officer\n   1. Copy of family register (only for rural areas)\n\n**Note:** All the above documents must be issued from the district where the application is submitted.",
+  "faq": "**Q: How much pension is provided under the scheme?**\n\nA: A monthly pension of ₹1,500 is provided to eligible beneficiaries.\n\n**Q: What is the minimum age requirement to apply for the scheme?**\n\nA: The applicant must be at least 18 years of age.\n\n**Q: Is there a minimum disability percentage required for eligibility?**\n\nA: Yes, the applicant must have a disability of more than 40%, certified by a competent medical authority.\n\n**Q: What is the income limit for applying to the scheme?**\n\nA: The applicant’s monthly income should not exceed ₹4,000 or they must belong to the Below Poverty Line (BPL) category.\n\n**Q: Can someone receive this pension if they are already getting another pension?**\n\nA: No, the applicant must not be availing any other pension benefits to be eligible for this scheme.\n\n**Q: Do applicants need to be permanent residents of Uttarakhand?**\n\nA: Yes, only permanent residents of Uttarakhand can apply for the scheme.\n\n**Q: Who issues the disability certificate for this scheme?**\n\nA: The disability certificate must be issued by a competent medical authority, such as the Chief Medical Officer (CMO) or an authorized hospital.\n\n**Q: How can I apply for this pension?**\n\nA: You can apply online through:\n\n- Department’s Pension Portal\n- UMANG Mobile App\n- Apni Sarkar Portal"
+ }
+}

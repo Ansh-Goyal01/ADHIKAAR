@@ -1,0 +1,66 @@
+scheme_id: fseg
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Andhra Pradesh
+  clause: The deceased farmer should have been a resident/domicile of the state of Andhra Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  ask: Are you a permanent resident of Andhra Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Andhra Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: family-loss
+  kind: require
+  when:
+    field: bereavement_event
+    op: eq
+    value: true
+  clause: The beneficiary of the financial assistance should be a family member of the deceased farmer.
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  ask: Has the main earner of your family died?
+  review_status: encoded
+- id: farming
+  kind: require
+  when:
+    any:
+    - field: is_farmer
+      op: eq
+      value: true
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+    - field: cultivates_crops
+      op: eq
+      value: true
+  clause: The term “farmer” shall include every person who derives substantial livelihood from farming,
+    not limited to those with title to land, but including tenant farmers and women farmers.
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  ask: Does your family live mainly from farming?
+  review_status: encoded
+checks:
+- id: suicide
+  text: Your family member died by suicide because of farm troubles, such as crop loss, a failed borewell
+    or farm debt.
+  clause: The cause of death of the farmer should be suicide. The reason for the suicide should be
+    an agrarian reason, such as Failure of Bore wells, Raising of Commercial crops with a high cost
+    of cultivation
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  review_status: encoded
+- id: was-farmer
+  text: Your family member lived mainly from farming. Tenant farmers and women farmers count, even
+    without land papers.
+  clause: The term “farmer” shall include every person who derives substantial livelihood from farming,
+    not limited to those with title to land, but including tenant farmers and women farmers.
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  review_status: encoded
+- id: may-need-push
+  text: You should give the claim to the Collector’s office in writing. Rights groups say many families
+    had not been paid in 2026.
+  clause: Any farmer or a friend, relative, family member, or well-wisher may bring to the notice
+    of the Collector, any situation of extreme distress of a farmer
+  source_url: https://www.myscheme.gov.in/schemes/fseg
+  review_status: encoded

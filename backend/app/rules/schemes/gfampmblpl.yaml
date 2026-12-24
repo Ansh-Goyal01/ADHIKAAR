@@ -1,0 +1,82 @@
+scheme_id: gfampmblpl
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Puducherry
+  clause: The parents/guardian of the bride should be a citizen of India and a native of the Union
+    Territory of Pondicherry by birth or by continuous residence of 5 years or more.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  ask: Are you a permanent resident of Puducherry?
+  self_declared: true
+  verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: age
+          op: lte
+          value: 30
+  clause: The assistance is given for the performance of the marriage of one daughter only.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  ask: Is your daughter, or are you yourself, getting married?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 75000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 6250
+  clause: The annual income of the applicant should not exceed ₹75,000 per annum.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  ask: Does the parent who applies earn ₹75,000 a year or less?
+  review_status: encoded
+checks:
+- id: five-years
+  text: Your family is from Puducherry by birth, or has lived there for 5 years without a break.
+  clause: The parents/guardian of the bride should be a citizen of India and a native of the Union
+    Territory of Pondicherry by birth or by continuous residence of 5 years or more.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  review_status: encoded
+- id: wedding
+  text: The wedding is the bride’s first. She is 18 or older and the groom 21 or older.
+  clause: The bride should have attained the age of 18 years, and the bridegroom 21 years on the date
+    of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  review_status: encoded
+- id: one-daughter
+  text: Your family has not already had this grant for another daughter.
+  clause: The assistance is given for the performance of the marriage of one daughter only.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  review_status: encoded
+- id: when
+  text: You should apply at least 30 days before the wedding. New rules of December 2025 speak of
+    180 days, so ask even if it is over.
+  clause: at least 30 days before the proposed marriage date.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  review_status: encoded
+- id: amount
+  text: You should get ₹35,000 under the December 2025 rules. The page still says ₹25,000. Widows
+    can ask for a separate grant for a daughter’s wedding.
+  clause: Financial assistance of ₹25,000 for marriage expenses.
+  source_url: https://www.myscheme.gov.in/schemes/gfampmblpl
+  review_status: encoded

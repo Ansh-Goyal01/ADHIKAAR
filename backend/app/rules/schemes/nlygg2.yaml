@@ -1,0 +1,86 @@
+scheme_id: nlygg2
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Gujarat
+  clause: The applicant must be studying in Class 9th to 12th in any Government, Government-aided,
+    or private secondary/higher secondary school in Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/nlygg2
+  ask: Are you a permanent resident of Gujarat?
+  self_declared: true
+  verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - any:
+          - field: study_level
+            op: eq
+            value: school_9_10
+          - field: study_level
+            op: eq
+            value: school_11_12
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 20
+  clause: The applicant must be a girl. The applicant must be a student. The applicant must be studying
+    in Class 9th to 12th in any Government, Government-aided, or private secondary/higher secondary
+    school in Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/nlygg2
+  ask: Are you a girl in Class 9 to 12, or do you have a daughter of school age?
+  review_status: encoded
+checks:
+- id: class
+  text: Your daughter is in Class 9, 10, 11 or 12 at a school in Gujarat.
+  clause: The applicant must be studying in Class 9th to 12th in any Government, Government-aided,
+    or private secondary/higher secondary school in Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/nlygg2
+  skip_when:
+    all:
+    - field: gender
+      op: eq
+      value: female
+    - all:
+      - field: is_student
+        op: eq
+        value: true
+      - any:
+        - field: study_level
+          op: eq
+          value: school_9_10
+        - field: study_level
+          op: eq
+          value: school_11_12
+  review_status: encoded
+- id: income
+  text: The girl did Class 8 in a government or aided school, or on an RTE seat. Otherwise family
+    income must be ₹6,00,000 or less.
+  clause: The applicant must have an annual family income of less than or equal to ₹6,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/nlygg2
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 600000
+  review_status: encoded
+- id: attendance
+  text: The girl goes to school regularly. The monthly money depends on attendance.
+  clause: The applicant must maintain regular attendance to be eligible for monthly assistance.
+  source_url: https://www.myscheme.gov.in/schemes/nlygg2
+  review_status: encoded

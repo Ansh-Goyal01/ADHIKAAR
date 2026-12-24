@@ -1,0 +1,87 @@
+scheme_id: smas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Ladakh
+  clause: The bride and bridegroom should be permanent residents of Ladakh
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  ask: Are you a permanent resident of Ladakh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Ladakh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: card
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: disability_percent
+      op: gte
+      value: 40
+  clause: The applicant should belong to Antodaya Anna Yojana (AAY) or Priority Household (PHH) ration
+    cardholder families.
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  ask: Does your family have an Antyodaya or priority ration card?
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: marital_status
+          op: eq
+          value: widowed
+        - field: marital_status
+          op: eq
+          value: divorced
+    - field: disability_percent
+      op: gte
+      value: 40
+  clause: One-time financial assistance of ₹50,000/- shall be given to female beneficiaries. Financial
+    assistance of ₹1,00,000/- has been given to Divyangjan beneficiaries.
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  ask: Do you have a daughter to marry, or are you the bride or a disabled person getting married?
+  review_status: encoded
+checks:
+- id: disabled-card
+  text: Your family has an Antyodaya or priority ration card. The page is not clear if a disabled
+    person needs one, so ask.
+  clause: The applicant should belong to Antodaya Anna Yojana (AAY) or Priority Household (PHH) ration
+    cardholder families.
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: ages
+  text: The bride is over 18 and the groom is over 21.
+  clause: The bride should be above 18 years of age. The bridegroom should be above 21 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  review_status: encoded
+- id: both-ladakh
+  text: The bride and the groom are both permanent residents of Ladakh.
+  clause: The bride and bridegroom should be permanent residents of Ladakh
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  review_status: encoded
+- id: first-marriage
+  text: This is a first marriage. A widow or divorced woman should ask, because the page also lists
+    papers for them.
+  clause: The marriage should be the first marriage between the bride and the groom.
+  source_url: https://www.myscheme.gov.in/schemes/smas
+  review_status: encoded

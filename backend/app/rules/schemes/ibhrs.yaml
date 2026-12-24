@@ -1,0 +1,111 @@
+scheme_id: ibhrs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: by the Minority Welfare Department, Government of Kerala, aims to improve the basic facilities
+    of houses belonging to widowed, divorced, or abandoned women from minority religious communities.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  ask: Are you a permanent resident of Kerala?
+  self_declared: true
+  verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant must be a widow, divorced woman, or abandoned woman.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  ask: Are you a woman?
+  review_status: encoded
+- id: alone
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: The applicant must be a widow, divorced woman, or abandoned woman.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  ask: Are you a widow, divorced, or left by your husband?
+  review_status: encoded
+- id: community
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: social_category
+      op: eq
+      value: minority
+  clause: 'The applicant must belong to one of the following minority religious communities: Muslim,
+    Christian, Buddhist, Sikh, Parsi, or Jain.'
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  ask: Are you Muslim, Christian, Buddhist, Sikh, Parsi or Jain?
+  review_status: encoded
+- id: no-house
+  kind: exclude
+  when:
+    field: house_type
+    op: eq
+    value: none
+  clause: The house, owned by the applicant or her spouse, should not exceed 1200 square feet in area.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  ask: Do you have no house at all?
+  if_unknown: confirm
+  confirm_text: The house to be repaired is yours or your husband’s.
+  review_status: encoded
+checks:
+- id: round
+  text: The 2026-27 forms closed on 22 October 2026. Ask the collectorate when they open again.
+  clause: Submit the duly filled and signed application form along with the documents to one of the
+    following address
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  review_status: encoded
+- id: left
+  text: If your husband left you, you can get a certificate of this. If you are divorced, you have
+    the papers.
+  clause: Certificate Proving Divorce/Abandonment (if the applicant is divorced/abandoned)
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: religion
+  text: You are Muslim, Christian, Buddhist, Sikh, Parsi or Jain.
+  clause: 'The applicant must belong to one of the following minority religious communities: Muslim,
+    Christian, Buddhist, Sikh, Parsi, or Jain.'
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  skip_when:
+    field: social_category
+    op: eq
+    value: minority
+  review_status: encoded
+- id: house
+  text: Your house is 1,200 square feet or smaller and in your or your husband’s name.
+  clause: The house, owned by the applicant or her spouse, should not exceed 1200 square feet in area.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  review_status: encoded
+- id: earner
+  text: You are the only earner at home, and no child of yours has a permanent government job.
+  clause: The applicant must be the sole breadwinner of the family. The applicant should not have
+    children with a permanent income from government or semi-government institutions.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  review_status: encoded
+- id: ten-years
+  text: You have had no government money to build or repair a house in the last 10 years.
+  clause: The applicant should not have received financial assistance for house construction from
+    the government or similar agencies within the last 10 years.
+  source_url: https://www.myscheme.gov.in/schemes/ibhrs
+  review_status: encoded

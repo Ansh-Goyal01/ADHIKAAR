@@ -1,0 +1,25 @@
+{
+ "scheme_id": "dpswdwp",
+ "short_name": "DPSWD(WP)",
+ "name": "Delhi Pension Scheme To Women In Distress (Widow Pension)",
+ "category": "pension",
+ "level": "State",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/dpswdwp",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "http://www.wcddel.in/faw.html"
+  },
+  {
+   "title": "FAQs",
+   "url": "https://edistrict.delhi.gov.in/eDownload/FaqForm/Faq_2605.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "Delhi Pension Scheme to Women in Distress (Widow Pension) is a welfare scheme of the Government of the National Capital Territory (NCT) of Delhi to provide social security by way of financial assistance to widows, divorced, separated, abandoned, deserted or destitute women in the age group of 18 years to lifelong who do not have adequate means of subsistence and are poor, needy and vulnerable.",
+  "eligibility": "- A woman who is a widow, divorced, separated, abandoned, deserted, or destitute woman above the age of 18 years of lifelong.\n- Residence of a minimum of 5 years in Delhi before the date of application.\n- The annual income of the applicant should be less than ₹ 1,00,000/-per annum from all sources (including rent, interest/dividends on savings & investments, earnings from the farm, property sale proceeds, etc.) of the applicant.\n- Applicant should have the Aadhar number\n- The Applicant should have a single-operated Aadhar-linked account with any bank in the NCT of Delhi only.\n- Must not be receiving any pension/ financial assistance from Central Govt./ State Govt./MCD or NDMC and other Governmental/local bodies or any other source for this purpose.",
+  "faq": "**Q: Is An Aadhaar Number Necessary For Applying For WPS?**\n\nA: YES, an Aadhaar number is mandatory for filling up the application- without an Aadhaar number, the application portal will not work.\n\n**Q: What Kind Of Bank Account Is Required To Avail Of WDM Benefits?**\n\nA: Single operated Aadhar-linked bank account of any bank in Delhi only.\n\n**Q: Is There Any Annual Income Limit?**\n\nA: The income of the applicant should be less than Rs 1,00,000/ per year from all sources of the applicant.\n\n**Q: Is Any Recommendation Or Attestation Required?**\n\nA: No, a self-declaration by the applicant is required as per format. (Format is given on the portal\ncan be used)\n\n**Q: What Is The Quantum Of Financial Assistance Under The Scheme?**\n\nA: [?] 2500/- per month\n\n**Q: What Is The Procedure For Change The Bank Account Details?**\n\nA: Application to be given to the concerned District Office, WCD to change the Bank Account. However, Department is remitting Direct Benefit Transfer (Aadhar Based) payments. Payment of Widow Pension is remitted in Aadhar linked bank account only.\n\n**Q: What Is The Procedure To Change The Address? If The Applicant Shifted Within Delhi.**\n\nA: Application has to be given along with documentary proof of changed address to the concerned District W&CD Office.\n\n**Q: Is There Any Provision For Punishment? If Anyone Tries To Get Financial Assistance Through Forged Documents.**\n\nA: If the assistance was sanctioned on the furnishing of false documents, penal action will be initiated and appropriate liability levied against the beneficiary for furnishing false documents. Recovery of the amount shall also be done.\n\n**Q: How Can I Check My Aadhar Linking Status?**\n\nA: Follow the following steps -\nStep 1: Go to https://uidai.gov.in\nStep 2: Choose Aadhar services\nStep 3: Choose Aadhaar Linking Status\nStep 4: Enter your 12-digit Aadhar number.\nStep 5: Enter Security Code and click on Send OTP\nStep 6: After receiving OTP on the registered mobile number, enter OTP. Details of Aadhar/bank lining status will be available as active and inactive status.\nIf your Aadhar linking status is seen as 1) Inactive: Kindly contact your concerned bank branch for further processing of Aadhar linking. 2) Active: Kindly inform the concerned District Office for further processing."
+ }
+}

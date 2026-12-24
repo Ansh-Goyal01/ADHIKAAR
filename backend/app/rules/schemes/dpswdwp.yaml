@@ -1,0 +1,102 @@
+scheme_id: dpswdwp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Delhi
+  clause: Residence of a minimum of 5 years in Delhi before the date of application.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Are you a permanent resident of Delhi?
+  self_declared: true
+  verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: A woman who is a widow, divorced, separated, abandoned, deserted, or destitute woman above
+    the age of 18 years of lifelong.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+    - field: marital_status
+      op: eq
+      value: single
+  clause: A woman who is a widow, divorced, separated, abandoned, deserted, or destitute woman above
+    the age of 18 years of lifelong.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Are you widowed, divorced, unmarried, or left by your husband?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: A woman who is a widow, divorced, separated, abandoned, deserted, or destitute woman above
+    the age of 18 years of lifelong.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 8333
+    - field: annual_family_income_inr
+      op: lt
+      value: 100000
+  clause: The annual income of the applicant should be less than ₹ 1,00,000/-per annum from all sources
+    (including rent, interest/dividends on savings & investments, earnings from the farm, property
+    sale proceeds, etc.) of the applicant.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Is your own yearly income less than ₹1,00,000?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: Must not be receiving any pension/ financial assistance from Central Govt./ State Govt./MCD
+    or NDMC and other Governmental/local bodies or any other source for this purpose.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  ask: Do you already receive a government pension?
+  review_status: encoded
+checks:
+- id: alone
+  text: You are poor and have nobody to support you.
+  clause: A woman who is a widow, divorced, separated, abandoned, deserted, or destitute woman above
+    the age of 18 years of lifelong.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  review_status: encoded
+- id: five-years
+  text: You have lived in Delhi for at least the last 5 years.
+  clause: Residence of a minimum of 5 years in Delhi before the date of application.
+  source_url: https://www.myscheme.gov.in/schemes/dpswdwp
+  review_status: encoded

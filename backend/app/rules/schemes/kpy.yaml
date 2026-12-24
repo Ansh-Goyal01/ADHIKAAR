@@ -1,0 +1,74 @@
+scheme_id: kpy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Uttarakhand
+  clause: The applicant must be a permanent resident of Uttarakhand.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  ask: Are you a permanent resident of Uttarakhand?
+  self_declared: true
+  verify_hint: Keep proof that you live in Uttarakhand ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The applicant must be above 60 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: farmer
+  kind: require
+  when:
+    any:
+    - field: is_farmer
+      op: eq
+      value: true
+    - field: is_farmer_with_land
+      op: eq
+      value: true
+  clause: The applicant must be a farmer actively engaged in cultivating their own land.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  ask: Are you a farmer?
+  review_status: encoded
+checks:
+- id: exactly-60
+  text: The scheme page says above 60. If you are exactly 60, ask before you apply.
+  clause: The applicant must be above 60 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  skip_when:
+    field: age
+    op: gt
+    value: 60
+  review_status: encoded
+- id: land
+  text: You farm the land yourself, and it is 2 hectares (about 100 nali) or less.
+  clause: The applicant must own and cultivate up to 2 hectares of agricultural land.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  review_status: encoded
+- id: lease
+  text: You have a legal farm lease, if the land is not in your name. The department’s website allows
+    this, but the scheme page speaks only of owners.
+  clause: The applicant must own and cultivate up to 2 hectares of agricultural land.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: true
+  review_status: encoded
+- id: other-pension
+  text: You get no other pension. The scheme page is silent on this, but older official text rules
+    it out, so ask first.
+  clause: A pension of ₹1,200/- per month is provided to eligible farmers.
+  source_url: https://www.myscheme.gov.in/schemes/kpy
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded

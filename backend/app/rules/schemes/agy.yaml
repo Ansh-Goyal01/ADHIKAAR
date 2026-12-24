@@ -1,0 +1,127 @@
+scheme_id: agy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Odisha
+  clause: The applicant household must be residing in rural Odisha and must be houseless or living
+    in a kutcha house.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  ask: Are you a permanent resident of Odisha?
+  self_declared: true
+  verify_hint: Keep proof that you live in Odisha ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: village
+  kind: require
+  when:
+    field: area
+    op: eq
+    value: rural
+  clause: The applicant household must be residing in rural Odisha and must be houseless or living
+    in a kutcha house.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  ask: Do you live in a village?
+  review_status: encoded
+- id: home
+  kind: require
+  when:
+    any:
+    - field: house_type
+      op: eq
+      value: kutcha
+    - field: house_type
+      op: eq
+      value: none
+  clause: The applicant household must be residing in rural Odisha and must be houseless or living
+    in a kutcha house.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  ask: Is your home kutcha, or do you have no house (also if a flood, storm or fire destroyed it)?
+  review_status: encoded
+- id: govt
+  kind: exclude
+  when:
+    field: family_member_in_govt_service
+    op: eq
+    value: true
+  clause: Any family member is a regular Government, Public Sector Undertaking, or Statutory Body
+    employee or pensioner.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  ask: Is anyone in your family a government employee or pensioner?
+  review_status: encoded
+- id: earner
+  kind: exclude
+  when:
+    field: applicant_monthly_income_inr
+    op: gt
+    value: 15000
+  clause: Any family member earns more than ₹15,000/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  ask: Do you earn more than ₹15,000 a month?
+  review_status: encoded
+checks:
+- id: group
+  text: Your family has forest-rights land, or a main earner with 40% disability, or is poor and was
+    left out of other housing schemes.
+  clause: Forest Rights Act, 2006 (FRA) beneficiaries. Households where the main earning member is
+    a Person with a disability with at least 40% disability. Lower-income households that are eligible
+    but left out of existing Government rural housing schemes.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  review_status: encoded
+- id: earlier-house
+  text: Your family has not had a government house before. Families hit by a disaster or moved for
+    a project are excepted.
+  clause: The household has already availed housing assistance under another Government rural housing
+    scheme.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  review_status: encoded
+- id: picked
+  text: The block office checks your house and picks the families. Ask there for your name to be added.
+  clause: Eligible households are identified by the Block Development Officer (BDO).
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  review_status: encoded
+- id: earner-family
+  text: Your family has no one who earns more than ₹15,000 a month.
+  clause: Any family member earns more than ₹15,000/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  skip_when:
+    any:
+    - field: member_earns_over_10k
+      op: eq
+      value: false
+    - field: annual_family_income_inr
+      op: lte
+      value: 180000
+  review_status: encoded
+- id: vehicle
+  text: Your family owns no car or other four-wheeler, and no tractor or other three- or four-wheeled
+    farm machine.
+  clause: The household owns a motorized four-wheeler. The household owns mechanized three or four-wheeler
+    agricultural equipment.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  skip_when:
+    field: owns_motorized_vehicle
+    op: eq
+    value: false
+  review_status: encoded
+- id: land
+  text: Your family owns less than 2.5 acres of irrigated land and less than 5 acres of dry land.
+  clause: The household owns 2.5 acres or more of irrigated land or 5 acres or more of unirrigated
+    land.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: business
+  text: Your family runs no registered business other than farming.
+  clause: The household runs a registered non-agricultural enterprise.
+  source_url: https://www.myscheme.gov.in/schemes/agy
+  skip_when:
+    field: is_self_employed
+    op: eq
+    value: false
+  review_status: encoded

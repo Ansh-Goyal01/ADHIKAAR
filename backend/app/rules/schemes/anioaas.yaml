@@ -1,0 +1,63 @@
+scheme_id: anioaas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Andaman and Nicobar Islands
+  clause: The applicant should be a permanent resident of the Union Territory of Andaman and Nicobar
+    Islands or have resided in the Union Territory of Andaman and Nicobar Islands for more than 10
+    years at the time of making the application.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  ask: Are you a permanent resident of Andaman and Nicobar Islands?
+  self_declared: true
+  verify_hint: Keep proof that you live in Andaman and Nicobar Islands ready, such as a domicile or
+    residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 60
+  clause: The age of the applicant should be 60 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  ask: Are you 60 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 48000
+  clause: The household income of the applicant does not exceed ₹4000/- per month.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  ask: Is your household’s income ₹4,000 a month (₹48,000 a year) or less?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be receiving any other financial assistance, pension, or grant
+    from the government or any other source.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: no-other-help
+  text: You get no other regular money help, from the government or anyone else.
+  clause: The applicant should not be receiving any other financial assistance, pension, or grant
+    from the government or any other source.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  review_status: encoded
+- id: ten-years
+  text: You are a permanent resident of the islands, or have lived there for more than 10 years.
+  clause: The applicant should be a permanent resident of the Union Territory of Andaman and Nicobar
+    Islands or have resided in the Union Territory of Andaman and Nicobar Islands for more than 10
+    years at the time of making the application.
+  source_url: https://www.myscheme.gov.in/schemes/anioaas
+  review_status: encoded

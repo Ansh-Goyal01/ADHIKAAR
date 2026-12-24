@@ -1,0 +1,29 @@
+{
+ "scheme_id": "ops",
+ "short_name": "OPS",
+ "name": "Old-Age Pension Scheme",
+ "category": "pension",
+ "level": "State",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/ops",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "http://esomsa.hp.gov.in/?q=hi/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95-%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE-%E0%A4%AA%E0%A5%88%E0%A4%82%E0%A4%B6%E0%A4%A8"
+  },
+  {
+   "title": "Offline Application Form",
+   "url": "http://esomsa.hp.gov.in/sites/default/files/scan0001-44250128_0.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The Government of Himachal Pradesh, Department of Social Justice & Empowerment has launched Old Age Pension Scheme with the aim to provide social security to destitute elderly people of the state. In this scheme, a financial assistance of ₹ 850/- per month to pensioners aged between 60 years to 69 years and ₹ 1500/- per month to pensioners aged 70 years and above is provided.",
+  "benefits": "1. ₹ 850/- per month to pensioners aged between 60 years to 69 years.\n1. ₹ 1500/- per month to pensioners aged 70 years and above.",
+  "eligibility": "1. The applicants must be a resident of Himachal Pradesh state.\n1. Such elderly persons whose age is 60 years or more and who do not have proper means of care/upbringing and who have minor children and whose family annual income from all sources does not exceed ₹ 35,000/- Or;\n1. Such elderly persons whose annual family income from all sources does not exceed ₹ 35000/- are eligible for the scheme.",
+  "exclusions": "",
+  "application": "### Application mode: Offline\n\n**Step 1:** Download the [Social Security Pension Application Form](http://esomsa.hp.gov.in/sites/default/files/scan0001-44250128_0.pdf).\n**Step 2:** Fill in all the mandatory fields, paste the recent passport-sized photograph (signed across), and attach copies of all the mandatory documents (self-attested).\n**Step 3:** Submit the duly filled and signed application form along with the documents to the concerned authority at:\n\n- Office of Panchayat\n\n- Tehsil Welfare Officer\n\n- District Welfare Officer.",
+  "documents": "Following are the documents required to apply for the Scheme:\n\n   1. Passport Size Photographs\n   1. Age proof\n   1. Income Certificate\n   1. Aadhaar Card\n   1. Bank Account/passbook copy\n   1. Any other documents as asked during the application process.",
+  "faq": "**Q: Who can apply for the Old Age Pension scheme in Himachal Pradesh?**\n\nA: Elderly citizens with 60 years or above age with an annual income below Rs. 35,000 per year are eligible to apply for the scheme.\n\n**Q: What is the monthly pension amount provided under the scheme?**\n\nA: The monthly pension amount of [?] 850/- per month to pensioners aged between 60 years to 69 years and [?] 1500/- per month to pensioners aged 70 years and above.\n\n**Q: What documents are required to apply for the scheme?**\n\nA: ID proof, income certificate, and age proof are some of the required documents to apply for the scheme.\n\n**Q: What is the frequency of pension payment under the scheme?**\n\nA: The pension amount is paid monthly to eligible citizens.\n\n**Q: Can non-residents Of Himachal Pradesh apply for the scheme?**\n\nA: No, only residents of Himachal Pradesh are eligible to apply for the scheme.\n\n**Q: How can applicants obtain the application form?**\n\nA: The interested applicants can download the application form from using URL:- http://esomsa.hp.gov.in/sites/default/files/scan0001-44250128_0.pdf\n\n**Q: What is the application process for the scheme?**\n\nA: The interested applicant should firstly download the prescribed application form, secondly, they need to fill it along with the required documents and lastly, submit the application form to the office of Panchayat or Tehsil Welfare Officer or District Welfare Officer.\n\n**Q: Can an applicant apply for both old age and disability pension schemes simultaneously?**\n\nA: No, an applicant can only avail one of the two schemes at a time."
+ }
+}

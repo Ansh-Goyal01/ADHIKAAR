@@ -1,0 +1,98 @@
+scheme_id: smsm
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Manipur
+  clause: No, it is for the domiciled students of Manipur only.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  ask: Are you a permanent resident of Manipur?
+  self_declared: true
+  verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: First-year students of general undergraduate and P.G. students can apply. For class X passed
+    students, the scholarship will provide Rs. 6,000 per annum
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  ask: What are you studying now?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 450000
+  clause: Yes, parent's/guardian's annual income from all sources should not exceed Rs. 4.5 lac.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  ask: Is your family’s yearly income ₹4,50,000 or less?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: Students should not receive any other scholarship/stipend for the same course of study for
+    which they are receiving the said merit scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  ask: Do you already get another scholarship?
+  if_unknown: confirm
+  confirm_text: You get no other scholarship for this course.
+  review_status: encoded
+checks:
+- id: rank
+  text: You are near the top of Manipur’s own board list. Only about 300 are chosen after class 10
+    and 300 after class 12.
+  clause: Scholarship of Rs. 6000/- per annum is provided to the first 300 students who passed the
+    class X examination conducted by the Board of Secondary Education Manipur for a period of 2 years.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  review_status: encoded
+- id: this-year
+  text: You passed that exam this year, not in an earlier year.
+  clause: Candidates who have passed the qualifying examination in a year prior to the year of the
+    award of the scholarship are not eligible for consideration.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  review_status: encoded
+- id: college
+  text: Your college is in Manipur, and is not a private or deemed university.
+  clause: No, only students enrolled in regular first year undergraduate and postgraduate programs
+    in institutions in Manipur are eligible to apply for the scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  skip_when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - field: study_level
+      op: eq
+      value: school_11_12
+  review_status: encoded
+- id: no-job
+  text: You do not have a full-time job.
+  clause: Students in full-time employment are not eligible for the scholarship.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  review_status: encoded
+- id: next-round
+  text: The 2026-27 forms closed by 31 October 2026. Ask when the next round opens.
+  clause: No, students can apply only when the notification is issued and within the given timelines.
+  source_url: https://www.myscheme.gov.in/schemes/smsm
+  review_status: encoded

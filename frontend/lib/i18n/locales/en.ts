@@ -647,7 +647,7 @@ export const en = {
       statWrongNo: "told “no” by mistake",
       statChecks: "checks in total",
       blindBody:
-        "For the {schemeCount} schemes added since, AI testers who saw only the official text wrote {people} more people. The first run found three wrong answers in the rules, now corrected. Today {right} answers are right. {warned} more people, who should be refused, are told “likely” together with the exact condition they do not meet. No answer is wrong.",
+        "For the {schemeCount} schemes added since, AI testers who saw only the official text wrote {people} more people. The first runs found five wrong answers in the rules, now corrected. Today {right} answers are right. {warned} more people, who should be refused, are told “likely” together with the exact condition they do not meet. For {undecided} the check cannot decide without one more answer. None is wrong.",
       measuredNote:
         "This is a small test, written by the people who built Adhikaar. It does not prove that every rule is right for everyone.",
       limitsTitle: "What this can’t do yet",

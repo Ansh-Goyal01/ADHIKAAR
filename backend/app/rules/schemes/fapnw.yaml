@@ -1,0 +1,83 @@
+scheme_id: fapnw
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Manipur
+  clause: The applicant should be a domicile of the state of Manipur.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  ask: Are you a permanent resident of Manipur?
+  self_declared: true
+  verify_hint: Keep proof that you live in Manipur ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: No, only female candidates can apply to this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  ask: Are you a woman?
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    field: marital_status
+    op: eq
+    value: widowed
+  clause: The applicant should be a Widow.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  ask: Has your husband died?
+  review_status: encoded
+- id: age-18-40
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 40
+  clause: The age of applicant should be between 18-40 years.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  ask: Are you between 18 and 40 years old?
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The applicant should belong to a Below Poverty Line (BPL) household.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  ask: Is your family on the BPL list?
+  review_status: encoded
+checks:
+- id: central-pension
+  text: You do not get the central government’s widow pension.
+  clause: No, you won't be eligible to apply if you are getting benefits under the Indira Gandhi National
+    Widow Pension Scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: five-years
+  text: You have lived in Manipur for more than 5 years without a break.
+  clause: Widows who are domiciled in Manipur and have been residing in Manipur for more than 5 years
+    continuously preceding the date of application are eligible under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  review_status: encoded
+- id: bigger-pension
+  text: You may do better with the state’s ₹500-a-month widow pension. Ask the office which of the
+    two you can get.
+  clause: The objective of the scheme is to provide social security by way of financial assistance
+    to widows in the age group of 18-40 years
+  source_url: https://www.myscheme.gov.in/schemes/fapnw
+  review_status: encoded

@@ -1,0 +1,135 @@
+scheme_id: eacwhf-kerala
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: The applicant should be a resident of Kerala State.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  ask: Are you a permanent resident of Kerala?
+  self_declared: true
+  verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: has_serious_illness
+      op: eq
+      value: true
+    - field: is_ex_serviceman_family
+      op: eq
+      value: true
+    - field: is_capf_family
+      op: eq
+      value: true
+  clause: The applicant should belong to the Below Poverty Line Family. HIV/AIDS-affected persons,
+    socially discriminated persons, war widows, etc. are eligible irrespective of their BPL status.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  ask: Does your family have a BPL or priority ration card, or is there a war widow or someone with
+    HIV in it?
+  review_status: encoded
+- id: woman-led
+  kind: require
+  when:
+    any:
+    - field: gender
+      op: eq
+      value: female
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - field: is_student
+      op: eq
+      value: true
+  clause: Women Headed Below Poverty Line (BPL) Families and the family in which husband of woman
+    is bedridden and not able to cover livelihood, due to stroke/or spinal injury will be eligible
+    to apply under this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  ask: Is your family run by a woman?
+  review_status: encoded
+- id: child
+  kind: require
+  when:
+    any:
+    - field: number_of_children
+      op: gte
+      value: 1
+    - field: is_student
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+  clause: The scheme proposes to extend a helping hand to these families by providing financial assistance
+    for children's education.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  ask: Do you have a child in school or college?
+  if_unknown: confirm
+  confirm_text: You have a child in school or college, or you are that student.
+  review_status: encoded
+- id: scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: The child who avails of any other scholarship is not eligible for the assistance.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  ask: Does the child already get another scholarship?
+  if_unknown: confirm
+  confirm_text: The child gets no other scholarship.
+  review_status: encoded
+checks:
+- id: alone
+  text: The mother is widowed, divorced or left alone, or her husband is bedridden after a stroke
+    or spinal injury.
+  clause: A family in which the husband of the woman is bedridden and not able to cover livelihood,
+    due to stroke/or spinal injury is eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  review_status: encoded
+- id: no-card
+  text: You are a war widow, or someone in your family has HIV. Other families need a BPL or priority
+    card.
+  clause: HIV/AIDS-affected persons, socially discriminated persons, war widows, etc. are eligible
+    irrespective of their BPL status.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: school
+  text: The child studies in a government or government-aided school or college.
+  clause: The child should study in Government or Government aided School or College.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  review_status: encoded
+- id: two
+  text: You ask for no more than two children of your family.
+  clause: Only two children’s per family are eligible for this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: round
+  text: The last round closed on 20 March 2026. Ask the anganwadi when forms open again.
+  clause: The application form can collected from the Child Development Project Officer through Anganwadi
+    Workers
+  source_url: https://www.myscheme.gov.in/schemes/eacwhf-kerala
+  review_status: encoded

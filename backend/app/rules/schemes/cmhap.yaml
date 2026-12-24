@@ -1,0 +1,77 @@
+scheme_id: cmhap
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Meghalaya
+  clause: The applicant should be a bona fide resident of the State of Meghalaya.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  ask: Are you a permanent resident of Meghalaya?
+  self_declared: true
+  verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age-18
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant should be 18 years of age or above.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  clause: The applicant should belong to the Economically Weaker Section (annual income up to ₹1,00,000)
+    or the Low Income Group (income between ₹1,00,001 and ₹2,00,000).
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  ask: Is your family’s yearly income ₹2,00,000 or less?
+  review_status: encoded
+- id: pucca-house
+  kind: exclude
+  when:
+    field: family_owns_pucca_house
+    op: eq
+    value: true
+  clause: The applicant should not own a pucca house in their or any family member's name.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  ask: Does anyone in your family own a pucca house?
+  review_status: encoded
+checks:
+- id: still-open
+  text: You should first ask the block or housing office if new names are being taken. We found no
+    2026 notice.
+  clause: BDO/DHO prepares a list of beneficiaries and sends it to the Block/Urban Level Selection
+    and Monitoring Committee.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  review_status: encoded
+- id: roof-only
+  text: Your family earns ₹1,00,000 or less. Above that, only the house-building part is open to you,
+    and it may have stopped.
+  clause: Financial assistance up to ₹75,000 under the Credit Linked Subsidy Scheme for LIG houses.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  review_status: encoded
+- id: own-land
+  text: You own the land the house stands on, or will stand on.
+  clause: Land ownership and geo-tagging are mandatory for the beneficiary.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  review_status: encoded
+- id: earlier-help
+  text: You, your husband or wife, and others at home have not had government housing money or a housing
+    loan before.
+  clause: The applicant should not have received any previous housing loan or financial aid from any
+    other government source in their or their spouse’s name. The applicant should not have any other
+    member from the same family living under the same roof as a beneficiary under the same scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cmhap
+  review_status: encoded

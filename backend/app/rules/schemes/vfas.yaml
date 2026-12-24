@@ -1,0 +1,122 @@
+scheme_id: vfas
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Karnataka
+  clause: Students must be citizens of India and permanent residents of Karnataka.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  ask: Are you a permanent resident of Karnataka?
+  self_declared: true
+  verify_hint: Keep proof that you live in Karnataka ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: student
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: Students must be pursuing post-matric courses in government, local, aided, or recognized
+    private institutions affiliated with statutory universities in Karnataka.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  ask: Are you studying after class 10?
+  review_status: encoded
+- id: backward-class
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: obc
+    - field: caste_group
+      op: eq
+      value: dnt
+  clause: Students should belong to backward classes listed by the Government of India or the State
+    Government.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  ask: Are you from a backward class (OBC) or a nomadic community?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 250000
+  clause: The annual income of the student's family should fall within the specified limits based
+    on their category.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  ask: Is your family’s yearly income ₹2,50,000 or less?
+  review_status: encoded
+checks:
+- id: category-limit
+  text: You are in Category 1. For categories 2A, 3A and 3B the family income limit is ₹1,00,000,
+    not ₹2,50,000.
+  clause: The annual income of the student's family should fall within the specified limits based
+    on their category.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 100000
+  review_status: encoded
+- id: no-hostel
+  text: You did not get a place in a government or government-funded hostel.
+  clause: Students who have not secured admission in any departmental or government-funded student
+    hostel are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  review_status: encoded
+- id: away-from-home
+  text: Your college is in another town, or at least 5 km from your home in the village.
+  clause: Students who have not secured admission in any departmental or government-funded student
+    hostel are eligible.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  review_status: encoded
+- id: marks
+  text: You scored at least 50% last year (40% in Category 1). Renewals need 60% (50% in Category
+    1).
+  clause: Fresh students from Category-1 must have secured a minimum of 40% marks in the previous
+    year's annual examination, while those from Category-2A, 3A, and 3B must have secured a minimum
+    of 50% marks.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  review_status: encoded
+- id: same-course
+  text: You are not repeating a course of the same level, and have not changed courses more than once.
+  clause: Students attending equivalent courses more than once are not eligible.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  review_status: encoded
+- id: two-boys
+  text: Your family does not already have two boys on this scheme.
+  clause: Only two male members from the same family are eligible for the scheme, except for girls
+    who are not subject to this restriction.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  skip_when:
+    field: gender
+    op: eq
+    value: female
+  review_status: encoded
+- id: last-date
+  text: You should check the last date on the state scholarship website today. Reports for 2026-27
+    differ, from 31 August to 31 December 2026.
+  clause: Fill out the application form online through the SSP (Student Scholarship Portal) software.
+  source_url: https://www.myscheme.gov.in/schemes/vfas
+  review_status: encoded

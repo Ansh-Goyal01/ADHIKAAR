@@ -1,0 +1,33 @@
+{
+ "scheme_id": "psoap",
+ "short_name": "PSOAP",
+ "name": "Pension Scheme to Old Age Persons (Senior Citizen)-DNH&DD",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/psoap",
+ "references": [
+  {
+   "title": "Notification",
+   "url": "http://daman.nic.in/jobs/2021/115-06-03-2021.pdf"
+  },
+  {
+   "title": "Website",
+   "url": "https://dnhpanchayat.in/scheme/details/22"
+  },
+  {
+   "title": "Application Form",
+   "url": "https://dnhpanchayat.in/uploads/scheme/ApplicationFormsNSAP.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The scheme “Pension Scheme to Old Age Persons (Senior Citizen)” is implemented by the Social Welfare Department, UT of Dadra & Nagar Haveli and Daman & Diu. The scheme aims to support senior citizens in meeting their basic needs during old age. It is specifically targeted at domicile of Dadra & Nagar Haveli and Daman & Diu who are 60 years and above, with an annual family income not exceeding ₹1.5 lakh per annum. Under this scheme, eligible individuals aged 60–69 years receive a monthly pension of ₹1,500/-, while those aged 70 years and above receive ₹2,000/- per month.",
+  "benefits": "**Quantum & Nature of Assistance:**\n1.\tSenior citizens aged 60–69 years: Monthly pension of ₹1,500/-.\n2.\tSenior citizens aged 70 years and above: Monthly pension of ₹2,000/-.\n**Note:** The mode of fund transfer shall be Direct Benefit Transfer (DBT).",
+  "eligibility": "1. The applicant should be a domicile of the Dadra & Nagar Haveli and Daman & Diu.\n   1. The applicant should be 60 years or older.\n   1. The applicant's annual family income should not exceed ₹1,50,000/-.\n   1. The applicant should not be receiving financial assistance under any other old age pension scheme.",
+  "exclusions": "",
+  "application": "### Application mode: Offline\n\n**Application Process:**\n**Step 1:** The applicant can collect the application form from the office of the District Panchayat or Municipal Council of the concerned district. Alternatively, the form can be [downloaded](https://dnhpanchayat.in/uploads/scheme/ApplicationFormsNSAP.pdf) from the official website.\n**Step 2:** The applicant should carefully fill out the application form and attach all necessary documents.\n**Step 3:** The duly filled application form, addressed to the Chief Executive Officer/Chief Officer of the concerned District Panchayat/Municipal Council, should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district.\n\n**Post Application Process:**\n**Step 1:** Field-level staff of the District Panchayat/Municipal Council will verify the submitted documents and scrutinize the application. They will also collect a life certificate from the beneficiaries annually.\n**Step 2:** The Chief Executive Officer/Chief Officer of the respective District Panchayat/Municipal Council will review and approve the applications.\n\n**Timelines:**\n•\tApplication process: The application may be processed within 30 (thirty) days from the date of receipt.\n•\tPayment disbursement: Once the application is approved by the Approving / Recommending authorities, the payment shall be disbursed into the bank account of the senior citizens by the fifth of every month.\n\n**Grievance Redressal & Contact:**\nFor any grievance, the aggrieved senior citizen may approach the Chief Executive Officer/Chief Officer of District Panchayat / Municipal Council in the concerned district or District Collector of the concerned district or the Department of Social Welfare.",
+  "documents": "1. Proof of Age (In case of non-availability of age proof the beneficiary shall be referred to the Medical Board (Government Hospital) of the concerned district for verification of age.)\n   1. Income Certificate issued by the Competent Authority\n   1. Domicile Certificate issued by the Competent Authority\n   1. Copy of Bank Pass Book (Aadhaar linked)\n   1. Copy of Aadhaar Card\n   1. Election Card/Passport/Ration card (any one)\n   1. Passport size photographs (2 copies)\n   1. Undertaking/Affidavit (Not getting any pension from any other department) in the prescribed proforma at [Annexure II](http://daman.nic.in/jobs/2021/115-06-03-2021.pdf)",
+  "faq": "**Q: What is the objective of this scheme?**\n\nA: The scheme aims to provide financial support to senior citizens to help them meet their basic needs.\n\n**Q: Who implements this scheme?**\n\nA: The scheme is implemented by the Social Welfare Department, UT of Dadra & Nagar Haveli and Daman & Diu.\n\n**Q: Is this a one-time benefit or a recurring pension?**\n\nA: This is a monthly pension provided to eligible senior citizens.\n\n**Q: What is the pension amount?**\n\nA: The beneficiaries aged 60-69 years receive [?]1,500 per month, while those aged 70 years and above receive [?]2,000 per month.\n\n**Q: How is the pension amount distributed?**\n\nA: The pension is disbursed directly into the beneficiary's bank account through Direct Benefit Transfer (DBT).\n\n**Q: Who is eligible for this scheme?**\n\nA: Any resident of Dadra & Nagar Haveli and Daman & Diu who is 60 years or older and has an annual family income of [?]1.5 lakh or less is eligible.\n\n**Q: Is there any domicile requirement for this scheme?**\n\nA: Yes, the applicant must be a domicile of Dadra & Nagar Haveli and Daman & Diu.\n\n**Q: Can a senior citizen receiving another old-age pension apply for this scheme?**\n\nA: No, applicants should not be receiving financial assistance under any other old-age pension scheme.\n\n**Q: Is there any requirement regarding financial status?**\n\nA: Yes, the annual family income of the applicant must not exceed [?]1,50,000.\n\n**Q: How can one apply for this scheme?**\n\nA: Applicants can collect the application form from the District Panchayat/Municipal Council office or download it from the official website.\n\n**Q: Where should the completed application form be submitted?**\n\nA: The duly filled form should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district.\n\n**Q: How long does the application process take?**\n\nA: The application is typically processed within 30 days from the date of submission.\n\n**Q: When will the pension amount be credited?**\n\nA: The pension is credited by the 5th of every month once the application is approved.\n\n**Q: Can I receive the pension amount in cash?**\n\nA: No, the pension amount is only transferred through a bank account."
+ }
+}

@@ -1,0 +1,58 @@
+scheme_id: bdps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Bihar
+  clause: The applicant should be a resident of Bihar or should have been residing in Bihar for at
+    least the past 10 years as of the date of application submission.
+  source_url: https://www.myscheme.gov.in/schemes/bdps
+  ask: Are you a permanent resident of Bihar?
+  self_declared: true
+  verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: disability
+  kind: require
+  when:
+    field: disability_percent
+    op: gte
+    value: 40
+  clause: The applicant should possess a disability certificate with a minimum of 40% disability.
+  source_url: https://www.myscheme.gov.in/schemes/bdps
+  ask: Do you have a disability certificate of 40% or more?
+  review_status: encoded
+- id: other-pension
+  kind: exclude
+  when:
+    field: receives_other_govt_pension
+    op: eq
+    value: true
+  clause: The applicant should not be receiving pension benefits under any other social security scheme.
+  source_url: https://www.myscheme.gov.in/schemes/bdps
+  ask: Do you already get another government pension?
+  review_status: encoded
+checks:
+- id: kind
+  text: The scheme page speaks of physical disability. If yours is of another kind, ask the block
+    office first.
+  clause: The applicant should be physically disabled.
+  source_url: https://www.myscheme.gov.in/schemes/bdps
+  skip_when:
+    any:
+    - field: disability_type
+      op: eq
+      value: other
+    - field: disability_type
+      op: eq
+      value: none
+  review_status: encoded
+- id: amount
+  text: The scheme page still says ₹400 a month. The state raised it to ₹1,100 in 2025, so ask for
+    the new amount.
+  clause: Under this scheme, eligible differently-abled persons will receive a monthly pension of
+    ₹400/-.
+  source_url: https://www.myscheme.gov.in/schemes/bdps
+  review_status: encoded

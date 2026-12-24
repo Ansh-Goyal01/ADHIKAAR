@@ -1,0 +1,29 @@
+{
+ "scheme_id": "wspsl",
+ "short_name": "UTLPSW",
+ "name": "Union Territory of Lakshadweep Pension Scheme for Widows",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/wspsl",
+ "references": [
+  {
+   "title": "Official Website",
+   "url": "https://lakshadweep.gov.in/departments/social-welfare-and-tribal-affairs/"
+  },
+  {
+   "title": "Guideline",
+   "url": "https://cdn.s3waas.gov.in/s358238e9ae2dd305d79c2ebc8c1883422/uploads/2023/07/2023071388.pdf"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The scheme \"Union Territory of Lakshadweep Pension Scheme for Widows\" was introduced by the Social Welfare & Tribal Affairs Department, Union Territory of Lakshadweep, with the aim of providing monthly financial assistance to widows in the UT. The scheme covers widows who have not remarried and have no source of income. The District Panchayat and Village (Dweep) Panchayats (VDPs) of the Union Territory of Lakshadweep implement the scheme to ensure smooth processing and disbursement. The pension amount is directly transferred to the beneficiary’s bank account.",
+  "benefits": "**Financial Assistance:**\n\n- Eligible beneficiaries receive a pension of ₹1,500/- per month (₹18,000 per annum).\n\n**Mode of Disbursement:**\n\n- Direct Benefit Transfer (DBT) to the beneficiary's bank account.\n\n**Frequency of Disbursement:**\n\n- The pension is disbursed on a monthly basis.",
+  "eligibility": "1. The applicant should be a permanent resident of the Union Territory of Lakshadweep.\n1. The applicant should be a widow.\n1. The applicant should not have remarried.\n1. The applicant should have only nominal income, not exceeding ₹1,500/- per month (₹18,000/- per annum).\n1. The applicant should not be a beneficiary of any other similar pension scheme provided by the government.",
+  "exclusions": "1. The applicant is not eligible if she has remarried.",
+  "application": "### Application mode: Offline\n\n**Application Process:**\n**Step 1:** The eligible applicants may collect the application form from the nearest Village (Dweep) Panchayat office.\n**Step 2:** Carefully fill out the application form and attach all supporting documents.\n**Step 3:** Submit the completed application form along with the required documents to the Executive Officer at the Village (Dweep) Panchayat office.\n**Post-Application Process:**\n**Step 1:** The application is verified by the members of the Evaluation Committee of the respective Village (Dweep) Panchayat.\n**Step 2:** After successful verification, the application is forwarded to the Chief Executive Officer, District Panchayat (HQ), Kavaratti, for further processing.\n**Step 3:** The forwarded application undergoes re-verification by District Panchayat officials.\n**Step 4:** Upon successful re-verification at the District Panchayat level, the list of eligible pensioners is prepared through the Public Financial Management System (PFMS) and submitted to the Social Welfare & Tribal Affairs Department for payment processing.\n**Step 5:** Payments are made through the Direct Benefit Transfer (DBT) mode, money is paid through Aadhaar-linked bank accounts.",
+  "documents": "1. Identity proof\n1. Proof of Widowhood/Death Certificate of Husband\n1. Proof of Age\n1. Proof of Residence\n1. Income Certificate\n1. Bank Account Details\n1. Self-Declaration\n1. Any other documents if required",
+  "faq": "**Q: Can a widow who has remarried apply for this pension?**\n\nA: No, remarried widows are not eligible for the pension.\n\n**Q: What documents are required to apply for this scheme?**\n\nA: Applicants need to submit proof of widowhood, proof of age, proof of residence, an income certificate, bank details, and a self-declaration confirming non-remarriage.\n\n**Q: Can the pension be transferred to another family member in case of the beneficiary’s death?**\n\nA: No.\n\n**Q: How frequently is the pension credited to the beneficiary’s bank account?**\n\nA: The pension is credited every month through Direct Benefit Transfer (DBT).\n\n**Q: Where can an applicant submit the application for this scheme?**\n\nA: The application can be submitted at the nearest Village (Dweep) Panchayat office.\n\n**Q: Can a widow residing outside Lakshadweep apply for this scheme?**\n\nA: No.\n\n**Q: What happens if a beneficiary does not receive the pension on time?**\n\nA: In case of delays, beneficiaries should contact the concerned Village (Dweep) Panchayat office.\n\n**Q: Are beneficiaries required to submit a self-declaration every year?**\n\nA: Yes, a self-declaration confirming non-remarriage and income status may be required periodically.\n\n**Q: Can an applicant without a bank account apply for the scheme?**\n\nA: No.\n\n**Q: Can a beneficiary reapply if her application was previously rejected?**\n\nA: Yes, if the applicant now meets the eligibility criteria, she can reapply with proper documentation."
+ }
+}

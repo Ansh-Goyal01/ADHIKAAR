@@ -1,0 +1,107 @@
+scheme_id: fs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Meghalaya
+  clause: The applicant should be a permanent resident of Meghalaya.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  ask: Are you a permanent resident of Meghalaya?
+  self_declared: true
+  verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: caste
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: st
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: obc
+  clause: He/ She should belong to Scheduled Casts (SC)/ Scheduled Tribes (ST)/ Other Backward Classes
+    (OBC).
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  ask: Are you ST, SC or OBC?
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+  clause: He/ She should be pursuing a regular course of studies in a recognized institution.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  ask: What are you studying now?
+  review_status: encoded
+- id: other-scholarship
+  kind: exclude
+  when:
+    field: receives_other_scholarship
+    op: eq
+    value: true
+  clause: He/she should not be receiving financial assistance from the Indian government's Post Matric
+    Scholarship for SC/ST students and other government central and state scholarship schemes.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  ask: Do you already get another government scholarship?
+  if_unknown: confirm
+  confirm_text: You get no other government scholarship, such as the post-matric one.
+  review_status: encoded
+checks:
+- id: obc
+  text: You are ST or SC. The scheme page adds OBC, but the state’s own notices do not, so OBC students
+    should ask first.
+  clause: He/ She should belong to Scheduled Casts (SC)/ Scheduled Tribes (ST)/ Other Backward Classes
+    (OBC).
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  skip_when:
+    any:
+    - field: caste_group
+      op: eq
+      value: st
+    - field: caste_group
+      op: eq
+      value: sc
+  review_status: encoded
+- id: no-job
+  text: You do not have a job.
+  clause: He/she should not be a government/non-government employee.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  review_status: encoded
+- id: repeat
+  text: You have not repeated the same class more than once.
+  clause: He/she should not be a repeater in the same class more than once.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  skip_when:
+    field: is_first_year_student
+    op: eq
+    value: true
+  review_status: encoded
+- id: last-date
+  text: The 2026-27 forms are reported to be online, on the state’s e-District site, until 8 January
+    2027.
+  clause: Submit the duly filled and signed application form along with the documents to the Head
+    of Institution where he/she is pursuing studies.
+  source_url: https://www.myscheme.gov.in/schemes/fs
+  review_status: encoded

@@ -35,7 +35,7 @@ const STATUS: Record<Verdict, string> = {
   not_eligible: "does_not_fit",
 };
 
-const COVERAGE = `${OPEN_COUNT} open schemes are checked: central ones and Uttar Pradesh's own. Other states' own schemes are not covered, so no match here never means no help exists.`;
+const COVERAGE = `${OPEN_COUNT} open schemes are checked: central ones and state ones. Uttar Pradesh has the most state schemes; every other state and union territory has only a few of its best-known ones. So no match here never means no help exists.`;
 
 const nameOf = (s: SchemeData) => s.plain_name ?? s.name;
 const benefitOf = (s: SchemeData) => s.benefit_value?.label || s.benefit_snippet || null;
@@ -241,11 +241,21 @@ export function schemeDetails({ scheme_id }: { scheme_id: string }) {
 const LIST_LIMIT = 30;
 
 function search(query: string): SchemeData[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits = (text: string) => words.filter((w) => text.toLowerCase().includes(w)).length;
+  const words = query.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  const stem = (word: string) => word.replace(/s$/, "");
+  // Whole words count fully, beginnings half: "old" never finds "household",
+  // and "pension" prefers a pension to help for "non-pensioners".
+  const hits = (text: string) => {
+    const parts = text.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u);
+    return words.reduce((sum, w) => {
+      if (parts.some((part) => stem(part) === stem(w))) return sum + 1;
+      return parts.some((part) => part.startsWith(w)) ? sum + 0.5 : sum;
+    }, 0);
+  };
   // A word in the name says more about a scheme than one in its description.
   const score = (s: SchemeData) =>
-    3 * hits([s.scheme_id, s.short_name, s.plain_name, s.name].join(" ")) +
+    3 * hits([s.scheme_id, s.short_name, s.plain_name, s.name, s.state].join(" ")) +
+    hits(s.plain_name ?? "") +
     hits(s.benefit_snippet ?? "") +
     (s.plain_name?.toLowerCase().includes(query.toLowerCase()) ? 1 : 0);
   return SCHEMES.map((s) => ({ s, hits: score(s) }))
@@ -254,9 +264,18 @@ function search(query: string): SchemeData[] {
     .map(({ s }) => s);
 }
 
-export function listSchemes({ query, category }: { query?: string; category?: string }) {
+export function listSchemes({
+  query,
+  category,
+  state,
+}: {
+  query?: string;
+  category?: string;
+  state?: string;
+}) {
   const found = (query ? search(query) : SCHEMES).filter(
-    (s) => !category || s.category === category,
+    (s) =>
+      (!category || s.category === category) && (!state || !s.state || s.state === state),
   );
   return {
     schemes: found.slice(0, LIST_LIMIT).map((s) => ({

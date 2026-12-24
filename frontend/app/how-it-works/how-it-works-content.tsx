@@ -75,6 +75,7 @@ export function HowItWorksContent() {
               schemeCount: blind.schemes,
               right: blind.right,
               warned: blind.warned,
+              undecided: blind.undecided,
             })}
           </p>
         </section>

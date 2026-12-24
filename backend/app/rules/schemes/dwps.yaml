@@ -1,0 +1,57 @@
+scheme_id: dwps
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tamil Nadu
+  clause: The 'Destitute Widow Pension Scheme' is a state scheme launched by the Social Welfare and
+    Women Empowerment Department, Government of Tamil Nadu.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  ask: Are you a permanent resident of Tamil Nadu?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tamil Nadu ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: widow
+  kind: require
+  when:
+    all:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: gender
+      op: eq
+      value: female
+  clause: The applicant should be a widow.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  ask: Are you a widow?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The applicant's age should be 18 years and above.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  ask: Are you 18 or older?
+  review_status: encoded
+checks:
+- id: destitute
+  text: You have no regular income and no one who supports you.
+  clause: The applicant should be destitute.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  review_status: encoded
+- id: assets
+  text: Your house and land together are worth ₹1,00,000 or less.
+  clause: The applicant's fixed assets should not exceed ₹1,00,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  review_status: encoded
+- id: amount
+  text: You get ₹1,200 a month now. The scheme page still says ₹1,000.
+  clause: The scheme aims to provide a pension of ₹1,000/- to the destitute widows who are 18 years
+    and above in age.
+  source_url: https://www.myscheme.gov.in/schemes/dwps
+  review_status: encoded

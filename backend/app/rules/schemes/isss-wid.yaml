@@ -1,0 +1,101 @@
+scheme_id: isss-wid
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Jammu and Kashmir
+  clause: ISSS (Integrated Social Security Scheme) is a State Sponsored Scheme by the Social Welfare
+    Department of the Govt. of Jammu and Kashmir
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  ask: Are you a permanent resident of Jammu and Kashmir?
+  self_declared: true
+  verify_hint: Keep proof that you live in Jammu and Kashmir ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: The applicant should be a destitute widow/divorced/deserted woman.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: The applicant should be a destitute widow/divorced/deserted woman.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  ask: Are you widowed, divorced or left by your husband?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    field: age
+    op: gte
+    value: 18
+  clause: The age of the applicant should be between 40 and 79 years.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  ask: Are you 18 or older?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: applicant_monthly_income_inr
+      op: lt
+      value: 6250
+    - field: annual_family_income_inr
+      op: lt
+      value: 75000
+  clause: The income of the applicant should be less than ₹ 75,000/- per annum or the applicant should
+    be from the "Below Poverty Line (BPL)" Category.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  ask: Is your yearly income less than ₹75,000, or do you have a below-poverty-line ration card?
+  review_status: encoded
+checks:
+- id: age-range
+  text: The scheme page still says 40 to 79 years. The state's 2022 rules and 2025 rates cover other
+    ages too, so ask before you apply.
+  clause: The age of the applicant should be between 40 and 79 years.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  skip_when:
+    all:
+    - field: age
+      op: gte
+      value: 40
+    - field: age
+      op: lte
+      value: 79
+  review_status: encoded
+- id: card
+  text: You have an Antyodaya or priority ration card. The 2022 rules ask for one, though the page
+    also accepts low income.
+  clause: The income of the applicant should be less than ₹ 75,000/- per annum or the applicant should
+    be from the "Below Poverty Line (BPL)" Category.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: no-support
+  text: You get no other pension and no money from a former husband, and you have not married again.
+  clause: The aim of the scheme is to provide monthly financial assistance to destitute widows/divorced/deserted
+    women with no source of income.
+  source_url: https://www.myscheme.gov.in/schemes/isss-wid
+  review_status: encoded

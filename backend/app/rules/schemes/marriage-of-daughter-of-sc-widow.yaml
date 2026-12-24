@@ -1,0 +1,80 @@
+scheme_id: marriage-of-daughter-of-sc-widow
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chandigarh
+  clause: Applicant must have lived in Chandigarh for at least 3 years.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  ask: Are you a permanent resident of Chandigarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chandigarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: sc
+  kind: require
+  when:
+    field: caste_group
+    op: eq
+    value: sc
+  clause: The bride's mother must belong to a Scheduled Caste community.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  ask: Are you SC?
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: Financial help is available for the marriage of up to two daughters in a family.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  ask: Do you have a daughter to marry?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 24000
+  clause: Your family's monthly income cannot be more than ₹2,000/-. (Verified by the Tehsildar).
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  ask: Is your family's income ₹2,000 a month or less?
+  review_status: encoded
+checks:
+- id: mother
+  text: The bride's mother is a widow or has been left without support, or both parents have died
+    and you are her legal guardian.
+  clause: This program, under the Department of Social Welfare, Women & Child Development, Chandigarh,
+    aims to uplift widows belonging to the Scheduled Caste community.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  skip_when:
+    all:
+    - field: gender
+      op: eq
+      value: female
+    - field: marital_status
+      op: eq
+      value: widowed
+  review_status: encoded
+- id: adult
+  text: The bride is 18 or older, and it is her first marriage.
+  clause: The bride must be at least 18 years old on the date of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  review_status: encoded
+- id: three-years
+  text: You have lived in Chandigarh for at least 3 years and have a paper that shows it.
+  clause: Applicant must have lived in Chandigarh for at least 3 years.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this money for two daughters.
+  clause: Financial help is available for the marriage of up to two daughters in a family.
+  source_url: https://www.myscheme.gov.in/schemes/marriage-of-daughter-of-sc-widow
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded

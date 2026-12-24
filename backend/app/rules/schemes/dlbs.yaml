@@ -1,0 +1,132 @@
+scheme_id: dlbs
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Delhi
+  clause: The applicant should be a bonafide resident of Delhi for at least 3 years preceding the
+    application.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  ask: Are you a permanent resident of Delhi?
+  self_declared: true
+  verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - all:
+        - field: is_student
+          op: eq
+          value: true
+        - any:
+          - field: study_level
+            op: eq
+            value: school_1_8
+          - field: study_level
+            op: eq
+            value: school_9_10
+          - field: study_level
+            op: eq
+            value: school_11_12
+          - field: study_level
+            op: eq
+            value: diploma
+          - field: study_level
+            op: eq
+            value: degree
+  clause: The girl child can be registered under the scheme within one year of birth or at the time
+    of admission in Class 1st, 6th, 9th, 11th or after passing class 10th upon admission to Polytechnic/ITI
+    courses (anywhere in India); or upon admission to Graduation/Diploma courses after passing 12th.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  ask: Are you pregnant, do you have a daughter, or are you a girl who is studying?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 120000
+  clause: The applicant’s family annual income should not exceed ₹1,20,000.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  ask: Is your family’s yearly income ₹1,20,000 or less?
+  review_status: encoded
+checks:
+- id: born-in-delhi
+  text: The girl was born in Delhi, and the family has lived there for at least the last 3 years.
+  clause: The applicant should be a girl child born in Delhi. The applicant should be a bonafide resident
+    of Delhi for at least 3 years preceding the application.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  review_status: encoded
+- id: stage
+  text: You apply within a year of her birth, or within 90 days of her joining Class 1, 6, 9 or 11,
+    a diploma or a degree.
+  clause: The applicant should apply within 1 year of birth or within 90 days of admission at the
+    applicable stages.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  skip_when:
+    all:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: earlier_children
+      op: eq
+      value: 0
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already joined with two daughters.
+  clause: The benefit is limited to two girl children per family.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  skip_when:
+    any:
+    - field: number_of_children
+      op: eq
+      value: 1
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+  review_status: encoded
+- id: school
+  text: If she is in school, it is a government or recognised school in Delhi.
+  clause: The applicant should be studying in a Government, Municipal Corporation of Delhi (MCD),
+    New Delhi Municipal Council (NDMC), or government-recognized school in Delhi.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  skip_when:
+    any:
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+    - all:
+      - field: number_of_children
+        op: eq
+        value: 1
+      - field: daughter_age
+        op: lte
+        value: 3
+  review_status: encoded
+- id: vaccines
+  text: The girl has had all the government vaccines for her age.
+  clause: The applicant should fulfill immunization requirements as per the government norms.
+  source_url: https://www.myscheme.gov.in/schemes/dlbs
+  review_status: encoded

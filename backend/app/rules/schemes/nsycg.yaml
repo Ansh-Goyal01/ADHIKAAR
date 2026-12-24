@@ -1,0 +1,151 @@
+scheme_id: nsycg
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chhattisgarh
+  clause: The girl's parents must be permanent residents of Chhattisgarh.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  ask: Are you a permanent resident of Chhattisgarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: girl
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 1
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 4
+      - any:
+        - field: child_lost_parent
+          op: eq
+          value: true
+        - field: bereavement_event
+          op: eq
+          value: true
+        - field: marital_status
+          op: eq
+          value: widowed
+  clause: The application must be submitted within 1 year of the girl's birth. If the application
+    is not submitted within 1 year, it can be submitted to the District Collector within the next
+    year (i.e., within 2 years of the girl's birth). In the event of the parents' death, the application
+    can be submitted until the girl is five years old.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  ask: Are you pregnant, or do you have a daughter under 2 (under 5 if a parent has died)?
+  review_status: encoded
+- id: bpl
+  kind: require
+  when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  clause: The girl must belong to a family living below the poverty line.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  ask: Is your family on the BPL list?
+  review_status: encoded
+checks:
+- id: which-scheme
+  text: The state announced a new girls’ scheme in 2026, Rani Durgavati, with ₹1,50,000. Ask the Anganwadi
+    if this one is still open and which form to fill.
+  clause: The scheme provides financial assistance of ₹1,00,000/- upon fulfilling certain conditions
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  review_status: encoded
+- id: survey-list
+  text: 'The head of your family is on the BPL survey list: the 2002 list in villages, the 2007 list
+    in towns.'
+  clause: The name of the family's head must be present in the current poverty line survey list of
+    the Rural Development Department (currently, the 2002 survey list for rural areas and the 2007
+    survey list for urban areas is valid).
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not had this for two daughters already, and does not have two sons already.
+  clause: The benefit under the scheme is limited to two daughters. If there are two sons, a third
+    daughter is not eligible for the benefit.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  skip_when:
+    any:
+    - field: number_of_children
+      op: eq
+      value: 1
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+  review_status: encoded
+- id: operation
+  text: If she is your second daughter, you or your husband or wife have had a family planning operation.
+  clause: In the case of the second girl child, it is mandatory for the mother or father to have adopted
+    a permanent family planning method before applying.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  skip_when:
+    any:
+    - field: number_of_children
+      op: eq
+      value: 1
+    - all:
+      - field: is_pregnant
+        op: eq
+        value: true
+      - field: earlier_children
+        op: eq
+        value: 0
+  review_status: encoded
+- id: late
+  text: Your daughter is over one year old, so the form goes to the District Collector, before she
+    turns two.
+  clause: If the application is not submitted within 1 year, it can be submitted to the District Collector
+    within the next year (i.e., within 2 years of the girl's birth).
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  skip_when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: daughter_age
+      op: lt
+      value: 1
+  review_status: encoded
+- id: parent-died
+  text: The girl’s parents have died. The page says “parents”, so ask the Anganwadi if the death of
+    one parent is enough.
+  clause: In the event of the parents' death, the application can be submitted until the girl is five
+    years old.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  skip_when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - field: daughter_age
+      op: lte
+      value: 1
+  review_status: encoded
+- id: payout
+  text: The money comes when she turns 18, only if she passes Class 12 and has not married before
+    18.
+  clause: The girl must not marry before the age of 18, and she must complete her 12th standard education
+    to be eligible for benefits under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/nsycg
+  review_status: encoded

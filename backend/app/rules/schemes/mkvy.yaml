@@ -1,0 +1,81 @@
+scheme_id: mkvy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Bihar
+  clause: The applicant should be a native of Bihar.
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  ask: Are you a permanent resident of Bihar?
+  self_declared: true
+  verify_hint: Keep proof that you live in Bihar ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: age
+        op: lte
+        value: 45
+  clause: The scheme provides financial assistance to poor families during their daughter’s marriage
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  ask: Is this for your daughter’s wedding, or your own?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+  clause: to provide a grant at the time of marriage to girls from BPL and other economically disadvantaged
+    families, to offer financial assistance to their families during the marriage. The annual income
+    of the applicant's family should not exceed ₹60,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  ask: Do you have a poverty-line ration card, or is your family’s yearly income ₹60,000 or less?
+  review_status: encoded
+checks:
+- id: both
+  text: You may be asked to show both a poverty-line ration card and a yearly family income of ₹60,000
+    or less.
+  clause: The applicant's family should be Below Poverty Line (BPL) card holders. The annual income
+    of the applicant's family should not exceed ₹60,000/-.
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  skip_when:
+    all:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lte
+      value: 60000
+  review_status: encoded
+- id: ages
+  text: The bride is 18 or older and the groom 21 or older.
+  clause: The applicant should be a girl who is 18 years of age or older at the time of application.
+    The applicant should be marrying a boy who is 21 years of age or older.
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  review_status: encoded
+- id: registered
+  text: The wedding is over and the marriage is registered. You can apply only after that.
+  clause: No, you can only apply after your marriage is officially registered.
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  review_status: encoded
+- id: dowry
+  text: The family can sign a statement that no dowry was paid.
+  clause: Self-attested declaration of non-payment of dowry
+  source_url: https://www.myscheme.gov.in/schemes/mkvy
+  review_status: encoded

@@ -1,0 +1,61 @@
+scheme_id: cmss
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Meghalaya
+  clause: The student must be a domicile of Meghalaya.
+  source_url: https://www.myscheme.gov.in/schemes/cmss
+  ask: Are you a permanent resident of Meghalaya?
+  self_declared: true
+  verify_hint: Keep proof that you live in Meghalaya ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: course
+  kind: require
+  when:
+    all:
+    - field: is_student
+      op: eq
+      value: true
+    - any:
+      - field: study_level
+        op: eq
+        value: school_11_12
+      - field: study_level
+        op: eq
+        value: diploma
+      - field: study_level
+        op: eq
+        value: degree
+      - field: study_level
+        op: eq
+        value: postgraduate
+      - field: study_level
+        op: eq
+        value: other
+  clause: provides financial support to students from Class XI to Ph.D. level.
+  source_url: https://www.myscheme.gov.in/schemes/cmss
+  ask: What are you studying now?
+  review_status: encoded
+checks:
+- id: marks
+  text: You got at least 35% marks last year.
+  clause: The student must have secured at least 35% marks in the preceding academic year.
+  source_url: https://www.myscheme.gov.in/schemes/cmss
+  review_status: encoded
+- id: full-time
+  text: Your course comes after class 10 and is full-time at a recognised school or college.
+  clause: Students pursuing part-time or correspondence courses are not eligible. The scholarship
+    is available only to students pursuing full-time regular courses in recognized institutions
+  source_url: https://www.myscheme.gov.in/schemes/cmss
+  review_status: encoded
+- id: next-round
+  text: The 2026-27 forms closed by early November 2026. Ask your school or college when the next
+    round opens.
+  clause: The scholarship is available only to students pursuing full-time regular courses in recognized
+    institutions
+  source_url: https://www.myscheme.gov.in/schemes/cmss
+  review_status: encoded

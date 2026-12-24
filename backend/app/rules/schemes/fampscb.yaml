@@ -1,0 +1,109 @@
+scheme_id: fampscb
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Puducherry
+  clause: The Parent/Guardian of the bride should be a native of Puducherry.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  ask: Are you a permanent resident of Puducherry?
+  self_declared: true
+  verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: age
+          op: lte
+          value: 30
+  clause: Financial Assistance of ₹15,000/- in each case for the marriage of their two daughters.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  ask: Is your daughter, or are you yourself, getting married?
+  review_status: encoded
+- id: sc-st
+  kind: require
+  when:
+    any:
+    - field: caste_group
+      op: eq
+      value: sc
+    - field: caste_group
+      op: eq
+      value: st
+  clause: The Parent/Guardian of the bride should be from a Scheduled Caste.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  ask: Are you SC or ST?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    field: annual_family_income_inr
+    op: lte
+    value: 800000
+  clause: The annual income of the parent/guardian should not exceed ₹2,00,000.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  ask: Do the bride’s parents earn ₹8,00,000 a year or less?
+  review_status: encoded
+checks:
+- id: new-limit
+  text: The scheme page still says ₹2,00,000. A March 2025 order raised it to ₹8,00,000, so ask before
+    you apply.
+  clause: The annual income of the parent/guardian should not exceed ₹2,00,000.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 200000
+  review_status: encoded
+- id: st-too
+  text: You can apply as an ST family since 2022, though the scheme page speaks only of SC families.
+  clause: The Parent/Guardian of the bride should be from a Scheduled Caste.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  skip_when:
+    field: caste_group
+    op: eq
+    value: sc
+  review_status: encoded
+- id: wedding
+  text: The wedding is the bride’s first and will be registered. She is 18 or older and the groom
+    21 or older.
+  clause: The assistance is provided for the first marriage alone. The marriage should be registered.
+    The bride should have attained the age of 18 years. The bridegroom should have attained the age
+    of 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  review_status: encoded
+- id: thirty-days
+  text: You apply at least 30 days before the wedding.
+  clause: The application should be submitted 30 days prior to the date of marriage.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this money for two daughters.
+  clause: The assistance is available only for two daughters in a family.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  review_status: encoded
+- id: no-other-grant
+  text: You are not taking any other government grant for this wedding.
+  clause: The applicant should not be receiving financial assistance from other sources.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  review_status: encoded
+- id: amount
+  text: You should get ₹1,00,000. The scheme page still shows the old ₹15,000.
+  clause: Financial Assistance of ₹15,000/- in each case for the marriage of their two daughters.
+  source_url: https://www.myscheme.gov.in/schemes/fampscb
+  review_status: encoded

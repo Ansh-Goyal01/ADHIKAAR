@@ -1,0 +1,85 @@
+scheme_id: cmkvy
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Chhattisgarh
+  clause: Only the resident of Chhattisgarh can take benefits of this scheme.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  ask: Are you a permanent resident of Chhattisgarh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Chhattisgarh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: ne
+        value: married
+  clause: A maximum of two girls above the age of 18 years of the BPL cardholder family. Widows/orphans/destitute
+    girls have also been included.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  ask: Do you have a daughter, or are you a woman who is going to marry?
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: widowed
+  clause: Families living below the poverty line. Widows/orphans/destitute girls have also been included.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  ask: Do you have a BPL card, or is the bride a widow or an orphan?
+  review_status: encoded
+checks:
+- id: no-card
+  text: The bride is a widow, an orphan or has nobody to support her. Ask the Anganwadi if she still
+    needs a BPL card.
+  clause: Widows/orphans/destitute girls have also been included.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: age
+  text: The bride is over 18.
+  clause: A maximum of two girls above the age of 18 years of the BPL cardholder family.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this help for two daughters.
+  clause: Only two girls from a family.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  skip_when:
+    field: number_of_children
+    op: eq
+    value: 1
+  review_status: encoded
+- id: mass-wedding
+  text: The wedding is at the government’s mass wedding. Ask the Anganwadi for the next date.
+  clause: Up to ₹8,000/- can be spent on the mass marriage ceremony per beneficiary.
+  source_url: https://www.myscheme.gov.in/schemes/cmkvy
+  review_status: encoded

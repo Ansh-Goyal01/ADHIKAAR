@@ -1,0 +1,60 @@
+scheme_id: dk
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Arunachal Pradesh
+  clause: The father/guardian should belong to a schedule tribe Arunachal Pradesh or a domicile resident
+    of Arunachal Pradesh or possess a household residential certificate.
+  source_url: https://www.myscheme.gov.in/schemes/dk
+  ask: Are you a permanent resident of Arunachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Arunachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: young-daughter
+  kind: require
+  when:
+    any:
+    - field: is_pregnant
+      op: eq
+      value: true
+    - all:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: daughter_age
+        op: lte
+        value: 10
+  clause: Announced on 15th August 2016 by the Hon’ble Chief Minister of Arunachal Pradesh, “Dulari
+    Kanya” is a scheme for the girl child
+  source_url: https://www.myscheme.gov.in/schemes/dk
+  ask: Is your youngest daughter 10 or younger, or are you expecting a baby?
+  review_status: encoded
+checks:
+- id: hospital-birth
+  text: Your daughter was, or will be, born in a government or government-recognised hospital in Arunachal
+    Pradesh.
+  clause: The girl child should be born in a Government Hospital or Government recognized private
+    hospital in the state of Arunachal Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/dk
+  review_status: encoded
+- id: first-two
+  text: Your daughter is your first or second girl.
+  clause: The scope of the scheme is restricted to a maximum of first two live girl child.
+  source_url: https://www.myscheme.gov.in/schemes/dk
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded
+- id: take-out
+  text: Your daughter can take the money out at 18, if she has passed class 10 and is not married.
+  clause: The girl child beneficiary, on attaining the age of 18 years and after passing at least
+    the class-X exam, shall file a maturity claims in the prescribed application form to the concerned
+    DMO.
+  source_url: https://www.myscheme.gov.in/schemes/dk
+  review_status: encoded

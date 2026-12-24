@@ -1,0 +1,96 @@
+scheme_id: gifogc-fp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Puducherry
+  clause: Either of the parents should be a native of Puducherry by virtue of birth or continuous
+    residence of not less than five years.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  ask: Are you a permanent resident of Puducherry?
+  self_declared: true
+  verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: daughter
+  kind: require
+  when:
+    field: has_daughter
+    op: eq
+    value: true
+  clause: The parents should have only one girl child/two girl children.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  ask: Do you have a daughter?
+  review_status: encoded
+- id: under-18
+  kind: require
+  when:
+    field: daughter_age
+    op: lte
+    value: 17
+  clause: The incentive amount is deposited in the name of the girl child/children and matures when
+    the child reaches 18 years of age.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  ask: Is your youngest daughter under 18?
+  review_status: encoded
+- id: small-family
+  kind: require
+  when:
+    field: number_of_children
+    op: lte
+    value: 2
+  clause: The parents should have only one girl child/two girl children.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  ask: Do you have one or two children?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 75000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 6250
+  clause: The annual income of the applicant should not exceed ₹75,000/- per annum.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  ask: Does the parent who applies earn ₹75,000 a year or less?
+  review_status: encoded
+checks:
+- id: no-son
+  text: You have only one or two daughters and no son.
+  clause: The parents should have only one girl child/two girl children.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  review_status: encoded
+- id: operation
+  text: You or your husband or wife had the family-planning operation in a government or registered
+    hospital.
+  clause: Either of the parents should have undergone Family Planning in a Central/State Government
+    Hospital/ Private (Registered).
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  review_status: encoded
+- id: your-wedding
+  text: Your own marriage is registered, and at that time the father was at least 21 and the mother
+    at least 18.
+  clause: The age of the parents should not be below 21 years for the father and 18 years for the
+    mother at the time of their marriage. The marriage of the applicant should be registered in the
+    Registration Department/Municipality/Commune Panchayat.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  review_status: encoded
+- id: five-years
+  text: You or your husband or wife is from Puducherry by birth, or has lived there for 5 years without
+    a break.
+  clause: Either of the parents should be a native of Puducherry by virtue of birth or continuous
+    residence of not less than five years.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  review_status: encoded
+- id: amount
+  text: You may get more than the ₹30,000 on the page. The amount was raised in December 2025, so
+    ask.
+  clause: Financial assistance of ₹30,000/- for one girl child, and ₹15,000/- for each of two girl
+    children.
+  source_url: https://www.myscheme.gov.in/schemes/gifogc-fp
+  review_status: encoded

@@ -1,0 +1,28 @@
+{
+ "scheme_id": "mvpy-bihar",
+ "short_name": "MVPY-BIHAR",
+ "name": "Mukhyamantri Vridhjan Pension Yojna",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/mvpy-bihar",
+ "references": [
+  {
+   "title": "Official Website",
+   "url": "https://state.bihar.gov.in/socialwelfare/CitizenHome.html"
+  },
+  {
+   "title": "Application Portal",
+   "url": "https://www.sspmis.bihar.gov.in/HomePage"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The scheme “Mukhyamantri Vridhjan Pension Yojna” is an old-age pension scheme implemented by the Department of Social Welfare, Government of Bihar to provide financial assistance to elderly citizens. Under the scheme, a monthly pension is given to individuals who are aged 60 years or above.",
+  "benefits": "1. A monthly pension of ₹400/- will be provided to individuals who are in the age group of 60-79 years.\n   1. A monthly pension of ₹500/- will be provided to the individuals whose age is 80 years and above.\n\n**Note:** The pension amount is transferred directly to the beneficiary bank account using the Direct Benefit Transfer (DBT) method.",
+  "eligibility": "1. The applicant should be a permanent resident of Bihar.\n   1. The age of the applicant should be 60 years or above.\n   1. The applicant should not be a retired government employee, in order to avail of the benefits of the scheme.\n   1. The applicant should not be receiving any pension from government service, family pension or social security pension any other source for this purpose.",
+  "application": "### Application mode: Online\n\n**Step 01:** To avail of the benefits of the scheme, the eligible applicant may visit the state official Portal: [Social Security Pension Management Information System Website](https://www.sspmis.bihar.gov.in/HomePage) (SSPMIS)\n**Step 02:** On the home page, click on ‘Register for MVPY’ and after clicking, a verification window page will open for the Aadhaar verification of the applicant.\n**Step 03:** Fill in all the mandatory details and click on ‘Validate Aadhaar’. After validation of Aadhaar, click on ‘Proceed’ to fill out the MVPY registration form.\n**Step 04:** The applicants have to fill in the details on the MVPY registration form like personal details, bank account details, address details, etc.\n**Step 05:** Upon filling and submitting the MVPY registration form, the registration process will be completed.",
+  "documents": "1.\tEPIC Card\n2.\tAadhaar Card\n3.\tBank Account details with consent to use for DBT are mandatory\n4.\tProof of Age\n5.\tPassport size photograph\n6.\tProof of residence\n7.\tAny other documents as required",
+  "faq": "**Q: What is Mukhyamantri Vridhjan Pension Yojna?**\n\nA: Mukhyamantri Vridhjan Pension Yojna is an old age pension scheme initiated by the Department of Social Welfare, Government of Bihar. It aims to provide financial assistance to elderly citizens aged 60 years and above.\n\n**Q: Who is eligible for the pension under this scheme?**\n\nA: Individuals who are 60 years or above are eligible for the pension under the scheme.\n\n**Q: What are the benefits offered under this scheme?**\n\nA: 1. For individuals aged 60-79 years, a monthly pension of [?]400/- will be provided.\n2. Individuals aged 80 years and above will receive a monthly pension of [?]500/-.\n\n**Q: How is the pension amount distributed?**\n\nA: The pension amount is directly transferred to the beneficiary's bank account using the Direct Benefit Transfer (DBT) method.\n\n**Q: How frequently is the pension disbursed?**\n\nA: The pension is disbursed on a monthly basis.\n\n**Q: Can retired government employees apply for this pension scheme?**\n\nA: No, individuals who are retired government employees are not eligible to avail the benefits of the scheme.\n\n**Q: Is there any restriction on receiving pensions from other sources?**\n\nA: Yes, applicants should not be receiving any pension from government service, family pension, or social security pension from any other source to be eligible for this scheme.\n\n**Q: Can non-residents of Bihar apply for this pension scheme?**\n\nA: No, the scheme is designed for permanent residents of Bihar. Non-residents may not be eligible.\n\n**Q: How can I apply under the scheme?**\n\nA: Visit the official SSPMIS Bihar website: https://www.sspmis.bihar.gov.in/HomePage"
+ }
+}

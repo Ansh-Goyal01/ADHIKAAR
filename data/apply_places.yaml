@@ -227,3 +227,162 @@ schemes:
   jpsky: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
   sksptyy: {place: csc, basis: "Access the official website of the Uttar Pradesh Labour Welfare Board"}
   msvy: {place: csc, basis: "Visit the official site"}
+
+  # State schemes added in December 2026.
+  mvpy-bihar: {place: csc, site: www.sspmis.bihar.gov.in, basis: "On the home page, click on ‘Register for MVPY’"}
+  lbsspy: {place: csc, site: serviceonline.bihar.gov.in, basis: "On this home page, click on Apply for"}
+  bdps: {place: office, basis: "at the Right to Public Service (RTPS) counter located at the block office level"}
+  mkvy: {place: csc, site: serviceonline.bihar.gov.in, basis: "Submit the completed application form through the online portal."}
+  bsccs: {place: csc, site: www.7nishchay-yuvaupmission.bihar.gov.in, basis: "Click the ‘New Applicant Registration’ button."}
+  jmmsy: {place: csc, basis: "new beneficiaries can be added continuously at Panchayat offices and CSC centers even after the camp dates"}
+  spy: {place: office, basis: "Submit the duly filled and signed application form along with the documents to the Block Development Officer in the rural area and the Circle Officer in the urban area."}
+  spksy: {place: anganwadi, site: savitribaipksy.jharkhand.gov.in, basis: "either directly or through an Anganwadi worker"}
+  massy: {place: csc, site: bis.jharkhand.gov.in, basis: "Apply online through the state health portal using your Aadhaar and ration card details."}
+  aay: {place: office, site: aay.jharkhand.gov.in, basis: "Submit the duly filled and signed application form along with the documents to the Block or District Office."}
+  aywb: {place: csc, site: socialregistry.wb.gov.in, basis: "The applicant must visit the official \"[Annapurna Yojana](https://socialregistry.wb.gov.in/citizen/#/)\" application portal"}
+  oapwb: {place: office, basis: "Address it to the District Magistrate and submit it to the BDO or Panchayat Samity Office."}
+  ms: {place: office, basis: "Address it to the District Magistrate and submit it to the BDO or Panchayat Samity Office."}
+  wbkanyashree: {place: school, basis: "Obtain the application form from the educational institution where the applicant is studying."}
+  wbrupashree: {place: office, basis: "The submission of application forms, verification of supporting documents, and registration of the same will be done by the Block, Sub-Divisional, or Municipal Corporation Office"}
+  subhadra: {place: csc, site: subhadra.odisha.gov.in, basis: "submit the same at the nearest Mo Seba Kendra/ Common Service Centre"}
+  mbpy: {place: office, basis: "shall be submitted to the Block Development Officer in the rural areas or, to the Executive Officer of the N.A.C./ Municipality in the urban areas"}
+  kalia: {place: csc, basis: "This scheme has been launched by Odisha Government to accelerate Agricultural Prosperity"}
+  mamata: {place: anganwadi, basis: "The beneficiary is required to register at Anganwadi centers and mini Anganwadi centers to which the beneficiary belongs."}
+  agy: {place: office, basis: "Eligible households are identified by the Block Development Officer (**BDO"}
+  mvspy: {place: csc, site: sso.rajasthan.gov.in, basis: "Fees for Chief Minister Old Age Samman Pension Scheme is Rs. 33/-. Payment of fees can be done through E-Mitra."}
+  cmenspy: {place: csc, site: ssp.rajasthan.gov.in, basis: "The applicants have to visit on the [official portal](https://ssp.rajasthan.gov.in/)."}
+  mvyspy: {place: csc, site: sso.rajasthan.gov.in, basis: "Payment of fees can be done through E-Mitra."}
+  maayr: {place: csc, site: maayojana.rajasthan.gov.in, basis: "Beneficiaries can register online using their SSO ID or by visiting an e-Mitra center."}
+  lpy: {place: hospital, basis: "The applicant should visit the nearest office of the Department of Medical, Health & Family Welfare."}
+  lly: {place: csc, site: ladlilaxmi.mp.gov.in, basis: "Applicants have to visit the [official portal](https://ladlilaxmi.mp.gov.in/llyhome.aspx)."}
+  mkvymp: {place: panchayat, basis: "Applicants have to visit Gram Panchayat/Janpad Panchyat for rural Areas and Nagar Nigam/Nagar Panchayat/Nagar Parishad for urban areas."}
+  ssspy: {place: panchayat, basis: "Applicants have to visit the Gram Panchayat / Janpad Panchayat in rural areas and Municipal Corporation / Municipality / City Council in urban areas."}
+  mmvy: {place: csc, site: medhavikalyan.mp.gov.in, basis: "Click on the link titled 'Application for MMVY Only' from the options displayed on the home page."}
+  mjsyakm: {place: csc, site: sambal.mp.gov.in, basis: "Applicant need to visit the official website(https://sambal.mp.gov.in/) and need to resigter him/her self."}
+  cmpsmp: {place: panchayat, site: sw.cg.gov.in, basis: "Fill out the application form and submit it to the Gram Panchayat."}
+  ssps: {place: panchayat, site: edistrict.cgstate.gov.in, basis: "Fill out the application form and submit it to the Gram Panchayat."}
+  ssychh: {place: panchayat, site: edistrict.cgstate.gov.in, basis: "Fill out the application form and submit it to the Gram Panchayat."}
+  cmkvy: {place: anganwadi, basis: "Application forms can be get from District Program Officer, Women and Child Development Officer or Anganwadi worker."}
+  nsycg: {place: anganwadi, basis: "The Anganwadi Centre in Your Village/Locality"}
+  oap: {place: csc, site: ssp.uk.gov.in, basis: "The applicant can apply online either by themselves or through a Common Service Center (CSC)"}
+  uwps: {place: csc, site: ssp.uk.gov.in, basis: "The applicant can apply online either by themselves or through a Common Service Center (CSC)"}
+  dpsuk: {place: csc, site: ssp.uk.gov.in, basis: "The applicant can apply online either by themselves or through a Common Service Center (CSC)"}
+  ngy: {place: csc, basis: "the girl child or her parents/guardians must register on the official portal"}
+  kpy: {place: csc, site: ssp.uk.gov.in, basis: "The applicant can apply online either by themselves or through a Common Service Center (CSC)"}
+  oaa: {place: csc, site: edistrict.delhigovt.nic.in, basis: "Select Department of Social Welfare and click on scheme name"}
+  dpswdwp: {place: csc, site: edistrict.delhi.gov.in, basis: "without an Aadhaar number, the application portal will not work."}
+  dlbs: {place: csc, basis: "The parent/guardian should visit the \"Delhi Lakhpati Bitiya Scheme\" [official website]"}
+  dak: {place: hospital, basis: "A Complete application form along with all the requisite documents is processed by the concerned hospital"}
+  famdpwog: {place: csc, site: edistrict.delhigovt.nic.in, basis: "The application is to be made online on the e-District portal (Delhi)"}
+  oapsp: {place: csc, site: connect.punjab.gov.in, basis: "Beneficiary can get the Offline Application Form of Punjab Old Age Pension Scheme free of cost from any of the following Offices or Centre"}
+  wdwps: {place: csc, site: connect.punjab.gov.in, basis: "Submit the Application Form along with all the documents in the same office or centre from where it was collected."}
+  dpps: {place: csc, site: connect.punjab.gov.in, basis: "Submit the Application Form along with all the documents in the same office or centre from where it was collected."}
+  asd: {place: csc, site: ashirwad.punjab.gov.in, basis: "Applicants have to visit the official portal"}
+  mmsby: {place: csc, site: sha.punjab.gov.in, basis: "Now generate e-card from home without visiting anywhere: Download 'Ayushman App' on mobile"}
+  oasas: {place: csc, site: saralharyana.gov.in, basis: "one can visit the Atal Seva Kendra, provide all necessary documents to the operating personnel"}
+  ptwadw: {place: csc, site: saralharyana.gov.in, basis: "One can make an application through e-Disha Center as well as Atal Seva Kendra."}
+  hdps: {place: csc, site: saralharyana.gov.in, basis: "The eligible applicant may apply for the benefits of scheme through e-disha Center and Atal Seva Kendra."}
+  mmvsy: {place: csc, site: shaadi.edisha.gov.in, basis: "Only on-line applications on [https://shaadi.edisha.gov.in/](https://shaadi.edisha.gov.in/) are accepted under this scheme"}
+  abhb: {place: anganwadi, site: wcdhry.gov.in, basis: "shall be deposited with the Anganwadi Worker/Health Staff."}
+  igpbssny: {place: welfare, basis: "Submit the duly filled and signed application form along with the documents to the Tehsil Welfare Office."}
+  wdenp: {place: panchayat, site: esomsa.hp.gov.in, basis: "submit to respective Gram Panchayat or block development office"}
+  ops: {place: panchayat, site: esomsa.hp.gov.in, basis: "submit the application form to the office of Panchayat or Tehsil Welfare Officer or District Welfare Officer."}
+  sara: {place: welfare, site: esomsa.hp.gov.in, basis: "visiting the nearest block development office or district welfare office"}
+  bhay: {place: anganwadi, site: edistrict.hp.gov.in, basis: "submit it to the Anganwadi worker for further action"}
+  isss-oap: {place: welfare, site: jkdswdj.jk.gov.in, basis: "The application forms are available with DSWO/TSWO free of cost."}
+  isss-wid: {place: welfare, site: jkdswdj.jk.gov.in, basis: "to the concerned Tehsil Social Welfare Officer."}
+  isss-ppcp: {place: welfare, site: jkdswdj.jk.gov.in, basis: "ISSS (Integrated Social Security Scheme) is a State Sponsored Scheme by the Social Welfare Department of the Govt. of Jammu and Kashmir"}
+  smaspg: {place: csc, basis: "The receipt of applications as well as the transfer of assistance shall be in online mode only."}
+  isssoap: {place: welfare, site: eseva.ladakh.gov.in, basis: "Visit the office of the concerned Tehsil Social Welfare Officer (TSWO) and collect the application form, which is available free of cost."}
+  issspwd: {place: welfare, site: eseva.ladakh.gov.in, basis: "Visit the office of the concerned Tehsil Social Welfare Officer (TSWO) and collect the application form, which is available free of cost."}
+  isssppcp: {place: welfare, site: eseva.ladakh.gov.in, basis: "Visit the office of the concerned Tehsil Social Welfare Officer (TSWO) and collect the application form, which is available free of cost."}
+  smas: {place: welfare, site: helphub.ladakh.gov.in, basis: "Submit the duly filled and signed application form along with the documents to the District Social Welfare Officer/ Tehsil Social Welfare Officer/Social Worker of the Department at Leh/Kargil"}
+  oapc: {place: csc, site: chdservices.gov.in, basis: "Applicants visit the e-District"}
+  ptwadwc: {place: csc, site: chdservices.gov.in, basis: "Applicants visit the e-District"}
+  disabled-pension: {place: panchayat, site: chdsw.gov.in, basis: "Submit it to the respective Nodal office/ Nagar Nigam office."}
+  marriage-of-daughter-of-sc-widow: {place: csc, site: serviceonline.gov.in, basis: "No you can apply online only."}
+  aos: {place: panchayat, basis: "The duly filled Application Form by the applicant shall be submitted to her PS committee or in a Gram Panchayat Office."}
+  mmnm: {place: school, basis: "submit the duly filled form to the Head of Institution (Principal/Registrar) of your current educational institution."}
+  skksbpa: {place: panchayat, basis: "You can get the same from your nearest Gaon Panchayat/Development Block/ Municipal Corporation/Municipal Board/Town Committee of the respective jurisdiction."}
+  aan: {place: office, site: nhm.assam.gov.in, basis: "The applicant must complete the application in all respects and submit it to NHM, Assam, or to the Joint Director of Health Services of the District"}
+  ags: {place: csc, site: arundhati.nic.in, basis: "Follow the below link and provide the required details and documents"}
+  mssp-vm: {place: welfare, site: socialwelfare.tripura.gov.in, basis: "Submit the duly filled and signed application form along with the documents to the CDPO Office"}
+  mssp-oai: {place: welfare, site: socialwelfare.tripura.gov.in, basis: "Submit the duly filled and signed application form along with the documents to the CDPO Office"}
+  mssp-pws: {place: welfare, site: socialwelfare.tripura.gov.in, basis: "Submit the duly filled and signed application form along with the documents to the CDPO Office"}
+  tsigc: {place: welfare, basis: "To apply to the Child Development Project Officer (CDPO) of the concerned AMC / Nagar Panchayat / RD Block in the prescribed application form"}
+  cmdps-sikkim: {place: welfare, site: pensionscheme.sikkim.gov.in, basis: "The applicant may register/apply through the online portal link: https://pensionscheme.sikkim.gov.in"}
+  suwps: {place: welfare, site: pensionscheme.sikkim.gov.in, basis: "The applicant may fill application both online & offline mode."}
+  cmeas: {place: office, basis: "Submit the duly filled and signed application form along with the documents to the Chief Minister’s Office"}
+  cmses: {place: office, basis: "Submit the duly filled and signed application form along with the documents to the Sikkim Industrial Development & Investment Corporation."}
+  cmaay: {place: csc, basis: "Visit the [Official Portal](https://cmaay.com/) of CMAAY."}
+  dk: {place: hospital, basis: "Application for availing the benefit under the scheme should be applied to the office of the concerned Medical Officer in-charge / Medical Superintendent in the prescribed form."}
+  sasstsap: {place: csc, site: scholarships.gov.in, basis: "need to \"Register\" using the icon “New Registration” at the NSP Portal URL"}
+  dduby: {place: bank, basis: "Only loans from commercial banks and regional rural banks are eligible."}
+  inyts: {place: welfare, basis: "Submit the duly filled and signed application form along with the documents to the District Social Welfare Officer"}
+  fapnw: {place: welfare, basis: "The application should be submitted through the respective District Social Welfare Officer."}
+  ueeupwd: {place: welfare, basis: "No, you need to submit the form physically in the Office of the District Social Welfare Officer concerned."}
+  smsm: {place: csc, site: scholarships.gov.in, basis: "at the time of online submission of application"}
+  cmhap: {place: office, basis: "Visit the Block Development Officer (for rural areas) or District Housing Officer (for urban areas)."}
+  cmss: {place: csc, site: meghalayaone.gov.in, basis: "Visit the official website and click on the “[Citizen”](https://meghalayaone.gov.in/meghalaya-one/citizen-login) option."}
+  fs: {place: school, basis: "Submit the duly filled and signed application form along with the documents to the Head of Institution where he/she is pursuing studies."}
+  sdp: {place: welfare, basis: "Submit the duly filled and signed application along with the documents to the District Social Welfare Office"}
+  pmms: {place: office, basis: "must be submitted to the Mizoram Scholarship Board for verification and payment"}
+  mbkhhs: {place: csc, site: handholding.mizoram.gov.in, basis: "Progress Partners registration using"}
+  cmhisn: {place: csc, site: cmhis.nagaland.gov.in, basis: "Submit the completed application form along with the necessary documents to the nearest Common Service Center (CSC) in your area or the empanelled hospital."}
+  nsms: {place: csc, site: scholarship.nagaland.gov.in, basis: "Visit the [official website](https://scholarship.nagaland.gov.in/) of the Common Scholarship Portal."}
+  sdsspd: {place: csc, site: scholarship.nagaland.gov.in, basis: "All eligible students shall apply through the Common Scholarship Portal"}
+  cmmfi: {place: csc, site: credit.nagaland.gov.in, basis: "Eligible applicants must apply online through the Credit Portal of Nagaland."}
+  pudhumai-penn-scheme: {place: csc, site: penkalvi.tn.gov.in, basis: "the applicants (girl students) should visit the Official Portal"}
+  dwps: {place: csc, basis: "The applicant should visit the nearest [Common Service Center](https://tnega.tn.gov.in/csclocation) (CSC) and complete the Biometric Verification Process."}
+  daps: {place: csc, basis: "The applicant should visit the nearest [Common Service Center](https://tnega.tn.gov.in/csclocation) (CSC) and complete the Biometric Verification Process."}
+  cmchis-tn: {place: office, basis: "The interested applicant should visit (during office hours) the insurance office in the Collectorate and request a hard copy of the prescribed format of the application form"}
+  cmgcpsi: {place: csc, basis: "The applicant should visit the nearest [Common Service Center](https://tnega.tn.gov.in/csclocation) (CSC) and complete the Biometric Verification Process."}
+  gls: {place: csc, site: sevasindhugs.karnataka.gov.in, basis: "The interested applicant should visit the nearest Grama One, Bangalore One, Karnataka One, or BBMP Ward Office."}
+  bys: {place: anganwadi, basis: "You can visit: Aanganwadi Center, Grampanchayat Office, NGOs, Authorized Banks"}
+  us: {place: office, basis: "filling up the application form available at the District Industries Centers (DICs) or at the Karnataka State Finance Corporation (KSFC)."}
+  vfas: {place: csc, site: bcwd.karnataka.gov.in, basis: "Fill out the application form online through the SSP (Student Scholarship Portal) software."}
+  aels: {place: csc, site: kmdconline.karnataka.gov.in, basis: "Applicant need to visits the Karnataka Minorities Development Corporation [official website.](https://kmdconline.karnataka.gov.in/Portal/home)"}
+  ioap: {place: panchayat, basis: "The eligible citizens will be identified by their respective Gram Panchayat during the Gram Sabhas."}
+  iwp-andhra: {place: panchayat, basis: "The eligible citizens will be identified by their respective Gram Panchayat during the Gram Sabhas."}
+  idp-andhra: {place: panchayat, basis: "The eligible citizens will be identified by their respective Gram Panchayat during the Gram Sabhas."}
+  pi: {place: panchayat, basis: "The Applications shall be invited at Village/Ward Level considering the village/town as a unit respectively."}
+  fseg: {place: office, basis: "may bring to the notice of the Collector, any situation of extreme distress of a farmer"}
+  klp: {place: csc, site: telanganaepass.cgg.gov.in, basis: "Visit the official ePASS website"}
+  sms: {place: csc, site: telanganaepass.cgg.gov.in, basis: "the applicants shall apply online by accessing the website"}
+  cmossm: {place: csc, site: telanganaepass.cgg.gov.in, basis: "the applicants shall apply online by accessing the website"}
+  mjpovnbcebcs: {place: csc, site: telanganaepass.cgg.gov.in, basis: "the applicants shall apply online by accessing the website"}
+  oadp: {place: welfare, site: oaps.py.gov.in, basis: "The Deputy Director (Social Defence), Old Age Pension Section, Department of Women and Child Development, Puducherry."}
+  gfampmblpl: {place: welfare, basis: "Submit the duly filled and signed application form along with the documents to the Deputy Director (Women Development) or the Child Development Project Officer (depending on the location)"}
+  gifogc-fp: {place: welfare, basis: "Submit the duly filled and signed application form along with the documents to the Deputy Director (Women Development) or the Child Development Project Officer (depending on the location)"}
+  fampscb: {place: csc, site: edistrict.py.gov.in, basis: "Visit the [Official Website](https://edistrict.py.gov.in/) of the e-District Portal of the Government of Puducherry."}
+  anioaas: {place: welfare, site: andssw1.and.nic.in, basis: "The completely filled application form along with all the relevant documents shall be submitted in the office of the concerned Child Development Project Officer."}
+  aniwps: {place: welfare, site: andssw1.and.nic.in, basis: "The completely filled application form along with all the relevant documents shall be submitted in the office of the concerned Child Development Project Officer."}
+  anidas: {place: welfare, site: andssw1.and.nic.in, basis: "shall be submitted in the prescribed format in the offices of the concerned Child Development Project Officers located at Port Blair, Ferrargunj, Rangat, Diglipur, and Car Nicobar."}
+  ds-aandn: {place: csc, site: serviceonline.gov.in, basis: "Applicant can login on [official portal ](https://serviceonline.gov.in/login.do)through their email ID that is used while registering"}
+  sgngs: {place: csc, site: aaplesarkar.mahaonline.gov.in, basis: "This scheme accepts offline as well as online applications."}
+  sbssps: {place: csc, site: aaplesarkar.mahaonline.gov.in, basis: "The hard copy of the format of the application form can be received from the Collector's Office / Tahsildar Sanjay Gandhi Yojana / Talathi Office."}
+  mjpjay: {place: hospital, site: www.jeevandayee.gov.in, basis: "The interested applicant should visit the any Govt./Pvt. network hospital in State"}
+  namo-shetkari-mahasanman-nidhi-yojana: {place: csc, site: fw.pmkisan.gov.in, basis: "Self Registration on [PMKISAN ](https://fw.pmkisan.gov.in/)Portal"}
+  rassnb: {place: welfare, basis: "- Assistant Commissioner, Social Welfare Office"}
+  gspsg: {place: office, basis: "Submit the form to the Taluka Mamlatdar."}
+  fadedp: {place: office, basis: "The interested applicant should visit the Mamlatdar office and request a hard copy of the prescribed format of the application form."}
+  vdy: {place: anganwadi, basis: "Applicants can get the application form from the Anganwadi Centre/Gram Panchayat/ CDPO(ICDS) Office/District Women and child Officer office."}
+  nlygg2: {place: school, basis: "Applicants should request a hard copy of the prescribed format of the application form from the School authority."}
+  nss-g: {place: anganwadi, basis: "The applicant must visit their nearest Anganwadi Centre to initiate the registration process for the NAMO Shree Scheme."}
+  gas: {place: welfare, basis: "The applicant should send the application to: **Director, Directorate of Women And Child Development, Panaji-Goa"}
+  lls-g: {place: welfare, basis: "The applicant should send the application to: **Director, Directorate of Women And Child Development, Panaji-Goa"}
+  ddssy: {place: csc, site: goaonline.gov.in, basis: "Applications can be submitted at Goa Electronics Ltd., Ground Floor, Shrama Shakti Bhavan, Patto Plaza, EDC Complex, Panaji, Goa."}
+  fimdgc: {place: anganwadi, basis: "of the ICDS Block Office of the respective Taluka at Anganwadi Centres."}
+  as-fadw: {place: welfare, basis: "The duly filled application form along with supporting documents has to be submitted to the concerned District Social Justice Officers."}
+  mswr: {place: anganwadi, basis: "the application duly filled out should be forwarded to District Women and Child Officers through Child Development Project Officers."}
+  eacwhf-kerala: {place: anganwadi, basis: "The applicant should visit the nearest Anganwadi, Child Development Project Office, or social justice office in Kerala state."}
+  sdas: {place: csc, site: suneethi.sjd.kerala.gov.in, basis: "the applicant needs to visit [SUNEETHI- Online Service Application Portal](https://suneethi.sjd.kerala.gov.in)"}
+  ibhrs: {place: office, basis: "Minority Welfare Section of the respective District Collectorate."}
+  psoap: {place: panchayat, basis: "should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district."}
+  psw: {place: panchayat, basis: "should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district."}
+  psdp: {place: panchayat, basis: "should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district."}
+  dds: {place: hospital, basis: "The completed application shall be submitted within three months from the date of delivery to the concerned Primary Health Center / Community Health Center / Urban Primary Health Center."}
+  oaspsl: {place: panchayat, basis: "Submit the completed application form along with the required documents to the Executive Officer at the Village (Dweep) Panchayat office."}
+  wspsl: {place: panchayat, basis: "Submit the completed application form along with the required documents to the Executive Officer at the Village (Dweep) Panchayat office."}
+  sapsp: {place: panchayat, basis: "Submit the completed application form along with the required documents to the Executive Officer at the Village (Dweep) Panchayat office."}
+  aldspsl: {place: panchayat, basis: "Submit the completed application form along with the required documents to the Executive Officer at the Village (Dweep) Panchayat office."}

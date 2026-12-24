@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "Adhikaar — the help is there, let’s find yours",
     template: "%s · Adhikaar",
   },
-  description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and Uttar Pradesh welfare schemes — instantly, on your own device, with the official wording beside every answer.`,
+  description: `Answer a few plain-language questions and Adhikaar checks ${SCHEME_COUNT} Indian central and state welfare schemes — instantly, on your own device, with the official wording beside every answer.`,
   applicationName: "Adhikaar",
   appleWebApp: {
     capable: true,

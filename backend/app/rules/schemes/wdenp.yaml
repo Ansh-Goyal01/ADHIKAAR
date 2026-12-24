@@ -1,0 +1,98 @@
+scheme_id: wdenp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Himachal Pradesh
+  clause: Applicant must be a resident of Himachal Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  ask: Are you a permanent resident of Himachal Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Himachal Pradesh ready, such as a domicile or residence
+    certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: Applicant must be a widow, deserted woman, or unmarried woman.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  ask: Are you a woman?
+  review_status: encoded
+- id: on-her-own
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+    - field: marital_status
+      op: eq
+      value: single
+  clause: Applicant must be a widow, deserted woman, or unmarried woman.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  ask: Are you widowed, divorced, unmarried, or left by your husband?
+  review_status: encoded
+- id: single-45
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: ne
+      value: single
+    - field: age
+      op: gte
+      value: 45
+  clause: No, the scheme is applicable for widows, deserted women, and unmarried women above the age
+    of 45 years.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  ask: If you never married, are you 45 or older?
+  review_status: encoded
+checks:
+- id: age
+  text: You are above 45. The page says so in one place but not in its main rules, so ask if you are
+    younger.
+  clause: Widows, deserted women, and unmarried women above the age of 45 years with an annual income
+    of less than Rs. 35,000 are eligible for the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  skip_when:
+    any:
+    - field: marital_status
+      op: eq
+      value: single
+    - field: age
+      op: gt
+      value: 45
+  review_status: encoded
+- id: no-limit
+  text: The scheme page still says your income must be ₹35,000 a year or less. The state has removed
+    this limit, so ask before you apply.
+  clause: Applicant's annual income should not exceed Rs. 35,000.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  skip_when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 2900
+    - field: annual_family_income_inr
+      op: lte
+      value: 35000
+  review_status: encoded
+- id: one-pension
+  text: You do not already get another government pension. The state pays only one.
+  clause: The scheme aims to improve the quality of life of these women who are unable to support
+    themselves financially.
+  source_url: https://www.myscheme.gov.in/schemes/wdenp
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded

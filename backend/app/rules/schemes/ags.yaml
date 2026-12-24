@@ -1,0 +1,99 @@
+scheme_id: ags
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Assam
+  clause: The Government of Assam has decided to introduce a New Scheme “ARUNDHATI” from the financial
+    year 2019-20.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  ask: Are you a permanent resident of Assam?
+  self_declared: true
+  verify_hint: Keep proof that you live in Assam ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: bride
+  kind: require
+  when:
+    any:
+    - field: has_daughter
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: single
+        - field: marital_status
+          op: eq
+          value: married
+  clause: The objective of the scheme is to facilitate the parents of the girl child who are economically
+    not very sound
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  ask: Do you have a daughter, or are you the bride?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lt
+      value: 500000
+    - all:
+      - field: marital_status
+        op: eq
+        value: married
+      - field: has_daughter
+        op: eq
+        value: false
+  clause: The total income of the parents of the applicant girl should be below Rs 5.00 Lakh per annum.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  ask: Is the yearly income of the bride’s parents under ₹5,00,000?
+  review_status: encoded
+checks:
+- id: same-day
+  text: The bride must apply on the same day she applies to register the marriage.
+  clause: The applicant girl should apply for the benefit under Arundhati Gold Scheme on the same
+    day that she applies for marriage registration.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  review_status: encoded
+- id: special-act
+  text: The marriage will be registered under the Special Marriage Act, 1954.
+  clause: The marriage of the applicant should be registered under the Special Marriage Act, of 1954.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  review_status: encoded
+- id: ages
+  text: The bride is 18 or older and marrying for the first time, and the groom is 21 or older.
+  clause: The bride and groom should have attained the legal age of 18 years and 21 years respectively
+    at the time of registration of the marriage. The applicant girl can avail of this benefit for
+    her first marriage only.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  review_status: encoded
+- id: class-10
+  text: The bride and groom have both passed class 10. Tea tribe and Adivasi couples do not need this.
+  clause: Both the bride and the groom must have passed at least HSLC or equivalent Except Tea Tribe
+    including Adivasi communities of the State.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  review_status: encoded
+- id: parents-income
+  text: The bride’s own parents earn less than ₹5,00,000 a year.
+  clause: The total income of the parents of the applicant girl should be below Rs 5.00 Lakh per annum.
+  source_url: https://www.myscheme.gov.in/schemes/ags
+  skip_when:
+    all:
+    - field: annual_family_income_inr
+      op: lt
+      value: 500000
+    - any:
+      - field: has_daughter
+        op: eq
+        value: true
+      - field: marital_status
+        op: eq
+        value: single
+  review_status: encoded

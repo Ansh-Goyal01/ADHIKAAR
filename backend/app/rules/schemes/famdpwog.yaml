@@ -1,0 +1,109 @@
+scheme_id: famdpwog
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Delhi
+  clause: the scheme is only for the residents of Delhi, residing for the last 5 years.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  ask: Are you a permanent resident of Delhi?
+  self_declared: true
+  verify_hint: Keep proof that you live in Delhi ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: who
+  kind: require
+  when:
+    any:
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: has_daughter
+        op: eq
+        value: true
+    - field: child_lost_parent
+      op: eq
+      value: true
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: single
+      - field: bereavement_event
+        op: eq
+        value: true
+  clause: to provide financial assistance to poor widows for performing the marriage of their daughters
+    (up to two daughters) and to provide financial assistance to the guardians including Homes/Institutions
+    or foster parents of an orphan girl or an orphan girl for her marriage.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  ask: Are you a widow with a daughter, or is there a girl in your family who has lost her parents?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 8333
+    - field: annual_family_income_inr
+      op: lt
+      value: 100000
+  clause: The income of the applicant should be less than ₹ 1,00,000/-per year from all sources (including
+    rent, interest/dividends on savings & investments, earnings from the farm, property sale proceeds,
+    etc.) of the applicant.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  ask: Is your own yearly income less than ₹1,00,000?
+  review_status: encoded
+checks:
+- id: orphan
+  text: The bride has lost both parents, or her mother is a widow and applies for her.
+  clause: an orphan girl or an orphan girl for her marriage.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  skip_when:
+    all:
+    - field: gender
+      op: eq
+      value: female
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: has_daughter
+      op: eq
+      value: true
+  review_status: encoded
+- id: wedding
+  text: The bride is over 18, and you apply within 60 days before or after the wedding.
+  clause: The girl whose marriage is to be solemnized should be major on the date of marriage i.e.
+    above 18 years of age. The application must be submitted within a period of sixty days, before
+    or after the date of the marriage being solemnized.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  review_status: encoded
+- id: two-daughters
+  text: Your family has not already had this help for two daughters.
+  clause: Financial assistance can be granted for performing marriage up to two daughters only.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  skip_when:
+    field: number_of_children
+    op: eq
+    value: 1
+  review_status: encoded
+- id: five-years
+  text: You have lived in Delhi for at least the last 5 years.
+  clause: Residence of a minimum of 5 years in Delhi before the date of application.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  review_status: encoded
+- id: other-fund
+  text: You have not had money for this wedding from the Chief Minister’s or Lieutenant Governor’s
+    fund.
+  clause: The applicant should not be in receipt of any assistance from the discretionary fund of
+    the Lt. Governor or the Chief Minister of Delhi for the same purpose.
+  source_url: https://www.myscheme.gov.in/schemes/famdpwog
+  review_status: encoded

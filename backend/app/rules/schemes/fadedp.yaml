@@ -1,0 +1,87 @@
+scheme_id: fadedp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Gujarat
+  clause: Applicant must be a resident of Gujarat.
+  source_url: https://www.myscheme.gov.in/schemes/fadedp
+  ask: Are you a permanent resident of Gujarat?
+  self_declared: true
+  verify_hint: Keep proof that you live in Gujarat ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 60
+    - all:
+      - field: age
+        op: gte
+        value: 45
+      - field: disability_percent
+        op: gt
+        value: 75
+  clause: Aged 60 years or more and does not have a son aged 21 years or above. - OR, aged 45 years
+    or more and has a disability of more than 75%.
+  source_url: https://www.myscheme.gov.in/schemes/fadedp
+  ask: Are you 60 or older, or 45 or older with a disability above 75%?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 120000
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: annual_family_income_inr
+        op: lte
+        value: 150000
+    - all:
+      - field: age
+        op: gte
+        value: 60
+      - field: has_bpl_card
+        op: eq
+        value: true
+  clause: 'Annual Family Income must be: - ₹1,20,000 or less for rural residents. - ₹1,50,000 or less
+    for urban residents.'
+  source_url: https://www.myscheme.gov.in/schemes/fadedp
+  ask: Is your family’s yearly income ₹1,20,000 or less (₹1,50,000 in a town), or are you on the BPL
+    list?
+  review_status: encoded
+checks:
+- id: son
+  text: You have no son or grandson of 21 or older who is fit to earn, or you are on the BPL list
+    (score up to 20).
+  clause: Aged 60 years or more and does not have a son aged 21 years or above.
+  source_url: https://www.myscheme.gov.in/schemes/fadedp
+  review_status: encoded
+- id: bpl-score
+  text: You are on the BPL list with a score up to 20, or on the town BPL list. A ration card may
+    not be enough.
+  clause: OR, listed in the BPL category (Score 0–20) in rural areas or included in the urban BPL
+    list.
+  source_url: https://www.myscheme.gov.in/schemes/fadedp
+  skip_when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 120000
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: annual_family_income_inr
+        op: lte
+        value: 150000
+  review_status: encoded

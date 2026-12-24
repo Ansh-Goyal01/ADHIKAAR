@@ -1,0 +1,86 @@
+scheme_id: mswr
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Kerala
+  clause: The applicant should be a resident of Kerala State.
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  ask: Are you a permanent resident of Kerala?
+  self_declared: true
+  verify_hint: Keep proof that you live in Kerala ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: woman
+  kind: require
+  when:
+    field: gender
+    op: eq
+    value: female
+  clause: Women belonging to the age group of 18 to 50 years who are legally divorced and widowed
+    are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  ask: Are you a woman?
+  review_status: encoded
+- id: alone
+  kind: require
+  when:
+    any:
+    - field: marital_status
+      op: eq
+      value: widowed
+    - field: marital_status
+      op: eq
+      value: divorced
+  clause: The applicant should be a widow and a divorced woman.
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  ask: Are you a widow or divorced, or were you before a new marriage?
+  review_status: encoded
+- id: age
+  kind: require
+  when:
+    all:
+    - field: age
+      op: gte
+      value: 18
+    - field: age
+      op: lte
+      value: 50
+  clause: Women belonging to the age group of 18 to 50 years who are legally divorced and widowed
+    are eligible to apply under the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  ask: Are you between 18 and 50?
+  review_status: encoded
+checks:
+- id: bpl
+  text: You have a BPL or priority ration card. The scheme page asks for it among the papers.
+  clause: Proof of BPL/Priority Category
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: six-months
+  text: You marry again, register the marriage and apply within six months of it.
+  clause: Proof of remarriage/remarriage certificate
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  review_status: encoded
+- id: divorce
+  text: Your divorce is legal, or your husband left you more than 7 years ago.
+  clause: Certificate from Village officer showing that husband has deserted the woman for over 7
+    years (for such applicant)
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  skip_when:
+    field: marital_status
+    op: eq
+    value: widowed
+  review_status: encoded
+- id: still-open
+  text: The 2026-27 forms may not be open yet, as we found no notice. Ask the anganwadi first.
+  clause: To avail of the scheme's benefits, the application duly filled out should be forwarded to
+    District Women and Child Officers through Child Development Project Officers.
+  source_url: https://www.myscheme.gov.in/schemes/mswr
+  review_status: encoded

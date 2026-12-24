@@ -1,0 +1,57 @@
+scheme_id: tsigc
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Tripura
+  clause: by the Education (SW & SE) Department, Government of Tripura,  aims to provide an incentive
+    to girl children born on or after 01/06/2009
+  source_url: https://www.myscheme.gov.in/schemes/tsigc
+  ask: Are you a permanent resident of Tripura?
+  self_declared: true
+  verify_hint: Keep proof that you live in Tripura ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: daughter-under-15
+  kind: require
+  when:
+    all:
+    - field: has_daughter
+      op: eq
+      value: true
+    - field: daughter_age
+      op: lte
+      value: 14
+  clause: The incentive will be provided per head per month up to the month the girl child attains
+    the age of 15 years.
+  source_url: https://www.myscheme.gov.in/schemes/tsigc
+  ask: Is your youngest daughter under 15?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - field: annual_family_income_inr
+      op: lt
+      value: 100000
+  clause: The parents of the girl child must be BPL (Below Poverty Line) cardholders or belong to
+    listed BPL households. As per the modification, any girl child born on or after June 1, 2009,
+    to parents having less than ₹1,00,000/- of family income per annum is eligible.
+  source_url: https://www.myscheme.gov.in/schemes/tsigc
+  ask: Do you have a BPL card, or is your family’s yearly income under ₹1,00,000?
+  review_status: encoded
+checks:
+- id: two-girls
+  text: Your family does not already get this money for two girls.
+  clause: Up to two girl children in a family will be covered by the scheme.
+  source_url: https://www.myscheme.gov.in/schemes/tsigc
+  skip_when:
+    field: number_of_children
+    op: lte
+    value: 2
+  review_status: encoded

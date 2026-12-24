@@ -1,0 +1,88 @@
+scheme_id: pi
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Andhra Pradesh
+  clause: 25 lakh House Site Pattas have been announced for distribution to all the eligible beneficiaries
+    residing in Rural & Urban areas on Saturation Mode irrespective of Caste, Creed, or Religion to
+    facilitate the construction of houses for the homeless poor.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  ask: Are you a permanent resident of Andhra Pradesh?
+  self_declared: true
+  verify_hint: Keep proof that you live in Andhra Pradesh ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: poor
+  kind: require
+  when:
+    any:
+    - field: has_bpl_card
+      op: eq
+      value: true
+    - all:
+      - field: area
+        op: eq
+        value: urban
+      - field: annual_family_income_inr
+        op: lte
+        value: 300000
+  clause: The beneficiary shall belong to the identified Below Poverty Line (BPL) category household.
+    The Annual Income (from all the sources) of the Household should not exceed Rs.3,00,000/- (Rupees
+    three lakhs only).
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  ask: Do you have a white (BPL) ration card, or do you live in a town on ₹3,00,000 a year or less?
+  review_status: encoded
+- id: own-house
+  kind: exclude
+  when:
+    field: family_owns_pucca_house
+    op: eq
+    value: true
+  clause: The beneficiary shall not have their own House/House Site anywhere in the State of Andhra
+    Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  ask: Does anyone in your family own a pucca house?
+  review_status: encoded
+checks:
+- id: no-plot
+  text: Your family owns no house and no house plot anywhere in Andhra Pradesh, not even a kutcha
+    house.
+  clause: The beneficiary shall not have their own House/House Site anywhere in the State of Andhra
+    Pradesh.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  review_status: encoded
+- id: town-card
+  text: You may need a white ration card in towns too. The 2025 rules ask for one everywhere.
+  clause: The Annual Income (from all the sources) of the Household should not exceed Rs.3,00,000/-
+    (Rupees three lakhs only).
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  skip_when:
+    field: has_bpl_card
+    op: eq
+    value: true
+  review_status: encoded
+- id: not-helped-before
+  text: Your family has not already got a house or plot from a government housing scheme.
+  clause: The Beneficiary shall not have been covered in any previous Housing Scheme of the State/Central
+    Government.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  review_status: encoded
+- id: land
+  text: Your family has no more than 2.5 acres of wet land or 5 acres of dry land.
+  clause: The Beneficiary shall not have more than 2.5 acres of Wet Land or 5.00 acres of Dry Land.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  skip_when:
+    field: is_farmer_with_land
+    op: eq
+    value: false
+  review_status: encoded
+- id: new-size
+  text: You should ask for the Housing for All list. It now gives 3 cents in villages and 2 in towns;
+    the page describes the older scheme.
+  clause: One House Site Patta shall be issued for an extent of 1.5 Cents to an eligible household
+    in the name of the woman beneficiary of the house.
+  source_url: https://www.myscheme.gov.in/schemes/pi
+  review_status: encoded

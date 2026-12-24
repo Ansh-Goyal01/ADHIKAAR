@@ -1,0 +1,32 @@
+{
+ "scheme_id": "mvyspy",
+ "short_name": "MVYSPY",
+ "name": "Mukhyamantri Vishesh Yogyajan Sammaan Pension Yojana",
+ "category": "pension",
+ "level": "State/ UT",
+ "ministry": "",
+ "page_url": "https://www.myscheme.gov.in/schemes/mvyspy",
+ "references": [
+  {
+   "title": "Guidelines",
+   "url": "https://schemes.rajasthan.gov.in/scheme/detail/113"
+  },
+  {
+   "title": "Registration",
+   "url": "https://sso.rajasthan.gov.in/register"
+  },
+  {
+   "title": "Login",
+   "url": "https://sso.rajasthan.gov.in/signin"
+  }
+ ],
+ "fetched_at": "2026-12-24",
+ "sections": {
+  "details": "The Mukhyamantri Vishesh Yogyajan Samman Pension Yojana (MVSYS) stands as a testament to the commitment of the Government of Rajasthan towards the welfare of its citizens, particularly those with disabilities. Launched in 2013 under the auspices of the Department of Social Justice and Empowerment, this visionary scheme aims to extend crucial financial assistance to persons with disabilities (PwDs) across the state. It operates as a lifeline for individuals grappling with various disabilities, ensuring their financial security and enabling them to lead dignified lives. By providing a pension to eligible beneficiaries, MVSYS not only addresses the economic challenges faced by PwDs but also emphasizes inclusivity and equal opportunities. Through its implementation, the scheme not just disperses funds but fosters a culture of empathy and support, reaffirming the government's commitment to uplifting marginalized communities. In essence, MVSYS embodies the principles of social justice and empowerment, serving as a beacon of hope and resilience for individuals with disabilities in Rajasthan.",
+  "benefits": "**The following monthly pension will be provided:**\nAge CriteriaAmount75 Years or Less₹1,000/- per Month.75 Years or More₹1,250/- per Month.Leprosy Free Patient₹2,500/- per Month.Silicosis Disease Patient₹1,500/- per Month.",
+  "eligibility": "1. Beneficiary must be permanent resident of Rajasthan State.\n1. The beneficiary must have any one of the following disabilities:\n\n  - 40% or more disability (blindness, shortsightedness, locomotor disability, leprosy free, hearing loss, mental retardation, mental illness, dwarfism, eunuch)\n  - Dwarfism with height less than 3 feet 6 inches.\n  - Suffering from Eunuchism.\n  - Cured leprosy or Silicosis disease.\n\n1. Annual family income must not exceed ₹60,000/-",
+  "application": "### Application mode: Online\n\n> **Registration**\n\n**Step-1:** Applicant have to visit the [official portal](https://sso.rajasthan.gov.in/signin).\n**Step-2:** Click on the option “[Register](https://sso.rajasthan.gov.in/register)”.\n**Step-3:** Then you will be redirected to the SSO registration page. The registration page will appear with the following options.\n\n  -   Citizen\n\n**Step-4:** Choose the either one option from  the Jan Aadhaar Or Google to process further.\n\n  - Jan Aadhaar : Enter the Jan Aadhaar number, click on the ‘Next’ button,\n\n      - Select your name, the name of the head of the family and all the other members and\n      - Click on the ‘Send OTP’ button. Enter the ‘OTP’ and\n      - Click on the ‘Verify OTP’ button to Complete the registration.\n\n  - Google : Enter the Gmail ID, click on the ‘Next’ button,\n\n      - Enter the password.\n      - A new link appear on screen, now click on new SSO link.\n      - SSO id will appear on screen, now create the password.\n      - Enter Mobile number, click on registration.\n\n> **Apply**\n\n**Step-1:** Applicant have to visit the [official portal](https://sso.rajasthan.gov.in/signin).\n**Step-2:** After login, dashboard will open.\n**Step-3:** Click on “IFMS-RAJSSP” option.\n**Step-4:** In \"IFMS-RAJSSP\", click on \"Application Entry Request\".\n**Step-5:** Enter the \"Bhamashah Family ID\" and search.\n**Step-6:** Select the person name and scheme name.\n**Step-7:** Complete the Aadhaar Authentication and click on get details.\n**Step-8:** Provide the required details.\n            - Pensioner Details.\n            - Bank Details.\n            - Disability Details.\n            - Verification Details.\n            - Upload Documents.\n**Step-9:** Submit.",
+  "documents": "1. Aadhar Card Copy\n1. Jan Aadhar/Bhamashah Card Copy\n1. Birth Certificate.\n1. Income Certificate.\n1. Disability Certificate.\n1. Medical Certificate.\n1. Bank Account Details.",
+  "faq": "**Q: What is this scheme about?**\n\nA: The \"Mukhyamantri Vishesh Yogyajan Samman Pension Yojana\" (MVSYS) stands as a testament to the commitment of the Government of Rajasthan towards the welfare of its citizens, particularly those with disabilities\n\n**Q: Is there any Disability Percentage ?**\n\nA: Applicant should be Disabled and Disability Percentage should be more than 40%.\n\n**Q: Will the benefit of this scheme be provided to all the citizens of the state?**\n\nA: No, the benefit of this scheme will be provided only to unmarried daughters of the labor family of Rajasthan state.\n\n**Q: Is there a income Criteria in this scheme?**\n\nA: The Annual Income of Beneficiary Family should not be more than [?]60,000/-.\n\n**Q: Is there an application fee?**\n\nA: Fees for Chief Minister Specially Abled Samman Pension Scheme is [?]33/- . Payment of fees can be done through E-Mitra.\n\n**Q: What is DBT?**\n\nA: DBT stands for Direct Benefit Transfer. It is a mechanism used by governments to transfer financial assistance or subsidies directly to the bank accounts of beneficiaries.\n\n**Q: What is Bhamashah Card ?**\n\nA: The Bhamashah card provided by this yojana is linked to a bank account in the name of the housewife. The card also provides women with biometric identification and core banking functions, as well as a variety of cash benefits that are directly transferred to their bank account.\n\n**Q: Can applicants from outside Rajasthan apply for the scheme?**\n\nA: No.\n\n**Q: What is IFSC code?**\n\nA: The IFSC code uniquely identifies a specific bank branch participating in electronic fund transfer systems in India.\n\n**Q: Is there a Payment Frequency?**\n\nA: Pension will be provided on monthly basis."
+ }
+}

@@ -1,0 +1,127 @@
+scheme_id: oadp
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Puducherry
+  clause: The Government of Puducherry introduced Old Age And Destitute Pension Scheme to extend a
+    helping hand by way of monthly financial assistance to Old Age Persons/Widows/ Deserted Women/
+    Unmarried Women and Enuches
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  ask: Are you a permanent resident of Puducherry?
+  self_declared: true
+  verify_hint: Keep proof that you live in Puducherry ready, such as a domicile or residence certificate.
+  review_status: encoded
+- id: who
+  kind: require
+  when:
+    any:
+    - field: age
+      op: gte
+      value: 55
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - any:
+        - field: marital_status
+          op: eq
+          value: widowed
+        - field: marital_status
+          op: eq
+          value: divorced
+    - all:
+      - field: gender
+        op: eq
+        value: female
+      - field: marital_status
+        op: eq
+        value: single
+      - field: age
+        op: gte
+        value: 40
+    - all:
+      - field: gender
+        op: eq
+        value: other
+      - field: age
+        op: gte
+        value: 21
+  clause: Old Age both men and Women above fifty-five years. Widows above 18 years of age. Deserted
+    Women consecutively deserted for the past seven years. Unmarried Women above 40 years. Transgender
+    above 21 years.
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  ask: Are you 55 or older, a widow, a woman left by her husband, an unmarried woman over 40, or transgender?
+  review_status: encoded
+- id: income
+  kind: require
+  when:
+    any:
+    - field: annual_family_income_inr
+      op: lte
+      value: 75000
+    - field: applicant_monthly_income_inr
+      op: lte
+      value: 6250
+  clause: Income certificate ( Not Exceeding ₹75,000/-).
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  ask: Will your income certificate show ₹75,000 a year or less?
+  review_status: encoded
+checks:
+- id: deserted
+  text: Your husband left you at least 7 years ago. The MLA and the anganwadi worker must certify
+    it.
+  clause: Deserted Women consecutively deserted for the past seven years.
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  skip_when:
+    any:
+    - field: age
+      op: gte
+      value: 55
+    - any:
+      - field: marital_status
+        op: eq
+        value: widowed
+      - field: marital_status
+        op: eq
+        value: single
+    - field: gender
+      op: eq
+      value: other
+  review_status: encoded
+- id: whose-income
+  text: Your income certificate must show ₹75,000 or less. Ask whether they count only your income
+    or the whole family’s.
+  clause: Income certificate ( Not Exceeding ₹75,000/-).
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  skip_when:
+    field: annual_family_income_inr
+    op: lte
+    value: 75000
+  review_status: encoded
+- id: other-pension
+  text: You should ask first if you already get another government pension. You may not be allowed
+    both.
+  clause: Depending on the rules and regulations of the pension scheme, some individuals might be
+    eligible to receive multiple pensions.
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  skip_when:
+    field: receives_other_govt_pension
+    op: eq
+    value: false
+  review_status: encoded
+- id: waiting
+  text: You may have to wait. New people are added in batches, when there are free places and money.
+  clause: The selection is periodical and depends on the vacancies and on the availability of funds.
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  review_status: encoded
+- id: amount
+  text: 'You get more than the page says: ₹2,000 a month below 60, ₹2,500 from 60 and ₹3,500 from
+    80.'
+  clause: ₹1500/- per month for Old Age Persons, Destitute women, Widows, and Transgender with age
+    less than 60 years.
+  source_url: https://www.myscheme.gov.in/schemes/oadp
+  review_status: encoded

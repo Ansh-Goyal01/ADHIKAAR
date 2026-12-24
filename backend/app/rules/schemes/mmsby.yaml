@@ -1,0 +1,28 @@
+scheme_id: mmsby
+version: '2026-12-24'
+rules:
+- id: resident
+  kind: require
+  when:
+    field: state
+    op: eq
+    value: Punjab
+  clause: Residents of Punjab.
+  source_url: https://www.myscheme.gov.in/schemes/mmsby
+  ask: Are you a permanent resident of Punjab?
+  self_declared: true
+  verify_hint: Keep proof that you live in Punjab ready, such as a domicile or residence certificate.
+  review_status: encoded
+checks:
+- id: everyone
+  text: The scheme page still lists only some groups. Since January 2026 every Punjab family can register,
+    and the cover is ₹10 lakh a year.
+  clause: Applicants should be from the following categories
+  source_url: https://www.myscheme.gov.in/schemes/mmsby
+  review_status: encoded
+- id: voter
+  text: The adults in your family have a Punjab voter card. It is asked for, with Aadhaar, when you
+    register.
+  clause: All the eligible resident of Punjab.
+  source_url: https://www.myscheme.gov.in/schemes/mmsby
+  review_status: encoded
