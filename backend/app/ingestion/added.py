@@ -1,7 +1,7 @@
 """The schemes added in December 2026: data/added_schemes.yaml.
 
-AI wrote and checked their rules, and no person has read them yet. The rules
-engine therefore never calls one of them more than "likely".
+AI wrote and checked their rules. Until a person has read a scheme's rules, the
+rules engine never calls it more than "likely".
 """
 
 from functools import lru_cache
@@ -16,9 +16,17 @@ ADDED = settings.corpus_dir.parent / "added_schemes.yaml"
 
 @lru_cache(maxsize=1)
 def added_schemes() -> list[SchemeSource]:
-    schemes = yaml.safe_load(ADDED.read_text(encoding="utf-8"))["schemes"]
+    listed = yaml.safe_load(ADDED.read_text(encoding="utf-8"))
+    entries = [
+        (slug, entry, category)
+        for category, schemes in listed["schemes"].items()
+        for slug, entry in schemes.items()
+    ] + [
+        (slug, entry, entry["category"])
+        for schemes in listed.get("states", {}).values()
+        for slug, entry in schemes.items()
+    ]
     return [
         SchemeSource(slug=slug, short_name=entry["short"], name=entry["name"], category=category)
-        for category, entries in schemes.items()
-        for slug, entry in entries.items()
+        for slug, entry, category in entries
     ]
