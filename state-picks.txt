@@ -1,0 +1,278 @@
+aniwps|state|ANIWPS|The Andaman & Nicobar Islands Widow Pension Scheme
+anioaas|state|ANIOAAS|The Andaman & Nicobar Islands Old Age Assistance Scheme
+anidas|state|ANIDAS|The Andaman & Nicobar Islands Disability Allowance Scheme
+ds-aandn|state|DS-A&N|Dulari Scheme
+anishi|state|ANISHI|Andaman & Nicobar Islands Scheme for Health Insurance
+aniadws|state|ANIADWS|The Andaman & Nicobar Islands Allowance to Destitute Women Scheme
+ioap|state|IOAP|INDIRAMMA Old Age Pension (Rural)
+ioap-u|state|IOAP-U|INDIRAMMA Old Age Pension (Urban)
+iwp-andhra|state|IWP-ANDHRA|INDIRAMMA Widow Pension (Rural)
+idp-andhra|state|IDP-ANDHRA|INDIRAMMA Disabled Pension (Rural)
+pi|state|PI|Pedalandariki Illu
+kpsap|state|KPSAP|Kalyanamastu Pathakam Scheme - Andhra Pradesh
+fseg|state|FSEG|Farmer Suicide Ex-Gratia
+solap|state|SOLAP|Sanction of Laptops - Andhra Pradesh
+cmaay|state|CMAAY|Chief Minister Arogya Arunachal Yojana
+dk|state|DK|Dulari Kanya
+cmfccs|state|CMFCCS|Chief Minister’s Free Cancer Chemotherapy Scheme
+cm-sky|state|CM-SKY|Chief Minister’s Shasakt Kisan Yojana
+sasstsap|state|APSSS|Arunachal Pradesh State Stipend Scheme
+dduby|state|Dduby|Deen Dayal Upadhyaya Bunkar Yojana
+aos|state|ORUNODOI 3.0|Orunodoi 3.0
+mmnm|state|MMNM|Mukhya Mantrir Nijut Moina Aasoni
+skksbpa|state|SKKSBPA|Swahid Kushal Konwar Sarbajanin Briddha Pension Achoni
+aan|state|AAN|Assam Arogya Nidhi Scheme
+ags|state|AGS|Arundhati Gold Scheme
+naari|state|Naari|Swanirbhar Naari
+sps-assam|state|SPS-ASSAM|Silpi Pension Scheme - Assam
+mbspy|state|MBSPY|Mukhyamantri Balika (Snatak) Protsahan Yojana
+lbsspy|state|LBSSPY|Lakshmi Bai Samajik Suraksha Pension Yojana
+mvpy-bihar|state|MVPY-BIHAR|Mukhyamantri Vridhjan Pension Yojna
+mkvy|state|MKVY|Mukhyamantri Kanya Vivah Yojana
+bdps|state|BDPS|Bihar Disability Pension Scheme
+mnssby|state|MNSSBY|Mukhyamantri Nischay Swayam Sahayata Bhatta Yojna
+bsccs|state|BSCCS|Bihar Student Credit Card Scheme
+cmkuy|state|CMKUY|Chief Minister Kanya Utthan Yojana
+mmuyb|state|MMUYB|Mukhyamantri Mahila Udyami Yojana
+kaay|state|KAAY|Kabir Anthyesthi Anudan Yojana
+oapc|state|OAPC|Old Age Pension - Chandigarh
+ptwadwc|state|PTWADWC|Pension To Widows And Destitute Women-Chandigarh
+disabled-pension|state|PTTDP|Pension To The Disabled Person
+marriage-of-daughter-of-sc-widow|state|FAMDW|Financial Assistance for the Marriage of Daughters of Widows/Destitute Women belonging to the Scheduled Caste
+mvy|state|MVY|Mahtari Vandan Yojana
+cmpsmp|state|CMPS|Chief Minister Pension Scheme
+ssps|state|SSPS|Social Security Pension Scheme
+cmkvy|state|CMKVY|Chhattisgarh Mukhyamantri Kanya Vivah Yojana
+nsycg|state|NSYCG|Noni Suraksha Yojana
+uea|state|UEA|Unemployment Allowance
+ssychh|state|SSYCHH|Sukhad Sahara Yojana
+psw|state|PSW|Pension Scheme to Widow- DNH & DD
+psoap|state|PSOAP|Pension Scheme to Old Age Persons (Senior Citizen)-DNH&DD
+psdp|state|PSDP|Pension Scheme to Disabled Persons (Divyangjan)- DNH & DD
+dds|state|DDS|Dikri Development Scheme-DNH&DD
+oaa|state|OAA|Old Age Assistance
+dpswdwp|state|DPSWD(WP)|Delhi Pension Scheme To Women In Distress (Widow Pension)
+famdpwog|state|FAMDPWOG|Financial Assistance For The Marriage Of Daughters Of Poor Widows And Orphan Girls
+dlbs|state|DLBS|Delhi Lakhpati Bitiya Scheme
+dak|state|DAK|Delhi Arogya Kosh
+mtyyd|state|MTYYD|Mukhyamantri Tirth Yatra Yojana - Delhi
+fawdsddaw|state|WDMS|Widow Daughter Marriage Scheme
+hesdgs|state|HESDGS|Higher Education And Skill Development Guarantee Scheme
+gas|state|GAS|Griha Aadhar Scheme
+lls-g|state|LLS-G|Laadli Laxmi Scheme
+fimdgc|state|FIMDGC|Financial Incentives To Mothers Who Deliver A Girl Child (Mamta)
+ddssy|state|DDSSY|Deen Dayal Swasthya Seva Yojana
+aay-goa|state|Aay-goa|Atal Asra Yojana
+ses-goa|state|Ses-goa|Self Employment Scheme - Goa
+gspsg|state|GSPSG|Ganga Swarupa Pension Scheme
+nlygg2|state|NLYGU|Namo Laxmi Yojana
+nss-g|state|NSS-G|NAMO Shree Scheme
+vdy|state|VDY|Vahli Dikri Yojana
+pmpy|state|PMPY|Palak Mata-Pita Yojana
+mysy|state|MYSY|Mukhyamantri Yuva Swavalamban Yojana
+fadedp|state|FADEDP|Financial Assistance to Destitute Elderly and Disabled Person
+kbnmyg|state|KBNMYG|Kunwar Bai Nu Mameru Yojana Gujarat
+sss-gujarat|state|SSS-GUJARAT|Sant Surdas Scheme
+mmyg|state|MMYG|Mukhyamantri Matrushakti Yojana
+oasas|state|OASAS|Old Age Samman Allowance
+ptwadw|state|PTWADW|Pension to Widows and Destitute Women
+hdps|state|HDPS|Haryana Divyang Pension Scheme
+mmvsy|state|MMVSY|Mukhya Mantri Vivah Shagun Yojna
+abhb|state|ABHB|Aapki Beti Hamari Beti
+dayalu|state|DAYALU|Deen Dayal Upadhyaya Antyodaya Parivar Suraksha Yojana (DAYALU)
+fadcs|state|FADCS|Financial Assistance To Destitute Children Scheme
+ueas|state|UAEUYS|Unemployment Allowance for the Educated Unemployed Youth Scheme
+lssas|state|LSSAS|Ladli Social Security Allowance Scheme
+dayalu-ii|state|DAYALU-II|Deen Dayal Upadhyaya Antyodaya Parivar Suraksha Yojana (DAYALU-II)
+igpbssny|state|IGPBSSNY|Indira Gandhi Pyari Behna Sukh-Samman Nidhi Yojana
+wdenp|state|WDENP|Widow/Abandoned/Single Woman Pension Scheme
+ops|state|OPS|Old-Age Pension Scheme
+sara|state|DRAS|Disability Relief Allowance Scheme
+himcare|state|MMHHCC-HIMCARE|Mukhya Mantri Himachal Health Care Scheme-HIMCARE
+msay|state|MSAY|Mukhyamantri Sukh Ashray Yojana
+mmky|state|MMKY|Mukhya Mantri Kanyadaan Yojana
+bhay|state|BHAY|Beti Hai Anmol Yojana
+uas|state|UAS|Unemployment Allowance Scheme
+sy|state|SY|Shagun Yojana
+mmsy|state|MMSY|Mukhya Mantri Sahara Yojana
+isss-wid|state|ISSS-WID|Integrated Social Security Scheme - Women In Distress
+isss-oap|state|ISSS-OAP|Integrated Social Security Scheme - Old Age Pension
+isss-ppcp|state|ISSS-PPCP|Integrated Social Security Scheme - Pension For Physically Challenged Persons
+smaspg|state|SMASPG|State Marriage Assistance Scheme For Poor Girls
+lbs|state|LBS|Ladli Beti Scheme
+isss-pot|state|ISSS-POT|Integrated Social Security Scheme - Pension For Transgender
+jmmsy|state|JMMSY|Jharkhand Mukhyamantri Maiya Samman Yojana
+spy|state|SPY|Sarvajan Pension Yojana
+mrnmspy|state|MRNMSPY|Mukhyamantri Rajya Nirashrit Mahila Samman Pension Yojana
+spksy|state|SPKSY|Savitribai Phule Kishori Samriddhi Yojana
+aay|state|AAY|Abua Awas Yojana
+gsccs|state|GSCCS|Guruji Student Credit Card (GSCC) Scheme
+massy|state|MASSY|Mukhyamantri Abua Swasthya Suraksha Yojana
+mmssyj|state|MMSSYJ|Mukhyamantri Swasthya Sahayata Yojana Jharkhand
+mgbuy|state|MGBUY|Mukhyamantri Gambhir Bimari Upchar Yojana
+gls|state|GLS|Griha Lakshmi Scheme
+bys|state|BYS|Bhagyalaxmi Scheme
+us|state|US|Udyogini Scheme
+vfas|state|VFASS|Vidyasiri food And Accommodation Scholarship Scheme
+aels|state|AELS|Arivu Education Loan Scheme
+ssws|state|SSWS|Shramashakthi Special Women's Scheme
+iftsm|state|Iftsm|Incentive For The Simple Marriage
+as-fadw|state|AS-FADW|Abhayakiranam Scheme-Financial Assistance To Destitute Widows
+ak|state|AK|Aswasakiranam
+sdas|state|SDAS|Scholarship For Differently Abled Students
+s-kerala|state|S-kerala|Snehasparsham
+mswr|state|Mswr|Mangalya Scheme For Widow Remarriage
+css|state|Css|Cancer Suraksha Scheme
+seloanwomen|state|SELOANWOMEN|Self-Employment loan scheme for Minority Widows, Divorcees / Abandoned Women
+eacwhf-kerala|state|EACWHF-KERALA|Educational Assistance to Children of Women Headed Families
+ibhrs|state|IBHRS|Imbichi Bawa Housing Renovation Scheme
+issspwd|state|ISSSPWD|Integrated Social Security Scheme: Pension for Women in Distress
+isssoap|state|ISSSOAP|Integrated Social Security Scheme: Old Age Pension
+isssppcp|state|ISSSPPCP|Integrated Social Security Scheme: Pension to Physically Challenged Persons
+smas|state|SMAS|State Marriage Assistance Scheme
+wspsl|state|UTLPSW|Union Territory of Lakshadweep Pension Scheme for Widows
+oaspsl|state|UTLPSOA|Union Territory of Lakshadweep Pension Scheme for Old Age
+sapsp|state|UTLPSSAP|Union Territory of Lakshadweep Pension Scheme for Specially Abled Persons
+aldspsl|state|UTLPSSLD|Union Territory of Lakshadweep Pension Scheme for Abandoned Ladies/Destitute
+lkdss|state|LKDSS|Lakshadweep Scholarship Scheme
+cmlby|state|CMLBY|Chief Minister Ladli Behna Yojana
+lly|state|LLY|Ladli Laxmi Yojana
+mkvymp|state|MKVYMP|Mukhyamantri Kanya Vivaah / Nikaah Yojana
+mmkvymp|state|MMKVYMP|Mukhyamantri Kanya Vivah Yojana- Madhya Pradesh
+mkkpy|state|MKKPY|Mukhyamantri Kalyakani Pension Yojana
+sssvpy|state|SSSVPY|Samagra Samajik Suraksha Vridhavastha Pension Yojana
+mmvy|state|MMVY|Mukhyamantri Medhavi Vidhyarti Yojana
+mjsyakm|state|MJSYAKM|Mukh‍yamantri Janakal‍yaan (Sambal 2.0) Yojana (Asangathit Karmakaar Man‍da)
+gkb|state|GKB|Gaon Ki Beti
+ssspy|state|SSSPY|Samagr Samajik Suraksha Pension Yojana
+mmlby|state|MMLBY|Mukhyamantri - Majhi Ladki Bahin Yojana
+sgngs|state|SGNGS|Sanjay Gandhi Niradhar Grant Scheme
+sbssps|state|SBSSPS|Shravanbal Seva State Pension Scheme
+mjpjay|state|MJPJAY|Mahatma Jyotirao Phule Jan Arogya Yojana
+namo-shetkari-mahasanman-nidhi-yojana|state|NAMO SHETKARI MAHASANMAN NIDHI YOJANA|Namo Shetkari Mahasanman Nidhi Yojana
+gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana|state|GOPINATH MUNDE SHETKARI APGHAT SURAKSHA SANUGRAH AUDHAN YOJANA|Gopinath Munde Shetkari Apghat Suraksha Sanugrah Audhan Yojana
+rassnb|state|RASSNB|Ramai Awas (Gharkul) Scheme for SC & Nav-Buddha (Urban and Rural)
+igteicm|state|IGTEICM|Incentive given to Encourage Inter caste Marriages
+fat75opd|state|FAT75OPD|Financial Assistance to 75% or Permanent Disability
+fapnw|state|FAPNW|Financial Assistance To Poor & Needy Widow Women
+inyts|state|INYTS|IMA Nongthangleima Yaipha Tengbang Scheme
+cmst|state|CMST|Chief Ministergi Shotharabasingi Tengbang
+ueeupwd|state|UEEUPWD|Unemployment Allowance To The Educated Unemployed Persons With Disabilities
+iamdp|state|IAMDP|Incentive Award For Marriage With Disabled Person
+cmcsrs|state|CMCSRS|Chief Minister’s College Students Rehabilitation Scheme (CMCSRS)
+smsm|state|Smsm|State Merit Scholarship Manipur
+cmhap|state|CMHAP|Chief Minister Housing Assistance Programme
+cmss|state|CMSS|Chief Minister's Scholarship Scheme
+rtfd|state|RTFD|Rehabilitation Treatment For The Disabled
+focuss|state|FOCUSS|FOCUS Scheme (Farmers Collectivization For Upscaling Production and Marketing System)
+bas|state|BAS|Border Areas Scholarship
+fs|state|FS|Free Studentship
+sdp|state|SDP|State Disability Pension
+steu|state|STEU|Stipend to Educated Unemployed
+pmms|state|PMMS|Post Matric Merit Scholarship
+wsosdp|state|WSOSDP|Welfare Services for Other Socially Disabled Persons (Senior Citizens & Destitute)
+giatb|state|GIATB|Grant-in-aid (TB)
+mbkhhs|state|MBKHHS|Mizoram Bana Kaih (Handholding) Scheme
+mrf|state|MRF|Mizoram Research Fellowship
+hssm|state|HSSM|Handicapped Students Stipend Mizoram
+wsfw|state|WSFW|Welfare Services for Women
+cmhisn|state|CMHISN|Chief Minister’s Health Insurance Scheme - Nagaland
+nsms|state|NSMS|Nagaland State Merit Scholarship
+sdsspd|state|SDS(SPD)|State Disability Scholarship (Scholarship for Persons with Disabilities)
+pmsscsn|state|PMSSCSN|Post Matric Scholarship To Scheduled Tribe Students Of Nagaland
+stssts|state|STSSTS|State Technical Scholarship for ST Student
+cmmfi|state|CMMFI|Chief Minister's Micro Finance Initiative
+subhadra|state|SUBHADRA|SUBHADRA
+mbpy|state|MBPY|Madhu Babu Pension Yojana
+kalia|state|KALIA|Krushak Assistance For Livelihood And Income Augmentation
+mamata|state|MS-ODISHA|Mamata Scheme
+bsky-chcsgh|state|BSKY|Biju Swasthya Kalyan Yojana
+agy|state|AGY|Antyodaya Gruha Yojana: Construction of New House
+mksyodisha|state|MKSYODISHA|Mukhyamantri Kalakar Sahayata Yojana
+ostf|state|OSTF|Odisha State Treatment Fund
+bysy|state|BYSY|Biju Yuva Sashaktikaran Yojana
+oadp|state|Oadp|Old Age And Destitute Pension
+gmawd|state|GMAWD|Grant of Marriage Allowance to the Widow's Daughter
+haps|state|Haps|Hiv / Aids Pension Scheme
+a-pudu|state|A-PUDU|ARAVANAIPPU
+gfampmblpl|state|GFAMPMBLPL|Grant of Financial Assistance for Performance of Marriage of Poor Brides Living Below Poverty Line
+gifogc-fp|state|GIFOGC-FP|Grant of Incentive to the Family having One Girl/Two Girl Children and Parents who have undergone Family Planning
+fdrdap|state|FDRDAP|Free Distribution of Rice to Differently Abled Persons
+fampscb|state|FAMPSCB|Financial Assistance for Marriage of Poor Scheduled Caste Brides
+eacw|state|EACW|Educational Allowances to the Children of Widows
+oapsp|state|Oapsp|Old Age Pension Scheme - Punjab
+wdwps|state|Wdwps|Widow / Destitute Women Pension Scheme - Punjab
+dpps|state|Dpps|Disabled Person Pension Scheme - Punjab
+dcps|state|Dcps|Dependent Children Pension Scheme - Punjab
+asd|state|ASD|Ashirwad
+mmsby|state|MMSBY|Mukhmantri Sehat Bima Yojana
+bnlbks|state|BNLBKS|Bebe Nanki Laadli Beti Kalyan Scheme
+cbtfw60ya-p|state|CBTFW60YA-P|Concessional Bus Travel Facility to Women above 60 years of age- Punjab
+mvspy|state|MVSPY|Mukhyamantri Vriddhjan Samman Pension Yojana
+cmenspy|state|CMENSPY|Chief Minister Ekal Nari Samman Pension Yojana
+mvyspy|state|MVYSPY|Mukhyamantri Vishesh Yogyajan Sammaan Pension Yojana
+slesvkspy|state|SLSVKP|Suraksha Laghu Evan Simant Vriddhajan Krishak Samman Pension Yojana
+maayr|state|MAAYR|Mukhyamantri Ayushman Aarogya Yojana
+lpy|state|LPY|Laado Protsahan Yojana
+ps|state|PS|Palanhar Scheme
+mky|state|MKY|Mukhyamantri Kanyadaan Yojana
+kbbmcss|state|KBBMCSS|Kali Bai Bheel Medhavi Chhatra Scooty Scheme
+aby|state|ABY|Aapki Beti Yojana
+ignoaps-sikkim|state|IGNOAPS-SIKKIM|Indira Gandhi National Old Age Pension Scheme - Sikkim
+cmdps-sikkim|state|CMDPS-SIKKIM|Chief Minister's State Disability Pension Scheme - Sikkim
+suwps|state|SUWPS|Sikkim Unmarried Women Pension Scheme
+cmses|state|CMSES|Chief Minister's Self Employment Scheme
+cmeas|state|CMEAS|Chief Ministers’ Education Assistance Scheme
+ssbs|state|SSBS|Samajik Sewa Bhatta Scheme
+hcmmsss|state|HCMMSS-SIKKIM|Hon’ble Chief Minister’s Merit Scholarship Scheme-Sikkim
+su-swastha-yojana|state|SU-SWASTHA YOJANA|Su-Swastha Yojana
+sgssds|state|SGSSDS|Sikkim Grant of Scholarship to Students with Disabilities Scheme
+pudhumai-penn-scheme|state|PUDHUMAI PENN SCHEME|Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme
+dwps|state|DWPS|Destitute Widow Pension Scheme
+daps|state|DAPS|Differently Abled Pension Scheme
+cmchis-tn|state|CMCHIS-TN|Chief Minister’s Comprehensive Health Insurance Scheme - Tamil Nadu
+cmgcpsi|state|CMGCPSI|Chief Minister’s Girl Child Protection Scheme-I
+cmgcpsii|state|CMGCPSII|Chief Minister’s Girl Child Protection Scheme-II
+uyegp|state|Uyegp|Unemployed Youth Employment Generation Programme
+ptupiwoa50yaa|state|PTUPIWOA50YAA|Pension to Unmarried Poor, Incapacitated Women of Age 50 years and above
+ddwps|state|DDWPS|Destitute/Deserted Wives Pension Scheme
+tnztbtsfw|state|ZTBTSFW|Zero Ticket Bus Travel Scheme for Women
+ignoapstn|state|IGNOAPSTN|Indira Gandhi National Old Age Pension Scheme -Tamil Nadu
+klp|state|KLP|Kalyana Lakshmi Pathakam
+sms|state|SMS|Shaadi Mubarak Scheme
+rythu-bima|state|RYTHU BIMA|Rythu Bima Scheme
+daaa|state|DAAA|Disability Aids and Appliances - Telangana
+cmossm|state|CMOSSM|Chief Minister's Overseas Scholarship Scheme for Minorities
+kcr-nutrition-kit|state|KCRNK|KCR Nutrition Kit
+mjpovnbcebcs|state|MJPOVNBCEBCS|Mahatma Jyothiba Phule Overseas Vidya Nidhi for BC and EBC Students
+farmer-insurance|state|LICF|₹ 5 Lakh Insurance Cover To Farmers
+mssp-vm|state|MSSP-VM|Mukhyamantri Samajik Sahayata Prakalpa - Vulnerable Women
+mssp-oai|state|MSSP-OAI|Mukhyamantri Samajik Sahayata Prakalpa - Old and Infirm
+mssp-pws|state|MSSP-PWS|Mukhyamantri Samajik Sahayata Prakalpa - Persons with Disabilities
+tsigc|state|TSIGC|Tripura Scheme For Incentive To Girl Child
+mmus|state|MMU|Mukhyamantri Matrupushti Uphar
+mkay|state|MKAY|Mukhyamantri Konya Atmonirbhor Yojana
+pscp|state|PSCP|Pension Scheme for Cancer Patients
+oap|state|OAPS|Old Age Pension Scheme - Uttarakhand
+uwps|state|DWPSUK|Destitute Widow Pension Scheme - Uttarakhand
+dpsuk|state|DPSUK|Divyang Pension Scheme - Uttarakhand
+dwp|state|DWPS-UK|Deserted Women Pension Scheme
+mmkyu|state|MMMKYUK|Mukhyamantri Mahalakshmi Kit Yojana
+gsfmoddw|state|GMDDW|Grant for the Marriage of Daughter of Destitute Widow
+gsfmssg|state|GMDSCI|Grant for Marriage of Daughters of Scheduled Caste Individuals
+ngy|state|NGY|Nandaa Gaura Yojana
+mmsy-uk|state|MMSY-UK|Mukhyamantri Swarozgar Yojana - Uttarakhand
+kpy|state|FPSUK|Farmer Pension Scheme
+lbs-wb|state|LBS-WB|Lakshmir Bhandar Scheme
+aywb|state|AYWB|Annapurna Yojana
+wbkanyashree|state|WBKANYASHREE|Kanyashree Prakalpa
+wbrupashree|state|RPWB|Rupashree Prakalpa
+oapwb|state|OAPWB|Old Age Pension
+wpwb|state|WPWB|Widow Pension-West Bengal
+ms|state|MS|Manabik Scheme
+kbs|state|KBS|Krishak Bandhu Scheme
+wbsccs|state|WBSCCS|West Bengal Student Credit Card Scheme
+byswb|state|BYSWB|Banglar Yuba Sathi
+obs|state|OBS|Toposili Bandhu (Old Age Pension) Scheme
+jjoaps|state|JJOAPS|Jai Johar (Old Age Pension) Scheme
+wbsishusathi|state|WBSISHUSATHI|Sishu Saathi
