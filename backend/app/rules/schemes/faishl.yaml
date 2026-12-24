@@ -11,7 +11,7 @@ rules:
     attributable peacetime casualty (all ranks).
   source_url: https://www.myscheme.gov.in/schemes/faishl
   ask: Is, or was, someone in your family a soldier?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: war
   text: The death or disability was in war, or was caused by service in peacetime.

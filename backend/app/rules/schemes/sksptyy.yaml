@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     The monthly salary (basic salary + dearness allowance) of the worker should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sksptyy
   ask: Does anyone in your family work in a registered factory on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: six-months
   text: The worker has been in the job for at least six months.

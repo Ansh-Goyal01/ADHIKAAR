@@ -18,7 +18,7 @@ rules:
     National Award/ Merit Certificate/ State Award/ any other bigger award.
   source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
   ask: Are you a craftsperson?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
     be relaxed in the case of artisans with disabilities
   source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
     year.
   source_url: https://www.myscheme.gov.in/schemes/nhdp-dba-saic
   ask: Do you earn ₹1,00,000 a year or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: award
   text: You have won a Shilp Guru, National or State award, or a merit certificate, for your craft.

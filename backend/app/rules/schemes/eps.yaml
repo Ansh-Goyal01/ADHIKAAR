@@ -25,7 +25,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/eps
   ask: Do you have a PF account and are 50 or older or disabled, or has a PF member in the family
     died?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: ten-years
   text: It is a PF account with at least 10 years of service. One month is enough for a disability

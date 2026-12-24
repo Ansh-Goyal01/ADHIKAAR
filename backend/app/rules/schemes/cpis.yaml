@@ -10,7 +10,7 @@ rules:
   clause: individual farmers/growers offering at least 5 healthy nuts-bearing palms for insurance
   source_url: https://www.myscheme.gov.in/schemes/cpis
   ask: Does your family grow crops?
-  review_status: encoded
+  review_status: verified
 - id: coconut-state
   kind: require
   when:
@@ -82,7 +82,7 @@ rules:
     Company and implementing State Governments.
   source_url: https://www.myscheme.gov.in/schemes/cpis
   ask: Which state do you live in?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: five-palms
   text: You have at least 5 healthy coconut palms that bear nuts, all in one place. Newer rules may

@@ -11,7 +11,7 @@ rules:
     25 boars.
   source_url: https://www.myscheme.gov.in/schemes/ppe
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: rural-or-animals
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The applicant should be an Individual Entrepreneur
   source_url: https://www.myscheme.gov.in/schemes/ppe
   ask: Do you farm, keep animals or live in a village?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: A one-time capital subsidy of 50% of the total project cost, up to ₹30 lakh, will be provided
   source_url: https://www.myscheme.gov.in/schemes/ppe
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: size
   text: You will start a breeding farm. The scheme page says at least 100 sows and 25 boars. The 2025

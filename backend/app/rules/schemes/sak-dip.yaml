@@ -10,7 +10,7 @@ rules:
   clause: Specially-abled students have a disability of not less than 40%.
   source_url: https://www.myscheme.gov.in/schemes/sak-dip
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     year of the diploma-level course through lateral entry
   source_url: https://www.myscheme.gov.in/schemes/sak-dip
   ask: Are you studying for a diploma?
-  review_status: encoded
+  review_status: verified
 - id: first-year
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     year of the diploma-level course through lateral entry
   source_url: https://www.myscheme.gov.in/schemes/sak-dip
   ask: Are you in the first year (or second year by lateral entry)?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     current financial year.
   source_url: https://www.myscheme.gov.in/schemes/sak-dip
   ask: Is your family's yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -60,7 +60,7 @@ rules:
   ask: Do you already get another government scholarship?
   if_unknown: confirm
   confirm_text: You do not already get another government scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: aicte
   text: Your college is approved by AICTE.

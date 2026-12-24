@@ -10,7 +10,7 @@ rules:
   clause: Applicant must be an ESM/ widow/Orphan dependent.
   source_url: https://www.myscheme.gov.in/schemes/rmewf-education
   ask: Is someone in your family an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class
   text: It is for the first two children, in Class 1 to 12 or an ordinary (not professional) degree,

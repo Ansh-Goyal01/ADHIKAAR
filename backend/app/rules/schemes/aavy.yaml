@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: family
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/aavy
   ask: Is anyone in your family a registered construction worker, or is there a child who has lost
     a parent?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-age
   text: The child is passing Class 5 or Class 8 this year and will sit the entrance exam. Forms for

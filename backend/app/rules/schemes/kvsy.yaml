@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     latest duly registered members of the board
   source_url: https://www.myscheme.gov.in/schemes/kvsy
   ask: Is anyone in your family registered with the construction workers' board?
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
   clause: financial assistance for marriageable daughters of beneficiary registered labourers
   source_url: https://www.myscheme.gov.in/schemes/kvsy
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: wedding
   text: The bride is the worker or the worker’s daughter, 18 or older, and the groom is 21 or older.

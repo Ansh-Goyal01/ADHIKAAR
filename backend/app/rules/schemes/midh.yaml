@@ -14,7 +14,7 @@ rules:
   clause: Individual Farmers
   source_url: https://www.myscheme.gov.in/schemes/midh
   ask: Does your family farm?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: component
   text: You want to grow fruit, vegetables, root crops, flowers, spices, mushrooms, coconut, cashew,

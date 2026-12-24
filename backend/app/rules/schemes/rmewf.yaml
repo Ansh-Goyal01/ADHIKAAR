@@ -10,7 +10,7 @@ rules:
   clause: Applicant must be a non-pensioner ESM or his widow.
   source_url: https://www.myscheme.gov.in/schemes/rmewf
   ask: Is someone in your family an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-pension
   text: You are an ex-serviceman without a pension, or his widow.

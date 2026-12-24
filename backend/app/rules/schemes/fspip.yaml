@@ -11,7 +11,7 @@ rules:
     qualification, or income level.
   source_url: https://www.myscheme.gov.in/schemes/fspip
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: course
   text: You take a paid IT course on FutureSkills Prime. You pay first, pass the test, and claim within

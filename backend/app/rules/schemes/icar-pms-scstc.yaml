@@ -15,7 +15,7 @@ rules:
     by the Government of India.
   source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
   ask: Are you SC or ST?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
     degree programmes of Agriculture & Allied Sciences will be eligible for this scholarship.
   source_url: https://www.myscheme.gov.in/schemes/icar-pms-scstc
   ask: Are you studying for a degree?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -43,7 +43,7 @@ rules:
   ask: Do you already get another scholarship?
   if_unknown: confirm
   confirm_text: You get no other scholarship and have no part-time job.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: agriculture
   text: You study agriculture or a related subject at an agricultural university.

@@ -10,7 +10,7 @@ rules:
   clause: aims to support youth who wish to undergo skill training programmes in the country
   source_url: https://www.myscheme.gov.in/schemes/sl
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: admission
   text: You have a place on a skill course at an ITI, polytechnic, college or NSDC training centre.

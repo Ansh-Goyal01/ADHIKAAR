@@ -10,7 +10,7 @@ rules:
   clause: 'For the purpose of granting a pension under the scheme, a freedom fighter is:'
   source_url: https://www.myscheme.gov.in/schemes/sssps
   ask: Was someone in your family a freedom fighter?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: jailed
   text: The freedom fighter was jailed, underground or kept out of their district for at least six

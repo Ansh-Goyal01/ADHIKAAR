@@ -15,7 +15,7 @@ rules:
     etc. must be of significance.
   source_url: https://www.myscheme.gov.in/schemes/sfava
   ask: Are you an artist or performer?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     case of a spouse).
   source_url: https://www.myscheme.gov.in/schemes/sfava
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
     ₹4,000/- per month or an annual income of ₹48,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sfava
   ask: Do you earn ₹6,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: spouse-income
   text: You and your husband or wife together have ₹6,000 a month or less, not counting an artist’s

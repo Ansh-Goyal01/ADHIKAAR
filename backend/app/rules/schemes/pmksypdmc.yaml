@@ -15,7 +15,7 @@ rules:
     scheme.
   source_url: https://www.myscheme.gov.in/schemes/pmksypdmc
   ask: Does your family farm?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: drip
   text: You want drip or sprinkler irrigation and have a water source.

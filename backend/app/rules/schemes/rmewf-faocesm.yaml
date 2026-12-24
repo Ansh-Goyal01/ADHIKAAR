@@ -11,7 +11,7 @@ rules:
     in the Service Book.
   source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
   ask: Is, or was, someone in your family an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 - id: orphan
   kind: require
   when:
@@ -21,7 +21,7 @@ rules:
   clause: The applicant must have lost both parents (ESM and spouse).
   source_url: https://www.myscheme.gov.in/schemes/rmewf-faocesm
   ask: Is there a child in your family who has lost their parents?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: both
   text: Both parents have died.

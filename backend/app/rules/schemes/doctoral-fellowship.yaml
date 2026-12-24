@@ -10,7 +10,7 @@ rules:
   clause: Must be a full-time bonafide Ph.D. scholar in a social science discipline
   source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
   ask: Are you doing, or planning, a PhD?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     allowed for SC/ST/OBC-(NCL) candidates and Persons with Benchmark Disabilities (PwD)
   source_url: https://www.myscheme.gov.in/schemes/doctoral-fellowship
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: social-science
   text: You are a full-time PhD scholar in a social science.

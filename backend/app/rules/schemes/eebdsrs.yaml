@@ -10,7 +10,7 @@ rules:
   clause: Subsidy is specifically for ca
   source_url: https://www.myscheme.gov.in/schemes/eebdsrs
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: rural-or-animals
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: aims towards employment generation
   source_url: https://www.myscheme.gov.in/schemes/eebdsrs
   ask: Do you farm, keep animals or live in a village?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -43,7 +43,7 @@ rules:
   clause: Maximum capital subsidy of Rs. 50 lakh offered, split into two equal instalments.
   source_url: https://www.myscheme.gov.in/schemes/eebdsrs
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: size
   text: You will start a breeding farm. The scheme page says at least 500 females and 25 males. The

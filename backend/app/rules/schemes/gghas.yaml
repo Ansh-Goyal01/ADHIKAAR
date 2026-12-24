@@ -10,7 +10,7 @@ rules:
   clause: PwD should be more than 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/gghas
   ask: How old is the person?
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -31,4 +31,4 @@ rules:
     Cerebral Palsy, Mental Retardation and Multiple Disabilities.
   source_url: https://www.myscheme.gov.in/schemes/gghas
   ask: Which disability is on the certificate?
-  review_status: encoded
+  review_status: verified

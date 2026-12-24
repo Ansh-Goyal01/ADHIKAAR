@@ -15,7 +15,7 @@ rules:
     Scavenger, or their dependent.
   source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
   clause: 'Financial Assistance to Target Group Through Channelising Agencies:'
   source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     Scavenger, or their dependent.
   source_url: https://www.myscheme.gov.in/schemes/lbssk-suy
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,

@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: disability-80
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     of the district.
   source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: Beneficiary age should be 16 old or above.
   source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: Family annual income must not be exceed ₹1,50,000/- from all the sources.
   source_url: https://www.myscheme.gov.in/schemes/fmtsfpwd
   ask: Is your family’s yearly income ₹1,80,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: never-before
   text: You have never had a motor tricycle from any government fund.

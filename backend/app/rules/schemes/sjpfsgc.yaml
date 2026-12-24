@@ -11,7 +11,7 @@ rules:
     Universities/Colleges/ Institutes is eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: research
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
     Universities/Colleges/ Institutes is eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
   ask: Are you doing, or planning, a PhD?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
     of online application are eligible.
   source_url: https://www.myscheme.gov.in/schemes/sjpfsgc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: only-child
   text: You have no brother, and no sister except a twin.

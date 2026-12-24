@@ -11,7 +11,7 @@ rules:
     to receive a fellowship subject to finding placement in the University/IITs/Institutions.
   source_url: https://www.myscheme.gov.in/schemes/nfos
   ask: Are you OBC?
-  review_status: encoded
+  review_status: verified
 - id: research
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
     to receive a fellowship subject to finding placement in the University/IITs/Institutions.
   source_url: https://www.myscheme.gov.in/schemes/nfos
   ask: Are you doing, or planning, a PhD?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: net
   text: You have qualified through NET-JRF (UGC or CSIR). A PhD place helps, but you can also get

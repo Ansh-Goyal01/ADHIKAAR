@@ -14,7 +14,7 @@ rules:
   clause: Applicant must be pursuing first postgraduate degree.
   source_url: https://www.myscheme.gov.in/schemes/nsfpgs
   ask: Are you studying for a master's degree?
-  review_status: encoded
+  review_status: verified
 - id: first-year
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: Applicant must be enrolled in first year of postgraduate program.
   source_url: https://www.myscheme.gov.in/schemes/nsfpgs
   ask: Are you in the first year?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: Applicant must be under 30 years old.
   source_url: https://www.myscheme.gov.in/schemes/nsfpgs
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-pg
   text: It is your first master's degree, and full-time.

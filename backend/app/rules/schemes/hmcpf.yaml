@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be suffering from cancer.
   source_url: https://www.myscheme.gov.in/schemes/hmcpf
   ask: Is anyone in your family being treated for cancer?
-  review_status: encoded
+  review_status: verified
 - id: bpl
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
   ask: Is your family on the BPL list?
   self_declared: true
   verify_hint: Carry your BPL or priority ration card. The hospital checks it.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: regional-centre
   text: The treatment is at one of the 27 Regional Cancer Centres on the official list.

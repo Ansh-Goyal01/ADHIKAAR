@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     Welfare Board.
   source_url: https://www.myscheme.gov.in/schemes/ssyup
   ask: Is anyone in your family registered with the construction workers' board?
-  review_status: encoded
+  review_status: verified
 - id: no-toilet
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: Applicant must have their own homes, but not have toilets in it.
   source_url: https://www.myscheme.gov.in/schemes/ssyup
   ask: Is your home without its own toilet?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: own-home
   text: The house is your own.

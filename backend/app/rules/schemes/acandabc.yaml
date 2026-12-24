@@ -11,7 +11,7 @@ rules:
     of candidates from NE and Hill states
   source_url: https://www.myscheme.gov.in/schemes/acandabc
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
   clause: The age of the applicant must be between 18 and 60 years.
   source_url: https://www.myscheme.gov.in/schemes/acandabc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: qualified
   text: You have a degree in farming or a related subject, or a farming diploma with 50% marks. With

@@ -10,7 +10,7 @@ rules:
   clause: in villages which do not have toilets
   source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
   ask: Do you live in a village?
-  review_status: encoded
+  review_status: verified
 - id: no-toilet
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: in villages which do not have toilets
   source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
   ask: Is your home without its own proper toilet?
-  review_status: encoded
+  review_status: verified
 - id: listed-household
   kind: require
   when:
@@ -52,7 +52,7 @@ rules:
   source_url: https://www.myscheme.gov.in/schemes/sbm-g-ii
   ask: Is your family BPL, SC, ST, headed by a woman, with a disabled member, small farmers or landless
     labourers?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: listed
   text: 'Your family is one of these: BPL, SC, ST, with a disabled member, landless labourers, small

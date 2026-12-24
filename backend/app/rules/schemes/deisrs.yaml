@@ -10,7 +10,7 @@ rules:
   clause: PwD should be in the age group of 0-10 years.
   source_url: https://www.myscheme.gov.in/schemes/deisrs
   ask: How old is the child?
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities.
   source_url: https://www.myscheme.gov.in/schemes/deisrs
   ask: Which disability is on the certificate?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: not-samarth
   text: The child is not enrolled in a Samarth centre.

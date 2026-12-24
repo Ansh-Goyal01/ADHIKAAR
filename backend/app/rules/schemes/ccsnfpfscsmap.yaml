@@ -10,7 +10,7 @@ rules:
   clause: The applicant should be from a Scheduled Caste.
   source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
   ask: Are you SC?
-  review_status: encoded
+  review_status: verified
 - id: research
   kind: require
   when:
@@ -21,7 +21,7 @@ rules:
     to an M.Phil/PhD Degree.
   source_url: https://www.myscheme.gov.in/schemes/ccsnfpfscsmap
   ask: Are you doing, or planning, a PhD?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: net
   text: You have passed NET-JRF (UGC or CSIR).

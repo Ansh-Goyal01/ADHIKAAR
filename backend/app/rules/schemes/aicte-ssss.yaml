@@ -28,7 +28,7 @@ rules:
     in action (Shaheed).'
   source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
   ask: Is there a child in your family who has lost one or both parents?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     at the Degree/Diploma level in regular mode
   source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
   ask: Are you studying for a diploma or a degree?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
     financial year of the application.
   source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
   ask: Is your family's yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -69,7 +69,7 @@ rules:
     Sponsored scholarships.
   source_url: https://www.myscheme.gov.in/schemes/aicte-ssss
   ask: Do you already get another government scholarship?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: which
   text: You lost both parents, or a parent died of Covid-19, in an accident, or in action in the forces,

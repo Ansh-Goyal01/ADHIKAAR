@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: played
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     per month'
   source_url: https://www.myscheme.gov.in/schemes/fafspup
   ask: Have you played for your state or for India?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
     all sources is not more than ₹10,000/- are eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/fafspup
   ask: Do you earn ₹10,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: hardship
   text: You are old, unwell or in hardship.

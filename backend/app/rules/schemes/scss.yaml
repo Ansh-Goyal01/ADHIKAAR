@@ -11,7 +11,7 @@ rules:
     or joint investment.
   source_url: https://www.myscheme.gov.in/schemes/scss
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
     above 50 years and below 60 years of age
   source_url: https://www.myscheme.gov.in/schemes/scss
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: retired
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     (VRS) or Superannuation
   source_url: https://www.myscheme.gov.in/schemes/scss
   ask: Have you retired?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: early-retired
   text: You retired early (from 55, or from 50 in the armed forces) and got your retirement money

@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: leprosy
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Disabled due to leprosy (with any percentage of disability).
   source_url: https://www.myscheme.gov.in/schemes/lpsup
   ask: Has leprosy left anyone in your family disabled?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
     per annum for rural areas.
   source_url: https://www.myscheme.gov.in/schemes/lpsup
   ask: Is your yearly income ₹46,080 or less (₹56,460 in a town)?
-  review_status: encoded
+  review_status: verified
 - id: other-pension
   kind: exclude
   when:
@@ -52,4 +52,4 @@ rules:
   clause: Are not taking advantage of other pension schemes.
   source_url: https://www.myscheme.gov.in/schemes/lpsup
   ask: Do you already receive a government pension?
-  review_status: encoded
+  review_status: verified

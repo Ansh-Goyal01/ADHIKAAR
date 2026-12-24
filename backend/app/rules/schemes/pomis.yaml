@@ -10,7 +10,7 @@ rules:
   clause: is a government-backed small savings scheme administered by the Ministry of Finance.
   source_url: https://www.myscheme.gov.in/schemes/pomis
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: lump-sum
   text: You have at least ₹1,000 to put in at once.

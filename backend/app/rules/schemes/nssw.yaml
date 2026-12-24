@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a Female.
   source_url: https://www.myscheme.gov.in/schemes/nssw
   ask: Are you a woman?
-  review_status: encoded
+  review_status: verified
 - id: obc
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: It aims to provide women entrepreneurs from backward classes to obtain a loan of up to ₹2,00,000
   source_url: https://www.myscheme.gov.in/schemes/nssw
   ask: Are you OBC?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The applicant must be an Entrepreneur
   source_url: https://www.myscheme.gov.in/schemes/nssw
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: The applicant's age must be between 18 and 55 years.
   source_url: https://www.myscheme.gov.in/schemes/nssw
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: The Total Annual Family Income of the Applicant must be Less than ₹ 3 Lakh per Annum.
   source_url: https://www.myscheme.gov.in/schemes/nssw
   ask: Is your family’s yearly income ₹5,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: new-limit
   text: The scheme page still says ₹3,00,000. The ministry now says ₹5,00,000, so ask the office.

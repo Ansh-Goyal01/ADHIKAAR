@@ -14,7 +14,7 @@ rules:
   clause: The person should be from the target group of NSKFDC.
   source_url: https://www.myscheme.gov.in/schemes/vetls
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: training
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: provides financial assistance t
   source_url: https://www.myscheme.gov.in/schemes/vetls
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The upper age limit is up to 50 years.
   source_url: https://www.myscheme.gov.in/schemes/vetls
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: admission
   text: You have a place on a government-supported course of 6 months to 2 years.

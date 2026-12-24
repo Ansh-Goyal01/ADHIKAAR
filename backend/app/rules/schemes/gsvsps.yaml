@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/gsvsps
   ask: Does anyone in your family work in a registered factory or shop on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: passed
   text: You are the worker’s child and have passed Class 10, Class 12, or a degree or master’s in

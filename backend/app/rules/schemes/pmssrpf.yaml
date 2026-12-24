@@ -11,7 +11,7 @@ rules:
     officer) are eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pmssrpf
   ask: Is someone in your family in the Railway Protection Force?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -29,7 +29,7 @@ rules:
   clause: Professional Degree Courses like BE, B.Tech, BDS, MBBS, BEd, BBS, BCA, MCA B. Pharma, etc.
   source_url: https://www.myscheme.gov.in/schemes/pmssrpf
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: marks
   text: You got 60% marks or more in Class 12, a diploma or a degree.

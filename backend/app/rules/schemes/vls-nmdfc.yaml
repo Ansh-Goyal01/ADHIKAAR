@@ -21,7 +21,7 @@ rules:
     Muslim, Christian, Sikh, Buddhist, Parsi, or Jain.'
   source_url: https://www.myscheme.gov.in/schemes/vls-nmdfc
   ask: Are you from a minority community?
-  review_status: encoded
+  review_status: verified
 - id: artisan
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
   clause: The applicant must be an artisan or craftsperson engaged in a traditional occupation
   source_url: https://www.myscheme.gov.in/schemes/vls-nmdfc
   ask: Are you a craftsperson or weaver?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -49,7 +49,7 @@ rules:
     to enhance production and market linkage.
   source_url: https://www.myscheme.gov.in/schemes/vls-nmdfc
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -59,7 +59,7 @@ rules:
   clause: Rs. 3.00 lakh per annum under Credit Line–1. Rs. 8.00 lakh per annum under Credit Line–2.
   source_url: https://www.myscheme.gov.in/schemes/vls-nmdfc
   ask: Is your family's yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -69,7 +69,7 @@ rules:
   clause: This scheme is part of the Term Loan scheme
   source_url: https://www.myscheme.gov.in/schemes/vls-nmdfc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: skill
   text: Your craft skill can be confirmed by a certificate or a local body.

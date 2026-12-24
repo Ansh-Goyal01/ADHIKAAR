@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: farmer
   kind: require
   when:
@@ -31,7 +31,7 @@ rules:
     farming on share or rent. along with the Khatauni registered account holder / co-account holder
   source_url: https://www.myscheme.gov.in/schemes/kdky
   ask: Does your family farm its own, shared or rented land?
-  review_status: encoded
+  review_status: verified
 - id: loss
   kind: require
   when:
@@ -54,7 +54,7 @@ rules:
     to the farmer suffering from 60 percent or more disability.
   source_url: https://www.myscheme.gov.in/schemes/kdky
   ask: Has a family member died, or been left more than 25% disabled?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: accident
   text: It was caused by an accident, after 14 September 2019.

@@ -10,7 +10,7 @@ rules:
   clause: The scheme is applicable to all farmers in India.
   source_url: https://www.myscheme.gov.in/schemes/nmnf
   ask: Does your family grow crops?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: village-chosen
   text: Your village is one the state has chosen, and you are willing to farm without chemicals.

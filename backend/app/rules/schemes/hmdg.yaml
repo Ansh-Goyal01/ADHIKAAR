@@ -15,7 +15,7 @@ rules:
     (including super specialty Government hospitals / institutes).
   source_url: https://www.myscheme.gov.in/schemes/hmdg
   ask: Is anyone in your family being treated for cancer or another life-threatening illness?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     assistance from Health Minister’s Discretionary Grant (HMDG).
   source_url: https://www.myscheme.gov.in/schemes/hmdg
   ask: Is your family’s yearly income ₹1,25,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: government-hospital
   text: The treatment is in a government hospital and is not already free there.

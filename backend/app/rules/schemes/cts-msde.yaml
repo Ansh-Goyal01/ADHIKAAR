@@ -10,7 +10,7 @@ rules:
   clause: The scheme aims to ensure a steady flow of skilled workers
   source_url: https://www.myscheme.gov.in/schemes/cts-msde
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -21,7 +21,7 @@ rules:
     between 14 to 40 years).
   source_url: https://www.myscheme.gov.in/schemes/cts-msde
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: passed-8
   text: You have passed Class 8, 10 or 12, as the trade needs.

@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a small and marginal jute grower.
   source_url: https://www.myscheme.gov.in/schemes/icare
   ask: Does your family grow crops?
-  review_status: encoded
+  review_status: verified
 - id: jute-state
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The applicant must be registered in the scheme by the Jute Corporation Of India
   source_url: https://www.myscheme.gov.in/schemes/icare
   ask: Which state do you live in?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: jute
   text: You grow jute on a small farm.

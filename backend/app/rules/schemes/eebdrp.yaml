@@ -11,7 +11,7 @@ rules:
     with at least 1,000 parent layers.
   source_url: https://www.myscheme.gov.in/schemes/eebdrp
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: rural-or-animals
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
     (FPO), Farmers Cooperative (FCO), Joint Liability Group (JLG), or a Section 8 company.
   source_url: https://www.myscheme.gov.in/schemes/eebdrp
   ask: Do you farm, keep animals or live in a village?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: One Time 50% capital subsidy of the total project cost will be provided
   source_url: https://www.myscheme.gov.in/schemes/eebdrp
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: size
   text: You will start a breeding farm and hatchery with at least 1,000 parent hens of a free-range

@@ -15,7 +15,7 @@ rules:
     training
   source_url: https://www.myscheme.gov.in/schemes/asyadcf
   ask: Are you an artist or performer?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
     April of the year in which the application is being made.
   source_url: https://www.myscheme.gov.in/schemes/asyadcf
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: five-years
   text: You have trained for at least 5 years with a guru or institute.

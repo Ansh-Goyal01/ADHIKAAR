@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a pregnant woman.
   source_url: https://www.myscheme.gov.in/schemes/jssk
   ask: Are you pregnant, or have you had a baby in the last 9 months?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: admitted
   text: The delivery or the baby's treatment is in a government hospital.

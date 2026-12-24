@@ -11,7 +11,7 @@ rules:
     literacy, and building a secure financial future for children.
   source_url: https://www.myscheme.gov.in/schemes/npsvs
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 - id: child
   kind: require
   when:
@@ -28,7 +28,7 @@ rules:
   clause: The scheme is available to all Indian citizens who are aged below 18
   source_url: https://www.myscheme.gov.in/schemes/npsvs
   ask: Do you have a child under 18?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: under-18
   text: The child is under 18, and a parent or guardian will open the account.

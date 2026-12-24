@@ -10,7 +10,7 @@ rules:
   clause: The fellowship shall be tenable for a maximum period of five years
   source_url: https://www.myscheme.gov.in/schemes/inspire-f
   ask: Are you doing, or planning, a PhD?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-rank
   text: You came first in your university in a postgraduate science, engineering, pharmacy, farm or

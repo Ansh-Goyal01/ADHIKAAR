@@ -14,7 +14,7 @@ rules:
   clause: Safai Karamcharis (including Wastepickers) identified Manual Scavengers and their dependents.
   source_url: https://www.myscheme.gov.in/schemes/lbssf-gtl
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     activities.
   source_url: https://www.myscheme.gov.in/schemes/lbssf-gtl
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     activities.
   source_url: https://www.myscheme.gov.in/schemes/lbssf-gtl
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,

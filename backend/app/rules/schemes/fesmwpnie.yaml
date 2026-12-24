@@ -11,7 +11,7 @@ rules:
     in recognized international sporting events
   source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
   ask: Have you played for your state or for India?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
   clause: 'who have taken admitted to the Universities/Colleges/Institutions as indicated below:'
   source_url: https://www.myscheme.gov.in/schemes/fesmwpnie
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: medal
   text: You won a medal at the National Games, or took part in a recognised international event.

@@ -11,7 +11,7 @@ rules:
     is claimed.
   source_url: https://www.myscheme.gov.in/schemes/abvky
   ask: Are you out of work at the moment?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: two-years
   text: You had ESI (not only PF) for at least two years before losing the job, and it was paid for

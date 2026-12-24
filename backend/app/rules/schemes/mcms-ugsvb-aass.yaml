@@ -15,7 +15,7 @@ rules:
     Home Science, Dairy, or Animal Husbandry.
   source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
   ask: Are you studying for a degree?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     to be eligible for the scholarship.
   source_url: https://www.myscheme.gov.in/schemes/mcms-ugsvb-aass
   ask: Is your parents' yearly income ₹1,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: agriculture
   text: You study agriculture, agricultural engineering, dairy, home science or animal husbandry.

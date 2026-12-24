@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: child
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
     of divorced/abandoned mothers.
   source_url: https://www.myscheme.gov.in/schemes/upmbsyg
   ask: Is there a child in your family who has lost one or both parents?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     but the condition of income limit will not apply to those where both mother and father have died.
   source_url: https://www.myscheme.gov.in/schemes/upmbsyg
   ask: Is your family's yearly income below ₹3,00,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-age
   text: The child is under 18, or 18 to 23 and studying after Class 12.

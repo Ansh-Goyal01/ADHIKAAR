@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Beneficiary women must be a registered construction worker.
   source_url: https://www.myscheme.gov.in/schemes/mesy
   ask: Is anyone in your family registered with the construction workers' board?
-  review_status: encoded
+  review_status: verified
 - id: baby
   kind: require
   when:
@@ -37,7 +37,7 @@ rules:
   clause: Benefits will be provided only to the first two deliveries of the worker.
   source_url: https://www.myscheme.gov.in/schemes/mesy
   ask: Are you pregnant, or have you had a baby in the last 9 months?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
   clause: Beneficiary women must be above 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/mesy
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-two
   text: This is the first or second delivery, and the birth is registered.

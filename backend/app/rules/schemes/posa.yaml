@@ -10,7 +10,7 @@ rules:
   clause: Safe place to keep money with 4% interest.
   source_url: https://www.myscheme.gov.in/schemes/posa
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: minimum
   text: You can keep at least ₹500 in it, and have no other single post office savings account.

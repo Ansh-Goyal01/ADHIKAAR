@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: disability-40
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     Competent Authority of State Government.
   source_url: https://www.myscheme.gov.in/schemes/alaes
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     areas) will be eligible for the grant.
   source_url: https://www.myscheme.gov.in/schemes/alaes
   ask: Is your yearly income ₹46,080 or less (₹56,460 in a town)?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: doctor
   text: A government doctor has advised the limb or aid.

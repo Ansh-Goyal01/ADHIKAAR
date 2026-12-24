@@ -14,7 +14,7 @@ rules:
   clause: Must be admitted as a full-time scholar.
   source_url: https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte
   ask: Are you studying for a master's degree?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: gate
   text: You had a valid GATE or CEED score when you joined.

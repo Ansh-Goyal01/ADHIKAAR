@@ -17,7 +17,7 @@ rules:
   clause: to support artists in creative fields.
   source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
   ask: Are you an artist or performer?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -28,7 +28,7 @@ rules:
     The age of the applicant should be above 40 years for applying under senior fellowships.
   source_url: https://www.myscheme.gov.in/schemes/sasjfopfc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: graduate
   text: You plan a research project in the arts, literature or culture. You need a degree for new

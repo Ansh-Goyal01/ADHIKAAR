@@ -10,7 +10,7 @@ rules:
   clause: The Individual applicant should belong to a Scheduled Caste community.
   source_url: https://www.myscheme.gov.in/schemes/mcfnsfdc
   ask: Are you SC?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: NSFDC provides loans up to 90% of the Project Cost with the maximum amount of ₹1.25 lakhs.
   source_url: https://www.myscheme.gov.in/schemes/mcfnsfdc
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
   clause: NSFDC provides loans up to 90% of the Project Cost with the maximum amount of ₹1.25 lakhs.
   source_url: https://www.myscheme.gov.in/schemes/mcfnsfdc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -41,7 +41,7 @@ rules:
     urban areas w.e.f. 08.03.2018.
   source_url: https://www.myscheme.gov.in/schemes/mcfnsfdc
   ask: Is your family’s yearly income ₹5,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: new-limit
   text: The scheme page still says ₹3,00,000. The ministry now says ₹5,00,000, so ask the office.

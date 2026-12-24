@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: obc
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     and recognized educational institutes of the state
   source_url: https://www.myscheme.gov.in/schemes/frs
   ask: Are you OBC?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -48,7 +48,7 @@ rules:
   clause: Course group-wise maximum amount payable for fee reimbursement
   source_url: https://www.myscheme.gov.in/schemes/frs
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -58,7 +58,7 @@ rules:
   clause: The annual income of the parents/guardians of the student is up to Rs. 2 Lakh.
   source_url: https://www.myscheme.gov.in/schemes/frs
   ask: Is your parents' yearly income ₹2,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: merit
   text: Places go by last year's marks while the budget lasts.

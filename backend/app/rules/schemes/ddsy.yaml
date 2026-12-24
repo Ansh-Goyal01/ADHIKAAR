@@ -18,7 +18,7 @@ rules:
   clause: The applicant should be a regular student of Class 6th-9th.
   source_url: https://www.myscheme.gov.in/schemes/ddsy
   ask: Are you in school?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: class-6-9
   text: You are in Class 6, 7, 8 or 9 at a recognised school.

@@ -11,7 +11,7 @@ rules:
     are eligible under this category
   source_url: https://www.myscheme.gov.in/schemes/pmsswsutpp
   ask: Is, or was, someone in your family in the state police?
-  review_status: encoded
+  review_status: verified
 - id: loss
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     are eligible under this category
   source_url: https://www.myscheme.gov.in/schemes/pmsswsutpp
   ask: Has the main earner of your family died?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
     Veterinary, BBA, BCA, B. Pharma, B.SC (Nursing, Agriculture, etc.), MBA and MCA, etc.
   source_url: https://www.myscheme.gov.in/schemes/pmsswsutpp
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -56,7 +56,7 @@ rules:
     assistance.
   source_url: https://www.myscheme.gov.in/schemes/pmsswsutpp
   ask: Do you already get another government scholarship?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: martyred
   text: Your parent was a police officer or constable, not civilian staff, and was killed in a terrorist

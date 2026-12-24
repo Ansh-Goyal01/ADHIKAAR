@@ -22,7 +22,7 @@ rules:
     for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
   ask: Which category are you?
-  review_status: encoded
+  review_status: verified
 - id: class
   kind: require
   when:
@@ -41,7 +41,7 @@ rules:
     of the benefits of the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
   ask: Are you in Class 9 to 12?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -53,7 +53,7 @@ rules:
     for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcseobcebcdnts
   ask: Is your family's yearly income below ₹2,50,000?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: top-school
   text: Your school is on the scheme's list of Top Class Schools.

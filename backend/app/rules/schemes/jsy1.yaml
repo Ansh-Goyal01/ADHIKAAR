@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a pregnant woman.
   source_url: https://www.myscheme.gov.in/schemes/jsy1
   ask: Are you pregnant, or have you had a baby in the last 9 months?
-  review_status: encoded
+  review_status: verified
 - id: bpl-or-sc-st
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
     Line (BPL) household. The applicant must be a Scheduled Caste (SC)/Scheduled Tribe (ST) woman.
   source_url: https://www.myscheme.gov.in/schemes/jsy1
   ask: Do you have a BPL card, or are you SC or ST?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: government-hospital
   text: The delivery is in a government health centre or hospital, or a private one approved for this

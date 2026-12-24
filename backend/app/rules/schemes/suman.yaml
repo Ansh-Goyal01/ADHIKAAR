@@ -11,7 +11,7 @@ rules:
     from delivery are also eligible for this scheme.
   source_url: https://www.myscheme.gov.in/schemes/suman
   ask: Are you pregnant, or have you had a baby in the last 9 months?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: six-months
   text: If the baby is already born, it is not yet 6 months old.

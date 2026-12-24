@@ -10,7 +10,7 @@ rules:
   clause: Holding a 40% Disability Certificate (Benchmark disability).
   source_url: https://www.myscheme.gov.in/schemes/sadppfaa
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: Having monthly income from all sources not exceeding Rs.30,000/- per month.
   source_url: https://www.myscheme.gov.in/schemes/sadppfaa
   ask: Do you earn ₹30,000 a month or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: parents-income
   text: If you depend on your parents or guardian, they earn ₹30,000 a month or less.

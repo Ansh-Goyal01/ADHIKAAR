@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The construction worker must be registered with the Board and be actively updated.
   source_url: https://www.myscheme.gov.in/schemes/srspy
   ask: Is anyone in your family registered with the construction workers' board?
-  review_status: encoded
+  review_status: verified
 - id: student
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     education board/university.
   source_url: https://www.myscheme.gov.in/schemes/srspy
   ask: Are you a student?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: one-year
   text: The worker has been registered for at least a year and the card is up to date.

@@ -2,8 +2,8 @@
   "dataset": "adhikaar-eligibility",
   "version": "v1",
   "license": "CC-BY-4.0",
-  "generated_at": "2026-12-23T21:44:34+00:00",
-  "source_commit": "3105446a810a99bb35f1dc22a229afae1ac89156",
+  "generated_at": "2026-12-24T06:35:53+00:00",
+  "source_commit": "3aa0576d0a245147f3ae9f22ad5c0ebce55c8d95",
   "counts": {
     "schemes": 205,
     "rules": 572,
@@ -13,8 +13,8 @@
   },
   "files": {
     "rules.jsonl": {
-      "sha256": "0594ea00159aa540439e404a3482a00792ea679a93393c87594ca71c3feff216",
-      "bytes": 294382
+      "sha256": "165cc9b37b6345272a1a3b2790b1a1bd91ff48f74c4a7ac271f3a7c6925af940",
+      "bytes": 294775
     },
     "schemes.jsonl": {
       "sha256": "a8346c7d989602b0ac941dd663bf371ba71f8a4c9df1bf8b7c5dff52174ad62e",

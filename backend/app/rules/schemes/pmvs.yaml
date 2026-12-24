@@ -24,7 +24,7 @@ rules:
   clause: aims to provide financial support to meritorious students
   source_url: https://www.myscheme.gov.in/schemes/pmvs
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: listed-college
   text: You have a merit seat in a college on the scheme’s list. Check the list on the Vidyalaxmi

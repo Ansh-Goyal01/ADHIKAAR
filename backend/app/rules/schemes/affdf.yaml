@@ -10,7 +10,7 @@ rules:
   clause: The applicant should be an Ex-Serviceman.
   source_url: https://www.myscheme.gov.in/schemes/affdf
   ask: Are you an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 - id: disability-50
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: The percentage of the disability should be 50% or more.
   source_url: https://www.myscheme.gov.in/schemes/affdf
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: after-service
   text: You are the ex-serviceman, and the disability came after you left the service.

@@ -14,7 +14,7 @@ rules:
   clause: Safai Karamcharis (including Waste pickers), identified Manual Scavengers and their dependents.
   source_url: https://www.myscheme.gov.in/schemes/lbssf-els
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -42,7 +42,7 @@ rules:
   clause: The scheme aims to provide education loans to the students from the community of safai karamcharis
   source_url: https://www.myscheme.gov.in/schemes/lbssf-els
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,

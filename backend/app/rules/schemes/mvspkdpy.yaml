@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     salary + dearness allowance) of the worker should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Does anyone in your family work in a registered factory or shop on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: woman
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     the worker is a woman herself, she will be eligible for the benefit.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Is the student a woman?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
   clause: ₹7,500/- lump sum per candidate for postgraduate candidates.
   source_url: https://www.myscheme.gov.in/schemes/mvspkdpy
   ask: Are you studying for a master's degree?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: six-months
   text: The worker has been in the job for at least six months.

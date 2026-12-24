@@ -20,7 +20,7 @@ rules:
   clause: The Scheme will cover OBC/EBC/DNT students for pursuing studies beyond Class XII.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
   ask: Which category are you?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
   clause: The Scheme will cover OBC/EBC/DNT students for pursuing studies beyond Class XII.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
     lakhs and have secured admission in a full-time prescribed course in any of the notified institutions
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts
   ask: Is your family's yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: listed-college
   text: Your college is on the scheme’s list, and it is a full-time course after Class 12.

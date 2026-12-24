@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: card
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: Applicant/Beneficiary must be registered with labor department.
   source_url: https://www.myscheme.gov.in/schemes/nkmds
   ask: Is anyone in your family registered with the construction workers' board?
-  review_status: encoded
+  review_status: verified
 - id: loss
   kind: require
   when:
@@ -46,7 +46,7 @@ rules:
     with permanent disabilities between 26% and 49% due to accidents or illness.
   source_url: https://www.myscheme.gov.in/schemes/nkmds
   ask: Has a worker in your family died, or been left 26% or more disabled?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: worker-hurt
   text: The person who died or was hurt is the registered worker.

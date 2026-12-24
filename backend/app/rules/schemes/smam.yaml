@@ -15,7 +15,7 @@ rules:
     Farmer Producer Organizations (FPOs) and Entrepreneurs
   source_url: https://www.myscheme.gov.in/schemes/smam
   ask: Does your family own farmland in its own name?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-time
   text: You have not had a subsidy from another central scheme before. If you have, ask the agriculture

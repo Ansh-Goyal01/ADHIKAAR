@@ -11,7 +11,7 @@ rules:
     in self-tapping in own small rubber plantation up to 1 ha.
   source_url: https://www.myscheme.gov.in/schemes/pstsrp
   ask: Do you work with rubber, coconut, coir or jute?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     12 months.
   source_url: https://www.myscheme.gov.in/schemes/pstsrp
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: kerala
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
   clause: This scheme is implemented as per Kerala Small Plantation Worker Fund Act 2008
   source_url: https://www.myscheme.gov.in/schemes/pstsrp
   ask: Which state do you live in?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: tapper
   text: You tapped rubber on at least 90 days in the last year.

@@ -10,7 +10,7 @@ rules:
   clause: The applicant should be a widow of an ex-serviceman (ESM).
   source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
   ask: Was your husband an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 - id: widow
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: The applicant should be a widow of an ex-serviceman (ESM).
   source_url: https://www.myscheme.gov.in/schemes/rmewf-vocational-training
   ask: Are you a widow?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: rank
   text: Your husband's rank was Havildar or below.

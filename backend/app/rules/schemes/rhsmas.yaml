@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/rhsmas
   ask: Did the person who died work in a registered factory on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: death
   kind: require
   when:
@@ -41,7 +41,7 @@ rules:
   clause: provide financial assistance to the families of registered workers who die while in service.
   source_url: https://www.myscheme.gov.in/schemes/rhsmas
   ask: Has a worker in your family died?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: one-year
   text: The worker died less than a year ago, while still in the job.

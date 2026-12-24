@@ -10,7 +10,7 @@ rules:
   clause: The scholarship is for the children of handloom weavers/workers (up to 2 children).
   source_url: https://www.myscheme.gov.in/schemes/nhdpsc
   ask: Does your family do handloom weaving?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
     at Central/State Government recognized and funded Textiles Institutions.
   source_url: https://www.myscheme.gov.in/schemes/nhdpsc
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: textile
   text: It is a diploma, degree or master’s course at a government-funded textile institute.

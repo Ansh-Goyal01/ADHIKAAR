@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: The age of the applicant should be 18 years or above.
   source_url: https://www.myscheme.gov.in/schemes/msgsy
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: animals
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
     animals.
   source_url: https://www.myscheme.gov.in/schemes/msgsy
   ask: Do you keep cows, goats, pigs or poultry?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: few-cows
   text: You have at most two improved cows now, and space for more.

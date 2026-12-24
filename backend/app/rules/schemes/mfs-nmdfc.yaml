@@ -25,7 +25,7 @@ rules:
     comprising members of minority communities.
   source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
   ask: Are you from a minority community, SC, ST, OBC or disabled?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   clause: Loans shall be used for income-generating activities such as petty trade, handicrafts
   source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -45,7 +45,7 @@ rules:
   clause: credit is extended to the members of the Self Help Groups (SHGs)
   source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -55,7 +55,7 @@ rules:
   clause: Rs. 3.00 lakh under Credit Line–1. Rs. 8.00 lakh under Credit Line–2.
   source_url: https://www.myscheme.gov.in/schemes/mfs-nmdfc
   ask: Is your family's yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: group
   text: You are in a self-help group that has saved together for at least six months, and at least

@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a pregnant woman in her 2nd or 3rd trimester of pregnancy.
   source_url: https://www.myscheme.gov.in/schemes/pmsma
   ask: Are you pregnant?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: second-trimester
   text: You are now more than 12 weeks pregnant.

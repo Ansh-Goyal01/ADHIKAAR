@@ -10,7 +10,7 @@ rules:
   clause: aims to recruit youth into the Armed Forces for a short-term service
   source_url: https://www.myscheme.gov.in/schemes/ay
   ask: Do you want training or a new job?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: For the subsequent intakes, the age of the applicant should be between 17.5 to 21 years.
   source_url: https://www.myscheme.gov.in/schemes/ay
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-exact
   text: You are at least 17 and a half.

@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: disability-40
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: Certificate of minimum 40% disability.
   source_url: https://www.myscheme.gov.in/schemes/mirs
   ask: What percentage is on your disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: married
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: The marriage has been registered.
   source_url: https://www.myscheme.gov.in/schemes/mirs
   ask: Are you married?
-  review_status: encoded
+  review_status: verified
 - id: taxpayer
   kind: exclude
   when:
@@ -44,7 +44,7 @@ rules:
   clause: No one from the couple is an income taxpayer.
   source_url: https://www.myscheme.gov.in/schemes/mirs
   ask: Do you pay income tax?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: age-at-wedding
   text: At the wedding the bride was 18 to 45 and the groom 21 to 45.

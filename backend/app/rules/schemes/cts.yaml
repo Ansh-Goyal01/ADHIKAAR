@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: obc
   kind: require
   when:
@@ -23,7 +23,7 @@ rules:
   clause: Computer Training Scheme, being operated by the Backward Classes Welfare Department
   source_url: https://www.myscheme.gov.in/schemes/cts
   ask: Are you OBC?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -33,7 +33,7 @@ rules:
   clause: The annual income of parents/guardians should be up to Rs. 1,00,000/- or less.
   source_url: https://www.myscheme.gov.in/schemes/cts
   ask: Is your parents' yearly income ₹1,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: working
   kind: exclude
   when:
@@ -47,7 +47,7 @@ rules:
   clause: Unemployed youth who passed the Intermediate examination (10+2).
   source_url: https://www.myscheme.gov.in/schemes/cts
   ask: What work do you do?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -61,7 +61,7 @@ rules:
   clause: Unemployed youth who passed the Intermediate examination (10+2).
   source_url: https://www.myscheme.gov.in/schemes/cts
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: passed-12
   text: You have passed Class 12 and have no job.

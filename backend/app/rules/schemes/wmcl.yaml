@@ -11,7 +11,7 @@ rules:
     who are pursuing higher education after the 10th grade, are eligible.
   source_url: https://www.myscheme.gov.in/schemes/wmcl
   ask: Does your family work with coffee?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   clause: who are pursuing higher education after the 10th grade, are eligible.
   source_url: https://www.myscheme.gov.in/schemes/wmcl
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: coffee
   text: Your parent is a labourer on a coffee estate or in a coffee curing works.

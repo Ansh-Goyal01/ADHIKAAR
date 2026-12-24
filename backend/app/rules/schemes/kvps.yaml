@@ -10,7 +10,7 @@ rules:
   clause: is a certificate savings scheme that was launched by the Government of India
   source_url: https://www.myscheme.gov.in/schemes/kvps
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: The minimum age of minors should be 10 years.
   source_url: https://www.myscheme.gov.in/schemes/kvps
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: lump-sum
   text: You have at least ₹1,000 to put in and can leave it for more than 9 years.

@@ -21,7 +21,7 @@ rules:
     are Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities.
   source_url: https://www.myscheme.gov.in/schemes/srcs
   ask: Which disability is on the certificate?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: one-centre
   text: The person is not enrolled in a Disha, Vikaas or Gharaunda centre.

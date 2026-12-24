@@ -10,7 +10,7 @@ rules:
   clause: The applicant should be a Coconut Tree Climber/Neera Technician/Coconut Harvester/Trainee.
   source_url: https://www.myscheme.gov.in/schemes/ksis
   ask: Do you work with rubber, coconut, coir or jute?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: The age of the applicant should be between 18 to 65 years.
   source_url: https://www.myscheme.gov.in/schemes/ksis
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: climber
   text: You climb coconut trees, harvest coconuts or tap neera, or are training for it with the Coconut

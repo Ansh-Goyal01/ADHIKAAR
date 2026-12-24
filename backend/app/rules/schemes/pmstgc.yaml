@@ -10,7 +10,7 @@ rules:
   clause: 'The scheme provides training to candidates in four specific job roles:'
   source_url: https://www.myscheme.gov.in/schemes/pmstgc
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     as specified in the respective job role.
   source_url: https://www.myscheme.gov.in/schemes/pmstgc
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: school
   text: You have the age and schooling the job role asks for.

@@ -13,4 +13,4 @@ rules:
   ask: Do you hold a BPL, Antyodaya or priority ration card?
   self_declared: true
   verify_hint: 'Look at your ration card: it must say Antyodaya (AAY) or Priority Household (PHH).'
-  review_status: encoded
+  review_status: verified

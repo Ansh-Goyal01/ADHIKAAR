@@ -10,7 +10,7 @@ rules:
   clause: offers a secure and long-term investment option to individuals.
   source_url: https://www.myscheme.gov.in/schemes/ppfa
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: long-term
   text: You can put in at least ₹500 every year and leave it for the long term.

@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: disability
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     disability to poor and helpless disabled persons.
   source_url: https://www.myscheme.gov.in/schemes/sgpd
   ask: Do you have a disability certificate?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
   clause: The annual income of the applicant/applicant's guardian should not exceed Rs.60,000/-.
   source_url: https://www.myscheme.gov.in/schemes/sgpd
   ask: Is your own yearly income, or your guardian’s, ₹60,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: surgery
   text: A doctor has advised an operation that is on the scheme's list.

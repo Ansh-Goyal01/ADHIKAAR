@@ -21,7 +21,7 @@ rules:
     notified by the Central Govt./State Govt./ UT Admin.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
   ask: Which category are you?
-  review_status: encoded
+  review_status: verified
 - id: class
   kind: require
   when:
@@ -49,7 +49,7 @@ rules:
     courses pursued in recognized institutions
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -60,7 +60,7 @@ rules:
     not exceed ₹2.50 lakhs per annum shall be eligible for post-matric scholarship.
   source_url: https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts
   ask: Is your family's yearly income ₹2,50,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get an OBC, EBC (economically backward) or DNT certificate.

@@ -10,7 +10,7 @@ rules:
   clause: Must be a non-pensioner ESM or his widow.
   source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
   ask: Is someone in your family an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -30,7 +30,7 @@ rules:
     grant irrespective of her age at the time of the death of ESM.
   source_url: https://www.myscheme.gov.in/schemes/rmewf-penury
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: no-pension
   text: You are the ex-serviceman or his widow, and get no army pension.

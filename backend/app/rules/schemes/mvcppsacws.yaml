@@ -18,7 +18,7 @@ rules:
     to meet their education, nutrition, and healthcare needs, helping prevent separation from families.
   source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
   ask: Is there a child in your family who has lost one or both parents?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -29,7 +29,7 @@ rules:
     income is below ₹8 lakh per annum or as prescribed by the Ministry of WCD from time to time.
   source_url: https://www.myscheme.gov.in/schemes/mvcppsacws
   ask: Is your family's yearly income below ₹8 lakh?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: child-under-18
   text: There is a child under 18, or one of 18 to 21 who has just left a children’s home.

@@ -10,7 +10,7 @@ rules:
   clause: The applicant should belong to a Scheduled Caste community.
   source_url: https://www.myscheme.gov.in/schemes/els-nsfdc
   ask: Are you SC?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
     in a recognized institution in India or abroad.
   source_url: https://www.myscheme.gov.in/schemes/els-nsfdc
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
     urban areas.
   source_url: https://www.myscheme.gov.in/schemes/els-nsfdc
   ask: Is your family’s yearly income ₹5,00,000 or less?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: professional
   text: It is a full-time professional or technical course.

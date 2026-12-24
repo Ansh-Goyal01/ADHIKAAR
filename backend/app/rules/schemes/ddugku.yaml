@@ -10,7 +10,7 @@ rules:
   clause: The program focuses on the rural poor youth and its emphasis on sustai
   source_url: https://www.myscheme.gov.in/schemes/ddugku
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 - id: rural
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: The target group for DDU-GKY is poor rural youth in the age group 15-35.
   source_url: https://www.myscheme.gov.in/schemes/ddugku
   ask: Do you live in a village?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -38,7 +38,7 @@ rules:
     be 45 years.
   source_url: https://www.myscheme.gov.in/schemes/ddugku
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: poor
   text: Your family is BPL or Antyodaya, or did at least 15 days of MGNREGA work last year, or has

@@ -11,7 +11,7 @@ rules:
     eligible to apply under the scheme.
   source_url: https://www.myscheme.gov.in/schemes/pmss
   ask: Is someone in your family an ex-serviceman?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -29,7 +29,7 @@ rules:
   clause: Master Degree Courses are not eligible for PMSS except MBA / MCA Courses.
   source_url: https://www.myscheme.gov.in/schemes/pmss
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 - id: first-year
   kind: require
   when:
@@ -40,7 +40,7 @@ rules:
     Entry) are only eligible to apply for PMSS.
   source_url: https://www.myscheme.gov.in/schemes/pmss
   ask: Are you in the first year?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: professional
   text: It is a regular professional degree in India, such as BTech, MBBS or BEd. Among master’s courses,

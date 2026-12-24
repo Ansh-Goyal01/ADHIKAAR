@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be from a Scheduled Tribe (ST).
   source_url: https://www.myscheme.gov.in/schemes/css-nos-st
   ask: Are you ST?
-  review_status: encoded
+  review_status: verified
 - id: abroad
   kind: require
   when:
@@ -21,7 +21,7 @@ rules:
     from a foreign institute/university.
   source_url: https://www.myscheme.gov.in/schemes/css-nos-st
   ask: Do you want to study abroad?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     than ₹ 6,00,000/-.
   source_url: https://www.myscheme.gov.in/schemes/css-nos-st
   ask: Is your family's yearly income ₹6,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     not be greater than 35 years.
   source_url: https://www.myscheme.gov.in/schemes/css-nos-st
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: offer
   text: The course is a master’s or PhD at a foreign university. Postdocs were removed for 2026-27.

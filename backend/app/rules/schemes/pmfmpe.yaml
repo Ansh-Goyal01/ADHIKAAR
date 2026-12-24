@@ -10,7 +10,7 @@ rules:
   clause: Existing micro food processing units in operations.
   source_url: https://www.myscheme.gov.in/schemes/pmfmpe
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: Existing micro food processing units in operations.
   source_url: https://www.myscheme.gov.in/schemes/pmfmpe
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: food
   text: You run a small food business, or want to start one with your district's ODOP product.

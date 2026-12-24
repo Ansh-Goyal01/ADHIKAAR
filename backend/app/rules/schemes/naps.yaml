@@ -10,7 +10,7 @@ rules:
   clause: Apprenticeship training is primarily a transition from academia to workplace
   source_url: https://www.myscheme.gov.in/schemes/naps
   ask: Do you want to learn a skill or trade?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     the upper age limit should be 35 years.
   source_url: https://www.myscheme.gov.in/schemes/naps
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: employer
   text: A company gives you an apprenticeship contract through the portal.

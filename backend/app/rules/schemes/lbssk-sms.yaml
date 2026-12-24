@@ -14,7 +14,7 @@ rules:
   clause: Safai Karamcharis (including Wastepickers), identified Manual Scavengers and their dependents.
   source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
   clause: 'Quantum of loan: 90% of the total cost with a maximum of ₹15,00,000/-.'
   source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -34,7 +34,7 @@ rules:
   clause: 'Quantum of loan: 90% of the total cost with a maximum of ₹15,00,000/-.'
   source_url: https://www.myscheme.gov.in/schemes/lbssk-sms
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: certificate
   text: You can get a certificate of sanitation work from a municipal, revenue or panchayat officer,

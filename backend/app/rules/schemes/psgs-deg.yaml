@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a Girl Student.
   source_url: https://www.myscheme.gov.in/schemes/psgs-deg
   ask: Are you a girl or woman?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     year of the Degree course through lateral entry.
   source_url: https://www.myscheme.gov.in/schemes/psgs-deg
   ask: Are you studying for a degree?
-  review_status: encoded
+  review_status: verified
 - id: first-year
   kind: require
   when:
@@ -36,7 +36,7 @@ rules:
     year of the Degree course through lateral entry.
   source_url: https://www.myscheme.gov.in/schemes/psgs-deg
   ask: Are you in the first year (or second year by lateral entry)?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -47,7 +47,7 @@ rules:
     annum during the current financial year.
   source_url: https://www.myscheme.gov.in/schemes/psgs-deg
   ask: Is your family's yearly income ₹8,00,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -61,7 +61,7 @@ rules:
   ask: Do you already get another government scholarship?
   if_unknown: confirm
   confirm_text: You do not already get another government scholarship.
-  review_status: encoded
+  review_status: verified
 checks:
 - id: aicte
   text: It is a technical degree, such as BTech, at an AICTE-approved college.

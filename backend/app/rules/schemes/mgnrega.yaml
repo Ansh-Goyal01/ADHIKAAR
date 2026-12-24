@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be at least 18 years of age.
   source_url: https://www.myscheme.gov.in/schemes/mgnrega
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 - id: rural
   kind: require
   when:
@@ -20,7 +20,7 @@ rules:
   clause: The applicant must be residing in a Rural Area.
   source_url: https://www.myscheme.gov.in/schemes/mgnrega
   ask: Do you live in a village?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: unskilled-work
   text: You are willing to do unskilled manual work.

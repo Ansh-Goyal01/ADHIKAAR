@@ -10,7 +10,7 @@ rules:
   clause: Wards/widows of retired and serving CAPFs & AR Personnel. (Personnel below Officer Rank)
   source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
   ask: Is someone in your family in the CRPF, BSF, CISF, ITBP, SSB or Assam Rifles?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -29,7 +29,7 @@ rules:
     Veterinary, BBA, BCA, B. Pharma, B.SC (Nursing, Agriculture, etc.), MBA and MCA, etc.
   source_url: https://www.myscheme.gov.in/schemes/pmsswcapfar
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: marks
   text: You got 60% marks or more in Class 12, a diploma or a degree.

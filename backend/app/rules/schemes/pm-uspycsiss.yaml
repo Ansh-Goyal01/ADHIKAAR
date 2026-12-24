@@ -21,7 +21,7 @@ rules:
   clause: Admissible only once either for Undergraduate or Post Graduate degree courses.
   source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
   ask: Are you studying for a diploma or a degree?
-  review_status: encoded
+  review_status: verified
 - id: income
   kind: require
   when:
@@ -32,7 +32,7 @@ rules:
     having gross parental/ family income up to ₹4.5 lakhs per annum from all sources.
   source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
   ask: Is your parents' yearly income ₹4,50,000 or less?
-  review_status: encoded
+  review_status: verified
 - id: other-scholarship
   kind: exclude
   when:
@@ -43,7 +43,7 @@ rules:
     not be eligible for availing benefits under the CSIS Scheme.
   source_url: https://www.myscheme.gov.in/schemes/pm-uspycsiss
   ask: Do you already get another government scholarship or fee refund?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: loan
   text: You have, or are taking, a bank education loan under the standard (IBA) scheme.

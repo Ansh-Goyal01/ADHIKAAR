@@ -14,7 +14,7 @@ rules:
   clause: Safai Karamcharis, Scavengers, and their Dependents are eligible for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/gbs
   ask: Does anyone in your family do sanitation or waste work?
-  review_status: encoded
+  review_status: verified
 - id: business
   kind: require
   when:
@@ -25,7 +25,7 @@ rules:
     of climate change
   source_url: https://www.myscheme.gov.in/schemes/gbs
   ask: Do you want a loan to start or grow a business?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -35,7 +35,7 @@ rules:
   clause: Safai Karamcharis, Scavengers, and their Dependents are eligible for the scheme.
   source_url: https://www.myscheme.gov.in/schemes/gbs
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: green
   text: The business is a green one, such as an e-rickshaw or solar equipment.

@@ -14,7 +14,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -26,7 +26,7 @@ rules:
     salary + dearness allowance) of the worker should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/dapjsss
   ask: Does anyone in your family work in a registered factory or shop on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: course
   kind: require
   when:
@@ -50,7 +50,7 @@ rules:
   clause: 'Benefits will be provided for below courses:'
   source_url: https://www.myscheme.gov.in/schemes/dapjsss
   ask: What are you studying now?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: technical
   text: The course is technical, such as BTech, BCA, MBBS, polytechnic, a PG diploma or a certificate

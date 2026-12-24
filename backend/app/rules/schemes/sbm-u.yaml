@@ -11,7 +11,7 @@ rules:
     households.
   source_url: https://www.myscheme.gov.in/schemes/sbm-u
   ask: Do you live in a city or town?
-  review_status: encoded
+  review_status: verified
 - id: no-toilet
   kind: require
   when:
@@ -22,7 +22,7 @@ rules:
     households engaging in open defecation) or has an insanitary toilet.
   source_url: https://www.myscheme.gov.in/schemes/sbm-u
   ask: Is your home without its own proper toilet?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: still-open
   text: Your city is still approving new toilets. The mission now runs only until 31 March 2027.

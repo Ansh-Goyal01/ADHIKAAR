@@ -13,7 +13,7 @@ rules:
   self_declared: true
   verify_hint: Keep proof that you live in Uttar Pradesh ready, such as a domicile certificate from
     the tehsil.
-  review_status: encoded
+  review_status: verified
 - id: worker
   kind: require
   when:
@@ -24,7 +24,7 @@ rules:
     The monthly salary of the worker (basic salary + dearness allowance) should not exceed ₹15,000/-.
   source_url: https://www.myscheme.gov.in/schemes/jpsky
   ask: Does anyone in your family work in a registered factory on ₹15,000 a month or less?
-  review_status: encoded
+  review_status: verified
 - id: daughter
   kind: require
   when:
@@ -39,7 +39,7 @@ rules:
     daughters.
   source_url: https://www.myscheme.gov.in/schemes/jpsky
   ask: Do you have a daughter?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: wedding
   text: The bride is 18 or older, and the wedding is within the next 3 months or was in the last year.

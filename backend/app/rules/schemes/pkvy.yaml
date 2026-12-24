@@ -10,7 +10,7 @@ rules:
   clause: The applicant must be a farmer willing to adopt organic farming practices.
   source_url: https://www.myscheme.gov.in/schemes/pkvy
   ask: Does your family grow crops?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: cluster
   text: You are willing to farm organically, in a group of farmers covering about 50 acres.

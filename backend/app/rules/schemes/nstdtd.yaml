@@ -11,7 +11,7 @@ rules:
     the Ministry of Communications, offers an interest rate
   source_url: https://www.myscheme.gov.in/schemes/nstdtd
   ask: Do you want a safe place to save money?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: lump-sum
   text: You have at least ₹1,000 to put in at once.

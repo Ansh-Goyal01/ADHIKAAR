@@ -14,7 +14,7 @@ rules:
   clause: The scheme provides a one-time incentive of up to ₹15,000/- to assist first-time employees.
   source_url: https://www.myscheme.gov.in/schemes/pmvbry
   ask: Do you have a salaried job?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: first-job
   text: This is your first job with PF.

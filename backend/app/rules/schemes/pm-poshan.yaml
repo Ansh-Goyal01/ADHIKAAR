@@ -15,7 +15,7 @@ rules:
     in a Government or a Government-aided school.
   source_url: https://www.myscheme.gov.in/schemes/pm-poshan
   ask: Are you studying in Class 1 to 8?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: government-school
   text: The school is a government or government-aided school. Children in its pre-school class get

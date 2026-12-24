@@ -10,7 +10,7 @@ rules:
   clause: provide them support for doing research in frontier ar
   source_url: https://www.myscheme.gov.in/schemes/n-pdf
   ask: Are you in research?
-  review_status: encoded
+  review_status: verified
 - id: age
   kind: require
   when:
@@ -44,7 +44,7 @@ rules:
     relaxation of 5 (five) years will be given to cand
   source_url: https://www.myscheme.gov.in/schemes/n-pdf
   ask: How old are you?
-  review_status: encoded
+  review_status: verified
 checks:
 - id: phd
   text: You have, or have submitted the thesis for, a PhD in science or engineering, or an MD or MS.
