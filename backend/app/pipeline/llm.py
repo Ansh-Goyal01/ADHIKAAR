@@ -53,7 +53,7 @@ class Live:
         keys = {"gemini": settings.gemini_api_key, "groq": settings.groq_api_key}
         ready = [name for name, key in keys.items() if key]
         if not ready:
-            raise SystemExit("Set GROQ_API_KEY or GEMINI_API_KEY in .env, or use --recorded.")
+            raise SystemExit("Set GROQ_API_KEY or GEMINI_API_KEY in .env.")
         first = settings.primary_llm if settings.primary_llm in ready else ready[0]
         other = next((name for name in ready if name != first), first)
         self.provider: dict[Role, str] = {"drafter": first, "tester": other}
