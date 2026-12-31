@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "id": "urban_household",
+      "kind": "require",
+      "when": {"field": "area", "op": "eq", "value": "urban"},
+      "clause": "A sanitation scheme for the construction of Individual Household Latrines (IHHL) for urban households.",
+      "ask": "Do you live in a town or city, or in a village?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "no_or_insanitary_toilet",
+      "text": "Your home has no toilet of its own, or only an insanitary toilet.",
+      "clause": "Any household that does not have access to an individual household toilet ( **80% of urban households engaging in open defecation**) or has an insanitary toilet.",
+      "hide_when": {"field": "has_no_toilet", "op": "eq", "value": true}
+    }
+  ],
+  "left_out": []
+}

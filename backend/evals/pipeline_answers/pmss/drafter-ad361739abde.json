@@ -1,0 +1,83 @@
+{
+  "rules": [
+    {
+      "id": "paramilitary_only",
+      "kind": "exclude",
+      "when": {"all_of": [
+        {"field": "is_capf_family", "op": "eq", "value": true},
+        {"field": "is_ex_serviceman_family", "op": "eq", "value": false}
+      ]},
+      "clause": "Wards of Civilians including Para Military Personnel are NOT ELIGIBLE.",
+      "ask": "Is your family's only service in a paramilitary force, and not in the Army, Navy or Air Force?",
+      "if_unknown": "confirm",
+      "confirm_text": "You are not claiming through a paramilitary service member."
+    },
+    {
+      "id": "professional_degree",
+      "kind": "require",
+      "when": {"field": "study_level", "op": "eq", "value": ["degree", "postgraduate"]},
+      "clause": "First Professional Degree Courses including integrated degree courses as per PMSS approved list of courses like BE, B.Tech, BDS, MBBS, B.Ed, BBA, BCA, B Pharma, BA.LLB, etc. duly recognized by the respective Government Regulatory Bodies, such as the All India Council for Technical Education, National Medical Commission, UGC etc.",
+      "ask": "What level are you studying at?"
+    },
+    {
+      "id": "first_year",
+      "kind": "require",
+      "when": {"field": "is_first_year_student", "op": "eq", "value": true},
+      "clause": "Students who have taken admission in 1st year i.e. current financial year (except Lateral Entry) are only eligible to apply for PMSS.",
+      "ask": "Are you in the first year of your course, or in second year by lateral entry?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ward_or_widow",
+      "text": "You are a dependent child or widow of an ex-serviceman of the Armed Forces or Coast Guard.",
+      "clause": "Students who are Dependent Wards/ Widows of Ex-servicemen & Ex-Coast Guard personnel are eligible to apply under the scheme."
+    },
+    {
+      "id": "below_officer_rank",
+      "text": "Your parent or late husband who served held a rank below officer.",
+      "clause": "The dependent wards of Ex Servicemen / Ex Coast Guard personnel and their widows (below officer rank only) who are studying in higher technical and professional degree courses can apply for PMSS."
+    },
+    {
+      "id": "meq_60_percent",
+      "text": "You scored at least 60% in the qualifying exam for your course (10+2, diploma or graduation).",
+      "clause": "Students should have scored 60% and above in Minimum Educational Qualification (MEQ) i.e. 10+2/ Diploma/ Graduation."
+    },
+    {
+      "id": "approved_course",
+      "text": "Your course is an approved professional degree; if it is a master's degree, it is MBA or MCA.",
+      "clause": "Master Degree Courses are not eligible for PMSS except MBA / MCA Courses."
+    },
+    {
+      "id": "admission_window",
+      "text": "You took admission between 1 April and 30 November.",
+      "clause": "Students who have taken admission between 01 Apr to 30 Nov are only eligible to apply for PMSS."
+    },
+    {
+      "id": "studying_in_india",
+      "text": "You are studying in India, not abroad.",
+      "clause": "Students studying abroad are not eligible for this scheme."
+    },
+    {
+      "id": "regular_course",
+      "text": "Your course is not a distance learning or vocational course.",
+      "clause": "No distance learning/vocational course is permitted under PMSS."
+    },
+    {
+      "id": "one_course",
+      "text": "You have not already had this scholarship for another course.",
+      "clause": "Scholarship can be availed by student for One Course only."
+    }
+  ],
+  "left_out": [
+    {"sentence": "Students studying in 2nd or subsequent years are not eligible.", "reason": "Repeats the first-year rule."},
+    {"sentence": "**Category 1** - Wards / Widows of ESM/ Ex-Coast Guard personnel killed in action.  - **Category 2** - Wards / Widows of ESM/ Ex-Coast Guard personnel disabled in action and boarded out of service with disability attributable to Military/ Coast Guard service.  - **Category 3** - Wards / Widows of ESM/ Ex-Coast Guard personnel who died while in service for causes attributable to Military / Coast Guard Service.  - **Category 4** - Wards / Widows of ESM/ Ex-Coast Guard personnel disabled in service with disability attributable to Military/ Coast Guard Service.  - **Category 5** - Wards / Widows of ESM/ Ex-Coast Guard personnel in receipt of gallantry awards.  - **Category 6** - Wards / Widows of ESM/ Ex-Coast Guard personnel (PBOR Only).", "reason": "Order of priority used by the office to select students."},
+    {"sentence": "Selection of candidates seeking PMSS for pursuing dual degree integrated courses will be governed by under mentioned parameters:", "reason": "Heading about how integrated-course candidates are selected."},
+    {"sentence": "Minimum Educational Qualification (MEQ) will be 10+2.", "reason": "Says which exam counts for integrated courses; covered by the marks check."},
+    {"sentence": "For Integrated courses scholarship will be paid for the full duration of the course except internship period as per PMSS approved list of courses.", "reason": "How long payment lasts."},
+    {"sentence": "Minimum Educational Qualification (MEQ) for entry to various professional courses differs e.g. for MBBS it is 10+2 whereas for BE/B Tech it is 10+2 / Diploma, for B.Ed and MBA it is graduation qualification.", "reason": "Says which exam counts; covered by the marks check."},
+    {"sentence": "A candidate must have minimum 60% marks in MEQ to apply for PM Scholarship Scheme. All subjects will be taken for calculation of 60% marks including optional subjects also and not out of best subjects.", "reason": "Repeats the 60% condition and says how it is calculated."},
+    {"sentence": "Wherein both marks and CGPA are mentioned in the mark sheet, then the marks is being taken for calculation of percentage.", "reason": "How the office calculates the percentage."},
+    {"sentence": "Wherein only CGPA/grade points are mentioned in the mark sheet, in such cases the student is required to upload the university issued percentage conversion formula along with mark sheet.", "reason": "A paper to upload."}
+  ]
+}

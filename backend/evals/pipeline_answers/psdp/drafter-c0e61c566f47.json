@@ -1,0 +1,59 @@
+{
+  "rules": [
+    {
+      "id": "domicile_dnhdd",
+      "kind": "require",
+      "when": {"field": "state", "op": "eq", "value": "Dadra and Nagar Haveli and Daman and Diu"},
+      "clause": "The applicant should be a domicile of the districts of Dadra & Nagar Haveli and Daman & Diu.",
+      "ask": "Which state or union territory do you live in?",
+      "self_declared": true,
+      "verify_hint": "Keep your domicile certificate from the competent authority of Dadra & Nagar Haveli and Daman & Diu ready."
+    },
+    {
+      "id": "disability_80",
+      "kind": "require",
+      "when": {"field": "disability_percent", "op": "gte", "value": 80},
+      "clause": "The applicant should have a disability of 80% or above.",
+      "ask": "What disability percentage is certified on your disability certificate?"
+    },
+    {
+      "id": "age_18_59",
+      "kind": "require",
+      "when": {"all_of": [
+        {"field": "age", "op": "gte", "value": 18},
+        {"field": "age", "op": "lte", "value": 59}
+      ]},
+      "clause": "The age of the applicant should be between 18 and 59 years.",
+      "ask": "How old are you, in years?"
+    },
+    {
+      "id": "family_income_150000",
+      "kind": "require",
+      "when": {"field": "annual_family_income_inr", "op": "lte", "value": 150000},
+      "clause": "The applicant's family income should not exceed ₹1.5 lakhs per annum.",
+      "ask": "What is your family's total income in a year, in rupees?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "no_other_divyang_pension",
+      "text": "You are not getting money under any other disability pension scheme.",
+      "clause": "The applicant should not be availing financial assistance under any other Divyang Pension schemes.",
+      "hide_when": {"field": "receives_other_govt_pension", "op": "eq", "value": false}
+    },
+    {
+      "id": "affidavit_no_other_pension",
+      "text": "You can sign a statement that you get no pension from any other department.",
+      "clause": "Undertaking/Affidavit (Not getting any pension from any other department) in the prescribed proforma at [Annexure II](https://dnhpanchayat.in/uploads/documents/DivyangjanPensionNotification.pdf)",
+      "hide_when": {"field": "receives_other_govt_pension", "op": "eq", "value": false}
+    },
+    {
+      "id": "bank_account",
+      "text": "You have, or will open, a bank account linked to your Aadhaar before applying.",
+      "clause": "No, you must provide a copy of your Aadhaar-linked bank passbook as part of the application process."
+    }
+  ],
+  "left_out": [
+    {"sentence": "The applicant should be a person with a disability (Divyangjan).", "reason": "Covered by the rule requiring 80% or more disability."}
+  ]
+}

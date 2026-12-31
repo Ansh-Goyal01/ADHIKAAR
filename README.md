@@ -89,6 +89,47 @@ An assistant can still get things wrong, so the server is strict about what it a
 
 Unlike the website, this does send answers over the internet: to the assistant, and from it to this server. The server stores and logs none of them, and has no field for a name, phone or ID number.
 
+## Agents that write rules, and what stops them
+
+A new scheme starts with agents and ends with a person ([backend/app/pipeline/](backend/app/pipeline/), built on LangGraph):
+
+```mermaid
+flowchart LR
+    P["Official page"] --> D["Drafter<br/>writes rules"]
+    D --> C{"Code<br/>checks"}
+    C -->|"problems"| D
+    P --> T["Tester<br/>never sees the rules"]
+    C --> X{"Same<br/>answers?"}
+    T -->|"people it wrote"| X
+    X -->|"no"| D
+    X -->|"yes"| F["Code makes families<br/>that test one condition each"]
+    F -->|"what does the page say?"| T
+    X -->|"nothing left to test"| H["A person agrees<br/>to every rule"]
+```
+
+- **Code checks what can be proved.** Every quote must be on the page. Every limit must stand in the sentence quoted for it. Every official condition must be used, shown to confirm, or left out with a reason.
+- **The tester cannot be told the rules.** Its prompts are built by functions that have no rule among their arguments.
+- **Code looks for the family that breaks a rule.** "60 or older, or a widow, or any woman" looks right until a woman of 30 asks. So code searches for families where a single condition decides the answer, the MC/DC idea from aviation software, and the tester judges them by the page.
+- **The drafter may object.** If it thinks the tester is wrong, it says why, and a person decides. [An example report](docs/agent-report-example.md).
+- **Only a person can make rules live.** `review` shows each rule beside its sentence and refuses to run without a terminal. One "no" and nothing changes.
+
+**Would it catch a bad draft?** I planted 568 faults, one at a time, in the rules of 100 schemes that I had read:
+
+| Net | Faults caught |
+| --- | ---: |
+| Code checks | 30% |
+| People the testers thought of | 47% |
+| Families made by code | 62% |
+| All three | **90%** |
+
+The families were judged by the correct rules here, so this measures whether the right question gets asked. The weakest spot is a dropped alternative ("or a widow"), caught half the time.
+
+**How good are the agents alone?** On 24 schemes drawn at random and kept apart while the pipeline was built, their rules gave 24,000 made-up families the same answer as the live rules 92.7% of the time. Another 4.0% were told "likely", next to the condition they fail, and 3.3% got a wrong answer. In 17 of the 24 schemes nobody did. Some of the rest are pages that lag behind a newer limit the live rules know.
+
+The loop did not raise that score: the first drafts were already at 92.7%. It is there for the draft that is not. The tester agreed with the live rules on 67 of 81 made-up families, so it is a second opinion, not the truth. The model was Claude Sonnet 5.6, run through agents, not an API. Its answers are kept in the repository, so `python -m evals.run_pipeline` repeats the runs without a key. Running it on Gemini or Groq works from the same prompts and has not been measured.
+
+The live rules are older than this pipeline. AI agents wrote most of them, and I read them all.
+
 ## Built for the phones people have
 
 - On a phone the English home page is about 70 KB of fonts, 45 KB of pictures and 470 KB of scripts, a third of it the rules themselves. Each language downloads only its own typeface.
@@ -129,6 +170,15 @@ uv sync
 uv run python -m pytest -m "not slow"
 uv run python -m evals.run_rules_only        # the first column of the table; no API key needed
 uv run python -m evals.run_blind             # the people written without seeing the rules
+uv run python -m evals.run_pipeline          # the rule-writing agents, from recorded answers
+uv run python -m evals.run_faults            # planted faults, about 4 minutes
+```
+
+To draft rules for a scheme in `data/corpus` (needs `GROQ_API_KEY` or `GEMINI_API_KEY` in `.env`), then read them:
+
+```bash
+uv run python -m app.pipeline draft <scheme_id>
+uv run python -m app.pipeline review <scheme_id>
 ```
 
 After changing a rule in `backend/app/rules/schemes/`, from `backend/`:
@@ -148,7 +198,8 @@ The pictures are drawn in code: `scripts/art/draw.mjs`.
 
 ```
 backend/app/rules/       the engine and one YAML file per scheme
-backend/app/extraction/  LLM drafts of new rules, kept apart from the live rules
+backend/app/pipeline/    the agents that draft and test rules, and the review by a person
+backend/app/extraction/  the one-shot drafter from July, before the pipeline
 backend/app/agent/       the free-text pipeline behind the July numbers; the site does not use it
 backend/evals/           labelled people, metrics, past runs
 frontend/lib/engine/     the TypeScript engine, question picker, side-by-side facts

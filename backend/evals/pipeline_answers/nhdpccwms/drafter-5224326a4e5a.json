@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "id": "handloom_weaver",
+      "kind": "require",
+      "when": {"field": "is_handloom_weaver", "op": "eq", "value": true},
+      "clause": "Handloom Weavers involved in weaving activity,",
+      "ask": "Do you or your family weave on a handloom?"
+    },
+    {
+      "id": "wants_loan",
+      "kind": "require",
+      "when": {"field": "wants_business", "op": "eq", "value": true},
+      "clause": "The scheme aims to provide adequate and timely assistance from the banks to the handloom sector to meet their credit requirements for term loans & working capital in a flexible and cost-effective manner across the country.",
+      "ask": "Do you want a loan to start or grow your weaving work?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "earlier_mudra_repaid",
+      "text": "You have no earlier Mudra loan, or you repaid it at least one year ago.",
+      "clause": "Fresh loan may be sanctioned after one year of re-payment of previous mudra loan to the handloom beneficiaries who availed loan in the past and have re-paid."
+    },
+    {
+      "id": "no_double_benefit",
+      "text": "You are not seeking benefits through a weaver group or society after already getting margin money assistance as an individual weaver.",
+      "clause": "Individual weavers who have already availed of margin money assistance will not be eligible for financial assistance in terms of margin money assistance, interest subvention, and credit guarantee fee under the strength of Handloom Organization, SHGs, etc."
+    }
+  ],
+  "left_out": [
+    {"sentence": "The following agencies are eligible to avail loans from Banks/Financial Institutions:", "reason": "Heading for the list of eligible applicants."},
+    {"sentence": "Weaver Entrepreneur,", "reason": "Another kind of weaver applicant, covered by the handloom weaver rule."},
+    {"sentence": "Self Help Groups,", "reason": "A group form of applicant; its weavers are covered by the handloom weaver rule."},
+    {"sentence": "Joint Liability Groups,", "reason": "A group form of applicant; its weavers are covered by the handloom weaver rule."},
+    {"sentence": "Handloom organizations, including Primary Handloom Weavers’ Co-operative Societies,", "reason": "An organisation applicant, not a family; its weavers are covered by the handloom weaver rule."},
+    {"sentence": "Apex Handloom Weavers’ Co-operative Societies, State Handloom Corporations and", "reason": "An organisation applicant, not a family."},
+    {"sentence": "Producers’ Companies/Consortia promoted by handloom weavers including those promoted under Cluster/Mega Cluster/Handloom Parks under SITP or other schemes of the Ministry of Textiles", "reason": "An organisation applicant, not a family."},
+    {"sentence": "Margin money will be available to all the beneficiaries, while interest subsidy and credit guarantee fees will be available to only Handloom Organizations.", "reason": "Says which benefit goes to whom; it refuses no one."}
+  ]
+}

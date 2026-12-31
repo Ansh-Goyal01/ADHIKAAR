@@ -33,8 +33,12 @@ def _get_client() -> genai.Client:
     wait=wait_exponential(multiplier=2, min=2, max=30),
     retry=retry_if_exception_type(genai.errors.APIError),
 )
-def _generate(prompt: str, schema: type[BaseModel] | None, temperature: float) -> str:
+def _generate(
+    prompt: str, schema: type[BaseModel] | None, temperature: float, json_mode: bool = False
+) -> str:
     config = types.GenerateContentConfig(temperature=temperature)
+    if json_mode:
+        config.response_mime_type = "application/json"
     if schema is not None:
         config.response_mime_type = "application/json"
         config.response_schema = schema
@@ -62,3 +66,16 @@ def generate_structured(prompt: str, schema: type[T], temperature: float = 0.0) 
     else:
         logger.debug("gemini cache hit")
     return schema.model_validate_json(text)
+
+
+def complete_json(prompt: str, temperature: float = 0.0) -> str:
+    """JSON text for schemas Gemini's own structured output cannot express."""
+    payload = {"prompt": prompt, "temperature": temperature, "json": True}
+    key = cache_key("gemini", settings.gemini_model, payload)
+    cache = get_cache()
+    text = cache.get(key)
+    if text is None:
+        text = _generate(prompt, None, temperature, json_mode=True)
+        cache.set(key, text)
+        time.sleep(THROTTLE_SECONDS)
+    return text

@@ -1,0 +1,72 @@
+{
+ "limit_moved": {
+  "planted": 48,
+  "code": 40,
+  "people": 23,
+  "probes": 43,
+  "any": 48
+ },
+ "all": {
+  "planted": 568,
+  "code": 172,
+  "people": 265,
+  "probes": 355,
+  "any": 513
+ },
+ "rule_dropped": {
+  "planted": 41,
+  "code": 30,
+  "people": 12,
+  "probes": 15,
+  "any": 34
+ },
+ "alternative_dropped": {
+  "planted": 63,
+  "code": 0,
+  "people": 27,
+  "probes": 19,
+  "any": 33
+ },
+ "and_or_swapped": {
+  "planted": 70,
+  "code": 2,
+  "people": 42,
+  "probes": 46,
+  "any": 61
+ },
+ "refusal_reversed": {
+  "planted": 100,
+  "code": 0,
+  "people": 100,
+  "probes": 96,
+  "any": 100
+ },
+ "quote_changed": {
+  "planted": 100,
+  "code": 100,
+  "people": 0,
+  "probes": 0,
+  "any": 100
+ },
+ "edge_moved": {
+  "planted": 38,
+  "code": 0,
+  "people": 5,
+  "probes": 32,
+  "any": 33
+ },
+ "comparison_flipped": {
+  "planted": 68,
+  "code": 0,
+  "people": 53,
+  "probes": 67,
+  "any": 67
+ },
+ "alternative_too_wide": {
+  "planted": 40,
+  "code": 0,
+  "people": 3,
+  "probes": 37,
+  "any": 37
+ }
+}

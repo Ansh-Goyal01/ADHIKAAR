@@ -1,0 +1,46 @@
+{
+  "rules": [
+    {
+      "id": "minor_or_has_child",
+      "kind": "require",
+      "when": {
+        "any_of": [
+          {"field": "age", "op": "lt", "value": 18},
+          {"field": "number_of_children", "op": "gte", "value": 1}
+        ]
+      },
+      "clause": "The scheme is available to all Indian citizens who are aged below 18, including Non-Resident Indians (NRIs) and Overseas Citizens of India (OCIs)",
+      "ask": "Are you under 18, or how many children are in your family?"
+    },
+    {
+      "id": "wants_savings",
+      "kind": "require",
+      "when": {"field": "wants_savings", "op": "eq", "value": true},
+      "clause": "It is designed exclusively for minors below 18 years of age, with the objective of nurturing a culture of savings from an early age, promoting financial literacy, and building a secure financial future for children.",
+      "ask": "Do you want to open a savings account for a child's future?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "child_under_18",
+      "text": "Your child for whom the account will be opened is below 18 years of age.",
+      "clause": "The scheme is available to all Indian citizens who are aged below 18, including Non-Resident Indians (NRIs) and Overseas Citizens of India (OCIs)",
+      "hide_when": {"field": "age", "op": "lt", "value": 18}
+    },
+    {
+      "id": "child_citizen",
+      "text": "Your child who will hold the account is an Indian citizen, including an NRI or OCI.",
+      "clause": "NPS Vatsalya is open to all citizens of India who are under the age of eighteen years , including Non-Resident Indians (NRIs) and Overseas Citizens of India (OCIs)."
+    },
+    {
+      "id": "no_existing_account",
+      "text": "Your child does not already have an NPS Vatsalya account.",
+      "clause": "The guardian can only open one account for each minor/child."
+    }
+  ],
+  "left_out": [
+    {"sentence": "The account should be opened by parents/guardian in the minor's name, as they will operate the account exclusively for the benefit of the minor.", "reason": "Says who opens and runs the account; it shuts out no child."},
+    {"sentence": "If the guardian is court-appointed, they must submit a copy of the court order confirming the guardianship and KYC documents.", "reason": "Papers to bring."},
+    {"sentence": "The guardian must comply with KYC norms as per the Pension Fund Regulatory and Development Authority (PFRDA) requirements.", "reason": "Identity papers to bring."}
+  ]
+}

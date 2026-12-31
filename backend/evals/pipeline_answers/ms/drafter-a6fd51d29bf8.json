@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": "state_wb",
+      "kind": "require",
+      "when": {"field": "state", "op": "eq", "value": "West Bengal"},
+      "clause": "Applicant must be a resident of the state namely West Bengal for not less than 10 Years on the date of making application for Pension.",
+      "ask": "Which state do you live in?",
+      "self_declared": true,
+      "verify_hint": "Keep proof of at least 10 years' residence in West Bengal ready, for example your ration card or voter (EPIC) card."
+    },
+    {
+      "id": "disability_40",
+      "kind": "require",
+      "when": {"field": "disability_percent", "op": "gte", "value": 40},
+      "clause": "Applicant must be a disable person with 40% of disability.",
+      "ask": "What disability percentage is certified on your disability certificate?"
+    },
+    {
+      "id": "family_income",
+      "kind": "require",
+      "when": {"field": "annual_family_income_inr", "op": "lte", "value": 1200000},
+      "clause": "Family income of the beneficiary should not exceed ₹1,00,000/- (One thousand) per month.",
+      "ask": "What is your family's total income in a year, in rupees?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "residence_10_years",
+      "text": "You have lived in West Bengal for at least 10 years on the date you apply.",
+      "clause": "Applicant must be a resident of the state namely West Bengal for not less than 10 Years on the date of making application for Pension."
+    },
+    {
+      "id": "medical_unfit_for_work",
+      "text": "You have been declared unsuitable for physical work by the concerned Medical Officer.",
+      "clause": "The differently abled person should be declared unsuitable for physical work by the respective Medical officer."
+    },
+    {
+      "id": "disability_40_or_50",
+      "text": "Your disability percentage meets the office's minimum. Ask them, because the page says 40% in one place and 50% in another.",
+      "clause": "Applicant should be a disable with minimum 50% of disability.",
+      "hide_when": {"field": "disability_percent", "op": "gte", "value": 50}
+    },
+    {
+      "id": "income_limit_unclear",
+      "text": "Your family income is within the office's limit. Ask them, because the page's figure and words do not match.",
+      "clause": "Family income of the beneficiary should not exceed ₹1,00,000/- (One thousand) per month.",
+      "hide_when": {"field": "annual_family_income_inr", "op": "lte", "value": 12000}
+    }
+  ],
+  "left_out": []
+}

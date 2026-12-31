@@ -1,0 +1,38 @@
+{
+  "rules": [
+    {
+      "id": "caregiver_income",
+      "kind": "require",
+      "when": {
+        "any_of": [
+          {"field": "annual_family_income_inr", "op": "lt", "value": 800000},
+          {"all_of": [
+            {"field": "age", "op": "gte", "value": 18},
+            {"field": "age", "op": "lte", "value": 23}
+          ]}
+        ]
+      },
+      "clause": "The applicant caregiver family shall be eligible for financial support if the annual family income is below ₹8 lakh per annum or as prescribed by the Ministry of WCD from time to time.",
+      "ask": "What is your family's total income in a year, and how old are you?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "child_or_after_care",
+      "text": "You are seeking sponsorship, foster care or adoption for a child under 18, or After-Care for someone aged 18 or above.",
+      "clause": "The applicant child must be below 18 years of age for Sponsorship, Foster Care, and Adoption.",
+      "hide_when": {"field": "age", "op": "lt", "value": 18}
+    },
+    {
+      "id": "willing_foster",
+      "text": "Your foster child is willing to stay with the foster family, if foster care is what you are seeking.",
+      "clause": "The applicant child must be willing to stay with the foster family."
+    }
+  ],
+  "left_out": [
+    {
+      "sentence": "The applicant child must be 18 years or above for After-Care support (up to 21 years, extendable to 23 years).",
+      "reason": "This is the After-Care alternative to the under-18 line, and the check child_or_after_care covers it."
+    }
+  ]
+}

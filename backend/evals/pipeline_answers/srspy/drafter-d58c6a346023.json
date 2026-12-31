@@ -1,0 +1,77 @@
+{
+  "rules": [
+    {
+      "id": "state_up",
+      "kind": "require",
+      "when": {"field": "state", "op": "eq", "value": "Uttar Pradesh"},
+      "clause": "\"Sant Ravidas Shiksha Protsahan Yojana\" is a scholarship program launched by the Uttar Pradesh government.",
+      "ask": "Which state do you live in?",
+      "self_declared": true,
+      "verify_hint": "Keep proof of residence in Uttar Pradesh ready, along with the construction worker's registration with the Board."
+    },
+    {
+      "id": "construction_worker",
+      "kind": "require",
+      "when": {"field": "has_construction_worker_card", "op": "eq", "value": true},
+      "clause": "The construction worker must be registered with the Board and be actively updated.",
+      "ask": "Is someone in your family registered with the state construction workers' board?"
+    },
+    {
+      "id": "student_or_child",
+      "kind": "require",
+      "when": {
+        "any_of": [
+          {"field": "study_level", "op": "eq", "value": ["school_1_8", "school_9_10", "school_11_12", "diploma", "degree", "postgraduate", "other"]},
+          {"field": "number_of_children", "op": "gte", "value": 1}
+        ]
+      },
+      "clause": "The child must be enrolled in an educational institution that is recognized by a government-established education board/university.",
+      "ask": "Are you studying, or how many children are in your family?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "one_year_member",
+      "text": "Your family's construction worker has been registered with the Board for at least one year.",
+      "clause": "The construction worker must have completed at least one year (365 days) of membership with the Board after registration."
+    },
+    {
+      "id": "registration_active",
+      "text": "Your family's construction worker registration is active and renewed up to date.",
+      "clause": "The construction worker must be registered with the Board and be actively updated."
+    },
+    {
+      "id": "age_for_class",
+      "text": "Your child, or you, meets the 1 July age limit: 18 up to Class 12, 25 for degrees, 35 for medicine, research or IIT-type institutes.",
+      "clause": "The age of the child should be as follows according to the class on July 1 of each year:"
+    },
+    {
+      "id": "recognised_institution",
+      "text": "Your child, or you, is enrolled at an institution recognised by a government education board or university.",
+      "clause": "The child must be enrolled in an educational institution that is recognized by a government-established education board/university."
+    },
+    {
+      "id": "two_children",
+      "text": "Your family will claim this benefit for no more than two children of the registered worker.",
+      "clause": "The benefits will be payable to a maximum of two children of registered construction workers.",
+      "hide_when": {"field": "number_of_children", "op": "lte", "value": 2}
+    },
+    {
+      "id": "no_similar_benefit",
+      "text": "You are not getting a benefit for this student from another similar scheme.",
+      "clause": "Self-declaration letter confirming no other similar scheme benefits received."
+    }
+  ],
+  "left_out": [
+    {"sentence": "Class 1 and 2: Maximum age 6 to 8 years", "reason": "An age limit by class, covered by the check age_for_class."},
+    {"sentence": "Class 3 to 5: Maximum age 8 to 11 years", "reason": "An age limit by class, covered by the check age_for_class."},
+    {"sentence": "Class 6 to 8: Maximum age 11 to 14 years", "reason": "An age limit by class, covered by the check age_for_class."},
+    {"sentence": "Class 9 to 12: Maximum age 14 to 18 years", "reason": "An age limit by class, covered by the check age_for_class."},
+    {"sentence": "Graduate and postgraduate: Maximum age 18 to 25 years", "reason": "An age limit by course, covered by the check age_for_class."},
+    {"sentence": "Graduate (MBBS) and postgraduate degree/diploma in medicine from any government educational institution: Maximum age 25 to 35 years", "reason": "An age limit by course, covered by the check age_for_class."},
+    {"sentence": "Research in any subject: Maximum age 25 to 35 years", "reason": "An age limit by course, covered by the check age_for_class."},
+    {"sentence": "Study at Indian Institute of Management (IIM), Indian Institute of Technology (IIT), National Institute of Technology (NIT), National Institute of Fashion Technology (NIFT), and National Law University: Maximum age 25 to 35 years", "reason": "An age limit by institute, covered by the check age_for_class."},
+    {"sentence": "Aadhaar certification of the construction worker's children is required for the benefits of the scheme.", "reason": "Paper to bring (the child's Aadhaar)."},
+    {"sentence": "Registered construction workers' sons/daughters will be eligible to receive a subsidy for purchasing a bicycle to go to school after passing class 9, 10, 11, or 12 and entering the next class.", "reason": "Describes the extra bicycle benefit; it does not limit the main scholarship."}
+  ]
+}

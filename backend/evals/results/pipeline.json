@@ -1,0 +1,53 @@
+{
+ "schemes": 24,
+ "families": 24000,
+ "first_draft": {
+  "families_percent": {
+   "right": 92.7,
+   "warned": 3.9,
+   "undecided": 0.0,
+   "wrong_yes": 1.6,
+   "wrong_no": 1.8
+  },
+  "schemes_without_a_wrong_answer": 17,
+  "people": {
+   "right": 56,
+   "warned": 3,
+   "undecided": 0,
+   "wrong_yes": 2,
+   "wrong_no": 0
+  }
+ },
+ "after_the_loop": {
+  "families_percent": {
+   "right": 92.7,
+   "warned": 4.0,
+   "undecided": 0.0,
+   "wrong_yes": 1.5,
+   "wrong_no": 1.8
+  },
+  "schemes_without_a_wrong_answer": 17,
+  "people": {
+   "right": 56,
+   "warned": 3,
+   "undecided": 0,
+   "wrong_yes": 2,
+   "wrong_no": 0
+  }
+ },
+ "held_back_people": {
+  "right": 37,
+  "warned": 4,
+  "undecided": 0,
+  "wrong_yes": 1,
+  "wrong_no": 0
+ },
+ "judge_and_live_rules": {
+  "differs": 14,
+  "agrees": 67
+ },
+ "problems_found_by_code": 4,
+ "revisions": 9,
+ "disputed_people": 3,
+ "ready_to_read": 21
+}

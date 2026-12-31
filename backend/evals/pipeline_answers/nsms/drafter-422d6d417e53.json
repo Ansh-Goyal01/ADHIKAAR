@@ -1,0 +1,65 @@
+{
+  "rules": [
+    {
+      "id": "state_nagaland",
+      "kind": "require",
+      "when": {"field": "state", "op": "eq", "value": "Nagaland"},
+      "clause": "The student must be a permanent resident or citizen of Nagaland state.",
+      "ask": "Which state do you live in?",
+      "self_declared": true,
+      "verify_hint": "Keep your Nagaland domicile or permanent residence certificate ready."
+    },
+    {
+      "id": "post_matric",
+      "kind": "require",
+      "when": {"field": "is_post_matric_student", "op": "eq", "value": true},
+      "clause": "The applicant must be a student in a Post-matric class.",
+      "ask": "Are you studying beyond class 10 at a recognised school or college?"
+    },
+    {
+      "id": "no_other_scholarship",
+      "kind": "exclude",
+      "when": {"field": "receives_other_scholarship", "op": "eq", "value": true},
+      "clause": "Beneficiaries already getting the scholarship from another program.",
+      "ask": "Do you already get another government scholarship?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "marks_cutoff",
+      "text": "You scored at least 70% in last year's exam. The page says 70% to 80%, so confirm your cut-off.",
+      "clause": "The only selection criteria will be that the student will need to secure at least 70% to 80% marks in the previous year’s exam."
+    },
+    {
+      "id": "passed_last_exam",
+      "text": "You did not fail last year's exam.",
+      "clause": "Students who have failed the last year’s exam."
+    },
+    {
+      "id": "no_two_year_gap",
+      "text": "You do not have a two-year gap in your studies.",
+      "clause": "Students have 2 years of gap in their studies."
+    },
+    {
+      "id": "no_private_scholarship",
+      "text": "You are not already getting a scholarship from any other programme, including a private one.",
+      "clause": "Beneficiaries already getting the scholarship from another program."
+    },
+    {
+      "id": "not_govt_employee",
+      "text": "You are not yourself an employee of a government or semi-government organisation.",
+      "clause": "The employee of the government or semi-government organization",
+      "hide_when": {"field": "family_member_in_govt_service", "op": "eq", "value": false}
+    },
+    {
+      "id": "first_year_or_renewal",
+      "text": "You are in the first year of your course, or you got this scholarship last year and are renewing it.",
+      "clause": "To apply as a Fresh candidate, the student must be enrolled in the first year of the course. Renewal is applicable only to beneficiaries of this Scheme from the previous year.",
+      "hide_when": {"field": "is_first_year_student", "op": "eq", "value": true}
+    }
+  ],
+  "left_out": [
+    {"sentence": "The student must secure 70% or 80% marks in the last year’s exam for getting a scholarship renewal.", "reason": "Repeats the marks cut-off covered by the check marks_cutoff."},
+    {"sentence": "Students in the ST category will also be given scholarship enrollment.", "reason": "Says ST students are included too; it limits no one."}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "rules": [
+    {
+      "id": "wants_savings",
+      "kind": "require",
+      "when": {"field": "wants_savings", "op": "eq", "value": true},
+      "clause": "Encourages regular savings by allowing small monthly deposits starting from ₹100.",
+      "ask": "Do you want to open a savings account with small monthly deposits?"
+    },
+    {
+      "id": "age_10_or_more",
+      "kind": "require",
+      "when": {"field": "age", "op": "gte", "value": 10},
+      "clause": "The applicant can be a minor who has attained the age of 10 years.",
+      "ask": "How old are you, in years?"
+    }
+  ],
+  "checks": [
+    {
+      "id": "resident_citizen",
+      "text": "You are a citizen of India who lives in India.",
+      "clause": "The applicant must be a resident citizen of India."
+    }
+  ],
+  "left_out": [
+    {"sentence": "The applicant can be a single adult.", "reason": "One way of holding the account; adults pass the age rule."},
+    {"sentence": "The applicant can be a guardian on behalf of a person of unsound mind (Authorised Account).", "reason": "Another way of holding the account; it widens who can apply."},
+    {"sentence": "The applicant can open any number of accounts individually or jointly.", "reason": "Sets no limit and shuts out no one."},
+    {"sentence": "Joint Account (up to three adults) (Joint A or Joint B)", "reason": "Another way of holding the account, not a condition on the person."},
+    {"sentence": "a. Joint ‘A’ type, to be operated by all the depositors or the surviving depositors jointly.", "reason": "How a joint account is run."},
+    {"sentence": "b. Joint ‘B’ type, to be operated by any of the depositors or the surviving depositors separately", "reason": "How a joint account is run."},
+    {"sentence": "Upon reaching the age of 18 years, account holders must submit a new Account Opening Form (AOF) and fresh KYC documents at their Post Office to convert their minor account into to an adult account.", "reason": "Papers to give later when a minor turns 18."},
+    {"sentence": "Accounts can also be opened through e-Banking or Mobile Banking facility. It is to be noted that Post Office Savings Account is a prerequisite for availing internet banking facility", "reason": "An optional online way to open the account; the post office counter needs no such account."}
+  ]
+}
